@@ -2,5 +2,5 @@
 data/sync-state.json
 sync_scan.py
 scan_updates.sh
-study-app-local.zip
+*.zip
 __pycache__/

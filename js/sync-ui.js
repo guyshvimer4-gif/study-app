@@ -59,6 +59,15 @@ export async function renderSyncDialogBody(container, fetchJson) {
 
   const defaultPrompt = buildIncrementalPrompt(syncState, []);
 
+  const adaptPrompt = [
+    'יש בידיי את אפליקציית הלימוד הסטטית "גיא אפליקצית למידה" (מבוססת HTML/CSS/JS ו-JSON ב-RTL מלא).',
+    'אנא התאם את האתר לקורסים ולחומרי הלימוד שלי (שאצרף כאן / בתיקייה המקומית או בדרייב):',
+    '1. שמור על המבנה הקיים: data/catalog.json ו-data/courses/<courseId>/{index.json, lessons/lesson-XX.json} עם טעינה עצלה לפי שיעור.',
+    '2. בנה לכל שיעור הסבר מדורג בעברית פשוטה + שאלות מקוריות (בחירה, התאמה/סידור עם תמיכה במקלדת, חישובים עם יחידות וטווח שגיאה, תשובה פתוחה עם מחוון, השלמת פסקה cloze_paragraph, וזיהוי טעות בפסקה spot_error כולל פסקאות תקינות) + משוב מיידי + דוגמה חלופית בטעות.',
+    '3. אל תעתיק שאלות, פתרונות מטלות או קטעים מילוליים מהמקור, ואל תכלול מספרי ת״ז (8–9 ספרות), מיילים אישיים, ציונים או מזהי דרייב פרטיים.',
+    '4. ציין לצד כל יחידה את שם קובץ המקור והשקופיות וסמן פערי חומר בשקיפות. התחל בפיילוט של קורס אחד ושיעור אחד לפני הרחבה לשאר הקורסים.'
+  ].join('\n');
+
   container.innerHTML = `
     <section style="margin-block-end:1.1rem;">
       <p style="margin:0 0 0.65rem;font-size:0.92rem;color:var(--ink-secondary);">
@@ -238,6 +247,15 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
     reinforcementQuestions: []
   };
 
+  const adaptPrompt = [
+    'יש בידיי את אפליקציית הלימוד הסטטית "גיא אפליקצית למידה" (מבוססת HTML/CSS/JS ו-JSON ב-RTL מלא).',
+    'אנא התאם את האתר לקורסים ולחומרי הלימוד שלי (שאצרף כאן / בתיקייה המקומית או בדרייב):',
+    '1. שמור על המבנה הקיים: data/catalog.json ו-data/courses/<courseId>/{index.json, lessons/lesson-XX.json} עם טעינה עצלה לפי שיעור.',
+    '2. בנה לכל שיעור הסבר מדורג בעברית פשוטה + שאלות מקוריות (בחירה, התאמה/סידור עם תמיכה במקלדת, חישובים עם יחידות וטווח שגיאה, תשובה פתוחה עם מחוון, השלמת פסקה cloze_paragraph, וזיהוי טעות בפסקה spot_error כולל פסקאות תקינות) + משוב מיידי + דוגמה חלופית בטעות.',
+    '3. אל תעתיק שאלות, פתרונות מטלות או קטעים מילוליים מהמקור, ואל תכלול מספרי ת״ז (8–9 ספרות), מיילים אישיים, ציונים או מזהי דרייב פרטיים.',
+    '4. ציין לצד כל יחידה את שם קובץ המקור והשקופיות וסמן פערי חומר בשקיפות. התחל בפיילוט של קורס אחד ושיעור אחד לפני הרחבה לשאר הקורסים.'
+  ].join('\n');
+
   container.innerHTML = `
     <section style="margin-block-end:1.1rem;padding:0.9rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-subtle);">
       <h3 style="margin:0 0 0.45rem;font-size:1rem;">💾 הורדת קובץ האתר להרצה מקומית (ZIP)</h3>
@@ -271,6 +289,18 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
       <div id="import-status" style="margin-block-start:0.6rem;font-size:0.88rem;" role="status" aria-live="polite"></div>
     </section>
 
+    <section style="margin-block-end:1.1rem;padding:0.9rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-subtle);">
+      <h3 style="margin:0 0 0.4rem;font-size:1rem;">🤖 פרומפט לסוכן AI להתאמת האתר לקורסים שלכם</h3>
+      <p style="margin:0 0 0.5rem;font-size:0.84rem;color:var(--ink-secondary);">
+        העתיקו והדביקו לסוכן AI (Antigravity / Cursor / Claude / ChatGPT) יחד עם קובץ ה־ZIP וחומרי הקורסים שלכם:
+      </p>
+      <textarea id="adapt-prompt-ta" class="prompt-preview" style="min-block-size:9.5rem;" readonly>${escapeHtml(adaptPrompt)}</textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-block-start:0.5rem;">
+        <button type="button" id="btn-copy-adapt-prompt" class="btn btn-primary btn-sm">העתק פרומפט התאמה לסוכן</button>
+        <span id="adapt-copy-msg" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
     <section>
       <h3 style="margin:0 0 0.45rem;font-size:1rem;">חומרים מותאמים שמיובאים בדפדפן זה</h3>
       ${customCourseEntries.length === 0 && customLessonEntries.length === 0
@@ -298,6 +328,23 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
   container.querySelector('#btn-dl-template').addEventListener('click', () => {
     downloadJsonFile('lesson-template.json', lessonTemplate);
   });
+
+  const adaptBtn = container.querySelector('#btn-copy-adapt-prompt');
+  if (adaptBtn) {
+    adaptBtn.addEventListener('click', async () => {
+      const ta = container.querySelector('#adapt-prompt-ta');
+      const msg = container.querySelector('#adapt-copy-msg');
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        msg.textContent = '✓ הפרומפט הועתק ללוח!';
+      } catch {
+        ta.select();
+        document.execCommand('copy');
+        msg.textContent = '✓ הפרומפט הועתק ללוח!';
+      }
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    });
+  }
 
   const curBtn = container.querySelector('#btn-dl-current-lesson');
   if (curBtn && currentLessonContext) {

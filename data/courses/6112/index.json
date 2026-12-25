@@ -15,7 +15,8 @@
     "התאמת מספור פנימי: במספר קובצי תרגול מופיעות כותרות מספור היסטוריות (למשל tutorial_1.phonetics.txt, tutorial_2.phonology.updated.txt, תרגול 3 מורפולוגיה.txt, tutorial_4.grammer_constituents.txt, tutorial_5.formal_semantics.txt); כל הקבצים מופו לפי הסילבוס הרשמי (סילבוס.pdf).",
     "קובץ tutorial_7.CDl.txt משויך בסילבוס להרצאה 8 (למידת מילים ומאגר Wordbank), וקובץ tutorial_8.CHILDES.txt משויך להרצאה 9 (קלט לשוני ו־CHILDES).",
     "נושאים חסרים בתיקיית המקור: התרגול של שבוע 11 (עיבוד שפה, 27–31.12 בסילבוס) וכן הרצאות 11–13 בסילבוס (Language and thought, Cognition shaping language evolution, Cognition shaping language structure) ותרגוליהן אינם כלולים בתיקייה.",
-    "חומרים מוחרגים: שקופיות מנהלתיות/פרסומי מטלות, שקופיות חזותיות ללא טקסט שניתן לחלץ (מתועדות בכל שיעור בנפרד), ותרגילי הגשה/קובצי מטלות סטודנטים אינם נכללים בתוכן הלימודי."
+    "חומרים מוחרגים: שקופיות מנהלתיות/פרסומי מטלות, שקופיות חזותיות ללא טקסט שניתן לחלץ (מתועדות בכל שיעור בנפרד), ותרגילי הגשה/קובצי מטלות סטודנטים אינם נכללים בתוכן הלימודי.",
+    "מאמר הפולמוס הרשמי מהדרייב Arnon-Wintner-2013-Hebrew.pdf (ארנון ווינטנר מול לנדו, 2013) שולב כיחידה 5 בשיעור 9 (קלט, משוב שלילי וגישה תלוית-שימוש מול מולדת)."
   ],
   "courseFormulas": [
     {
@@ -275,11 +276,11 @@
       "status": "ready",
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6112/lessons/lesson-09.json",
-      "unitCount": 4,
-      "questionCount": 12,
+      "unitCount": 5,
+      "questionCount": 15,
       "officialFile": "class9_input.pdf",
       "practiceFile": "tutorial_8.CHILDES.txt",
-      "auxiliaryFile": null,
+      "auxiliaryFile": "Arnon-Wintner-2013-Hebrew.pdf",
       "verificationNotice": null,
       "excludedFiles": [
         "תרגומים לא רשמיים של הרצאה 9 (הועדף המקור הרשמי class9_input.pdf)"
