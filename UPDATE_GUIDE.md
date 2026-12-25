@@ -30,8 +30,11 @@
 - ההתקדמות של כל משתמש נשמרת מקומית בדפדפן שלו (`localStorage`).
 - **הוספת/עריכת חומרים עצמאית:** לחצו באתר על **📦 ייבוא / ייצוא** כדי להוריד תבנית `JSON`, לייצא שיעור קיים לעריכה, או לייבא שיעור/קורס חדש ישירות לדפדפן (עם בדיקת פרטיות אוטומטית שמונעת ייבוא מספר ת״ז).
 
-## 4. פרסום מקוון ב-GitHub Pages
+## 4. פרסום מקוון והורדת קובץ האתר (ZIP)
 - **קישור האתר החי להפצה:** `https://guyshvimer4-gif.github.io/study-app/`
+- **קישור ישיר להורדת קובץ האתר (ZIP) להרצה מקומית:** `https://github.com/guyshvimer4-gif/study-app/archive/refs/heads/main.zip`
+  - **Windows:** חלצו ולחצו פעמיים על `run_local.bat`.
+  - **Mac:** חלצו ולחצו פעמיים על `run_local.command` (או `./run_local.sh` בטרמינל).
 - **קישור הריפוזיטורי ב-GitHub:** `https://github.com/guyshvimer4-gif/study-app`
-- קבצים פרטיים (`sync_scan.py`, `scan_updates.sh`, `data/sync-state.json`) מוחרגים מראש ב-`.gitignore` ולא עולים ל-GitHub.
+- קבצים פרטיים (`sync_scan.py`, `scan_updates.sh`, `data/sync-state.json`, `study-app-local.zip`) מוחרגים מראש ב-`.gitignore` ולא עולים ל-GitHub. במקום זאת מצורפת התבנית הנקייה `sync_scan_template.py`.
 - כשמעדכנים שיעורים או משפרים את האתר ומעלים גרסה חדשה ל-`main`, כל החברים המשתמשים בקישור החי מקבלים את העדכון אוטומטית, וכל מי שרוצה יכול לעשות **Fork** ולהתאים את המערכת לקורסים אחרים.

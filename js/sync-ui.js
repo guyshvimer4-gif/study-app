@@ -9,6 +9,7 @@ import {
 } from './storage.js';
 
 const ID_RE = /\b\d{8,9}\b/;
+const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const EXCLUDED_PATTERNS = [
   '~$', 'דוח קריאה', 'מטלות', 'מבחני עבר', 'בחנים לדוגמא',
   'פתרון', 'with_answers', 'Principles-of-Neurobiology', 'Molecular Cell Biology',
@@ -238,9 +239,26 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
   };
 
   container.innerHTML = `
+    <section style="margin-block-end:1.1rem;padding:0.9rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-subtle);">
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">💾 הורדת קובץ האתר להרצה מקומית (ZIP)</h3>
+      <p style="margin:0 0 0.55rem;font-size:0.86rem;color:var(--ink-secondary);">
+        רוצים להריץ את האתר אופליין על המחשב או לערוך/להוסיף קורסים משלכם בחופשיות? הורידו את הגרסה העדכנית ביותר כקובץ <code class="ltr-inline">ZIP</code>:
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-end:0.6rem;">
+        <a href="https://github.com/guyshvimer4-gif/study-app/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">⬇ הורדת האתר כקובץ ZIP להרצה מקומית</a>
+        <a href="https://github.com/guyshvimer4-gif/study-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🔗 פתיחה ב־GitHub ל־Fork</a>
+      </div>
+      <ol style="margin:0;padding-inline-start:1.25rem;font-size:0.83rem;color:var(--ink-secondary);">
+        <li>חלצו את קובץ ה־<code class="ltr-inline">ZIP</code> לתיקייה במחשב.</li>
+        <li><strong>ב־Windows:</strong> לחיצה כפולה על <code class="ltr-inline">run_local.bat</code>.</li>
+        <li><strong>ב־Mac:</strong> לחיצה כפולה על <code class="ltr-inline">run_local.command</code> (או <code class="ltr-inline">./run_local.sh</code> בטרמינל) — ופתחו <code class="ltr-inline">http://localhost:8765</code>.</li>
+      </ol>
+    </section>
+
     <section style="margin-block-end:1.1rem;">
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">ייבוא וייצוא שיעורים וקורסים (JSON)</h3>
       <p style="margin:0 0 0.6rem;font-size:0.9rem;color:var(--ink-secondary);">
-        האתר עצמאי וסטטי: אפשר לשתף את תיקיית <code class="ltr-inline">אפליקצית לימוד</code> עם חברים, וכל משתמש יכול לייצא או לייבא שיעורים וקורסים בפורמט <code class="ltr-inline">JSON</code> (נשמר מקומית בדפדפן בלי לשנות את קובצי המקור).
+        כל משתמש יכול לייצא או לייבא שיעורים וקורסים בפורמט <code class="ltr-inline">JSON</code> — החומרים המותאמים נשמרים מקומית בדפדפן בלי לשנות את קובצי המקור.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
         <button type="button" id="btn-dl-template" class="btn btn-secondary btn-sm">⬇ הורדת תבנית שיעור ריקה (JSON)</button>
@@ -301,6 +319,14 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
         return;
       }
       const obj = JSON.parse(raw);
+      if (obj.courseId && !SAFE_ID_RE.test(String(obj.courseId))) {
+        impStatus.innerHTML = '<span style="color:var(--err-ink);">✗ מזהה קורס (courseId) לא תקין. מותרות אותיות באנגלית, ספרות, מקף או קו תחתון בלבד.</span>';
+        return;
+      }
+      if (obj.lessonId && !SAFE_ID_RE.test(String(obj.lessonId))) {
+        impStatus.innerHTML = '<span style="color:var(--err-ink);">✗ מזהה שיעור (lessonId) לא תקין. מותרות אותיות באנגלית, ספרות, מקף או קו תחתון בלבד.</span>';
+        return;
+      }
       if (obj.lessonId && obj.courseId && Array.isArray(obj.units)) {
         upsertCustomLesson(obj);
         impStatus.innerHTML = `<span style="color:var(--ok-ink);">✓ השיעור "${escapeHtml(obj.title || obj.lessonId)}" יובא בהצלחה לקורס ${escapeHtml(obj.courseId)}!</span>`;

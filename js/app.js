@@ -434,7 +434,7 @@ async function renderHome() {
       <div class="course-card-footer">
         <span class="course-meta">${c.lessonCount ? `${c.lessonCount} שיעורים` : `${c.folderItemCount} פריטים בתיקייה`}</span>
         ${isActive
-          ? `<a href="#/course/${c.id}" class="btn btn-primary btn-sm">בחירת שיעור</a>`
+          ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">בחירת שיעור</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>ממתין לאישור</button>`}
       </div>
     `;
@@ -489,7 +489,7 @@ async function renderCourseView(courseId) {
       </div>
       <div class="pilot-callout">
         <p><strong>${(courseIndex.lessons || []).length} שיעורים פעילים:</strong> לכל שיעור הסבר מדורג לפי המקור הרשמי, שאלות מקוריות, משוב מידי + דוגמה חלופית בטעות, מפת חוזקות ופרומפט נקי.</p>
-        ${firstReady ? `<a href="#/course/${courseId}/lesson/${firstReady.id}" class="btn btn-primary">התחלה משיעור ${firstReady.number}</a>` : ''}
+        ${firstReady ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה משיעור ${firstReady.number}</a>` : ''}
       </div>
     </section>
 
@@ -539,7 +539,7 @@ async function renderCourseView(courseId) {
       </div>
       <div>
         ${l.status === 'ready'
-          ? `<a href="#/course/${courseId}/lesson/${l.id}" class="btn btn-primary btn-sm">${lp.done > 0 ? 'המשך שיעור' : 'התחל שיעור'}</a>`
+          ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}" class="btn btn-primary btn-sm">${lp.done > 0 ? 'המשך שיעור' : 'התחל שיעור'}</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>לא זמין</button>`}
       </div>
     `;
