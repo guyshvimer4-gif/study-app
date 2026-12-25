@@ -1,0 +1,315 @@
+{
+  "courseId": "6112",
+  "code": "6112",
+  "name": "מבוא לחקר השפה",
+  "semester": "סמסטר א׳ תשפ״ז",
+  "folderItemCount": 21,
+  "readingKeyNote": "השנתון אינו מפרט ספר חובה לקורס זה; ההסברים מבוססים על המצגות והתרגולים הרשמיים.",
+  "courseCaveat": "קורס זה מכסה את עשר ההרצאות הראשונות והתרגולים הרשמיים שסופקו בתיקיית הקורס (שיעורים 1–10). תרגול עיבוד שפה (שבוע 11 בסילבוס) ושיעורים 11–13 בסילבוס (שפה ומחשבה, אבולוציה של שפה ומבנה שפה) ותרגוליהם טרם נכללו בקבצי המקור.",
+  "varianceConventionNote": "מוסכמות כתיב בקורס: פונמות נכתבות בלוכסנים / / והגאים/אלופונים בסוגריים מרובעים [ ]; כוכבית (*) מסמנת משפט או צורה לא־דקדוקיים/לא־תקינים; # מציין גבול מילה; בכללים פונולוגיים חובה לכלול תנאי elsewhere; מדדי PMI ו־Surprisal מחושבים בלוגריתם בבסיס 2 (log₂) ביחידות ביטים.",
+  "referenceTitle": "דף עזר ומושגי יסוד — מבוא לחקר השפה (6112)",
+  "referenceFootnote": "מסוכם מהמצגות והתרגולים הרשמיים של קורס 6112 (הרצאות 1–10) ומהסילבוס הרשמי; כולל הפניות להרחבות השוואתיות מסומנות.",
+  "promptGuidance": "הבחינו תמיד בין גישה תיאורית (Descriptive) לפוסקנית (Prescriptive), השתמשו בסימון IPA מקובל (/ / לפונמות ו־[ ] לאלופונים), אמתו רכיבות בשני מבחני רכיבוּת לפחות, הפרידו בין גרירה/אימפליקטורה/הנחה מוקדמת בעזרת מבחני ביטול ושלילה, והבחינו בין מתאם קורפוסי (CHILDES) לסיבתיות ובין הפתעה (Surprisal) לעומס זיכרון.",
+  "sourcePolicyNotes": [
+    "עדיפות מקור רשמי: בשיעור 9 נעשה שימוש במצגת הרשמית באנגלית (class9_input.pdf) על פני תרגומים לא רשמיים.",
+    "התאמת מספור פנימי: במספר קובצי תרגול מופיעות כותרות מספור היסטוריות (למשל tutorial_1.phonetics.txt, tutorial_2.phonology.updated.txt, תרגול 3 מורפולוגיה.txt, tutorial_4.grammer_constituents.txt, tutorial_5.formal_semantics.txt); כל הקבצים מופו לפי הסילבוס הרשמי (סילבוס.pdf).",
+    "קובץ tutorial_7.CDl.txt משויך בסילבוס להרצאה 8 (למידת מילים ומאגר Wordbank), וקובץ tutorial_8.CHILDES.txt משויך להרצאה 9 (קלט לשוני ו־CHILDES).",
+    "נושאים חסרים בתיקיית המקור: התרגול של שבוע 11 (עיבוד שפה, 27–31.12 בסילבוס) וכן הרצאות 11–13 בסילבוס (Language and thought, Cognition shaping language evolution, Cognition shaping language structure) ותרגוליהן אינם כלולים בתיקייה.",
+    "חומרים מוחרגים: שקופיות מנהלתיות/פרסומי מטלות, שקופיות חזותיות ללא טקסט שניתן לחלץ (מתועדות בכל שיעור בנפרד), ותרגילי הגשה/קובצי מטלות סטודנטים אינם נכללים בתוכן הלימודי."
+  ],
+  "courseFormulas": [
+    {
+      "section": "מבוא וגיוון לשוני",
+      "label": "שש תת־המערכות",
+      "formula": "פונטיקה → פונולוגיה → מורפולוגיה → תחביר → סמנטיקה → פרגמטיקה",
+      "note": "מהפקה פיזית של צליל ועד משמעות בהקשר תקשורתי"
+    },
+    {
+      "section": "פונטיקה ופונולוגיה",
+      "label": "סימון פונמה מול אלופון",
+      "formula": "/x/ → [y] / סביבה ; [x] / elsewhere",
+      "note": "זוג מינימלי/תפוצה מבחינה = שתי פונמות; תפוצה משלימה = אלופונים של אותה פונמה"
+    },
+    {
+      "section": "פונטיקה ופונולוגיה",
+      "label": "סימני סביבה",
+      "formula": "# גבול מילה | V תנועה | C עיצור | __ מיקום ההגה",
+      "note": "חובה לבדוק 100% מהמילים בנתונים ולכלול שורת elsewhere"
+    },
+    {
+      "section": "מורפולוגיה",
+      "label": "סדר מוספיות והבדל גזירה/נטייה",
+      "formula": "גזע + מוספית גזירה + מוספית נטייה",
+      "note": "גזירה יוצרת ערך מילוני חדש (ועם חורים לקסיקליים); נטייה שיטתית ומותנית תחבירית"
+    },
+    {
+      "section": "תחביר",
+      "label": "מבחני רכיבוּת בקורס",
+      "formula": "החלפה | הזזה | שאלה (עמידה לבד) | 'עשה זאת גם' (VP בלבד)",
+      "note": "מאמתים רכיב באמצעות שני מבחנים לפחות; איחוי וביקוע הם הרחבה כללית"
+    },
+    {
+      "section": "סמנטיקה פורמלית",
+      "label": "מובן והוראה במשפט",
+      "formula": "מובן (Sense) = תנאי אמת | הוראה (Reference) = ערך אמת",
+      "note": "קונטינגנטי (תלוי עולם), טאוטולוגיה (תמיד אמת), סתירה (תמיד שקר)"
+    },
+    {
+      "section": "סמנטיקה פורמלית",
+      "label": "קשרי תחשיב הפסוקים",
+      "formula": "¬P (שלילה) | P ∧ Q (וגם) | P ∨ Q (או מכליל) | P → Q (גרירה) | P ↔ Q (שקילות)",
+      "note": "כמתים בתחשיב הפרדיקטים: ∀ (לכל) ו־∃ (קיים)"
+    },
+    {
+      "section": "סמנטיקה התפלגותית",
+      "label": "PMI ו־PPMI",
+      "formula": "PMI(w, c) = log₂ [P(w, c) / (P(w)·P(c))] | PPMI = max(0, PMI)",
+      "note": "מודד מידת משיכה בין מילה להקשר ביחידות ביטים"
+    },
+    {
+      "section": "סמנטיקה התפלגותית",
+      "label": "דמיון קוסינוס",
+      "formula": "cos(u, v) = (u · v) / (||u|| · ||v||)",
+      "note": "מודד את הזווית בין וקטורי מילים (אינו מושפע מאורך הגולמי של הספירות)"
+    },
+    {
+      "section": "פרגמטיקה",
+      "label": "כללי גרייס (עקרון השיתוף)",
+      "formula": "כמות | איכות | רלוונטיות | אופן",
+      "note": "חריגה מופגנת (Flouting) מייצרת אימפליקטורה שיחנית"
+    },
+    {
+      "section": "פרגמטיקה",
+      "label": "מבחני גרירה / אימפליקטורה / הנחה מוקדמת",
+      "formula": "ביטול ללא סתירה → אימפליקטורה | סתירה → גרירה | שורדת שלילה → הנחה מוקדמת",
+      "note": "הנחה מוקדמת (Presupposition) מובאת בשיעור 6 כהרחבה השוואתית מסומנת"
+    },
+    {
+      "section": "רכישת שפה א׳",
+      "label": "הסתברות מעבר (TP)",
+      "formula": "TP(Y | X) = count(XY) / count(X)",
+      "note": "גבוהה בתוך מילים ונפילה בגבולות בין מילים (למידה סטטיסטית — Saffran et al.)"
+    },
+    {
+      "section": "רכישת שפה ב׳",
+      "label": "ארבע ההטיות הקוגניטיביות",
+      "formula": "אובייקט שלם | צורה | טקסונומית | ייחודיות הדדית",
+      "note": "מצמצמות את בעיית אי־היקבעות ההוראה בעת למידת מילים חדשות"
+    },
+    {
+      "section": "רכישת שפה ג׳ (CHILDES)",
+      "label": "MLU-w ו־TTR",
+      "formula": "MLU-w = Tokens / Utterances | TTR = Types / Tokens",
+      "note": "MLU-m מודד מורפמות (זהירות בהשוואה בין שפות); TTR רגיש לאורך הדגימה (0–1)"
+    },
+    {
+      "section": "עיבוד שפה בזמן אמת",
+      "label": "מדד ההפתעה (Surprisal)",
+      "formula": "surprisal(w) = -log₂ P(w | context)",
+      "note": "נמדד בביטים; גבוה יותר למילים פחות צפויות ומנבא עלייה בזמני קריאה בטקסטים טבעיים"
+    },
+    {
+      "section": "עיבוד שפה בזמן אמת",
+      "label": "צוואר הבקבוק וחילופי תורות",
+      "formula": "דעיכה: 50–100 ms | תור: ~200 ms | תכנון מילה: ~600 ms | זיכרון: 4±1 עד 7±2",
+      "note": "דורש עיבוד חמדן, קיבוץ למקבצים (Chunking) וחפיפה בין הבנה, ניבוי ותכנון"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "מבוא לחקר השפה וגיוון לשוני",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-01.json",
+      "unitCount": 3,
+      "questionCount": 9,
+      "officialFile": "class1_intro.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "סילבוס.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "שקופיות 15–16 ב־class1_intro.pdf הן שקופיות חזותיות ללא טקסט שניתן לחלץ, ושקופיות 36, 45–46, 50, 52–53, 55 ו־57–59 כוללות מפות וגרפים חזותיים שתוכנם שוחזר מהכותרות ומהמחקרים המצוטטים בשקופיות.",
+        "שקופיות מנהלתיות (היכרות וסקרי כיתה, שקופיות 8–10, 12–14) אינן מהוות חומר לימודי ולא נכללו בשאלות."
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "פונטיקה ופונולוגיה — הגאים, פונמות ואלופונים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-02.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "מצגת הרצאה 2 - מבוא לחקר השפה.pdf",
+      "practiceFile": "tutorial_1.phonetics.txt",
+      "auxiliaryFile": "tutorial_2.phonology.updated.txt",
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "מספור הכותרות הפנימי בחלק משקופיות התרגולים ('תרגול 11' ב־tutorial_1.phonetics.txt ו־'תרגול 12' ב־tutorial_2.phonology.updated.txt) הוא מספור ישן של צוות ההוראה; התוכן תואם בדיוק לשבועות 2–3 בסילבוס.",
+        "פונטיקה אקוסטית (ניתוח פיזיקלי של גלי קול) אינה נלמדת בקורס זה כפי שמצוין במפורש בתרגול 1."
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "מורפולוגיה וייצוג מילים במערכת השפה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-03.json",
+      "unitCount": 4,
+      "questionCount": 13,
+      "officialFile": "class3_morphology.pdf",
+      "practiceFile": "תרגול 3 מורפולוגיה.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "כותרת השקופית הראשונה ב־'תרגול 3 מורפולוגיה.txt' מציינת 'תרגול 5 – מורפולוגיה' (מספור מתכנית ישנה), אך תוכנה הוא תרגול המורפולוגיה הרשמי של שבוע 4 בסילבוס.",
+        "שקופית 34 ב־class3_morphology.pdf מציגה תרשים חזותי מתוך Pinker & Ullman (2002) של המערכת הדקלרטיבית מול הפרוצדורלית, ותוכנו שולב בהסבר על סמך שקופיות 33 ו־42."
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "תחביר — היררכיה, מבחני רכיבוּת ודו־משמעות מבנית",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-04.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "class4_syntax.pdf",
+      "practiceFile": "tutorial_4.grammer_constituents.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "שקופיות 11 ו־36 ב־class4_syntax.pdf הן שקופיות חזותיות ללא טקסט שניתן לחלץ.",
+        "כותרת השקופית הראשונה ב־tutorial_4.grammer_constituents.txt מציינת 'תרגול 6 – רכיבים ומבחני רכיבות' (מספור ישן), ובתוך שקופית 4 צוין באופן מיושן שפרגמטיקה אינה נלמדת בקורס (בעוד בפועל נלמדה בשיעור 6).",
+        "בתרגול 4 (שקופית 18) צוין כי מבחן הביקוע (Clefting) ומבחן הקוניונקציה/האיחוי (Coordination) אינם חלק מארגז המבחנים הנלמד בקורס; הם מוזכרים כאן רק כהערת הרחבה מסומנת לצד ארבעת המבחנים המרכזיים."
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "סמנטיקה פורמלית — מובן, הוראה ולוגיקה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-05.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "class5_semantics.pdf",
+      "practiceFile": "tutorial_5.formal_semantics.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "שקופיות 5, 6, 8, 9 ו־15 ב־class5_semantics.pdf כוללות המחשות חזותיות (גווני כחול ברוסית, קרובי משפחה בהינדי, פוליסמיה/הומונימיה ותרשים 'מהו כריך') שמשמעותן שוחזרה מהכותרות ומההסברים הנלווים.",
+        "כותרת השקופית הראשונה ב־tutorial_5.formal_semantics.txt מציינת 'תרגול 6 – סמנטיקה פורמלית' (מספור ישן), בעוד בסילבוס זהו התרגול של שבוע 6 המלווה את שיעור 5."
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "סמנטיקה התפלגותית ופרגמטיקה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-06.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "מצגת שיעור 6.pdf",
+      "practiceFile": "תרגול שישי.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "הרצאה 6 (שקופית 45) מתמקדת בהבחנה בין גרירה לוגית (Entailment) לבין אימפליקטורה (Implicature) באמצעות מבחן הביטול. המושג 'הנחה מוקדמת' (Presupposition — השורדת שלילה) אינו מוגדר במפורש בשקופיות שיעור 6, ונוסף ביחידה 4 כהרחבה השוואתית מסומנת לשם השלמת התמונה הפרגמטית המלאה."
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "רכישת שפה א׳ — אתגר הלמידוּת, למידה סטטיסטית ואבני דרך מוקדמות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-07.json",
+      "unitCount": 4,
+      "questionCount": 11,
+      "officialFile": "מצגת שיעור 7.pdf",
+      "practiceFile": "tutorial_8.learnability_challenge.environmental_cues.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "שקופית 38 ב־'מצגת שיעור 7.pdf' היא חזותית ללא טקסט מחולץ, ושקופיות 7, 51 ו־61 כוללות תרשימים וגרפים שתוכנם מסוכם בשקופיות הסמוכות.",
+        "שקופית 2 ב־'מצגת שיעור 7.pdf' עוסקת בהנחיות מנהלתיות למטלה 2 ולא נכללה בתוכן הלימודי."
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "title": "רכישת שפה ב׳ — למידת מילים, הטיות קוגניטיביות ומאגר Wordbank (CDI)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-08.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "class8_wordLearning.pdf",
+      "practiceFile": "tutorial_7.CDl.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "שקופית 52 ב־class8_wordLearning.pdf היא חזותית בלבד (איור המקדים את דוגמת הדבורים בשקופית 53), ושקופיות 8–9, 11, 14–15, 19, 21, 49, 60–61, 63–65 ו־67 כוללות גרפים ואיורים שמשמעותם מסוכמת בכותרות ובטקסט.",
+        "שימו לב לשם הקובץ הרשמי של התרגול 'tutorial_7.CDl.txt' (שמופיע בתיקייה המקומית תחת תרגול 7, ובסילבוס מלווה את נושא למידת המילים אחרי הרצאה 8)."
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "title": "רכישת שפה ג׳ — הקלט הלשוני (CDS), שונות חברתית־תרבותית ו־CHILDES",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-09.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "class9_input.pdf",
+      "practiceFile": "tutorial_8.CHILDES.txt",
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [
+        "תרגומים לא רשמיים של הרצאה 9 (הועדף המקור הרשמי class9_input.pdf)"
+      ],
+      "gaps": [
+        "שקופית 16 ב־class9_input.pdf היא שקופית חוצץ חזותית ללא טקסט מחולץ, ושקופיות 9, 19, 30, 47, 53, 58–61 ו־64 כוללות גרפים ותמונות שנתוניהם העיקריים שולבו משקופיות הטקסט הסמוכות.",
+        "נבחר הקובץ הרשמי באנגלית (class9_input.pdf) בהתאם למדיניות עדיפות המקור הרשמי על פני תרגומים לא רשמיים."
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "title": "עיבוד שפה בזמן אמת",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6112/lessons/lesson-10.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "class10_processing.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "סילבוס.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "מטלה 3 וקובצי הגשה (מנהלתי — שקופית 65 הוחרגה)"
+      ],
+      "gaps": [
+        "שקופיות 2 ו־60 ב־class10_processing.pdf הן שקופיות חזותיות ללא טקסט מחולץ, ושקופיות 5, 11 ו־46 הן הדגמות ויזואליות קצרות (McGurk, פרדיגמת העולם החזותי ותצוגת צבעים) שתוכנן הוסבר באמצעות השקופיות העוקבות.",
+        "שקופית 65 עוסקת בהודעה מנהלתית על פרסום מטלה 3 ולא נכללה בתוכן הלימודי.",
+        "קובץ התרגול הרשמי של שבוע 11 (תרגול עיבוד שפה, 27–31.12 לפי הסילבוס) והרצאות 11–13 (שפה ומחשבה, אבולוציה של שפה ומבנה שפה) אינם נמצאים בתיקיית המקורות שסופקה."
+      ]
+    }
+  ]
+}

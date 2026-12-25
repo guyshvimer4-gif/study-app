@@ -1,0 +1,857 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-03",
+  "lessonNumber": 3,
+  "title": "שיעור 3: טבלאות (data.frame), ייבוא וייצוא CSV ובדיקת נתונים",
+  "subtitle": "בניית טבלאות וחיתוך דו-ממדי [rows, cols], ניהול תיקיית עבודה ונתיבים, ייבוא קבצי CSV באמצעות read_csv / read.csv וחקירה ראשונית של נתונים.",
+  "courseCaveat": null,
+  "verificationNotice": "מצגות ולומדת יחידה 4 אינן בדרייב; יחידות השיעור מבוססות על רשימת הפונקציות הרשמית של יחידה 4 ועל תבנית הייבוא והבדיקה הרשמית של הקורס.",
+  "promptGuidance": "הבחן בין חיתוך שורה [i, ] לחיתוך עמודה [, j], הדגש את הצורך בטעינת library(readr) לפני read_csv(), וודא שימוש בנתונים סינתטיים.",
+  "officialSources": [
+    {
+      "file": "רשימת פונקציות לפי יחידה.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "יחידה 4, עמ׳ 2 (data.frame, 1:6, [,], read.csv, read_csv, write.csv, getwd, setwd, dim, nrow, ncol, head, tail, summary, names)"
+    },
+    {
+      "file": "final_exercise_sem_a_template.txt",
+      "role": "תבנית סגנון רשמית",
+      "coverage": "מבנה ייבוא חבילות (library(readr)), ייבוא קובץ ובדיקת head()/summary() בלבד (ללא נתוני התרגיל)"
+    }
+  ],
+  "excludedAndGaps": [
+    "מצגות ולומדת יחידה 4 המלאות לא נמצאו בדרייב; התוכן נבנה ישירות לפי כלל הפונקציות הרשמיות של יחידה 4.",
+    "כל קבצי ה-CSV והטבלאות בשיעור (cafe_orders, greenhouse_df) הם סינתטיים ומקוריים לחלוטין ואינם לקוחים מנתוני הקורס."
+  ],
+  "learningObjectives": [
+    "לבנות טבלה באמצעות data.frame() ורצף מספרים (1:6) ולחלץ ממנה תאים, שורות או עמודות באמצעות [rows, cols].",
+    "לבדוק ולקבוע את תיקיית העבודה (getwd, setwd) ולהבין מדוע שגיאות נתיב או חבילה שלא נטענה מונעות ייבוא.",
+    "לייבא קבצי CSV באמצעות read_csv() מחבילת readr לעומת read.csv() ב-Base R, ולייצא טבלה באמצעות write.csv().",
+    "לבצע חקירה ובקרת איכות ראשונית של טבלה באמצעות dim, nrow, ncol, head, tail, names ו-summary."
+  ],
+  "formulaReference": [
+    {
+      "label": "יצירת טבלה ורצף",
+      "formula": "data.frame(col1 = 1:4, col2 = c(...))",
+      "note": "כל העמודות בטבלה חייבות להיות באותו אורך"
+    },
+    {
+      "label": "חיתוך דו-ממדי מטבלה",
+      "formula": "df[row, col]  |  df[row, ]  |  df[, col]",
+      "note": "משמאל לפסיק: שורות; מימין לפסיק: עמודות"
+    },
+    {
+      "label": "תיקיית עבודה",
+      "formula": "getwd()  |  setwd(\"path/to/folder\")",
+      "note": "ב-R משתמשים בלוכסן קדמי / גם במחשבי Windows"
+    },
+    {
+      "label": "ייבוא וייצוא CSV",
+      "formula": "library(readr); read_csv(\"file.csv\")  |  read.csv()  |  write.csv()",
+      "note": "read_csv() מחבילת readr מומלצת ומהירה (דרך חלונית Import ב-RStudio)"
+    },
+    {
+      "label": "ממדי טבלה ושמות עמודות",
+      "formula": "dim(df), nrow(df), ncol(df), names(df)",
+      "note": "dim() מחזירה וקטור באורך 2: מספר שורות ואז מספר עמודות"
+    },
+    {
+      "label": "תצוגה וסיכום מהיר",
+      "formula": "head(df), tail(df), summary(df)",
+      "note": "summary() מציגה מדדי מיקום ומספר ערכי NA בכל עמודה"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "בניית טבלאות (data.frame) וחיתוך דו-ממדי [rows, cols]",
+      "englishTitle": "Creating Data Frames & 2D Slicing",
+      "summary": "ארגון וקטורים כעמודות טבלה עם data.frame(), שימוש ברצף 1:n וחיתוך שורות, עמודות ותאים בודדים.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 3",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 4, עמ׳ 2",
+        "auxiliaryFile": null,
+        "gaps": [
+          "מצגות יחידה 4 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מהי טבלה (data.frame) וכיצד יוצרים אותה?",
+          "body": "טבלה (data.frame) היא אוסף של עמודות (וקטורים) באותו אורך, שבה כל שורה מייצגת תצפית (למשל הזמנה בבית קפה או נבדק במחקר) וכל עמודה מייצגת משתנה (למשל סניף, מחיר או זמן תגובה). בניגוד לוקטור בודד, עמודות שונות באותה טבלה יכולות להיות מסוגים שונים (מספר, טקסט, לוגי).",
+          "bullets": [
+            "יוצרים טבלה באמצעות data.frame(col1 = ..., col2 = ...).",
+            "האופרטור : (כמו 1:6) יוצר במהירות וקטור של רצף מספרים שלמים, ושימושי במיוחד ליצירת עמודת מזהים (ID).",
+            "כדי לגשת לעמודה אחת כווקטור אפשר להשתמש גם בסימן $, למשל cafe_orders$price_nis."
+          ],
+          "codeBlock": "cafe_orders <- data.frame(\n  order_id  = 1:3,\n  branch    = c(\"North\", \"Center\", \"South\"),\n  price_nis = c(12, 18, 22)\n)"
+        },
+        {
+          "heading": "חיתוך מתוך טבלה: [rows, cols]",
+          "body": "מאחר שלטבלה יש שני ממדים, הסוגריים המרובעים מכילים תמיד פסיק: משמאל לפסיק מציינים את השורות ומימין לפסיק מציינים את העמודות (לפי מספר או לפי שם במירכאות):",
+          "bullets": [
+            "df[3, 4] — תא בודד: שורה 3, עמודה 4.",
+            "df[2:4, \"drink\"] — שורות 2 עד 4 בעמודה ששמה \"drink\".",
+            "df[3, ] — שורה 3 במלואה (כל העמודות, כי המקום מימין לפסיק ריק).",
+            "df[, 2] — עמודה 2 במלואה (כל השורות, כי המקום משמאל לפסיק ריק)."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — המיקום של הפסיק קובע הכול!",
+        "text": "זכרו את כלל השורות-ואז-עמודות (Rows, Columns): הביטוי df[2, ] מחזיר את השורה השנייה, ואילו df[, 2] מחזיר את העמודה השנייה. שכחת הפסיק (כמו df[2]) מתנהגת כבחירת העמודה השנייה כטבלה — ולכן תמיד הקפידו לכתוב פסיק בחיתוך Base R."
+      },
+      "questions": [
+        {
+          "id": "q51033_l3_u1_1",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "התבוננו בטבלה cafe_orders שלהלן. מה יחזירו שתי פקודות החיתוך שבקוד?",
+          "dataTable": {
+            "caption": "טבלת cafe_orders (5 הזמנות בבית קפה)",
+            "headers": [
+              "order_id",
+              "branch",
+              "drink",
+              "price_nis"
+            ],
+            "rows": [
+              [
+                "1",
+                "North",
+                "Espresso",
+                "12"
+              ],
+              [
+                "2",
+                "Center",
+                "Latte",
+                "18"
+              ],
+              [
+                "3",
+                "North",
+                "Americano",
+                "15"
+              ],
+              [
+                "4",
+                "South",
+                "Matcha",
+                "22"
+              ],
+              [
+                "5",
+                "Center",
+                "Cappuccino",
+                "16"
+              ]
+            ]
+          },
+          "codeBlock": "val1 <- cafe_orders[3, 4]\nval2 <- cafe_orders[2:4, \"drink\"]",
+          "options": [
+            {
+              "id": "a",
+              "label": "val1 הוא 15, ו-val2 הוא c(\"Latte\", \"Americano\", \"Matcha\")"
+            },
+            {
+              "id": "b",
+              "label": "val1 הוא \"Matcha\", ו-val2 הוא c(\"Latte\", \"Americano\")"
+            },
+            {
+              "id": "c",
+              "label": "val1 הוא 22, ו-val2 הוא c(\"Espresso\", \"Latte\", \"Americano\")"
+            },
+            {
+              "id": "d",
+              "label": "val1 הוא \"Americano\", ו-val2 הוא c(\"Latte\", \"Americano\", \"Matcha\")"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! שורה 3 ועמודה 4 (price_nis) נותנות 15. שורות 2 עד 4 (כולל 4) בעמודה \"drink\" נותנות c(\"Latte\", \"Americano\", \"Matcha\").",
+          "wrongFeedback": "זכרו את הסדר [שורות, עמודות] ואת האינדוקס המתחיל מ-1: בשורה 3 עמודה 4 יושב המחיר 15, והטווח 2:4 כולל את שורות 2, 3 ו-4.",
+          "remediation": {
+            "explanation": "תמיד סופרים שורות מלמעלה למטה (החל מ-1) ועמודות משמאל לימין (החל מ-1). הטווח a:b כולל גם את a וגם את b.",
+            "example": "באותה טבלה, cafe_orders[5, 2] הוא \"Center\" (שורה 5, עמודה 2), ו-cafe_orders[1:2, \"price_nis\"] הוא c(12, 18)."
+          }
+        },
+        {
+          "id": "q51033_l3_u1_2",
+          "type": "fill_blank",
+          "difficultyTag": "בסיסי",
+          "prompt": "השלימו את הקוד ליצירת טבלת עציצים עם מזהים 1 עד 4, ולשליפת כל עמודות השורה השנייה:",
+          "codeBlock": "plants <- __________(pot_id = 1:4, height_cm = c(12, 18, 15, 21))\nrow_two <- plants[_, ]",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "plants <- "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "פונקציית טבלה",
+              "expected": "data.frame",
+              "caseInsensitive": true,
+              "ariaLabel": "שם הפונקציה ליצירת טבלה"
+            },
+            {
+              "type": "text",
+              "value": "(pot_id = 1:4, height_cm = c(12, 18, 15, 21))  |  שורה 2: plants["
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "מספר שורה",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "אינדקס השורה השנייה"
+            },
+            {
+              "type": "text",
+              "value": ", ]"
+            }
+          ],
+          "correctFeedback": "מצוין! data.frame() בונה את הטבלה, ו-plants[2, ] מחלצת את השורה השנייה במלואה.",
+          "wrongFeedback": "שם הפונקציה ליצירת טבלה הוא data.frame (עם נקודה באמצע), והשורה השנייה היא באינדקס 2 משמאל לפסיק.",
+          "remediation": {
+            "explanation": "כדי לחלץ שורה שלמה משאירים את המקום שאחרי הפסיק ריק: df[row_num, ].",
+            "example": "books <- data.frame(id = 1:3, pages = c(120, 250, 180)); books[3, ] מחזירה את השורה השלישית (id=3, pages=180)."
+          }
+        },
+        {
+          "id": "q51033_l3_u1_3",
+          "type": "true_false",
+          "difficultyTag": "בסיסי",
+          "prompt": "הפקודה cafe_orders[3, ] (עם פסיק ומקום ריק מימינו) שולפת את העמודה השלישית כולה מתוך הטבלה.",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון — הטענה שקרית! המספר 3 נמצא משמאל לפסיק ולכן מייצג את השורה השלישית (לרוחב כל העמודות). לשליפת העמודה השלישית כותבים cafe_orders[, 3].",
+          "wrongFeedback": "התבלבלתם בין שורה לעמודה! תזכורת: [שורה, עמודה]. כשהמספר לפני הפסיק מדובר בשורה.",
+          "remediation": {
+            "explanation": "כלל אצבע פשוט: קודם יורדים שורות (משמאל לפסיק) ואז זזים עמודות (מימין לפסיק).",
+            "example": "בטבלה עם 10 שורות ו-4 עמודות: df[3, ] תחזיר 1 שורה ו-4 עמודות; df[, 3] תחזיר וקטור באורך 10 ערכים."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "תיקיית עבודה, נתיבים וייבוא/ייצוא קבצי CSV",
+      "englishTitle": "Working Directory, Paths & CSV Import/Export",
+      "summary": "עבודה עם getwd() ו-setwd(), ייבוא נתונים עם read_csv() מחבילת readr לעומת read.csv(), וייצוא עם write.csv().",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 3",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 4, עמ׳ 2",
+        "auxiliaryFile": "final_exercise_sem_a_template.txt",
+        "gaps": [
+          "מצגות יחידה 4 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית ותבנית הייבוא בראש תרגיל סמסטר א׳."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תיקיית עבודה ונתיבים (Working Directory & Paths)",
+          "body": "כאשר מבקשים מ-R לקרוא קובץ בשם \"cafe_orders.csv\", היא מחפשת אותו בתוך תיקיית העבודה הנוכחית (Working Directory). אם הקובץ יושב בתיקייה אחרת, R תציג שגיאה שהקובץ לא נמצא.",
+          "bullets": [
+            "getwd() — מדפיסה את הנתיב המלא של תיקיית העבודה הנוכחית.",
+            "setwd(\"path/to/folder\") — משנה את תיקיית העבודה לתיקייה שבה שמורים קבצי הנתונים.",
+            "חשוב: בנתיבים בתוך R משתמשים בלוכסן קדמי (/) ולא בלוכסן אחורי (\\), למשל \"data/cafe_orders.csv\"."
+          ]
+        },
+        {
+          "heading": "read_csv() לעומת read.csv() וייצוא עם write.csv()",
+          "body": "קובץ CSV (Comma-Separated Values) הוא קובץ טקסט שבו ערכים מופרדים בפסיקים. בקורס מכירים שתי דרכים לייבוא CSV ופקודה לייצוא:",
+          "bullets": [
+            "read_csv(\"file.csv\") — מגיעה מחבילת readr (חובה להריץ קודם library(readr)!). מהירה, מחזירה tibble נוח להדפסה ומדפיסה את סוג כל עמודה. זו הפקודה שבה משתמשת חלונית Import Dataset של RStudio.",
+            "read.csv(\"file.csv\") — פונקציית Base R (זמינה ללא טעינת חבילה), מחזירה data.frame קלאסי.",
+            "write.csv(my_df, \"clean_data.csv\") — שומרת טבלה מ-R אל קובץ CSV חדש בתיקיית העבודה (מומלץ להוסיף row.names = FALSE כדי לא לשמור עמודת מספרי שורה מיותרת)."
+          ],
+          "codeBlock": "library(readr)\ngetwd()\norders <- read_csv(\"data/cafe_orders.csv\")\nwrite.csv(orders, \"data/cafe_orders_backup.csv\", row.names = FALSE)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — נקודה (read.csv) לעומת קו תחתון (read_csv)",
+        "text": "הבדל של תו אחד יוצר שתי פונקציות שונות! read.csv() שייכת ל-Base R ועובדת מיד, ואילו read_csv() שייכת לחבילת readr ולכן תזרוק שגיאה (could not find function) אם שכחתם להריץ library(readr). בנוסף, תמיד שמרו את תוצאת הייבוא במשתנה (orders <- read_csv(...)) ולא רק תקראו לה באוויר."
+      },
+      "questions": [
+        {
+          "id": "q51033_l3_u2_1",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "סטודנטית פתחה סשן חדש ב-RStudio והריצה את השורה שלהלן, אך קיבלה את השגיאה: Error in read_csv(\"greenhouse.csv\") : could not find function \"read_csv\". מהי הסיבה ואיך מתקנים?",
+          "codeBlock": "plants <- read_csv(\"greenhouse.csv\")",
+          "options": [
+            {
+              "id": "a",
+              "label": "החבילה readr לא נטענה לסשן; יש להריץ לפניה library(readr)"
+            },
+            {
+              "id": "b",
+              "label": "הקובץ greenhouse.csv לא נמצא בתיקיית העבודה"
+            },
+            {
+              "id": "c",
+              "label": "אסור להשתמש במירכאות סביב שם הקובץ"
+            },
+            {
+              "id": "d",
+              "label": "חסרה סיומת .R במקום .csv"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! ההודעה could not find function אומרת ש-R בכלל לא מכירה את שם הפונקציה read_csv כי חבילת readr לא נטענה עדיין עם library(readr).",
+          "wrongFeedback": "קראו היטב את נוסח השגיאה: could not find function (לא נמצאה הפונקציה), ולא cannot open file (לא נמצא הקובץ)!",
+          "remediation": {
+            "explanation": "ב-R חשוב להבדיל בין שתי שגיאות ייבוא: 'could not find function' מעידה על חבילה שלא נטענה (או שגיאת כתיב בשם הפונקציה); 'does not exist in current working directory' מעידה על נתיב שגוי או תיקיית עבודה לא נכונה.",
+            "example": "אם מריצים library(readr) ומיד אחר כך read_csv(\"wrong_name.csv\"), השגיאה תשתנה ותדווח שהקובץ עצמו לא קיים."
+          }
+        },
+        {
+          "id": "q51033_l3_u2_2",
+          "type": "ordering",
+          "difficultyTag": "יישום",
+          "prompt": "סדרו את ארבע השורות הבאות בסדר הנכון ליבוא קובץ CSV מתיקיית משנה, בדיקתו וייצואו מחדש:",
+          "items": [
+            {
+              "id": "s3",
+              "label": "cafe <- read_csv(\"data/cafe_orders.csv\")"
+            },
+            {
+              "id": "s1",
+              "label": "library(readr)"
+            },
+            {
+              "id": "s4",
+              "label": "write.csv(cafe, \"output/cafe_clean.csv\")"
+            },
+            {
+              "id": "s2",
+              "label": "getwd()"
+            }
+          ],
+          "correctOrder": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "correctFeedback": "מצוין! קודם טוענים את חבילת readr, אחר כך בודקים שאנו בתיקיית העבודה המתאימה (getwd), מייבאים את הקובץ לאובייקט cafe, ורק בסוף מייצאים את cafe לקובץ חדש.",
+          "wrongFeedback": "בדקו תלויות: אי אפשר להריץ read_csv לפני library(readr), ואי אפשר לייצא את cafe לפני שיצרנו אותו.",
+          "remediation": {
+            "explanation": "סדר עבודה סטנדרטי בכל סקריפט R הוא: (1) טעינת חבילות, (2) וידוא נתיב/תיקיית עבודה, (3) ייבוא נתונים לאובייקט, (4) עיבוד/בדיקה וייצוא.",
+            "example": "בדיוק כמו שמתחילים בסעיף יבוא חבילות, ממשיכים בקריאת הקובץ ורק בסוף התהליך שומרים תוצר."
+          }
+        },
+        {
+          "id": "q51033_l3_u2_3",
+          "type": "multi_choice",
+          "difficultyTag": "העמקה",
+          "prompt": "סמנו את כל ההיגדים הנכונים לגבי ייבוא נתונים וניהול נתיבים ב-R:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "read_csv() היא חלק מחבילת readr ומופעלת גם דרך חלונית Import Dataset של RStudio",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "getwd() מחזירה את הנתיב של תיקיית העבודה הנוכחית שבה R מחפשת קבצים",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "הפעלת read_csv(\"cafe.csv\") ללא השמה (<-) שומרת אוטומטית את הטבלה בשם cafe בזיכרון",
+              "correct": false
+            },
+            {
+              "id": "o4",
+              "label": "write.csv() משמשת לקריאת קובץ CSV מהמחשב לתוך R",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מעולה! זיהיתם ש-read_csv() שייכת ל-readr, ש-getwd() בודקת את התיקייה הנוכחית, שתמיד חובה לבצע השמה כדי לשמור את הטבלה, וש-write.csv() מיועדת לייצוא (כתיבה) ולא לקריאה.",
+          "wrongFeedback": "בדקו שוב: ללא השמה (<-) הטבלה רק מודפסת ונעלמת; write.csv מייצאת קובץ החוצה ולא קוראת קובץ פנימה.",
+          "remediation": {
+            "explanation": "שימו לב למילות המפתח באנגלית: read = קריאה (ייבוא לתוך R), write = כתיבה (ייצוא מ-R לדיסק), getwd = get working directory.",
+            "example": "orders <- read_csv(\"orders.csv\") שומרת בזיכרון; write.csv(orders, \"orders_v2.csv\") כותבת לקובץ חדש."
+          }
+        },
+        {
+          "id": "q51033_l3_u2_4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה",
+          "prompt": "השלימו את המונחים החסרים בפסקה המתארת תהליך ייבוא תקין ובדיקה ראשונית של קובץ CSV ב-R:",
+          "wordBank": [
+            "getwd()",
+            "readr",
+            "read_csv",
+            "summary()",
+            "write.csv()",
+            "setwd()"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "לפני שמייבאים קובץ CSV בעזרת נתיב יחסי, כדאי לבדוק באיזו תיקיית עבודה R נמצאת כרגע באמצעות הפקודה "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "getwd()",
+                "write.csv()",
+                "summary()"
+              ],
+              "expected": "getwd()",
+              "ariaLabel": "הפקודה לבדיקת תיקיית העבודה הנוכחית"
+            },
+            {
+              "type": "text",
+              "value": ". כדי להשתמש בפונקציית הייבוא המומלצת בחלונית Import של RStudio, טוענים תחילה את החבילה "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "שם החבילה",
+              "expected": [
+                "readr"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "שם חבילת הייבוא של tidyverse"
+            },
+            {
+              "type": "text",
+              "value": " ואז קוראים את הקובץ ושומרים אותו באובייקט בעזרת "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "שם הפונקציה",
+              "expected": [
+                "read_csv",
+                "read_csv()"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציית קריאת CSV מתוך readr"
+            },
+            {
+              "type": "text",
+              "value": ". מיד לאחר הייבוא מומלץ להריץ "
+            },
+            {
+              "type": "select",
+              "id": "b4",
+              "options": [
+                "בחרו...",
+                "summary()",
+                "write.csv()",
+                "setwd()"
+              ],
+              "expected": "summary()",
+              "ariaLabel": "פונקציית בקרת האיכות המציגה טווחים וערכי NA"
+            },
+            {
+              "type": "text",
+              "value": " כדי לבדוק במהירות ערכי מינימום, מקסימום, ממוצעים וספירת NA בכל עמודה."
+            }
+          ],
+          "correctFeedback": "מצוין! זהו בדיוק רצף העבודה הבטוח: getwd() לבדיקת התיקייה, library(readr) ואז read_csv() לייבוא, ומיד summary() לבקרת איכות.",
+          "wrongFeedback": "בדקו כל שלב: getwd() מבררת תיקיית עבודה, חבילת readr מספקת את read_csv() (עם קו תחתון), ו-summary() מסכמת כל עמודה וחושפת ערכי NA.",
+          "remediation": {
+            "explanation": "שמירה על רצף ייבוא מסודר מונעת את שתי תקלות הפתיחה הנפוצות ביותר: נתיב קובץ לא תקין או קריאה ל-read_csv() לפני library(readr).",
+            "example": "getwd(); library(readr); cafes <- read_csv(\"data/cafes.csv\"); summary(cafes)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "בדיקת ממדים וחקירה ראשונית של נתונים",
+      "englishTitle": "Inspecting Data Frames: dim, nrow, ncol, head, tail, names & summary",
+      "summary": "אימות מבנה הטבלה לאחר ייבוא באמצעות dim, nrow, ncol, names, head, tail ו-summary.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 3",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 4, עמ׳ 2",
+        "auxiliaryFile": "final_exercise_sem_a_template.txt",
+        "gaps": [
+          "מצגות יחידה 4 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "למה חובה לבדוק את הטבלה מיד אחרי הייבוא?",
+          "body": "לפני שמחשבים ממוצע או מסננים שורות, בודקים שהנתונים יובאו בשלמותם, ששמות העמודות תקינים, שסוגי המשתנים נכונים (מספרים לא הפכו לטקסט) והאם יש ערכים חסרים (NA). יחידה 4 מרכזת שבע פונקציות בדיקה חיוניות:",
+          "bullets": [
+            "nrow(df) ו-ncol(df) — מחזירות את מספר השורות ואת מספר העמודות בהתאמה.",
+            "dim(df) — מחזירה וקטור באורך 2: קודם מספר השורות ואז מספר העמודות.",
+            "names(df) — מחזירה וקטור מחרוזות של כל שמות העמודות בטבלה.",
+            "head(df, n) ו-tail(df, n) — מדפיסות את n השורות הראשונות או האחרונות (ברירת מחדל: 6 שורות).",
+            "summary(df) — מסכמת כל עמודה בנפרד: לעמודות מספריות היא מציגה Min, חציון, ממוצע, רבעונים, Max ומספר ערכי NA's."
+          ],
+          "codeBlock": "dim(greenhouse_df)      # למשל: 120   5\nnames(greenhouse_df)    # \"pot_id\" \"species\" \"sun_hours\" \"height_cm\" \"watered\"\nhead(greenhouse_df, 3)\nsummary(greenhouse_df)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — dim() מחזירה שורות ואז עמודות, ו-summary() מגלה NA",
+        "text": "כאשר dim(df) מדפיסה [1] 120 5, המספר הראשון הוא תמיד מספר השורות (120 תצפיות) והשני הוא מספר העמודות (5 משתנים). אם תרצו לדעת האם יש ערכים חסרים בטבלה או האם יש חריגים קיצוניים (כמו גובה צמח שלילי), summary(df) חושפת זאת בשורה אחת."
+      },
+      "questions": [
+        {
+          "id": "q51033_l3_u3_1",
+          "type": "matching",
+          "difficultyTag": "בסיסי",
+          "prompt": "התבוננו בדגימה מתוך טבלת החממה greenhouse_df (המכילה בסך הכול 120 שורות ו-5 עמודות). התאימו בין כל פקודת בדיקה לבין התוצאה שלה:",
+          "dataTable": {
+            "caption": "4 השורות הראשונות של greenhouse_df (מתוך 120 שורות)",
+            "headers": [
+              "pot_id",
+              "species",
+              "sun_hours",
+              "height_cm",
+              "watered"
+            ],
+            "rows": [
+              [
+                "1",
+                "Basil",
+                "6",
+                "14.5",
+                "TRUE"
+              ],
+              [
+                "2",
+                "Mint",
+                "5",
+                "11.2",
+                "TRUE"
+              ],
+              [
+                "3",
+                "Basil",
+                "4",
+                "NA",
+                "FALSE"
+              ],
+              [
+                "4",
+                "Thyme",
+                "7",
+                "9.8",
+                "TRUE"
+              ]
+            ]
+          },
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "dim(greenhouse_df)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "names(greenhouse_df)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "tail(greenhouse_df, 2)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "summary(greenhouse_df)",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t2",
+              "label": "וקטור השמות: \"pot_id\", \"species\", \"sun_hours\", \"height_cm\", \"watered\""
+            },
+            {
+              "id": "t4",
+              "label": "מינימום, רבעונים, ממוצע, מקסימום וספירת NA's לכל עמודה"
+            },
+            {
+              "id": "t1",
+              "label": "וקטור באורך 2: 120 ו-5"
+            },
+            {
+              "id": "t3",
+              "label": "שתי השורות האחרונות בטבלה (שורות 119 ו-120)"
+            }
+          ],
+          "correctFeedback": "מצוין! לכל פונקציית חקירה יש תפקיד מדויק: dim לממדים, names לשמות העמודות, tail לסוף הטבלה ו-summary לסיכום התפלגות ו-NA.",
+          "wrongFeedback": "בדקו שוב: tail מציגה את השורות האחרונות (לא הראשונות), dim מחזירה שני מספרים (שורות ועמודות), ו-summary מפיקה מדדי התפלגות ו-NA.",
+          "remediation": {
+            "explanation": "בכל ייבוא קובץ מומלץ להריץ dim() לבדיקת הגודל, head() ו-tail() לבדיקת הקצוות, ו-summary() לבדיקת ערכים חריגים וערכים חסרים.",
+            "example": "עבור טבלה עם 50 שורות ו-3 עמודות: nrow() תחזיר 50, ncol() תחזיר 3, ו-dim() תחזיר c(50, 3)."
+          }
+        },
+        {
+          "id": "q51033_l3_u3_2",
+          "type": "calculation",
+          "difficultyTag": "יישום",
+          "prompt": "הטבלה greenhouse_df מכילה בתחילה 120 שורות ו-5 עמודות. במהלך עיבוד הנתונים הוספנו לה 2 עמודות חדשות (ratio ו-status) והסרנו 15 שורות פגומות. מה יחזירו nrow(df_clean) ו-ncol(df_clean)?",
+          "fields": [
+            {
+              "id": "rows_after",
+              "label": "מספר השורות (nrow)",
+              "expected": 105,
+              "tolerance": 0.01,
+              "unit": "שורות",
+              "trapChecks": [
+                {
+                  "value": 120,
+                  "tolerance": 0.01,
+                  "message": "120 הוא מספר השורות המקורי לפני הסרת 15 השורות הפגומות."
+                },
+                {
+                  "value": 135,
+                  "tolerance": 0.01,
+                  "message": "הסרנו 15 שורות (חיסור), לא הוספנו אותן."
+                }
+              ]
+            },
+            {
+              "id": "cols_after",
+              "label": "מספר העמודות (ncol)",
+              "expected": 7,
+              "tolerance": 0.01,
+              "unit": "עמודות",
+              "trapChecks": [
+                {
+                  "value": 5,
+                  "tolerance": 0.01,
+                  "message": "5 הוא מספר העמודות המקורי לפני הוספת 2 העמודות החדשות."
+                },
+                {
+                  "value": 3,
+                  "tolerance": 0.01,
+                  "message": "הוספנו 2 עמודות (5 + 2 = 7), לא הסרנו אותן."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! 120 - 15 = 105 שורות, ו-5 + 2 = 7 עמודות. לכן dim(df_clean) תחזיר c(105, 7).",
+          "wrongFeedback": "הפרידו בין שינויים בשורות (תצפיות: 120 פחות 15) לבין שינויים בעמודות (משתנים: 5 ועוד 2).",
+          "remediation": {
+            "explanation": "פעולות על שורות (סינון) משנות את nrow() בלבד; פעולות על עמודות (הוספה או בחירה) משנות את ncol() בלבד.",
+            "example": "אם לטבלה של 80 שורות ו-4 עמודות מוסיפים עמודה 1 ומסירים 10 שורות, נקבל nrow = 70 ו-ncol = 5."
+          }
+        },
+        {
+          "id": "q51033_l3_u3_3",
+          "type": "self_explain",
+          "difficultyTag": "העמקה",
+          "prompt": "חוקרת ייבאה קובץ נתונים חדש באמצעות read_csv(\"sleep_study.csv\"). הסבירו מדוע מומלץ להריץ מיד את dim(), head() ו-summary() לפני שמתחילים לסנן נתונים או לחשב ממוצעים, וציינו לפחות 3 סוגי בעיות שהפקודות הללו יכולות לחשוף.",
+          "placeholder": "ציינו מה בודקת כל פקודה ואיזה סוגי תקלות (ממדים, טיפוסי משתנים, NA או ערכים חריגים) ניתן לגלות מוקדם...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "אימות ממדים ומבנה הקובץ (dim / head)",
+              "hintKeywords": [
+                "שורות",
+                "עמודות",
+                "ממדים",
+                "dim",
+                "head",
+                "שמות",
+                "תצפיות"
+              ],
+              "modelPoint": "dim() ו-head() מאמתות שמספר השורות והעמודות ושמות המשתנים נקראו כצפוי ולא התבלבלו המפרידים."
+            },
+            {
+              "id": "r2",
+              "label": "איתור ערכים חסרים (NA) דרך summary()",
+              "hintKeywords": [
+                "NA",
+                "חסרים",
+                "summary",
+                "ערכים חסרים"
+              ],
+              "modelPoint": "summary() מציגה במפורש כמה ערכי NA קיימים בכל עמודה, כך שנדע אם נדרש na.rm = TRUE או drop_na()."
+            },
+            {
+              "id": "r3",
+              "label": "זיהוי חריגים קיצוניים או סוגי משתנים שגויים",
+              "hintKeywords": [
+                "חריגים",
+                "מינימום",
+                "מקסימום",
+                "טיפוס",
+                "סוג",
+                "טקסט",
+                "character",
+                "שלילי"
+              ],
+              "modelPoint": "summary() חושפת ערכי Min/Max בלתי אפשריים (חריגים או טעויות הקלדה) וכן עמודות שנקראו כטקסט במקום מספרים."
+            }
+          ],
+          "correctFeedback": "הסבר מקיף ומקצועי! בדיקה ראשונית עם dim(), head() ו-summary() חוסכת שעות של חיפוש באגים בשלבי הניתוח הבאים.",
+          "wrongFeedback": "ודאו שהסברכם כולל שלושה היבטים: אימות ממדים/מבנה (dim/head), איתור ערכים חסרים (NA), וגילוי חריגים או טיפוס עמודה שגוי דרך summary().",
+          "remediation": {
+            "explanation": "נתונים אמיתיים מכילים לעיתים קרובות תאים ריקים, טעויות הקלדה (כמו 999 שעות שינה) או עמודה מספרית שנקראה כ-character. בדיקה מיידית מונעת שגיאות שקטות.",
+            "example": "אם summary(df) מציגה בעמודת age ערך Max של 240 ו-12 ערכי NA's, נדע מיד לטפל בחריג ובערכים החסרים לפני חישוב ממוצע הגיל."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l3_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "בטבלת cafe_orders (ראו מטה), מה מחזירה פקודת החיתוך הבאה?",
+      "dataTable": {
+        "caption": "טבלת cafe_orders",
+        "headers": [
+          "order_id",
+          "branch",
+          "drink",
+          "price_nis"
+        ],
+        "rows": [
+          [
+            "1",
+            "North",
+            "Espresso",
+            "12"
+          ],
+          [
+            "2",
+            "Center",
+            "Latte",
+            "18"
+          ],
+          [
+            "3",
+            "North",
+            "Americano",
+            "15"
+          ],
+          [
+            "4",
+            "South",
+            "Matcha",
+            "22"
+          ],
+          [
+            "5",
+            "Center",
+            "Cappuccino",
+            "16"
+          ]
+        ]
+      },
+      "codeBlock": "cafe_orders[c(1, 5), c(\"branch\", \"price_nis\")]",
+      "options": [
+        {
+          "id": "a",
+          "label": "טבלה של 2 שורות ו-2 עמודות: (North, 12) ו-(Center, 16)"
+        },
+        {
+          "id": "b",
+          "label": "טבלה של 5 שורות (משורה 1 עד 5) ו-2 עמודות"
+        },
+        {
+          "id": "c",
+          "label": "וקטור באורך 4: \"North\", \"12\", \"Center\", \"16\""
+        },
+        {
+          "id": "d",
+          "label": "שגיאה, כי אסור לשלב אינדקסים מספריים עם שמות עמודות"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון מאוד! c(1, 5) בוחר את שורה 1 ושורה 5 בלבד (בניגוד ל-1:5 שבוחר את כל הטווח), ו-c(\"branch\", \"price_nis\") בוחר את שתי העמודות הללו.",
+      "wrongFeedback": "הבחינו בין c(1, 5) (רק שורות 1 ו-5) לבין 1:5 (כל השורות מ-1 עד 5). ב-R מותר ואף נוח לשלב מספרי שורות עם שמות עמודות.",
+      "remediation": {
+        "explanation": "שימוש ב-c(...) בתוך סוגריים מרובעים בוחר רק את האיברים המפורטים, ואילו : בוחר טווח רציף שלם.",
+        "example": "cafe_orders[c(2, 4), c(\"drink\", \"price_nis\")] מחזירה את שורות 2 ו-4 בלבד: (Latte, 18) ו-(Matcha, 22)."
+      }
+    },
+    {
+      "id": "q51033_l3_r2",
+      "unitId": "u2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "השלימו את הסקריפט לטעינת חבילת readr, ייבוא הקובץ greenhouse.csv וייצואו לקובץ plants_out.csv:",
+      "codeBlock": "library(_____)\nplants <- ________(\"greenhouse.csv\")\n_________(plants, \"plants_out.csv\")",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "library("
+        },
+        {
+          "type": "input",
+          "id": "b1",
+          "placeholder": "חבילה",
+          "expected": "readr",
+          "caseInsensitive": true,
+          "ariaLabel": "שם חבילת הייבוא"
+        },
+        {
+          "type": "text",
+          "value": ")  |  ייבוא: "
+        },
+        {
+          "type": "input",
+          "id": "b2",
+          "placeholder": "פונקציית ייבוא",
+          "expected": "read_csv",
+          "caseInsensitive": true,
+          "ariaLabel": "פונקציית קריאת CSV מתוך readr"
+        },
+        {
+          "type": "text",
+          "value": "(\"greenhouse.csv\")  |  ייצוא: "
+        },
+        {
+          "type": "input",
+          "id": "b3",
+          "placeholder": "פונקציית ייצוא",
+          "expected": "write.csv",
+          "caseInsensitive": true,
+          "ariaLabel": "פונקציית ייצוא CSV"
+        },
+        {
+          "type": "text",
+          "value": "(plants, \"plants_out.csv\")"
+        }
+      ],
+      "correctFeedback": "מדויק! library(readr) טוענת את read_csv (עם קו תחתון), ו-write.csv (עם נקודה) מייצאת את הטבלה לקובץ CSV חדש.",
+      "wrongFeedback": "שימו לב להבדל בתווים: החבילה היא readr, פונקציית הייבוא שלה היא read_csv (קו תחתון), ופונקציית הייצוא מיחידה 4 היא write.csv (נקודה).",
+      "remediation": {
+        "explanation": "בדף הפונקציות של יחידה 4: read_csv שייכת ל-readr (סגנון tidyverse עם קו תחתון), ואילו read.csv ו-write.csv שייכות ל-Base R (עם נקודה).",
+        "example": "library(readr); bikes <- read_csv(\"bikes.csv\"); write.csv(bikes, \"bikes_copy.csv\")."
+      }
+    },
+    {
+      "id": "q51033_l3_r3",
+      "unitId": "u3",
+      "type": "tf_unknown",
+      "difficultyTag": "חיזוק",
+      "prompt": "הרצתם רק את הפקודה dim(survey_df) וקיבלתם את הפלט [1] 48 6. האם ניתן לקבוע מתוך פלט זה שאין ערכים חסרים (NA) בטבלה?",
+      "correctAnswer": "unknown",
+      "correctFeedback": "נכון מאוד! הפקודה dim() מדווחת אך ורק על מספר השורות (48) ומספר העמודות (6), ואינה בודקת את תוכן התאים. כדי לבדוק נוכחות NA צריך להריץ summary(survey_df) או is.na().",
+      "wrongFeedback": "חשבו מה בדיוק מחזירה dim(): רק אורך ורוחב של הטבלה, בלי להציץ בתאים פנימה.",
+      "remediation": {
+        "explanation": "טבלה בגודל 48 על 6 יכולה להיות מלאה לגמרי או להכיל עשרות תאי NA — dim() תציג 48 6 בשני המקרים.",
+        "example": "כדי לגלות NA נריץ summary(survey_df) או sum(is.na(survey_df))."
+      }
+    }
+  ]
+}

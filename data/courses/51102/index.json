@@ -1,0 +1,377 @@
+{
+  "courseId": "51102",
+  "code": "51102",
+  "name": "חשיבה סטטיסטית בפסיכולוגיה",
+  "semester": "סמסטר א׳ תשפ״ז",
+  "folderItemCount": 72,
+  "readingKeyNote": "במפתח הקריאה (פרקי קריאה לאנטיגרוויטי.md) לא אומתה בסבב הנוכחי הפניה לספר מסוים עם חלק מוגדר בקורס זה.",
+  "varianceConventionNote": "לפי המוסכמה בקורס 51102 (במצגות ובנוסחאון), השונות התיאורית והשונות המשותפת מחושבות בחלוקה ב-n (ולא ב-n-1).",
+  "sourcePolicyNotes": [
+    "נקראו קבצים מתוך תיקיית הקורס 51102 בלבד, בקריאה בלבד.",
+    "דולגו כל 17 הקבצים שהיו בשורש תיקיית הדרייב (כולל עותקים כפולים ותרגומים).",
+    "הוחרגו כל פתרונות המטלות המקוריים (תרגיל 1-פתרון, תרגיל 2 פתרון, תרגיל 3 תשפה פתרון, פתרון תרגיל 5, פתרון תרגיל 6, תרגיל 7 רגרסיה פתרון, תרגיל 8 קרמר תשפז פתרון) וכל מבחני העבר עם תשובות.",
+    "כפילויות פורמט שזוהו ודולגו: עותק של lecture_03_Dispersion.pptx (מקביל ל-PDF) ו-lecture_09_Probability_Basics.pptx (מקביל ל-PDF).",
+    "שיעורים 3 ו-6: הכותרת והתוכן אומתו מול תרגולים 3 ו-6, אך המצגות אינן מוצגות כהתאמה ודאית לקובץ המדויק במודל.",
+    "פערים שסומנו: עזר הנוסחאות הוא מתשפ״ו (נוסחאון_תשפו.doc.pdf); מצגת שיעור 11 (חוק בייס) אינה קיימת בתיקיית הדרייב או בתיקייה המקומית. תרגול 1 ותרגול 5 הושלמו מתוך תיקיית הקורס המקומית (תואר יאיייי)."
+  ],
+  "courseFormulas": [
+    {
+      "section": "מדדי מרכז",
+      "label": "ממוצע",
+      "formula": "x̄ = (∑ x_i) / n",
+      "note": "סולם רווח-מנה; רגיש לקיצוניים"
+    },
+    {
+      "section": "מדדי מרכז",
+      "label": "ממוצע משוקלל",
+      "formula": "x̄ = (∑ x_i · f(x_i)) / n",
+      "note": "או סכום מכפלות ערך במשקל יחסי"
+    },
+    {
+      "section": "מדדי פיזור",
+      "label": "אחוז טעויות מהשכיח",
+      "formula": "%Error = (count(x ≠ Mo) / n) · 100",
+      "note": "מתאים לכל הסולמות (יחיד לשמי)"
+    },
+    {
+      "section": "מדדי פיזור",
+      "label": "טווח וטווח בין-רבעוני",
+      "formula": "R = X_max − X_min  |  IQR = Q3 − Q1",
+      "note": "IQR עמיד לערכי קיצון"
+    },
+    {
+      "section": "מדדי פיזור",
+      "label": "MAD (סביב חציון)",
+      "formula": "MAD = (∑ |x_i − Md|) / n",
+      "note": "ממוצע סטיות מוחלטות"
+    },
+    {
+      "section": "מדדי פיזור",
+      "label": "שונות וסטיית תקן",
+      "formula": "S² = ∑(x_i − x̄)² / n  |  S = √S²",
+      "note": "חלוקה ב-n לפי מוסכמת הקורס"
+    },
+    {
+      "section": "הצגת נתונים",
+      "label": "צפיפות בהיסטוגרמה",
+      "formula": "d = f(x) / width",
+      "note": "שטח העמודה = מספר התצפיות"
+    },
+    {
+      "section": "מיקום יחסי",
+      "label": "טרנספורמציה לינארית",
+      "formula": "x' = b·x + a  |  x̄' = b·x̄ + a  |  S' = |b|·S  |  V' = b²·V",
+      "note": "הזזה a לא משנה פיזור"
+    },
+    {
+      "section": "מיקום יחסי",
+      "label": "ציון תקן (Z)",
+      "formula": "Z = (x − x̄) / S  |  x = x̄ + Z · S",
+      "note": "מספר טהור ללא יחידות"
+    },
+    {
+      "section": "מיקום יחסי",
+      "label": "אחוזון",
+      "formula": "C_x = (Freq ≤ x / n) · 100",
+      "note": "מבוסס סדר בלבד"
+    },
+    {
+      "section": "קשר ומתאם",
+      "label": "שונות משותפת",
+      "formula": "cov(x, y) = ∑(x_i − x̄)(y_i − ȳ) / n",
+      "note": "תלויה ביחידות המדידה"
+    },
+    {
+      "section": "קשר ומתאם",
+      "label": "מתאם פירסון",
+      "formula": "r = cov(x, y) / (S_x · S_y) = (∑ Z_x · Z_y) / n",
+      "note": "קשר לינארי בלבד; −1 ≤ r ≤ 1"
+    },
+    {
+      "section": "קשר ומתאם",
+      "label": "מתאם ספירמן",
+      "formula": "r_s = cov(R_x, R_y) / (S_Rx · S_Ry)",
+      "note": "פירסון על דירוגים; מונוטוני"
+    },
+    {
+      "section": "רגרסיה",
+      "label": "משוואת קו הרגרסיה",
+      "formula": "ŷ = b₁·x + b₀  |  b₁ = r·(S_y / S_x)  |  b₀ = ȳ − b₁·x̄",
+      "note": "עובר בנקודת הממוצעים (x̄, ȳ)"
+    },
+    {
+      "section": "רגרסיה",
+      "label": "בציוני תקן ופירוק שונות",
+      "formula": "ẑ_y = r·z_x  |  S_y² = S_exp² + S_res²  |  R² = r²",
+      "note": "r² = אחוז השונות המוסברת"
+    },
+    {
+      "section": "סולם שמי",
+      "label": "חי בריבוע ומדד קרמר",
+      "formula": "χ² = ∑ (O − E)² / E  |  V = √(χ² / (n·(L − 1)))",
+      "note": "L = min(rows, cols); 0 ≤ V ≤ 1"
+    },
+    {
+      "section": "הסתברות",
+      "label": "משלים ואיחוד",
+      "formula": "P(Aᶜ) = 1 − P(A)  |  P(A∪B) = P(A) + P(B) − P(A∩B)",
+      "note": "לזרים: P(A∩B) = 0"
+    },
+    {
+      "section": "הסתברות",
+      "label": "מותנית, כפל ואי-תלות",
+      "formula": "P(A|B) = P(A∩B) / P(B)  |  אי-תלות: P(A|B) = P(A)",
+      "note": "הסתברות שלמה: ∑ P(B_i)·P(A|B_i)"
+    }
+  ],
+  "zTable": [
+    {
+      "z": 0.0,
+      "areaLeft": 50.0
+    },
+    {
+      "z": 0.25,
+      "areaLeft": 59.87
+    },
+    {
+      "z": 0.5,
+      "areaLeft": 69.15
+    },
+    {
+      "z": 0.67,
+      "areaLeft": 74.86
+    },
+    {
+      "z": 0.75,
+      "areaLeft": 77.34
+    },
+    {
+      "z": 1.0,
+      "areaLeft": 84.13
+    },
+    {
+      "z": 1.28,
+      "areaLeft": 89.97
+    },
+    {
+      "z": 1.5,
+      "areaLeft": 93.32
+    },
+    {
+      "z": 1.64,
+      "areaLeft": 94.95
+    },
+    {
+      "z": 1.67,
+      "areaLeft": 95.25
+    },
+    {
+      "z": 1.96,
+      "areaLeft": 97.5
+    },
+    {
+      "z": 2.0,
+      "areaLeft": 97.72
+    },
+    {
+      "z": 2.33,
+      "areaLeft": 99.01
+    },
+    {
+      "z": 2.5,
+      "areaLeft": 99.38
+    },
+    {
+      "z": 3.0,
+      "areaLeft": 99.87
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "הקדמה, מושגי יסוד וסולמות מדידה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-01.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "lecture 01 Introduction_PDF.pdf",
+      "practiceFile": "תרגול 1 תשפז.pptx",
+      "excludedFiles": [
+        "תרגיל 1-פתרון.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "מדדים מרכזיים ופונקציות הפסד",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-02.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "מצגת שיעור 2 18.10.26.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 2 מדדי מרכז.pptx",
+      "excludedFiles": [
+        "תרגיל 2 פתרון תשפו.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "עזר הנוסחאות הוא מתשפ״ו (נוסחאון_תשפו.doc.pdf)."
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "מדדי פיזור וההתפלגות הנורמלית",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
+      "dataPath": "data/courses/51102/lessons/lesson-03.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "lecture_03_Dispersion.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 3 תשפז - .pptx",
+      "verificationNotice": "כותרת המצגת (שיעור 3: מדדי פיזור, 51102 תשפ״ז) ותוכנה אומתו מול תרגול 3 תשפז - .pptx. עם זאת, הקובץ נוסף לפי התאמה ואינו מוצג כהתאמה ודאית לקובץ המדויק במודל. העותק הכפול (עותק של lecture_03_Dispersion.pptx) דולג.",
+      "excludedFiles": [
+        "עותק של lecture_03_Dispersion.pptx (כפילות פורמט — לא אונדקס)",
+        "תרגיל 3 תשפה פתרון.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "התאמה למודל טרם אומתה סופית.",
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "הצגת נתונים וויזואליזציה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-04.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "lecture_04_Visualization.pdf",
+      "practiceFile": "תרגול 4 הצגת נתונים.pptx",
+      "excludedFiles": [],
+      "gaps": []
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "טרנספורמציות לינאריות ומיקום יחסי",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה (פיילוט מאושר)",
+      "dataPath": "data/courses/51102/lessons/lesson-05.json",
+      "unitCount": 5,
+      "questionCount": 15,
+      "officialFile": "Lecture_05_Standard_score.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 5 טרנספורמציה לינארית ומדדי מיקום יחסי.pptx",
+      "excludedFiles": [
+        "פתרון תרגיל 5 .pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "עזר הנוסחאות הוא מתשפ״ו (נוסחאון_תשפו.doc.pdf)."
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "קשר בין משתנים (פירסון וספירמן)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
+      "dataPath": "data/courses/51102/lessons/lesson-06.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "מצגת שיעור 6.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 6 מדדי קשר תשפז.pptx",
+      "verificationNotice": "כותרת המצגת (שיעור 6: קשר בין משתנים, 51102 תשפ״ז) ותוכנה אומתו מול תרגול 6 מדדי קשר תשפז.pptx. עם זאת, הקובץ נוסף לפי התאמה ואינו מוצג כהתאמה ודאית לקובץ המדויק במודל.",
+      "excludedFiles": [
+        "פתרון תרגיל 6.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "התאמה למודל טרם אומתה סופית.",
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "רגרסיה לינארית ופירוק השונות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-07.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "מצגת שיעור 7.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 7 רגרסיה לינארית תשפז.pptx",
+      "excludedFiles": [
+        "תרגיל 7 רגרסיה פתרון.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "title": "קשר בין משתנים בסולם שמי (חי בריבוע וקרמר)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-08.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "lecture_08_ChiSquare_Cramer.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 8 קרמר.pptx",
+      "excludedFiles": [
+        "תרגיל 8 קרמר תשפז פתרון.pdf (תשובת מקור למטלה — הוחרג)"
+      ],
+      "gaps": [
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "title": "יסודות ההסתברות ומשתנה מקרי",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-09.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "lecture_09_Probability_Basics.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 9 יסודות ההסתברות.pptx",
+      "excludedFiles": [
+        "lecture_09_Probability_Basics.pptx (כפילות פורמט — לא אונדקס)"
+      ],
+      "gaps": [
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "title": "הסתברות מותנית, עצים ואי-תלות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-10.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "lecture_10_Conditional_Probability _1.pptx",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "practiceFile": "תרגול 10 הסתברות מותנית ותלות.pptx",
+      "excludedFiles": [],
+      "gaps": [
+        "שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מצגת שיעור 11 אינה נמצאת בתיקיית הדרייב ולכן הנושא אינו מכוסה באתר.",
+        "עזר הנוסחאות הוא מתשפ״ו."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-03",
+  "lessonNumber": 3,
+  "title": "שיעור 3: ערכים בוליאניים, אופרטורים לוגיים והתניות",
+  "subtitle": "ביטויים בוליאניים, סדר קדימויות בין not/and/or, מבני if/elif/else, תנאי מקוצר, השוואות משורשרות וקינון תנאים",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "בבדיקת תנאים, זכרו את סדר הקדימות (השוואות -> not -> and -> or), הימנעו מכתיבה שגויה כמו x == 3 or 5, ובדקו בשרשרת if/elif מהו התנאי הראשון שמתקיים.",
+  "officialSources": [
+    {
+      "file": "Lecture04.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–46 (ערכים בוליאניים, אופרטורי השוואה ולוגיקה, קדימות, if/elif/else, ביטוי מותנה, השוואות משורשרות וקינון)"
+    },
+    {
+      "file": "Common Mistake_ if and.txt",
+      "role": "חומר משלים רשמי",
+      "coverage": "טעות נפוצה בשימוש ב-and ו-or בתנאים (a > b and c, x == 3 or 5)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס.",
+    "הקובץ Lecture04.pdf נושא כותרת פנימית 'שיעור ב – מחרוזות, ערכים בוליאניים והתניות' ומכיל את מלוא נושא ההתניות והלוגיקה הבוליאנית."
+  ],
+  "learningObjectives": [
+    "להכיר את הטיפוס bool (True ו-False) ואת אופרטורי ההשוואה ==, !=, <, <=, >, >=.",
+    "לחשב ביטויים לוגיים מורכבים עם not, and, or לפי סדר הקדימויות הנכון ולזהות את מלכודת x == 3 or 5.",
+    "לכתוב ולנתח מבני בקרה if, if...else ו-if...elif...else ולהבחין בין elif לבין משפטי if נפרדים.",
+    "להשתמש בביטוי תנאי מקוצר (ternary), בהשוואות משורשרות (a <= x <= b) ובקינון תנאים."
+  ],
+  "formulaReference": [
+    {
+      "label": "אופרטורי השוואה",
+      "formula": "==, !=, <, <=, >, >=",
+      "note": "שוויון נבדק ב-== (ולא בהשמה =); אין להכניס רווח בין שני תווים של אופרטור."
+    },
+    {
+      "label": "סדר קדימויות לוגי",
+      "formula": "() > ** > *,/,//,% > +,- > השוואות > not > and > or",
+      "note": "and חזק מ-or, ו-not חזק מ-and."
+    },
+    {
+      "label": "השוואה משורשרת",
+      "formula": "low <= x <= high",
+      "note": "שקול ל-(low <= x) and (x <= high)."
+    },
+    {
+      "label": "ביטוי תנאי מקוצר (Ternary)",
+      "formula": "val_if_true if cond else val_if_false",
+      "note": "מחזיר ערך אחד משניים לפי אמיתות התנאי."
+    },
+    {
+      "label": "מלכודת לוגית נפוצה",
+      "formula": "x == 6 or x == 7 (ולא x == 6 or 7)",
+      "note": "כל מספר שונה מ-0 נחשב True בהקשר בוליאני, ולכן x == 6 or 7 תמיד מתקיים."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "ערכים בוליאניים ואופרטורי השוואה",
+      "englishTitle": "Boolean Values & Comparison Operators",
+      "summary": "הטיפוס bool (True/False), אופרטורי השוואה, שמירת תוצאה בוליאנית במשתנה וההבדל בין = ל-==.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 3",
+        "officialFile": "Lecture04.pdf",
+        "slides": "שקופיות 3–7, 16–21",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "הטיפוס bool ואופרטורי השוואה",
+          "body": "לטיפוס הבוליאני (bool) יש שני ערכים בלבד: True (אמת) ו-False (שקר), באות ראשונה גדולה. ביטויים בוליאניים נוצרים מאופרטורי השוואה (==, !=, <, <=, >, >=) או מאופרטורי שייכות (in, not in), וניתן לשמור את תוצאתם ישירות במשתנה.",
+          "bullets": [
+            "== בודק שוויון בין שני ערכים, ואילו = מבצע השמה למשתנה.",
+            "אסור לשים רווח בתוך אופרטור דו-תווי (למשל > = הוא שגיאת תחביר).",
+            "השוואה קפדנית (>) מחזירה False עבור שוויון (70 > 70 הוא False), לעומת >= שמחזיר True."
+          ],
+          "codeBlock": "num = 12\nis_mult3 = (num % 3 == 0)\nprint(type(is_mult3), is_mult3)  # <class 'bool'> True"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב: True היא מילה שמורה, לא מחרוזת",
+        "text": "True (ללא גרשיים) הוא ערך מטיפוס bool, ואילו 'True' (בגרשיים) הוא מחרוזת (str) באורך 4. בנוסף, true באות קטנה אינה מילה שמורה ותגרום ל-NameError."
+      },
+      "questions": [
+        {
+          "id": "p6141_l3_q1",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה ידפיס קטע הקוד הבא?",
+          "codeBlock": "x = 12\nflag = (x % 4 == 0)\nprint(type(flag), flag)",
+          "options": [
+            { "id": "a", "label": "<class 'int'> 0" },
+            { "id": "b", "label": "<class 'bool'> True" },
+            { "id": "c", "label": "<class 'bool'> False" },
+            { "id": "d", "label": "<class 'str'> True" }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! השארית של 12 בחלוקה ב-4 היא 0, לכן ההשוואה 0 == 0 מחזירה True מטיפוס bool.",
+          "wrongFeedback": "שימו לב ש-flag מקבל את תוצאת ההשוואה (==) ולא את תוצאת השארית עצמה.",
+          "remediation": {
+            "explanation": "כל ביטוי השוואה (כגון a == b או a < b) מחזיר תמיד ערך מטיפוס bool: או True או False.",
+            "example": "אם k = 9, אז is_even = (k % 2 == 0) ישמור את הערך False מטיפוס bool."
+          }
+        },
+        {
+          "id": "p6141_l3_q2",
+          "type": "true_false",
+          "difficultyTag": "בסיסי",
+          "prompt": "עבור score = 70, הביטוי (score > 70) מחזיר True.",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון – הטענה שגויה! האופרטור > בודק 'גדול ממש', ולכן 70 > 70 הוא False (רק 70 >= 70 הוא True).",
+          "wrongFeedback": "הבחינו בין גדול ממש (>) לבין גדול או שווה (>=).",
+          "remediation": {
+            "explanation": "אי-שוויון חד (> או <) אינו מתקיים כשהצדדים שווים. כדי לכלול את ערך הגבול משתמשים ב->= או <=.",
+            "example": "עבור age = 18: age > 18 הוא False, אך age >= 18 הוא True."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "אופרטורים לוגיים, סדר קדימויות ומלכודת and/or",
+      "englishTitle": "Logical Operators, Precedence & Common Pitfalls",
+      "summary": "שימוש ב-not, and ו-or, סדר הקדימויות בין האופרטורים והטעות הנפוצה בכתיבת תנאים מקוצרים בצורה שגויה.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 3",
+        "officialFile": "Lecture04.pdf",
+        "slides": "שקופיות 8–15, 44",
+        "auxiliaryFile": "Common Mistake_ if and.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "not, and, or וסדר הקדימויות",
+          "body": "האופרטורים הלוגיים מאפשרים להרכיב תנאים מורכבים: not הופך אמת לשקר ולהפך; and מחזיר True רק כששני הצדדים True; or מחזיר True כשלפחות אחד הצדדים True. סדר הקדימות (מהגבוה לנמוך) הוא: סוגריים, פעולות חשבון, אופרטורי השוואה, not, אחר כך and, ולבסוף or.",
+          "bullets": [
+            "מכיוון ש-and קודם ל-or, הביטוי A or B and C מתפרש כ-A or (B and C).",
+            "כדאי להשתמש בסוגריים להבהרת הכוונה ולמניעת באגים."
+          ]
+        },
+        {
+          "heading": "הטעות הנפוצה: if a > b and c או if day == 6 or 7",
+          "body": "בשפה טבעית אומרים 'אם day שווה 6 או 7', אבל בפייתון אסור לקצר ולכתוב day == 6 or 7! פייתון מפענחת זאת כ-(day == 6) or bool(7). כיוון שכל מספר שונה מ-0 נחשב True (אמת), התנאי יתקיים תמיד – גם כשהמשתנה שווה 4. באותו אופן, a > b and c נבדק כ-(a > b) and bool(c), לא כ-(a > b and a > c).",
+          "codeBlock": "day = 4\n# שגוי:\nif day == 6 or 7:         # מתפרש כ-(day == 6) or True -> תמיד נכנס!\n    print('bug')\n# תקין:\nif day == 6 or day == 7:\n    print('weekend')"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת מבחנים קלאסית: השמטת שם המשתנה אחרי or/and",
+        "text": "חובה לכתוב את ההשוואה המלאה בכל צד של and/or: כתבו (code == 'A' or code == 'B') ולא (code == 'A' or 'B'), כי כל מחרוזת לא-ריקה כמו 'B' נחשבת True!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l3_q3",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את ערכי האמת (True או False) שידפיס הקוד הבא לפי סדר הקדימויות בפייתון:",
+          "codeBlock": "has_card = True\nis_vip = False\npaid = False\nprint(has_card or is_vip and paid)\nprint((has_card or is_vip) and paid)\nprint(not is_vip and has_card)",
+          "templateParts": [
+            { "type": "text", "value": "שורה 1: " },
+            { "type": "select", "id": "b1", "options": ["בחרו...", "True", "False"], "expected": "True", "ariaLabel": "שורה 1" },
+            { "type": "text", "value": " , שורה 2: " },
+            { "type": "select", "id": "b2", "options": ["בחרו...", "True", "False"], "expected": "False", "ariaLabel": "שורה 2" },
+            { "type": "text", "value": " , שורה 3: " },
+            { "type": "select", "id": "b3", "options": ["בחרו...", "True", "False"], "expected": "True", "ariaLabel": "שורה 3" }
+          ],
+          "correctFeedback": "מעולה! בשורה 1 ה-and מתבצע לפני ה-or (True or False -> True), בשורה 2 הסוגריים משנים את הסדר (True and False -> False), ובשורה 3 not פועל לפני and.",
+          "wrongFeedback": "הקפידו על הקדימות: not קודם ל-and, ו-and קודם ל-or (אלא אם סוגריים משנים זאת).",
+          "remediation": {
+            "explanation": "בביטוי has_card or is_vip and paid, מחשבים תחילה is_vip and paid (כלומר False and False = False), ורק אז True or False = True. הוספת סוגריים (has_card or is_vip) מחשבת תחילה True, ואז True and False = False.",
+            "example": "באותו אופן, True or False and False שווה True, בעוד (True or False) and False שווה False."
+          }
+        },
+        {
+          "id": "p6141_l3_q4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "התוכנית הבאה אמורה להדפיס 'Weekend' רק אם day הוא 6 או 7, אך היא מדפיסה 'Weekend' גם עבור day = 4. הסבירו מדוע וכיצד לתקן את השורה:",
+          "codeBlock": "day = 4\nif day == 6 or 7:\n    print('Weekend')",
+          "placeholder": "הסבירו איך פייתון מפענחת את התנאי, מדוע 7 נחשב אמת, וכתבו את התיקון...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "פירוק תחבירי של הביטוי ע\"י פייתון",
+              "hintKeywords": ["(day == 6)", "or", "שני ביטויים", "מפרש", "מתפרש"],
+              "modelPoint": "פייתון מפענחת את התנאי כ-(day == 6) or 7, ולא כהשוואה של day ל-6 או ל-7."
+            },
+            {
+              "id": "r2",
+              "label": "ערך האמת של מספר שונה מאפס",
+              "hintKeywords": ["True", "אמת", "שונה מאפס", "bool(7)", "7"],
+              "modelPoint": "המספר 7 שונה מאפס ולכן ערכו הבוליאני הוא True; התוצאה של False or True היא תמיד True."
+            },
+            {
+              "id": "r3",
+              "label": "תיקון נכון של התנאי",
+              "hintKeywords": ["day == 6 or day == 7", "day == 7"],
+              "modelPoint": "התיקון הנכון הוא לחזור על ההשוואה המלאה: if day == 6 or day == 7:."
+            }
+          ],
+          "correctFeedback": "ניתוח חד ומדויק! זו אחת השגיאות הלוגיות הנפוצות ביותר בפייתון, וזיהיתם אותה לעומק.",
+          "wrongFeedback": "הקפידו לציין את שלושת המרכיבים: איך פייתון מקבצת את הביטוי, למה המספר 7 נחשב True, ואיך כותבים את התנאי התקין.",
+          "remediation": {
+            "explanation": "אופרטור or מקשר בין שני ביטויים שלמים, לא בין ערכים של השוואה אחת. כיוון ש-bool(7) הוא True, הביטוי (day == 6) or 7 תמיד אמיתי.",
+            "example": "באופן דומה, כדי לבדוק ש-a גדול מ-b ומ-c יש לכתוב if a > b and a > c: ולא if a > b and c:."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "מבני בקרה: if, if...else ו-if...elif...else",
+      "englishTitle": "Conditionals: if, if...else & if...elif...else",
+      "summary": "הזחה (indentation), הסתעפות דו-כיוונית ורב-כיוונית, חשיבות סדר הבדיקות ב-elif וההבדל בין elif ל-if נפרדים.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 3",
+        "officialFile": "Lecture04.pdf",
+        "slides": "שקופיות 22–33",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תחביר if / elif / else וחשיבות הסדר",
+          "body": "מבנה if מבצע את גוש ההוראות המוזח ימינה רק אם התנאי הוא True. במבנה if...elif...else התנאים נבדקים מלמעלה למטה, ורק הענף הראשון שתנאו מתקיים מבוצע – כל יתר ענפי ה-elif וה-else מדולגים! לכן סדר התנאים קריטי.",
+          "bullets": [
+            "הזחה (indentation) אחידה מגדירה אילו הוראות שייכות לגוף התנאי.",
+            "בשרשרת elif יש לבדוק תחילה את התנאי המצומצם/המחמיר יותר (למשל > 100 לפני > 60).",
+            "שני משפטי if עוקבים הם בדיקות בלתי תלויות – ייתכן ששניהם יתבצעו."
+          ],
+          "codeBlock": "speed = 115\nif speed > 100:\n    label = 'Express'\nelif speed > 60:\n    label = 'Fast'\nelse:\n    label = 'Standard'"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת סדר התנאים ב-elif",
+        "text": "אם כותבים if score >= 60 לפני elif score >= 90, סטודנט עם ציון 95 ייכנס מיד לענף הראשון (>= 60) והענף של >= 90 לעולם לא יבוצע!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l3_q5",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה ידפיס קטע הקוד הבא?",
+          "codeBlock": "speed = 115\nif speed > 60:\n    zone = 'Fast'\nelif speed > 100:\n    zone = 'Express'\nelse:\n    zone = 'Slow'\nprint(zone)",
+          "options": [
+            { "id": "a", "label": "Express" },
+            { "id": "b", "label": "Fast" },
+            { "id": "c", "label": "Slow" },
+            { "id": "d", "label": "יודפסו גם Fast וגם Express" }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! התנאי הראשון (115 > 60) הוא True, ולכן zone מקבל 'Fast' וה-elif הבא כלל אינו נבדק.",
+          "wrongFeedback": "עקבו מלמעלה למטה: בשרשרת if/elif מתבצע אך ורק הענף הראשון שתנאו מתקיים.",
+          "remediation": {
+            "explanation": "ברגע שתנאי אחד בשרשרת if...elif מתקיים, פייתון מבצעת את הגוף שלו ומדלגת על שאר ה-elif וה-else. כדי שהענף 'Express' יהיה נגיש, יש לבדוק speed > 100 לפני speed > 60.",
+            "example": "עבור price = 500: אם בודקים if price > 100 לפני elif price > 300, תמיד ייבחר הענף הראשון לכל מחיר מעל 100."
+          }
+        },
+        {
+          "id": "p6141_l3_q6",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "שימו לב להבדל בין if נוסף לבין elif. מה ידפיס הקוד הבא?",
+          "codeBlock": "temp = 35\nalerts = 0\nif temp > 20:\n    alerts += 1\nif temp > 30:\n    alerts += 1\nelif temp > 25:\n    alerts += 10\nprint(alerts)",
+          "templateParts": [
+            { "type": "text", "value": "המספר שיודפס הוא: " },
+            { "type": "input", "id": "al", "placeholder": "מספר", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "ערך alerts" }
+          ],
+          "correctFeedback": "מצוין! ה-if הראשון מתקיים (alerts=1), ה-if השני עצמאי וגם מתקיים (alerts=2), וה-elif השייך לשני מדולג.",
+          "wrongFeedback": "הפרידו בין שני הבלוקים: ה-if הראשון עומד בפני עצמו, וה-elif שייך רק ל-if השני (temp > 30).",
+          "remediation": {
+            "explanation": "כשכותבים שני משפטי if נפרדים, שניהם נבדקים זה אחר זה. רק elif המחובר ל-if שמעליו מדולג אם אותו if התקיים.",
+            "example": "עבור x = 10: אם if x > 0: c += 1 ואחריו if x > 5: c += 2, התוצאה תהיה c += 3."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "תנאי מקוצר, השוואות משורשרות וקינון if",
+      "englishTitle": "Ternary Expressions, Chained Comparisons & Nested if",
+      "summary": "כתיבת ביטוי מותנה בשורה אחת, בדיקת טווח משורשרת (a <= x <= b) והכנסת תנאי בתוך תנאי.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 3",
+        "officialFile": "Lecture04.pdf",
+        "slides": "שקופיות 34–46",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תנאי מקוצר והשוואות משורשרות",
+          "body": "פייתון מאפשרת לכתוב ביטוי מותנה בשורה אחת (ternary expression) המחזיר ערך: res = A if condition else B. כמו כן, ניתן לשרשר השוואות ממש כמו במתמטיקה: 10 <= x <= 20 שקול בדיוק ל-(10 <= x) and (x <= 20).",
+          "codeBlock": "pts = 82\ntier = 'Gold' if 80 <= pts <= 100 else 'Standard'"
+        },
+        {
+          "heading": "קינון תנאים (Nested if)",
+          "body": "אפשר להכניס מבנה if בתוך גוף של if או else אחר. תנאי פנימי ייבדק אך ורק אם התנאי החיצוני שעוטף אותו התקיים. קינון עמוק מדי מקשה על הקריאה, ולכן לעיתים קרובות עדיף להחליף קינון של else->if בשרשרת elif נקייה.",
+          "bullets": [
+            "שימו לב לרמת ההזחה: ה-else תמיד שייך ל-if שנמצא באותה רמת הזחה בדיוק.",
+            "אם התנאי החיצוני הוא False, כל הקוד המוזח תחתיו מדולג במלואו."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב להזחת ה-else בקינון",
+        "text": "הזחה שגויה של else קושרת אותו ל-if הלא נכון ומשנה לגמרי את לוגיקת התוכנית. בדקו תמיד בקו אנכי מול איזה if יושב כל else."
+      },
+      "questions": [
+        {
+          "id": "p6141_l3_q7",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שני הערכים שידפיס הביטוי המותנה עם ההשוואה המשורשרת (כתבו ללא מירכאות):",
+          "codeBlock": "for pts in [82, 75]:\n    label = 'Gold' if 80 <= pts <= 100 else 'Standard'\n    print(label)",
+          "templateParts": [
+            { "type": "text", "value": "עבור pts = 82 יודפס: " },
+            { "type": "input", "id": "t1", "placeholder": "תווית", "expected": "Gold", "numeric": false, "ariaLabel": "פלט עבור 82" },
+            { "type": "text", "value": " , ועבור pts = 75 יודפס: " },
+            { "type": "input", "id": "t2", "placeholder": "תווית", "expected": "Standard", "numeric": false, "ariaLabel": "פלט עבור 75" }
+          ],
+          "correctFeedback": "מצוין! 82 נמצא בטווח [80, 100] ולכן מתקבל 'Gold', ואילו 75 מחוץ לטווח ולכן מתקבל 'Standard'.",
+          "wrongFeedback": "בדקו האם 80 <= pts <= 100 מחזיר True או False לכל אחד מהערכים.",
+          "remediation": {
+            "explanation": "בביטוי A if cond else B, אם cond הוא True מוחזר A, ואם False מוחזר B. ההשוואה 80 <= pts <= 100 מתקיימת רק כש-pts הוא לפחות 80 ולכל היותר 100.",
+            "example": "בביטוי 'Pass' if 60 <= grade <= 100 else 'Fail', עבור grade=60 מתקבל 'Pass' ועבור grade=59 מתקבל 'Fail'."
+          }
+        },
+        {
+          "id": "p6141_l3_q8",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה ticket_price(age, is_student) המחזירה את מחיר הכרטיס בשקלים לפי הכללים הבאים: מתחת לגיל 6 המחיר 0; מגיל 6 עד 17 כולל המחיר 20; מגיל 65 ומעלה המחיר 25; בגילים 18 עד 64 כולל – אם is_student הוא True המחיר 30, ואחרת 50.",
+          "starterCode": "def ticket_price(age, is_student):\n    # החזירו את מחיר הכרטיס לפי הגיל וסטטוס הסטודנט\n    pass\n",
+          "testCases": [
+            { "label": "פעוט (גיל 5)", "expr": "ticket_price(5, False)", "expected": "0" },
+            { "label": "גבול תחתון ילד (גיל 6)", "expr": "ticket_price(6, False)", "expected": "20" },
+            { "label": "גבול עליון נוער (גיל 17)", "expr": "ticket_price(17, True)", "expected": "20" },
+            { "label": "סטודנט מבוגר (גיל 22)", "expr": "ticket_price(22, True)", "expected": "30" },
+            { "label": "מבוגר רגיל (גיל 40)", "expr": "ticket_price(40, False)", "expected": "50" },
+            { "label": "אזרח ותיק (גיל 65)", "expr": "ticket_price(65, True)", "expected": "25" }
+          ],
+          "solutionHint": "השתמשו בשרשרת if / elif / else: תחילה age < 6, אחר כך 6 <= age <= 17, אחר כך age >= 65, ובענף ה-else החזירו 30 if is_student else 50.",
+          "correctFeedback": "עבודה מעולה! כל מקרי הקצה (6, 17, 65 וסטודנט מול רגיל) עברו בהצלחה.",
+          "wrongFeedback": "בדקו במיוחד את מקרי הגבול: האם גיל 6 מחזיר 20? האם גיל 17 עם is_student=True מחזיר 20 (ולא 30)? והאם גיל 65 עם is_student=True מחזיר 25?",
+          "remediation": {
+            "explanation": "סדר הענפים קובע עדיפות: בדיקת age < 6, אחריה age <= 17, ואחריה age >= 65 מבטיחה שגיל 17 וגיל 65 מקבלים את התעריף המתאים להם ללא קשר ל-is_student.",
+            "example": "דפוס דומה: if weight < 1: return 10 / elif weight <= 5: return 25 / else: return 40 if express else 30."
+          }
+        },
+        {
+          "id": "p6141_l3_q9",
+          "type": "tf_unknown",
+          "difficultyTag": "ניתוח לוגי",
+          "prompt": "בקטע הקוד הבא ידוע רק ש-order_total = 120, אך ערכו של has_coupon אינו ידוע. קבעו האם הטענה 'הקוד ידפיס Discount applied' היא נכונה, שגויה, או לא ניתן לדעת:",
+          "codeBlock": "if order_total >= 100:\n    print('Free shipping')\n    if has_coupon:\n        print('Discount applied')",
+          "correctAnswer": "unknown",
+          "correctFeedback": "מדויק! התנאי החיצוני (120 >= 100) מתקיים ולכן התוכנית מגיעה ל-if הפנימי, אך בלי לדעת אם has_coupon הוא True או False לא ניתן לקבוע אם ההנחה תודפס.",
+          "wrongFeedback": "בדקו: מכיוון ש-120 >= 100 הוא True, כן נכנסים לבלוק החיצוני ומגיעים לבדיקת has_coupon.",
+          "remediation": {
+            "explanation": "בקינון if, אם התנאי החיצוני הוא False – בוודאות לא ייכנסו לתנאי הפנימי (גם אם ערכו לא ידוע). אך כאן החיצוני הוא True, ולכן ביצוע ההדפסה הפנימית תלוי לחלוטין ב-has_coupon הלא-ידוע.",
+            "example": "אילו order_total היה 50, התשובה הייתה 'לא נכון' בוודאות גם בלי לדעת את has_coupon, כי התנאי החיצוני נכשל."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l3_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מדוע שורת הקוד if count = 5: גורמת לשגיאה בפייתון?",
+      "options": [
+        { "id": "a", "label": "כי חסרים סוגריים סביב התנאי" },
+        { "id": "b", "label": "כי = היא פעולת השמה, ובדיקת שוויון בתנאי דורשת ==" },
+        { "id": "c", "label": "כי count היא מילה שמורה בפייתון" },
+        { "id": "d", "label": "כי אי אפשר להשוות משתנה למספר שלם" }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "נכון! בדיקת שוויון נכתבת עם == (if count == 5:), ואילו = בודד מיועד להשמה וגורם ל-SyntaxError בתוך if.",
+      "wrongFeedback": "התבוננו בסימן שבין count ל-5: האם זו בדיקת שוויון או השמה?",
+      "remediation": {
+        "explanation": "בפייתון = משמש להצבת ערך במשתנה, ו-== משמש לבדיקת שוויון המחזירה True או False.",
+        "example": "status = 'open' היא השמה, ואילו if status == 'open': היא בדיקת תנאי."
+      }
+    },
+    {
+      "id": "p6141_l3_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יודפס בעקבות הרצת הקוד הבא (שימו לב לבאג הנפוץ בתנאי)?",
+      "codeBlock": "a, b, c = 8, 5, 20\nif a > b and c:\n    print('A wins')\nelse:\n    print('Not A')",
+      "options": [
+        { "id": "a", "label": "Not A (כי 8 אינו גדול מ-20)" },
+        { "id": "b", "label": "A wins (כי a > b הוא True וגם bool(20) הוא True)" },
+        { "id": "c", "label": "שגיאת TypeError" },
+        { "id": "d", "label": "לא יודפס דבר" }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! פייתון בודקת (8 > 5) and bool(20), כלומר True and True, ולכן מודפס 'A wins' למרות ש-c גדול מ-a!",
+      "wrongFeedback": "היזכרו בכלל שלמדנו: a > b and c אינו שקול ל-a > b and a > c! איך פייתון מעריכה את c לבדו?",
+      "remediation": {
+        "explanation": "כל מספר שונה מ-0 נחשב True בהקשר בוליאני. כדי לבדוק ש-a גדול גם מ-b וגם מ-c חובה לכתוב if a > b and a > c:.",
+        "example": "אילו c היה 0, אז bool(0) הוא False ולכן a > b and c היה False."
+      }
+    },
+    {
+      "id": "p6141_l3_r3",
+      "unitId": "u3",
+      "type": "ordering",
+      "difficultyTag": "חיזוק",
+      "prompt": "סדרו את ענפי ה-if/elif/else הבאים בסדר הנכון מלמעלה למטה כך שכל טווח אחוזי סוללה יהיה נגיש ויסווג כראוי:",
+      "items": [
+        { "id": "s_low", "label": "elif battery >= 15: status = 'Low'" },
+        { "id": "s_else", "label": "else: status = 'Critical'" },
+        { "id": "s_full", "label": "if battery >= 80: status = 'High'" },
+        { "id": "s_mid", "label": "elif battery >= 40: status = 'Medium'" }
+      ],
+      "correctOrder": ["s_full", "s_mid", "s_low", "s_else"],
+      "correctFeedback": "מעולה! בבדיקת ספים באמצעות >= חייבים לרדת מהסף הגבוה ביותר (80) לנמוך ביותר (15) ולסיים ב-else.",
+      "wrongFeedback": "חשבו מה יקרה עבור battery = 90 אם >= 15 או >= 40 יופיעו לפני >= 80!",
+      "remediation": {
+        "explanation": "בשרשרת elif עם >=, הסף הגבוה חייב להופיע ראשון כדי שערכים גבוהים לא 'ייתפסו' מוקדם מדי על ידי סף נמוך יותר, וה-else תמיד אחרון.",
+        "example": "בציונים: if g >= 90 -> elif g >= 75 -> elif g >= 60 -> else."
+      }
+    },
+    {
+      "id": "p6141_l3_r4",
+      "unitId": "u4",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "חשבו מה ערך המשתנה fee בכל אחד משני המקרים:",
+      "codeBlock": "# מקרה 1: weight = 5\nfee1 = 0 if 5 <= 5 else 15\n# מקרה 2: weight = 8\nfee2 = 0 if 8 <= 5 else 15",
+      "templateParts": [
+        { "type": "text", "value": "fee1 = " },
+        { "type": "input", "id": "rf1", "placeholder": "מספר", "expected": "0", "numeric": true, "tolerance": 0, "ariaLabel": "fee1" },
+        { "type": "text", "value": " , fee2 = " },
+        { "type": "input", "id": "rf2", "placeholder": "מספר", "expected": "15", "numeric": true, "tolerance": 0, "ariaLabel": "fee2" }
+      ],
+      "correctFeedback": "נכון! עבור 5 מתקיים 5 <= 5 ולכן מוחזר 0, ועבור 8 התנאי False ולכן מוחזר 15.",
+      "wrongFeedback": "בדקו את התנאי באמצע הביטוי (<= 5): אם הוא True נבחר הערך שמשמאל ל-if, אחרת הערך שמימין ל-else.",
+      "remediation": {
+        "explanation": "בביטוי המקוצר X if cond else Y, ערך הגבול 5 מקיים את <= 5 ולכן בוחר ב-X (כלומר 0), ו-8 אינו מקיים ולכן בוחר ב-Y (כלומר 15).",
+        "example": "באותו אופן, discount = 10 if items >= 3 else 0 מחזיר 10 כש-items=3 ו-0 כש-items=2."
+      }
+    }
+  ]
+}

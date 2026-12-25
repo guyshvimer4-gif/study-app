@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>מערכת לימוד אינטראקטיבית | כל 9 קורסי הסמסטר</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='38' font-family='sans-serif' font-weight='700'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">דלגו לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#/" class="brand-link" aria-label="חזרה לבחירת קורס">
+          <span class="brand-mark" aria-hidden="true">∑</span>
+          <span class="brand-text">
+            <strong>סטאטוס לימוד</strong>
+            <span class="pilot-chip" id="header-status-chip">9 קורסים פעילים · סמסטר א׳ תשפ״ז</span>
+          </span>
+        </a>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="נתיב ניווט"></nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-open-reference" class="btn btn-ghost btn-sm" title="דף עזר, נוסחאות ומונחים">
+          <span aria-hidden="true">📐</span>
+          <span>דף עזר ונוסחאות</span>
+        </button>
+        <button type="button" id="btn-open-sources" class="btn btn-ghost btn-sm" title="מקורות רשמיים, החרגות ופערים">
+          <span aria-hidden="true">📚</span>
+          <span>מקורות ופערים</span>
+        </button>
+        <button type="button" id="btn-open-sync" class="btn btn-ghost btn-sm" title="סריקת עדכונים מהנקודה האחרונה">
+          <span aria-hidden="true">🔄</span>
+          <span>סריקת עדכונים</span>
+        </button>
+        <button type="button" id="btn-open-manage" class="btn btn-ghost btn-sm" title="ייבוא וייצוא שיעורים לשיתוף ועדכון">
+          <span aria-hidden="true">📦</span>
+          <span>ייבוא / ייצוא</span>
+        </button>
+        <button type="button" id="btn-toggle-theme" class="btn btn-icon" aria-label="החלף מצב בהיר/כהה" aria-pressed="false" title="מצב בהיר / כהה">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="file-protocol-warning" class="protocol-warning" hidden role="alert">
+    <strong>שימו לב:</strong> האתר נפתח ישירות כקובץ מקומי (<code class="ltr-inline">file://</code>), ולכן הדפדפן עלול לחסום טעינת קבצי <code class="ltr-inline">JSON</code>.
+    הריצו <code class="ltr-inline">./run_local.sh</code> או <code class="ltr-inline">python3 -m http.server 8765</code> בתיקיית הפרויקט ופתחו <code class="ltr-inline">http://localhost:8765</code>.
+  </div>
+
+  <main id="app" class="app-main" tabindex="-1" aria-live="polite">
+    <div class="loading-state">
+      <p>טוען את מערכת הלימוד…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>שימוש לקריאה בלבד במקורות הרשמיים של הקורסים. שאלות מקוריות נכתבו במיוחד לתרגול — ללא העתקת שאלות, תשובות או קטעים מהמקור, וללא פרטים אישיים.</p>
+      <p class="footer-meta">אפליקציית ווב סטטית ועצמאית ב־<span class="ltr-inline">RTL</span> מלא · טעינה עצלה לפי שיעור · כל 9 הקורסים פעילים · תמיכה בסריקה אינקרמנטלית ובייבוא/ייצוא <span class="ltr-inline">JSON</span>.</p>
+    </div>
+  </footer>
+
+  <!-- Dialog 1: Sources & Gaps -->
+  <dialog id="sources-dialog" class="modal-dialog" aria-labelledby="sources-dialog-title">
+    <div class="dialog-header">
+      <h2 id="sources-dialog-title">מקורות רשמיים, החרגות ופערים</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="sources-dialog" aria-label="סגירת חלון מקורות">✕</button>
+    </div>
+    <div id="sources-dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog="sources-dialog">סגירה</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog 2: Course Reference / Formula Sheet -->
+  <dialog id="reference-dialog" class="modal-dialog modal-wide" aria-labelledby="reference-dialog-title">
+    <div class="dialog-header">
+      <h2 id="reference-dialog-title">דף עזר, נוסחאות ומושגי יסוד</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="reference-dialog" aria-label="סגירת חלון דף עזר">✕</button>
+    </div>
+    <div id="reference-dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <span id="reference-dialog-footnote" class="dialog-footnote"></span>
+      <button type="button" class="btn btn-primary" data-close-dialog="reference-dialog">סגירה</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog 3: Export Prompt -->
+  <dialog id="prompt-dialog" class="modal-dialog modal-wide" aria-labelledby="prompt-dialog-title">
+    <div class="dialog-header">
+      <h2 id="prompt-dialog-title">ייצוא פרומפט להדבקה במודל אחר</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="prompt-dialog" aria-label="סגירת חלון ייצוא פרומפט">✕</button>
+    </div>
+    <div id="prompt-dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <span id="prompt-copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      <div class="dialog-footer-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog="prompt-dialog">סגירה</button>
+        <button type="button" id="btn-copy-prompt" class="btn btn-primary">העתק פרומפט</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 4: Reset Confirmation -->
+  <dialog id="confirm-dialog" class="modal-dialog modal-compact" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-header">
+      <h2 id="confirm-dialog-title">אישור איפוס</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="confirm-dialog" aria-label="סגירת חלון אישור">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-dialog-message">האם אתם בטוחים שברצונכם לאפס את ההתקדמות?</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="confirm-dialog">ביטול</button>
+      <button type="button" id="btn-confirm-action" class="btn btn-danger">אישור ואיפוס</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog 5: Incremental Sync Scanner -->
+  <dialog id="sync-dialog" class="modal-dialog modal-wide" aria-labelledby="sync-dialog-title">
+    <div class="dialog-header">
+      <h2 id="sync-dialog-title">סריקה אינקרמנטלית לעדכון חומרים</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="sync-dialog" aria-label="סגירת חלון סריקה">✕</button>
+    </div>
+    <div id="sync-dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog="sync-dialog">סגירה</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog 6: Import / Export JSON Materials -->
+  <dialog id="manage-dialog" class="modal-dialog modal-wide" aria-labelledby="manage-dialog-title">
+    <div class="dialog-header">
+      <h2 id="manage-dialog-title">ייבוא וייצוא חומרי למידה (JSON)</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="manage-dialog" aria-label="סגירת חלון ייבוא וייצוא">✕</button>
+    </div>
+    <div id="manage-dialog-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary" data-close-dialog="manage-dialog">סגירה</button>
+    </div>
+  </dialog>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('file-protocol-warning').hidden = false;
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

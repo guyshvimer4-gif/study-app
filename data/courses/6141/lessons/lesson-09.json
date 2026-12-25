@@ -1,0 +1,725 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-09",
+  "lessonNumber": 9,
+  "title": "שיעור 9: פונקציות — הגדרה, זימון, return ופירוק בעיות",
+  "subtitle": "הפשטה פרוצדוראלית, פרוטוטיפ הפונקציה (def), פרמטרים וארגומנטים, return מול print, זרימת ביצוע ומשתנים מקומיים",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "הקפידו להבדיל בין print (הדפסה למסך בלבד) לבין return (החזרת ערך למקום הזימון ועצירה מיידית של הפונקציה), ועקבו אחר מחסנית הקריאות ומחיקת המשתנים המקומיים בסיום הפונקציה.",
+  "officialSources": [
+    {
+      "file": "Lecture0910Functions.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–40 (מבוא לפונקציות, הפשטה פרוצדוראלית, def ופרוטוטיפ, זימון, return, החזרת tuple, זרימת ביצוע, פרמטרים וארגומנטים, return מול print, דוגמאות)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "להגדיר פונקציה באמצעות def ופרוטוטיפ, ולהבחין בין פרמטרים (בהגדרה) לבין ארגומנטים (בזימון).",
+    "להשתמש ב-return להחזרת ערך יחיד או כמה ערכים כ-tuple, להבין עצירה מיידית ב-return ולהבחין בינה לבין print.",
+    "לעקוב אחר זרימת הביצוע בקריאות מקוננות בין פונקציות ואחר מחזור החיים של משתנים מקומיים.",
+    "לממש פונקציות חישוב ועיבוד אוספים לפי מפרט נקי ללא תופעות לוואי מיותרות."
+  ],
+  "formulaReference": [
+    {
+      "label": "הגדרת פונקציה (Prototype)",
+      "formula": "def fname(p1, p2): ...",
+      "note": "שורת הכותרת נקראת פרוטוטיפ וקובעת את שם הפונקציה והפרמטרים הנדרשים בזימון."
+    },
+    {
+      "label": "הוראת return",
+      "formula": "return expr  /  return a, b",
+      "note": "מפסיקה מיד את ביצוע הפונקציה ומחזירה את הערך; return a, b מחזיר tuple (a, b)."
+    },
+    {
+      "label": "פונקציה ללא return",
+      "formula": "ערך החזרה אוטומטי: None",
+      "note": "פונקציה שרק מדפיסה (print) בלי return מחזירה None."
+    },
+    {
+      "label": "משתנים מקומיים",
+      "formula": "פרמטרים ומשתנים שנוצרו ב-def",
+      "note": "קיימים רק בזמן ריצת הפונקציה ונמחקים עם סיומה – אינם מוכרים מחוץ לה (NameError)."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "הפשטה פרוצדוראלית, פרוטוטיפ, פרמטרים וארגומנטים",
+      "englishTitle": "Procedural Abstraction, Prototypes, Parameters & Arguments",
+      "summary": "מדוע מפרקים בעיה לפונקציות, מבנה הגדרת def, וההבחנה בין פרמטרים לארגומנטים.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 9",
+        "officialFile": "Lecture0910Functions.pdf",
+        "slides": "שקופיות 2–12, 25–27",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "למה פונקציות? ואיך הן בנויות?",
+          "body": "פונקציה מאפשרת הפשטה פרוצדוראלית (procedural abstraction): לאגד רצף הוראות תחת שם משמעותי ולהפעילו שוב ושוב עם נתונים שונים בלי לשכפל קוד. הגדרת פונקציה נפתחת בשורת הפרוטוטיפ def fname(par1, par2): ואחריה גוף מוזח. הפונקציה אינה רצה בזמן ההגדרה, אלא רק כאשר מזמנים (קוראים) לה.",
+          "bullets": [
+            "פרמטרים (parameters): שמות המשתנים המופיעים בסוגריים שבפרוטוטיפ הפונקציה.",
+            "ארגומנטים (arguments): הערכים או הביטויים המועברים בפועל בזימון הפונקציה (מספרם חייב להתאים לפרוטוטיפ).",
+            "פייתון אינה מקבעת טיפוס לפרמטר מראש – אותה פונקציה יכולה לעבוד גם על מספרים וגם על מחרוזות אם הפעולה מוגדרת עליהם (כמו * 2)."
+          ],
+          "codeBlock": "def repeat_twice(val):\n    return val * 2\n\nprint(repeat_twice(7))      # 14\nprint(repeat_twice('ab'))   # abab"
+        }
+      ],
+      "pitfallBox": {
+        "title": "זכרו: הגדרת def לבדה אינה מריצה את הפונקציה",
+        "text": "אם כתבתם def greet(): print('Hi') ושכחתם לזמן greet() בהמשך, לא יודפס דבר! בנוסף, כתיבת greet ללא סוגריים () מתייחסת לאובייקט הפונקציה ואינה מפעילה אותה."
+      },
+      "questions": [
+        {
+          "id": "p6141_l9_q1",
+          "type": "matching",
+          "difficultyTag": "הבנה",
+          "prompt": "התאימו כל מושג בעולם הפונקציות להגדרה המדויקת שלו:",
+          "leftItems": [
+            {
+              "id": "f1",
+              "label": "פרוטוטיפ הפונקציה (Prototype)",
+              "correctTargetId": "d1"
+            },
+            {
+              "id": "f2",
+              "label": "פרמטרים (Parameters)",
+              "correctTargetId": "d2"
+            },
+            {
+              "id": "f3",
+              "label": "ארגומנטים (Arguments)",
+              "correctTargetId": "d3"
+            },
+            {
+              "id": "f4",
+              "label": "הפשטה פרוצדוראלית",
+              "correctTargetId": "d4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "d1",
+              "label": "שורת הכותרת def name(...): הקובעת שם וצורת זימון"
+            },
+            {
+              "id": "d2",
+              "label": "המשתנים המקומיים המוגדרים בכותרת הפונקציה"
+            },
+            {
+              "id": "d3",
+              "label": "הערכים או הביטויים שנמסרים לפונקציה ברגע הזימון"
+            },
+            {
+              "id": "d4",
+              "label": "איגוד הוראות תחת שם לשימוש חוזר ללא שכפול קוד"
+            }
+          ],
+          "correctFeedback": "מצוין! אתם מבחינים בדיוק בין הגדרת הפונקציה (פרוטוטיפ ופרמטרים) לבין הזימון שלה (ארגומנטים).",
+          "wrongFeedback": "זכרו: פרמטרים כתובים בהגדרת ה-def, וארגומנטים מועברים בקריאה לפונקציה.",
+          "remediation": {
+            "explanation": "בשורה def power_sum(a, b): השמות a ו-b הם פרמטרים והשורה היא הפרוטוטיפ. בזימון power_sum(3, 5 + 1), הערכים 3 ו-6 הם הארגומנטים.",
+            "example": "אם מגדירים def area(r): ומזמנים area(10), אז r הוא הפרמטר ו-10 הוא הארגומנט."
+          }
+        },
+        {
+          "id": "p6141_l9_q2",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "מה יודפס בעקבות הרצת קטע הקוד הבא?",
+          "codeBlock": "def repeat_twice(val):\n    return val * 2\n\nprint(repeat_twice(7), repeat_twice('ab'))",
+          "options": [
+            {
+              "id": "a",
+              "label": "14 abab"
+            },
+            {
+              "id": "b",
+              "label": "14 ובהמשך שגיאת TypeError כי val היה מספר"
+            },
+            {
+              "id": "c",
+              "label": "77 abab"
+            },
+            {
+              "id": "d",
+              "label": "14 ab2"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! פייתון מתאימה את פעולת * 2 לטיפוס של הארגומנט בכל זימון: כפל עבור 7 (14) ושכפול מחרוזת עבור 'ab' ('abab').",
+          "wrongFeedback": "האופרטור * 2 מוגדר בפייתון הן על int והן על str, וכל זימון של הפונקציה עצמאי לגמרי.",
+          "remediation": {
+            "explanation": "בכל זימון של repeat_twice, הפרמטר val מקבל ערך חדש ללא תלות בזימונים קודמים. עבור 7 מתקבל 7*2=14, ועבור 'ab' מתקבל 'ab'*2='abab'.",
+            "example": "אילו זימנו repeat_twice([1, 2]), היינו מקבלים [1, 2, 1, 2]!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "הוראת return, החזרת ערכים מרובים ו-return מול print",
+      "englishTitle": "return Statements, Multi-Value Returns & return vs. print",
+      "summary": "יציאה מיידית ב-return, החזרת tuple של כמה ערכים, פונקציות המחזירות None וההבדל העקרוני בין return ל-print.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 9",
+        "officialFile": "Lecture0910Functions.pdf",
+        "slides": "שקופיות 13–22, 30–33",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "איך פועלת return ומה ההבדל מ-print?",
+          "body": "הוראת return מחזירה את תוצאת החישוב למקום שממנו הפונקציה זומנה ועוצרת מיד את ריצת הפונקציה – כל שורה שמופיעה אחרי return באותו מסלול לעולם לא תתבצע. אם פונקציה מסתיימת ללא return (או עם return ריק), היא מחזירה אוטומטית None. כדי להחזיר כמה ערכים כותבים return a, b – פייתון אורזת אותם אוטומטית כ-tuple.",
+          "bullets": [
+            "print() מציגה טקסט למסך בלבד ואינה מחזירה ערך שניתן להמשיך לחשב איתו.",
+            "בפונקציה כתובה היטב מפרידים בין חישוב (return) לבין הדפסה למסך (print בקוד הקורא), כדי שאפשר יהיה לשלב את הפונקציה בביטויים ובפונקציות אחרות."
+          ],
+          "codeBlock": "def show_double(x):\n    print(x * 2)      # מדפיס 10, אך אין return!\n\nres = show_double(5)  # מדפיס 10; res מקבל None\nprint(res)            # מדפיס None"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת קלאסית: הצבת תוצאת פונקציה שרק מדפיסה",
+        "text": "אם פונקציה מבצעת print(ans) במקום return ans, אז x = my_func(5) + 1 יקרוס עם TypeError כי אי אפשר לחבר None + 1!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l9_q3",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שני הערכים שידפיס הקוד הבא (שימו לב להשפעת return המוקדם):",
+          "codeBlock": "def check_val(n):\n    if n > 0:\n        return n * 10\n        return n * 100\n    return -1\n\nprint(check_val(4), check_val(0))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "check_val(4) = "
+            },
+            {
+              "type": "input",
+              "id": "cv1",
+              "placeholder": "ערך 1",
+              "expected": "40",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "check_val(4)"
+            },
+            {
+              "type": "text",
+              "value": " , check_val(0) = "
+            },
+            {
+              "type": "input",
+              "id": "cv2",
+              "placeholder": "ערך 2",
+              "expected": "-1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "check_val(0)"
+            }
+          ],
+          "correctFeedback": "מצוין! עבור 4 מתבצעת return 40 והפונקציה מסתיימת מיד (return n * 100 לא נגיש לעולם); עבור 0 ה-if אינו מתקיים ומוחזר -1.",
+          "wrongFeedback": "ברגע ש-return מתבצעת, הפונקציה עוצרת מיד ואינה ממשיכה לשורה שאחריה.",
+          "remediation": {
+            "explanation": "שורות קוד המופיעות מיד אחרי return באותו בלוק הן קוד בלתי-נגיש (dead code). לכן עבור 4 מוחזר 40 בלבד, ועבור 0 מדלגים על ה-if ומחזירים -1.",
+            "example": "גם בתוך לולאה בתוך פונקציה, return עוצר את הלולאה ואת הפונקציה כולה בבת אחת."
+          }
+        },
+        {
+          "id": "p6141_l9_q4",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יהיה הפלט המלא של קטע הקוד הבא?",
+          "codeBlock": "def show_double(x):\n    print(x * 2)\n\nres = show_double(5)\nprint(res)",
+          "options": [
+            {
+              "id": "a",
+              "label": "10 ואז 10"
+            },
+            {
+              "id": "b",
+              "label": "10 ואז None"
+            },
+            {
+              "id": "c",
+              "label": "רק 10 (שורה אחת)"
+            },
+            {
+              "id": "d",
+              "label": "None ואז 10"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! בזימון show_double(5) מודפס 10, הפונקציה מסתיימת ללא return ומחזירה None ל-res, ואז print(res) מדפיסה None.",
+          "wrongFeedback": "בדקו שתי פעולות: בזמן הזימון הפונקציה מדפיסה 10, אבל מה הערך שהיא מחזירה למשתנה res?",
+          "remediation": {
+            "explanation": "כל פונקציה בפייתון מחזירה ערך כלשהו. אם לא נכתבה בה הוראת return מפורשת, ברירת המחדל היא None.",
+            "example": "אילו החלפנו את print(x * 2) ב-return x * 2, אז res היה 10 והקוד היה מדפיס רק שורה אחת: 10."
+          }
+        },
+        {
+          "id": "p6141_l9_q5",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו את ההבדל בין print() ל-return בתוך פונקציה, ומדוע פונקציות חישוביות כתובות היטב מחזירות ערך ב-return במקום להדפיס אותו ישירות.",
+          "placeholder": "הסבירו מה עושה print, מה עושה return, ומהו היתרון בשימוש חוזר בחישובים...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "תפקיד print() לעומת return",
+              "hintKeywords": [
+                "מסך",
+                "פלט",
+                "מחזיר",
+                "זימון",
+                "None"
+              ],
+              "modelPoint": "print() מציגה טקסט למסך בלבד ואינה מעבירה ערך בחזרה לקוד הקורא (ללא return מוחזר None), בעוד return מעבירה את תוצאת החישוב למקום הזימון ומסיימת את הפונקציה."
+            },
+            {
+              "id": "r2",
+              "label": "שימוש בערך המוחזר בהמשך התוכנית",
+              "hintKeywords": [
+                "משתנה",
+                "חישוב",
+                "ביטוי",
+                "לשמור",
+                "פונקציה אחרת"
+              ],
+              "modelPoint": "ערך שמוחזר ב-return ניתן לשמור במשתנה, לשלב בביטויים אריתמטיים או להעביר כארגומנט לפונקציה אחרת."
+            },
+            {
+              "id": "r3",
+              "label": "עקרון הפרדת משימות ושימוש חוזר",
+              "hintKeywords": [
+                "שימוש חוזר",
+                "מודולרי",
+                "הפרדה",
+                "הדפסה",
+                "גמיש"
+              ],
+              "modelPoint": "הימנעות מהדפסה בתוך פונקציית חישוב הופכת אותה לכללית וניתנת לשימוש חוזר בתרחישים שונים (עם או בלי הדפסה)."
+            }
+          ],
+          "correctFeedback": "תשובה נהדרת! הבנתם את ההבדל הטכני וגם את השיקול ההנדסי מאחוריו.",
+          "wrongFeedback": "ודאו שציינתם מה עושה print (מסך/None), מה עושה return (מעביר ערך לקורא), ולמה זה מאפשר להמשיך לחשב עם התוצאה.",
+          "remediation": {
+            "explanation": "חשבו על len('abc'): היא מחזירה 3 (return) ולא מדפיסה 3, ולכן אפשר לכתוב len('abc') * 2 או לשמור במשתנה. אילו הייתה רק מדפיסה, לא יכולנו להשתמש ב-3 בשום חישוב!",
+            "example": "def double(x): return x * 2 מאפשר לכתוב total = double(4) + double(6), בעוד פונקציה שמדפיסה אינה מאפשרת זאת."
+          }
+        },
+        {
+          "id": "p6141_l9_u2_spot1",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות בפסקה — פונקציות ו-return (בדיקת עירנות!)",
+          "prompt": "קראו את הפסקה על פונקציות בפייתון. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "כאשר פונקציה מגיעה לפקודת return, היא מחזירה את הערך לקורא ומסיימת מיד את הריצה שלה."
+            },
+            {
+              "id": "s2",
+              "text": "פונקציה שאין בה return (או שמכילה return ריק) מחזירה באופן אוטומטי את הערך None."
+            },
+            {
+              "id": "s3",
+              "text": "קיימת הבחנה מהותית בין print() שמדפיס פלט למסך בלבד לבין return שמעביר ערך חזרה להמשך חישוב."
+            },
+            {
+              "id": "s4",
+              "text": "משתנה שנוצר בתוך פונקציה הוא מקומי (local) ואינו זמין אוטומטית מחוץ לגוף הפונקציה."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 1 שגוי: פקודות שאחרי return עדיין רצות עד סוף הפונקציה."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 2 שגוי: פונקציה ללא return מחזירה 0 או מחרוזת ריקה."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 3 שגוי: print(x) זהה ל-return x ושומר את x בתוצאה."
+            }
+          ],
+          "correctFeedback": "מעולה! לא נפלתם במלכודת — כל ארבעת המשפטים נכונים ומדויקים בפייתון.",
+          "wrongFeedback": "הפסקה נכונה כולה! return מסיים פונקציה ומחזיר ערך; בלעדיו חוזר None; print ≠ return; ומשתנים בפונקציה הם מקומיים.",
+          "remediation": {
+            "explanation": "הבחנה ברורה בין אפקט צדדי (print) לבין ערך מוחזר (return) ובין scope מקומי לגלובלי היא הבסיס למעקב קריאות פונקציה.",
+            "example": "def f(x): print(x)  ->  y = f(5) מדפיס 5 ושומר None ב-y."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "זרימת ביצוע בקריאות פונקציה ומחזור חיי משתנים מקומיים",
+      "englishTitle": "Function Call Flow & Local Variable Lifetime",
+      "summary": "קפיצת הביצוע אל הפונקציה ובחזרה (כולל פונקציה הקוראת לפונקציה), יצירה ומחיקה של פרמטרים ומשתנים מקומיים.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 9",
+        "officialFile": "Lecture0910Functions.pdf",
+        "slides": "שקופיות 23–29",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "זרימת ביצוע ומחסנית הקריאות",
+          "body": "בעת זימון פונקציה, התוכנית עוצרת זמנית בנקודת הזימון, מעבירה את ערכי הארגומנטים לפרמטרים המקומיים של הפונקציה, ומבצעת את גופה (שעשוי לזמן פונקציות נוספות!). עם הגעה ל-return או לסוף הפונקציה, כל הפרמטרים והמשתנים המקומיים שלה נמחקים, הערך מוחזר לנקודת הזימון, והתוכנית ממשיכה מההוראה הבאה.",
+          "bullets": [
+            "ניסיון לגשת מחוץ לפונקציה למשתנה שנוצר בתוכה יזרוק NameError.",
+            "העברת משתנה מספרי או מחרוזת כארגומנט אינה קושרת בין השם שבחוץ לשם הפרמטר שבפנים – שינוי הפרמטר בתוך הפונקציה אינו משנה את המשתנה שמבחוץ."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב: שינוי פרמטר מספרי בתוך פונקציה אינו משנה את המשתנה בחוץ",
+        "text": "אם שולחים x = 5 לפונקציה def f(a): a = a + 10, רק המשתנה המקומי a הופך ל-15; המשתנה x שבקוד הקורא נשאר 5!"
+      },
+      "widget": {
+        "type": "python_trace_stepper",
+        "title": "מעקב אחר מחסנית קריאות ו-return",
+        "description": "עקבו צעד אחר צעד כיצד נפתחת מסגרת קריאה לפונקציה, כיצד מחושב ערך ה-return וכיצד הביצוע חוזר לקורא.",
+        "config": {
+          "title": "מעקב קריאת פונקציה",
+          "preset": "fn_stack"
+        }
+      },
+      "questions": [
+        {
+          "id": "p6141_l9_q6",
+          "type": "ordering",
+          "difficultyTag": "מעקב קריאות",
+          "prompt": "עקבו אחר זרימת הקריאות בין התוכנית הראשית, outer ו-inner, וסדרו את חמש ההדפסות בסדר המדויק שבו יופיעו:",
+          "codeBlock": "def inner(k):\n    print('In inner')\n    return k * 2\n\ndef outer(n):\n    print('Enter outer')\n    val = inner(n + 1)\n    print('Leave outer')\n    return val\n\nprint('Start')\nres = outer(4)\nprint('End', res)",
+          "items": [
+            {
+              "id": "s_in",
+              "label": "In inner"
+            },
+            {
+              "id": "s_end",
+              "label": "End 10"
+            },
+            {
+              "id": "s_ent",
+              "label": "Enter outer"
+            },
+            {
+              "id": "s_st",
+              "label": "Start"
+            },
+            {
+              "id": "s_lv",
+              "label": "Leave outer"
+            }
+          ],
+          "correctOrder": [
+            "s_st",
+            "s_ent",
+            "s_in",
+            "s_lv",
+            "s_end"
+          ],
+          "correctFeedback": "מושלם! הקוד מתחיל ב-'Start', נכנס ל-outer ('Enter outer'), קורא ל-inner(5) ('In inner', מחזיר 10), חוזר להמשך outer ('Leave outer', מחזיר 10), ולבסוף מדפיס 'End 10'.",
+          "wrongFeedback": "זכרו שהגדרות def אינן מריצות את הפונקציות – ההרצה מתחילה מ-print('Start'), וכש-outer קוראת ל-inner היא ממתינה ש-inner תסתיים לפני 'Leave outer'.",
+          "remediation": {
+            "explanation": "קריאות פונקציה עובדות כמחסנית (LIFO): הפונקציה הפנימית ביותר שנכנסנו אליה (inner) מסתיימת ראשונה ומחזירה את השליטה ל-outer, ורק אחרי ש-outer מסתיימת השליטה חוזרת לתוכנית הראשית.",
+            "example": "ב-outer(4), n+1=5 מועבר ל-inner(5) שמחזיר 10 אל val; רק אחר כך מודפס 'Leave outer' ומוחזר 10 אל res."
+          }
+        },
+        {
+          "id": "p6141_l9_q7",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה יקרה בעת הרצת קטע הקוד הבא?",
+          "codeBlock": "def calc_area(w, h):\n    area = w * h\n    return area\n\nres = calc_area(3, 4)\nprint(area)",
+          "options": [
+            {
+              "id": "a",
+              "label": "יודפס 12"
+            },
+            {
+              "id": "b",
+              "label": "יודפס None"
+            },
+            {
+              "id": "c",
+              "label": "תתקבל שגיאת NameError כי area הוא משתנה מקומי של calc_area"
+            },
+            {
+              "id": "d",
+              "label": "יודפס 7"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "נכון! המשתנה area נוצר בתוך calc_area ונמחק עם סיומה; מחוץ לפונקציה התוצאה שמורה ב-res בלבד, ולכן print(area) גורם ל-NameError.",
+          "wrongFeedback": "התבוננו בשורה האחרונה: מודפס area (ולא res). האם area מוכר מחוץ לפונקציה?",
+          "remediation": {
+            "explanation": "משתנים שנוצרים בתוך פונקציה קיימים רק בתחומה (local scope). כדי להדפיס את השטח יש לכתוב print(res).",
+            "example": "גם הפרמטרים w ו-h אינם מוכרים אחרי שהפונקציה הסתיימה."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "מימוש פונקציות חישוב והחזרת רשומות",
+      "englishTitle": "Implementing Functions & Returning Tuples",
+      "summary": "פירוק בעיות לפונקציות (כגון ניתוח ספרות של מספר שלם) והחזרת כמה תוצאות ב-tuple עם פירוק אריזה בקורא.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 9",
+        "officialFile": "Lecture0910Functions.pdf",
+        "slides": "שקופיות 17–18, 34–40",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "דפוס פירוק ספרות והחזרת ערכים מרובים",
+          "body": "לעיתים פונקציה צריכה להחזיר יותר מתוצאה אחת (למשל גם שטח וגם היקף, או גם מספר ספרות וגם סכום ספרות). בפייתון פשוט מפרידים בפסיק: return count, total – והקוד הקורא יכול לקלוט זאת בפירוק אריזה: cnt, sm = analyze_digits(5042). שליפת ספרות של מספר שלם חיובי נעשית קלאסית באמצעות לולאת while n > 0 עם n % 10 (ספרת האחדות) ו-n // 10 (קיצוץ ספרת האחדות).",
+          "codeBlock": "def rect_info(w, h):\n    return w * h, 2 * (w + h)\n\narea, perim = rect_info(5, 3)\nprint(area, perim)  # 15 16"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב למקרה הקצה n = 0 בעיבוד ספרות",
+        "text": "בלולאת while n > 0: עבור n = 0 הלולאה לא תרוץ כלל! אם המפרט כולל גם 0, יש לטפל בו בנפרד; עבור מספרים שלמים חיוביים (n > 0) הלולאה מטפלת בכל הספרות כולל ספרות 0 פנימיות (כמו ב-5042)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l9_q8",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה analyze_digits(n) המקבלת מספר שלם חיובי n (גדול מ-0), ומחזירה רשומה (tuple) בת שני איברים: (num_digits, sum_digits) – מספר הספרות של n וסכום הספרות של n.",
+          "starterCode": "def analyze_digits(n):\n    # השתמשו ב-% 10 ו-// 10 (או במעבר על str(n)) והחזירו (num_digits, sum_digits)\n    pass\n",
+          "testCases": [
+            {
+              "label": "מספר עם ספרת אפס פנימית (5042)",
+              "expr": "analyze_digits(5042)",
+              "expected": "(4, 11)"
+            },
+            {
+              "label": "ספרה יחידה (9)",
+              "expr": "analyze_digits(9)",
+              "expected": "(1, 9)"
+            },
+            {
+              "label": "חזקת עשר (1000)",
+              "expr": "analyze_digits(1000)",
+              "expected": "(4, 1)"
+            },
+            {
+              "label": "מספר תלת-ספרתי (876)",
+              "expr": "analyze_digits(876)",
+              "expected": "(3, 21)"
+            }
+          ],
+          "solutionHint": "אתחלו count = 0 ו-total = 0. כל עוד n > 0: הוסיפו total += n % 10, count += 1 ועדכנו n //= 10. לבסוף return count, total.",
+          "correctFeedback": "עבודה מצוינת! כל מקרי הבדיקה עברו, כולל ספרות אפס פנימיות והחזרת tuple של שתי תוצאות.",
+          "wrongFeedback": "בדקו שספרות 0 (כמו ב-5042 וב-1000) נספרות ב-num_digits, ושהחזרתם את הסדר המדויק: קודם מספר הספרות ואז סכום הספרות.",
+          "remediation": {
+            "explanation": "בלולאת while n > 0: עבור 5042, השארית % 10 שולפת 2 -> 4 -> 0 -> 5 (4 סיבובים, סכום 11), ו-n //= 10 הופך 5042 -> 504 -> 50 -> 5 -> 0.",
+            "example": "אפשר גם לפתור דרך מחרוזת: s = str(n), count = len(s), total = sum(int(ch) for ch in s)."
+          }
+        },
+        {
+          "id": "p6141_l9_q9",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שני הערכים שיודפסו לאחר פירוק הרשומה המוחזרת מ-rect_info:",
+          "codeBlock": "def rect_info(w, h):\n    return w * h, 2 * (w + h)\n\narea, perim = rect_info(5, 3)\nprint(area, perim)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "area = "
+            },
+            {
+              "type": "input",
+              "id": "ra",
+              "placeholder": "שטח",
+              "expected": "15",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "שטח"
+            },
+            {
+              "type": "text",
+              "value": " , perim = "
+            },
+            {
+              "type": "input",
+              "id": "rp",
+              "placeholder": "היקף",
+              "expected": "16",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "היקף"
+            }
+          ],
+          "correctFeedback": "נכון! הפונקציה מחזירה (15, 16) המתפרק ל-area = 15 ו-perim = 16.",
+          "wrongFeedback": "חשבו: שטח 5*3 = 15, היקף 2*(5+3) = 16.",
+          "remediation": {
+            "explanation": "השורה return w * h, 2 * (w + h) מחזירה tuple בן שני איברים (15, 16). ההשמה area, perim = ... מפרקת אותו לשני המשתנים.",
+            "example": "אילו כתבנו res = rect_info(5, 3), אז res היה הרשומה (15, 16) כולה."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l9_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "נתונה הפונקציה def add_pair(a, b): return a + b. מה יקרה אם נזמן add_pair(5) עם ארגומנט אחד בלבד?",
+      "options": [
+        {
+          "id": "a",
+          "label": "b יקבל אוטומטית את הערך 0 ויוחזר 5"
+        },
+        {
+          "id": "b",
+          "label": "תתקבל שגיאת TypeError כי חסר ארגומנט חובה עבור b"
+        },
+        {
+          "id": "c",
+          "label": "יוחזר None"
+        },
+        {
+          "id": "d",
+          "label": "תתקבל שגיאת NameError"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "נכון! ל-b לא הוגדר ערך ברירת מחדל, ולכן זימון עם ארגומנט אחד בלבד גורם ל-TypeError: missing 1 required positional argument: 'b'.",
+      "wrongFeedback": "פרמטר ללא ערך ברירת מחדל (= ...) הוא פרמטר חובה בזימון.",
+      "remediation": {
+        "explanation": "פרוטוטיפ הפונקציה קובע כמה ארגומנטים חובה למסור. רק אם היינו מגדירים def add_pair(a, b=0): ניתן היה לזמן add_pair(5).",
+        "example": "גם העברת יותר מדי ארגומנטים (add_pair(1, 2, 3)) תגרום ל-TypeError."
+      }
+    },
+    {
+      "id": "p6141_l9_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מהו הטיפוס שמחזירה הפונקציה def pair(x): return x, x * x?",
+      "options": [
+        {
+          "id": "a",
+          "label": "<class 'list'>"
+        },
+        {
+          "id": "b",
+          "label": "<class 'tuple'>"
+        },
+        {
+          "id": "c",
+          "label": "<class 'int'>"
+        },
+        {
+          "id": "d",
+          "label": "<class 'set'>"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! החזרת כמה ביטויים מופרדים בפסיק ב-return אורזת אותם אוטומטית כ-tuple.",
+      "wrongFeedback": "היזכרו: איזה מבנה נתונים פייתון יוצרת כשמפרידים ערכים בפסיק אחרי return?",
+      "remediation": {
+        "explanation": "return x, x * x שקול בדיוק ל-return (x, x * x), ולכן הטיפוס המוחזר הוא tuple.",
+        "example": "type(pair(4)) מחזיר <class 'tuple'>, והערך הוא (4, 16)."
+      }
+    },
+    {
+      "id": "p6141_l9_r3",
+      "unitId": "u3",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "חזו מה יודפס בסוף קטע הקוד הבא:",
+      "codeBlock": "def bump(a):\n    a = a + 10\n    return a\n\nx = 5\ny = bump(x)\nprint(x, y)",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "x = "
+        },
+        {
+          "type": "input",
+          "id": "rx",
+          "placeholder": "x",
+          "expected": "5",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "ערך x"
+        },
+        {
+          "type": "text",
+          "value": " , y = "
+        },
+        {
+          "type": "input",
+          "id": "ry",
+          "placeholder": "y",
+          "expected": "15",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "ערך y"
+        }
+      ],
+      "correctFeedback": "מעולה! שינוי הפרמטר המקומי a בתוך bump אינו משפיע על x (שנשאר 5), ו-y מקבל את הערך המוחזר 15.",
+      "wrongFeedback": "זכרו שאין קשר בין הפרמטר המקומי a לבין המשתנה x מלבד העתקת הערך 5 ברגע הזימון.",
+      "remediation": {
+        "explanation": "כאשר bump(x) מזומנת, a מקבל את 5. השמה ל-a משנה רק את a המקומי. x בחוץ נותר 5, ו-y מקבל את תוצאת ה-return (15).",
+        "example": "אפילו אם הפרמטר היה נקרא גם הוא x (def bump(x):), עדיין ה-x החיצוני היה נשאר 5!"
+      }
+    },
+    {
+      "id": "p6141_l9_r4",
+      "unitId": "u4",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר הפונקציה והשלימו מה יודפס:",
+      "codeBlock": "def sum_even_digits(n):\n    total = 0\n    while n > 0:\n        d = n % 10\n        if d % 2 == 0:\n            total += d\n        n //= 10\n    return total\n\nprint(sum_even_digits(2471))",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "הפלט הוא: "
+        },
+        {
+          "type": "input",
+          "id": "rse",
+          "placeholder": "סכום",
+          "expected": "6",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "סכום ספרות זוגיות"
+        }
+      ],
+      "correctFeedback": "נכון! הספרות של 2471 הן 1, 7, 4, 2; הזוגיות הן 4 ו-2, וסכומן 4 + 2 = 6.",
+      "wrongFeedback": "בדקו אילו ספרות ב-2471 מתחלקות ב-2 ללא שארית (d % 2 == 0) וסכמו רק אותן.",
+      "remediation": {
+        "explanation": "הלולאה בודקת כל ספרה מימין לשמאל: 1 (אי-זוגי), 7 (אי-זוגי), 4 (זוגי -> total=4), 2 (זוגי -> total=6).",
+        "example": "עבור 3682 הספרות הזוגיות הן 6, 8, 2 ולכן sum_even_digits(3682) == 16."
+      }
+    }
+  ]
+}

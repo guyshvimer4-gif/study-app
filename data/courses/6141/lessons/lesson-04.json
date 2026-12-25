@@ -1,0 +1,742 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-04",
+  "lessonNumber": 4,
+  "title": "שיעור 4: רשימות, הפונקציה range(), לולאת for ומיון",
+  "subtitle": "אוספים מסודרים ובני-שינוי (list), יצירת טווחי מספרים עם range(), סריקה בלולאת for והבחנה בין sort() ל-sorted()",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "זכרו ש-range(start, stop, step) נעצר לפני stop, שלולאת for סורקת כל iterable (טווח, מחרוזת או רשימה), וש-L.sort() משנה את הרשימה במקום ומחזירה None בעוד sorted(x) מחזירה רשימה חדשה ממוינת.",
+  "officialSources": [
+    {
+      "file": "Lecture0376631ListRangeFor.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–49 (רשימות, indexing, קינון, range, המרה ב-list(), לולאת for, צבירה ו-sum())"
+    },
+    {
+      "file": "sort vs sorted.txt",
+      "role": "חומר משלים רשמי",
+      "coverage": "המתודה list.sort(reverse=...) לעומת הפונקציה המובנית sorted(iterable, reverse=...)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "ליצור רשימות (כולל ריקות והטרוגניות), לבדוק את אורכן וטיפוסן ולגשת לאיברים כולל גישה דו-ממדית (lst[i][j]).",
+    "להשתמש ב-range(stop) וב-range(start, stop, step) כולל צעדים חיוביים ושליליים ולהמיר טווח לרשימה עם list().",
+    "לכתוב לולאות for העוברות על טווחים, מחרוזות ורשימות לצבירה, ספירה וסינון, ולהכיר את sum().",
+    "להבחין במדויק בין L.sort() (שינוי במקום, מחזיר None, לרשימות בלבד) לבין sorted(x) (מחזיר עותק ממוין חדש לכל iterable)."
+  ],
+  "formulaReference": [
+    {
+      "label": "רשימה (list)",
+      "formula": "lst = [a, b, c]; len(lst); lst[i]",
+      "note": "אוסף סדור, הטרוגני וניתן לשינוי (mutable); אינדקסים 0..len-1 ו--len..-1."
+    },
+    {
+      "label": "הפונקציה range",
+      "formula": "range(start, stop, step)",
+      "note": "מתחיל ב-start, קופץ ב-step ונעצר לפני stop (אינו כולל stop); טיפוסו הוא range."
+    },
+    {
+      "label": "לולאת for ו-sum",
+      "formula": "for item in seq: ... / sum(nums)",
+      "note": "סורקת כל איבר ברצף לפי סדר; sum() מחזירה את סכום איברי אוסף מספרי."
+    },
+    {
+      "label": "sort לעומת sorted",
+      "formula": "L.sort(reverse=False) vs sorted(it, reverse=False)",
+      "note": "L.sort() ממיינת את L במקום ומחזירה None; sorted() אינה משנה את המקור ומחזירה רשימה חדשה."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "רשימות (Lists), אינדקסים וגישה מקוננת",
+      "englishTitle": "Lists, Indexing & Nested Access",
+      "summary": "הגדרת רשימות בסוגריים מרובעים, ערכים מטיפוסים שונים, בדיקת טיפוס (isinstance), אורך, איפוס וגישה לאיבר פנימי.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 4",
+        "officialFile": "Lecture0376631ListRangeFor.pdf",
+        "slides": "שקופיות 3–26",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מהי רשימה בפייתון?",
+          "body": "רשימה (list) היא אוסף סדור של איברים התחום בסוגריים מרובעים []. בניגוד למחרוזות, איברי הרשימה יכולים להיות מטיפוסים שונים זה מזה (מספרים, מחרוזות, ואף רשימות אחרות), וחשוב מכול – רשימה היא בת-שינוי (mutable), כלומר ניתן לעדכן את תוכנה לאחר שנוצרה.",
+          "bullets": [
+            "רשימה ריקה היא [] ואורכה len([]) == 0. הצבת [] מחדש למשתנה מאפסת אותו.",
+            "האינדוקס ברשימה זהה למחרוזות: 0 עד len(lst)-1 משמאל לימין, ו--1 עד -len(lst) מימין לשמאל.",
+            "אם איבר ברשימה הוא מחרוזת או רשימה, אפשר לשרשר סוגריים מרובעים: shelf[2][1] שולף את התו באינדקס 1 מתוך המחרוזת שבאינדקס 2."
+          ],
+          "codeBlock": "shelf = ['novel', 14, 'atlas', 8, 'poem']\nprint(isinstance(shelf, list))  # True\nprint(shelf[-2])                # 8\nprint(shelf[2][1])              # t"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב לחריגה מגבולות רשימה",
+        "text": "פנייה לאינדקס שאינו קיים ברשימה (כגון shelf[5] ברשימה בת 5 איברים) זורקת IndexError: list index out of range."
+      },
+      "questions": [
+        {
+          "id": "p6141_l4_q1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שלוש התוצאות של הפעולות על הרשימה shelf (תווים ללא מירכאות):",
+          "codeBlock": "shelf = ['novel', 14, 'atlas', 8, 'poem']\nprint(len(shelf))\nprint(shelf[-2])\nprint(shelf[2][1])",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(shelf) = "
+            },
+            {
+              "type": "input",
+              "id": "q1a",
+              "placeholder": "אורך",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "אורך הרשימה"
+            },
+            {
+              "type": "text",
+              "value": " , shelf[-2] = "
+            },
+            {
+              "type": "input",
+              "id": "q1b",
+              "placeholder": "ערך",
+              "expected": "8",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "shelf[-2]"
+            },
+            {
+              "type": "text",
+              "value": " , shelf[2][1] = "
+            },
+            {
+              "type": "input",
+              "id": "q1c",
+              "placeholder": "תו",
+              "expected": "t",
+              "numeric": false,
+              "ariaLabel": "shelf[2][1]"
+            }
+          ],
+          "correctFeedback": "מצוין! ברשימה 5 איברים, האיבר השני מהסוף הוא 8, ו-shelf[2] היא 'atlas' שהתו באינדקס 1 שלה הוא 't'.",
+          "wrongFeedback": "זכרו ש-shelf[2] מחזיר את 'atlas' (האיבר השלישי), ואז [1] לוקח את התו השני של 'atlas' (אינדקס 0 הוא 'a', אינדקס 1 הוא 't').",
+          "remediation": {
+            "explanation": "בגישה דו-שלבית lst[i][j], תחילה שולפים את האיבר במקום i, ועל התוצאה מפעילים גישה לאינדקס j.",
+            "example": "עבור data = ['sun', 'moon', 'star']: data[1][2] לוקח את 'moon' ואז את התו באינדקס 2, כלומר 'o'."
+          }
+        },
+        {
+          "id": "p6141_l4_q2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה יודפס לאחר הרצת קטע הקוד הבא?",
+          "codeBlock": "items = [10, 20, 30]\nitems = []\nprint(len(items), isinstance(items, list))",
+          "options": [
+            {
+              "id": "a",
+              "label": "0 False"
+            },
+            {
+              "id": "b",
+              "label": "0 True"
+            },
+            {
+              "id": "c",
+              "label": "3 True"
+            },
+            {
+              "id": "d",
+              "label": "תתקבל שגיאה כי אי אפשר לאפס רשימה"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! השמת [] יוצרת רשימה ריקה: אורכה 0, אך טיפוסה הוא עדיין list ולכן isinstance מחזיר True.",
+          "wrongFeedback": "רשימה ריקה [] היא עדיין רשימה חוקית לחלוטין מטיפוס list, פשוט עם 0 איברים.",
+          "remediation": {
+            "explanation": "אורך של רשימה ריקה הוא 0, אך מבנה הנתונים עצמו נשאר מטיפוס list (בדיוק כפי ש-'' היא עדיין מטיפוס str).",
+            "example": "לאחר scores = [], מתקיים type(scores) == list וגם len(scores) == 0."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "הפונקציה range() והמרה לרשימה",
+      "englishTitle": "The range() Function & list() Conversion",
+      "summary": "יצירת סדרות שלמים באמצעות range(stop) ו-range(start, stop, step), צעדים שליליים והמרה ל-list.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 4",
+        "officialFile": "Lecture0376631ListRangeFor.pdf",
+        "slides": "שקופיות 27–35",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תחביר range() וטיפוס ההחזרה",
+          "body": "הפונקציה range() מייצרת אובייקט טווח מטיפוס range (לא list!) של מספרים שלמים. יש לה שלוש צורות קריאה: range(stop) סופר מ-0 עד stop-1; range(start, stop) סופר מ-start עד stop-1; ו-range(start, stop, step) קופץ בצעדים של step (כולל צעד שלילי לספירה לאחור). כדי לראות את כל האיברים כרשימה ממירים בעזרת list(range(...)).",
+          "bullets": [
+            "הערך stop לעולם אינו כלול בטווח!",
+            "בצעד שלילי (step < 0), יש לתת start גדול מ-stop; אחרת הטווח יהיה ריק.",
+            "type(range(5)) מחזיר <class 'range'>, ו-type(list(range(5))) מחזיר <class 'list'>."
+          ],
+          "codeBlock": "print(list(range(5)))          # [0, 1, 2, 3, 4]\nprint(list(range(2, 9, 2)))    # [2, 4, 6, 8]\nprint(list(range(12, 3, -3)))  # [12, 9, 6]"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות שכיחה: ציפייה ש-stop יופיע בטווח",
+        "text": "ב-range(12, 3, -3) האיברים הם 12, 9, 6 בלבד – המספר 3 אינו נכלל! כדי לכלול את 3 יש לכתוב range(12, 2, -3)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l4_q3",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו כל קריאה ל-list(range(...)) לרשימה המדויקת שהיא יוצרת:",
+          "leftItems": [
+            {
+              "id": "r1",
+              "label": "list(range(5))",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "r2",
+              "label": "list(range(2, 9, 2))",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "r3",
+              "label": "list(range(10, 2, -3))",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "r4",
+              "label": "list(range(5, 2))",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "[0, 1, 2, 3, 4]"
+            },
+            {
+              "id": "t2",
+              "label": "[2, 4, 6, 8]"
+            },
+            {
+              "id": "t3",
+              "label": "[10, 7, 4]"
+            },
+            {
+              "id": "t4",
+              "label": "[]"
+            }
+          ],
+          "correctFeedback": "מצוין! זיהיתם נכון גם ספירה לאחור וגם את העובדה ש-range(5, 2) עם צעד ברירת מחדל +1 הוא ריק.",
+          "wrongFeedback": "זכרו: ברירת המחדל של step היא +1, ולכן כש-start > stop בלי step שלילי מתקבל טווח ריק [].",
+          "remediation": {
+            "explanation": "בכל קריאה ל-range, מתחילים ב-start ומוסיפים step כל עוד לא הגענו אל stop או עברנו אותו. ב-range(10, 2, -3): 10 -> 7 -> 4 (הבא הוא 1, שכבר קטן מ-2 ולכן נעצרים).",
+            "example": "list(range(8, 0, -2)) נותן [8, 6, 4, 2] (0 אינו כלול), ו-list(range(8, 0)) נותן []."
+          }
+        },
+        {
+          "id": "p6141_l4_q4",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "השלימו את הפלט של קטע הקוד הבא:",
+          "codeBlock": "nums = list(range(12, 3, -3))\nprint(nums[0], nums[-1], len(nums))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "nums[0] = "
+            },
+            {
+              "type": "input",
+              "id": "n0",
+              "placeholder": "ראשון",
+              "expected": "12",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "nums[0]"
+            },
+            {
+              "type": "text",
+              "value": " , nums[-1] = "
+            },
+            {
+              "type": "input",
+              "id": "n1",
+              "placeholder": "אחרון",
+              "expected": "6",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "nums[-1]"
+            },
+            {
+              "type": "text",
+              "value": " , len(nums) = "
+            },
+            {
+              "type": "input",
+              "id": "n2",
+              "placeholder": "אורך",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(nums)"
+            }
+          ],
+          "correctFeedback": "מעולה! הטווח מכיל [12, 9, 6] בלבד כי 3 אינו כלול, ולכן האיבר האחרון הוא 6 והאורך הוא 3.",
+          "wrongFeedback": "הקפידו: stop=3 אינו נכלל! לכן אחרי 6 לא נוספת הספרה 3.",
+          "remediation": {
+            "explanation": "כיוון שערך הסיום stop ב-range לעולם אינו כלול, range(12, 3, -3) עוצר ב-6 ויוצר 3 איברים בלבד.",
+            "example": "בדומה לכך, list(range(15, 5, -5)) הוא [15, 10] בלבד (אורך 2, אחרון 10)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "לולאת for, צבירה והפונקציה sum()",
+      "englishTitle": "The for Loop, Accumulation & sum()",
+      "summary": "חזרה (iteration) על טווחים, מחרוזות ורשימות באמצעות for, בניית משתנה צובר (accumulator) ומונה, ושימוש ב-sum().",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 4",
+        "officialFile": "Lecture0376631ListRangeFor.pdf",
+        "slides": "שקופיות 36–49",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "איך פועלת לולאת for?",
+          "body": "לולאת for סורקת (iterates) כל איבר ברצף (כגון range, מחרוזת או רשימה), מציבה בכל סיבוב את האיבר הנוכחי במשתנה הלולאה, ומבצעת את ההוראות המוזחות תחתיה. זהו הכלי המרכזי להימנעות משכפול קוד כאשר מספר החזרות ידוע מראש.",
+          "bullets": [
+            "צבירת סכום: מאתחלים acc = 0 לפני הלולאה, ובכל סיבוב מבצעים acc += val.",
+            "אם רוצים רק את סכום כל המספרים באוסף, הפונקציה המובנית sum(nums) מחשבת זאת בשורה אחת.",
+            "שילוב if בתוך for מאפשר לספור או לצבור רק איברים העומדים בתנאי."
+          ],
+          "codeBlock": "scores = [4, 7, 10, 3, 8]\nacc = 0\nfor s in scores:\n    if s >= 7:\n        acc += s\nprint(acc)  # 25"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב להזחת print() בסוף לולאה",
+        "text": "אם print(acc) מוזחת בתוך גוף ה-for, היא תדפיס את סכום הביניים בכל סיבוב. אם רוצים להדפיס רק את הסכום הסופי פעם אחת, מוציאים את print(acc) מרמת ההזחה של הלולאה."
+      },
+      "widget": {
+        "type": "python_trace_stepper",
+        "title": "מעקב צעד-אחר-צעד: צבירת סכום בלולאת for",
+        "description": "הריצו צעד אחר צעד וראו כיצד משתנה הלולאה והמשתנה הצובר מתעדכנים בכל איטרציה.",
+        "config": {
+          "title": "מעקב צבירת סכום בלולאת for",
+          "preset": "loop_sum"
+        }
+      },
+      "questions": [
+        {
+          "id": "p6141_l4_q5",
+          "type": "ordering",
+          "difficultyTag": "מעקב לולאה",
+          "prompt": "סדרו את ארבע ההדפסות של הקוד הבא לפי סדר הופעתן בפועל (מהסיבוב הראשון לאחרון):",
+          "codeBlock": "total = 0\nfor k in range(2, 9, 2):\n    total += k\n    print(total)",
+          "items": [
+            {
+              "id": "p12",
+              "label": "12"
+            },
+            {
+              "id": "p2",
+              "label": "2"
+            },
+            {
+              "id": "p20",
+              "label": "20"
+            },
+            {
+              "id": "p6",
+              "label": "6"
+            }
+          ],
+          "correctOrder": [
+            "p2",
+            "p6",
+            "p12",
+            "p20"
+          ],
+          "correctFeedback": "מצוין! k מקבל 2, 4, 6, 8, ולכן הסכומים המצטברים הם 2 -> 6 -> 12 -> 20.",
+          "wrongFeedback": "שימו לב ש-print(total) נמצאת בתוך הלולאה, ולכן היא מדפיסה בכל סיבוב את הסכום המצטבר עד כה.",
+          "remediation": {
+            "explanation": "בסיבוב 1: k=2, total=0+2=2; בסיבוב 2: k=4, total=2+4=6; בסיבוב 3: k=6, total=6+6=12; בסיבוב 4: k=8, total=12+8=20.",
+            "example": "עבור range(1, 4): הסכומים המצטברים המודפסים הם 1, 3, 6."
+          }
+        },
+        {
+          "id": "p6141_l4_q6",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר הסינון והצבירה בלולאה והשלימו את שני המספרים שיודפסו:",
+          "codeBlock": "scores = [4, 7, 10, 3, 8]\nacc = 0\ncnt = 0\nfor s in scores:\n    if s >= 7:\n        acc += s\n        cnt += 1\nprint(cnt, acc)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "cnt = "
+            },
+            {
+              "type": "input",
+              "id": "fcnt",
+              "placeholder": "מונה",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "ערך cnt"
+            },
+            {
+              "type": "text",
+              "value": " , acc = "
+            },
+            {
+              "type": "input",
+              "id": "facc",
+              "placeholder": "סכום",
+              "expected": "25",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "ערך acc"
+            }
+          ],
+          "correctFeedback": "מדויק! האיברים המקיימים s >= 7 הם 7, 10 ו-8: יש 3 איברים כאלה וסכומם 7 + 10 + 8 = 25.",
+          "wrongFeedback": "שימו לב לתנאי >= 7: גם 7 עצמו נכלל! סכמו את 7, 10 ו-8.",
+          "remediation": {
+            "explanation": "הלולאה עוברת על כל 5 האיברים, אך רק 7, 10 ו-8 נכנסים לגוף ה-if, מעלים את cnt ב-1 כל פעם ומצטברים לתוך acc.",
+            "example": "עבור [2, 6, 6, 1] עם תנאי >= 6: cnt יהיה 2 ו-acc יהיה 12."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "שינוי במקום ומיון: list.sort() מול sorted()",
+      "englishTitle": "Mutability & Sorting: list.sort() vs. sorted()",
+      "summary": "הבנת רשימה כמבנה mutable וההבדלים הקריטיים בין מתודת sort() לפונקציה המובנית sorted().",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 4",
+        "officialFile": "sort vs sorted.txt",
+        "slides": "כל המסמך + Lecture0376631ListRangeFor.pdf שקופית 4",
+        "auxiliaryFile": "Lecture0376631ListRangeFor.pdf",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "L.sort() לעומת sorted(iterable)",
+          "body": "בפייתון קיימות שתי דרכים מרכזיות למיון, וההבדל ביניהן הוא שאלה אהובה במבחנים: המתודה L.sort() פועלת אך ורק על רשימות (list), משנה את הרשימה עצמה במקום בזיכרון (in-place) ומחזירה None! לעומתה, הפונקציה המובנית sorted(x) מקבלת כל אוסף בר-סריקה (iterable – רשימה, רשומה, קבוצה או מחרוזת), אינה משנה את האוסף המקורי, ומחזירה רשימה חדשה ממוינת.",
+          "bullets": [
+            "שתיהן מקבלות פרמטר אופציונלי reverse=True למיון בסדר יורד (מהגדול לקטן).",
+            "כתיבת res = L.sort() היא טעות נפוצה – במשתנה res יישמר הערך None!",
+            "sorted((5, 2, 8)) מחזירה [2, 5, 8] (תמיד רשימה חדשה, גם אם הקלט היה tuple או set)."
+          ],
+          "codeBlock": "a = [9, 3, 6]\nb = sorted(a, reverse=True)\nprint(a)   # [9, 3, 6]  (לא השתנתה!)\nprint(b)   # [9, 6, 3]\n\nres = a.sort()\nprint(res) # None\nprint(a)   # [3, 6, 9]  (השתנתה במקום!)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "הבאג הקלאסי: new_list = old_list.sort()",
+        "text": "המתודה sort() (כמו append() ו-reverse()) משנה את הרשימה במקום ומחזירה None. אם רוצים רשימה חדשה ממוינת בלי להרוס את המקור, השתמשו ב-new_list = sorted(old_list)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l4_q7",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יודפס בעקבות הרצת הקוד הבא?",
+          "codeBlock": "nums = [9, 3, 6]\nres = nums.sort()\nprint(res, nums)",
+          "options": [
+            {
+              "id": "a",
+              "label": "[3, 6, 9] [9, 3, 6]"
+            },
+            {
+              "id": "b",
+              "label": "[3, 6, 9] [3, 6, 9]"
+            },
+            {
+              "id": "c",
+              "label": "None [3, 6, 9]"
+            },
+            {
+              "id": "d",
+              "label": "None [9, 3, 6]"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "בול! המתודה sort() ממיינת את nums במקום (ל-[3, 6, 9]) ומחזירה None, ולכן res הוא None.",
+          "wrongFeedback": "היזכרו מה מחזירה מתודת list.sort() והאם היא משנה את nums עצמה.",
+          "remediation": {
+            "explanation": "בפייתון, מתודות שמשנות רשימה במקום (כגון sort ו-append) מתוכננות להחזיר None כדי להזכיר למתכנת שהשינוי בוצע על הרשימה המקורית עצמה.",
+            "example": "אילו כתבנו res = sorted(nums), אז res היה [3, 6, 9] ו-nums היה נשאר [9, 3, 6]."
+          }
+        },
+        {
+          "id": "p6141_l4_q8",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה top_k_descending(nums, k) המקבלת אוסף מספרים (רשימה או רשומה) ומספר שלם חיובי k, ומחזירה רשימה חדשה המכילה את k המספרים הגדולים ביותר בסדר יורד, מבלי לשנות את הקלט המקורי.",
+          "starterCode": "def top_k_descending(nums, k):\n    # השתמשו ב-sorted(..., reverse=True) ובחיתוך [:k]\n    pass\n",
+          "testCases": [
+            {
+              "label": "רשימת מספרים רגילה (k=3)",
+              "expr": "top_k_descending([4, 1, 9, 2, 7], 3)",
+              "expected": "[9, 7, 4]"
+            },
+            {
+              "label": "קלט מסוג tuple (מוודא שימוש ב-sorted)",
+              "expr": "top_k_descending((10, 3, 8, 5), 2)",
+              "expected": "[10, 8]"
+            },
+            {
+              "label": "k גדול מאורך הקלט",
+              "expr": "top_k_descending([5, -2], 5)",
+              "expected": "[5, -2]"
+            },
+            {
+              "label": "ערכים שליליים וכפולים",
+              "expr": "top_k_descending([-5, -1, -1, -9], 2)",
+              "expected": "[-1, -1]"
+            }
+          ],
+          "solutionHint": "הפעילו sorted(nums, reverse=True) כדי לקבל רשימה חדשה ממוינת בסדר יורד (עובד גם על tuple ואינו משנה את הקלט), וחתכו עם [:k].",
+          "correctFeedback": "עבודה מצוינת! השימוש ב-sorted(..., reverse=True)[:k] קצר, בטוח, אינו משנה את המקור ועובד על כל iterable.",
+          "wrongFeedback": "אם קיבלתם AttributeError בבדיקת ה-tuple, כנראה קראתם ל-nums.sort() במקום לפונקציה sorted(nums, reverse=True).",
+          "remediation": {
+            "explanation": "sorted(nums, reverse=True) מחזירה רשימה חדשה מהגדול לקטן לכל אוסף בר-סריקה (list, tuple, set). הוספת [:k] שולפת את k האיברים הראשונים בבטחה גם אם k גדול מאורך האוסף.",
+            "example": "עבור 2 הערכים הקטנים ביותר: return sorted(nums)[:2]."
+          }
+        },
+        {
+          "id": "p6141_l4_q9",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו שלושה הבדלים מרכזיים בין המתודה L.sort() לבין הפונקציה המובנית sorted(x).",
+          "placeholder": "התייחסו לטיפוסים המותרים, האם המקור משתנה, ומה הערך המוחזר...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "טיפוסים נתמכים",
+              "hintKeywords": [
+                "list",
+                "רשימה בלבד",
+                "iterable",
+                "אוסף",
+                "tuple",
+                "set"
+              ],
+              "modelPoint": "sort() היא מתודה הפועלת אך ורק על רשימות (list), ואילו sorted() מקבלת כל iterable (רשימה, רשומה, קבוצה, מחרוזת)."
+            },
+            {
+              "id": "r2",
+              "label": "שינוי במקום לעומת יצירת עותק חדש",
+              "hintKeywords": [
+                "במקום",
+                "מקור",
+                "עותק",
+                "חדש",
+                "in-place",
+                "משנה"
+              ],
+              "modelPoint": "sort() משנה את הרשימה המקורית במקום, בעוד sorted() שומרת על האוסף המקורי ללא שינוי ומחזירה עותק ממוין חדש."
+            },
+            {
+              "id": "r3",
+              "label": "ערך ההחזרה",
+              "hintKeywords": [
+                "None",
+                "מחזיר",
+                "רשימה"
+              ],
+              "modelPoint": "sort() מחזירה None, ואילו sorted() מחזירה רשימה (list) חדשה וממוינת."
+            }
+          ],
+          "correctFeedback": "סיכום חד ומלא! הבחנה זו מונעת באגים רבים בעבודה עם רשימות ופונקציות.",
+          "wrongFeedback": "בדקו שהתייחסתם לכל שלושת הצירים: על אילו טיפוסים ניתן להפעיל, האם המקור משתנה, ומה מוחזר (None מול list).",
+          "remediation": {
+            "explanation": "L.sort() מיועדת למצב שבו רוצים למיין רשימה קיימת במקום ולא זקוקים לסדר המקורי. sorted(x) מיועדת למצב שבו רוצים לשמור על x המקורי או למיין אוסף שאינו רשימה (כמו tuple או set).",
+            "example": "sorted('cba') מחזיר ['a', 'b', 'c'], בעוד 'cba'.sort() זורק AttributeError."
+          }
+        },
+        {
+          "id": "p6141_l4_u4_spot1",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות בפסקה — רשימות ומיון",
+          "prompt": "קראו את הפסקה על רשימות ומיון בפייתון. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "רשימה (list) היא מבנה נתונים הניתן לשינוי במקום (mutable), ולכן אפשר לעדכן איבר באמצעות lst[0] = 99."
+            },
+            {
+              "id": "s2",
+              "text": "הקריאה lst.sort() ממיינת את הרשימה במקום ומחזירה None."
+            },
+            {
+              "id": "s3",
+              "text": "לכן הכתיבה new_lst = lst.sort() יוצרת עותק ממוין חדש ב-new_lst ומשאירה את lst ללא שינוי."
+            },
+            {
+              "id": "s4",
+              "text": "אם רוצים לשמור על הרשימה המקורית ולקבל רשימה ממוינת חדשה, יש להשתמש בפונקציה המובנית sorted(lst)."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: new_lst = lst.sort() שומר None ב-new_lst ומשנה את lst עצמה במקום!"
+            },
+            {
+              "id": "f2",
+              "label": "משפט 2 שגוי: lst.sort() מחזירה את הרשימה הממוינת ולא None."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: sorted(lst) משנה את lst במקום ומחזירה None."
+            }
+          ],
+          "correctFixId": "f1",
+          "correctFeedback": "בול! זו אחת המלכודות הקלאסיות בקורס 6141: sort() מחזירה None, ולכן השמת התוצאה שלה מאבדת את הרשימה.",
+          "wrongFeedback": "השוו בין משפט 2 (sort() מחזירה None) לבין מה שנטען במשפט 3.",
+          "remediation": {
+            "explanation": "מתודות שמשנות רשימה במקום (כמו sort, append, reverse) מחזירות None. כדי לקבל רשימה חדשה משתמשים ב-sorted(lst).",
+            "example": "nums = [3, 1, 2]; out = nums.sort() -> nums הופך ל-[1, 2, 3] ואילו out הוא None."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l4_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה מחזיר הביטוי data[1][0] + len(data) עבור הרשימה הבאה?",
+      "codeBlock": "data = ['hi', [5, 8], 'bye']",
+      "options": [
+        {
+          "id": "a",
+          "label": "8"
+        },
+        {
+          "id": "b",
+          "label": "11"
+        },
+        {
+          "id": "c",
+          "label": "9"
+        },
+        {
+          "id": "d",
+          "label": "שגיאת TypeError"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! data[1] היא הרשימה [5, 8], האיבר באינדקס 0 שלה הוא 5, ו-len(data) הוא 3 (יש 3 איברים ראשיים), ולכן 5 + 3 = 8.",
+      "wrongFeedback": "זכרו ש-len(data) סופר רק את האיברים ברמה העליונה: 'hi', [5, 8] ו-'bye' (כלומר 3 איברים, לא 4).",
+      "remediation": {
+        "explanation": "רשימה פנימית נספרת כאיבר אחד בלבד באורך של הרשימה החיצונית. לכן len(data) == 3, ו-data[1][0] == 5.",
+        "example": "עבור m = [[1, 2, 3], [4, 5]], האורך len(m) הוא 2, ו-m[0][2] הוא 3."
+      }
+    },
+    {
+      "id": "p6141_l4_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מהו הטיפוס שמחזירה הפונקציה type(range(1, 5)) בפייתון 3?",
+      "options": [
+        {
+          "id": "a",
+          "label": "<class 'list'>"
+        },
+        {
+          "id": "b",
+          "label": "<class 'range'>"
+        },
+        {
+          "id": "c",
+          "label": "<class 'tuple'>"
+        },
+        {
+          "id": "d",
+          "label": "<class 'int'>"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! range() מחזירה אובייקט מטיפוס range, ורק המרה מפורשת באמצעות list(range(...)) יוצרת list.",
+      "wrongFeedback": "בפייתון 3, range היא טיפוס בפני עצמה ולא רשימה.",
+      "remediation": {
+        "explanation": "אובייקט range שומר את כללי הטווח ביעילות בזיכרון ואינו בונה רשימה מלאה אלא אם ממירים אותו במפורש עם list().",
+        "example": "r = range(100); type(r) הוא <class 'range'>, ואילו type(list(r)) הוא <class 'list'>."
+      }
+    },
+    {
+      "id": "p6141_l4_r3",
+      "unitId": "u3",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "מהו המספר שידפיס קטע הקוד הבא הסופר תנועות במילה?",
+      "codeBlock": "word = 'computer'\nvowels = 0\nfor ch in word:\n    if ch in 'aeiou':\n        vowels += 1\nprint(vowels)",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "הפלט הוא: "
+        },
+        {
+          "type": "input",
+          "id": "rv",
+          "placeholder": "מספר",
+          "expected": "3",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "מספר תנועות"
+        }
+      ],
+      "correctFeedback": "נכון! האותיות ב-'computer' שמופיעות ב-'aeiou' הן o, u ו-e – בסך הכול 3.",
+      "wrongFeedback": "עברו תו אחר תו על 'c-o-m-p-u-t-e-r' ובדקו אילו תווים נמצאים ב-'aeiou'.",
+      "remediation": {
+        "explanation": "לולאת for על מחרוזת מקבלת בכל סיבוב תו אחד. התנאי ch in 'aeiou' מתקיים עבור 'o', 'u' ו-'e' בלבד.",
+        "example": "עבור המילה 'python', רק האות 'o' נמצאת ב-'aeiou', ולכן המונה היה 1."
+      }
+    },
+    {
+      "id": "p6141_l4_r4",
+      "unitId": "u4",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הקריאה sorted((5, 1, 4), reverse=True) מחזירה רשימה (list) שערכה [5, 4, 1], למרות שהקלט הוא tuple.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! הפונקציה sorted() תמיד מחזירה רשימה (list) חדשה ממוינת, בלי קשר לסוג ה-iterable שהועבר אליה.",
+      "wrongFeedback": "בדקו שוב מהו טיפוס ההחזרה הקבוע של הפונקציה sorted() (ראו דוגמת ה-tuple בסיכום sort vs sorted).",
+      "remediation": {
+        "explanation": "sorted() מקבלת כל אוסף שניתן להשוות בין איבריו (list, tuple, set, str) ומחזירה תמיד list חדש.",
+        "example": "sorted({3, 1, 2}) מחזיר [1, 2, 3] (מטיפוס list, לא set)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "courseId": "6116",
+  "code": "6116",
+  "name": "שיטות אלגבריות למדעי הקוגניציה",
+  "semester": "סמסטר א׳ תשפ״ז",
+  "folderItemCount": 45,
+  "readingKeyNote": "במפתח הקריאה: ספר הקורס של רועי כרובי (גרסת 11.12.2026) — חומר מקורי שנמצא בתיקיית הקורס.",
+  "courseCaveat": null,
+  "varianceConventionNote": "מוסכמות קורס 6116: כל הסקלרים הם מעל הממשיים R בלבד; 0 אינו שייך ל-N; מרחב הפולינומים מדרגה קטנה ממש מ-n מסומן R_{<n}[x]; מטריצת המעבר מ-B ל-C מסומנת P^B_C (עמודותיה [b_i]_C) כך ש-[v]_C = P^B_C [v]_B; הצגת מטריצה בבסיס B היא [A]_B = P^E_B A P^B_E; והפולינום האופייני הוא p_A(x) = det(xI_n - A).",
+  "referenceTitle": "דף עזר, הגדרות ומשפטים מרכזיים — שיטות אלגבריות (6116)",
+  "referenceFootnote": "מבוסס על ספר הקורס הרשמי של רועי כרובי (11.12.2026), ריכוז המשפטים עד עמ׳ 86 ותרגולים 1–10.",
+  "promptGuidance": "בשאלות בקורס 6116 הראו תמיד דרך אלגברית מפורשת: ציינו כל פעולת שורה בדירוג, בצעו חלוקה מלאה למקרים לפני כל חלוקה בביטוי תלוי-פרמטר, נמקו לפי המשפטים הרשמיים של הקורס (משפט המטריצה ההופכית, משפטי הממדים 1–3, תנאי הלכסון והמשפט הספקטרלי), ובצעו בדיקת שפיות בהצבה חוזרת.",
+  "sourcePolicyNotes": [
+    "התוכן מבוסס אך ורק על המקורות הרשמיים בתיקיית הקורס: ספר הקורס של רועי כרובי (ספר קורס 11.12.26.pdf, פרקים 1–3 עמ׳ 3–153 ונספחים 4.1, 4.3), ריכוז משפטים וטענות עד עמ׳ 86, סילבוס הקורס (syllabus_course_policy_2026_27.pdf) ותרגולים רשמיים 1–10 (תרגולים 1, 3, 4, 7 זהים לקובצי TA1, TA3, TA4, TA7 בדרייב).",
+    "קבצים שהוחרגו במכוון ממפתח החומר לפי מדיניות הקורס: פתרונות תרגילים (ex3.sol.pdf, ex4.sol.pdf, ex6_solution.pdf, פתרון תרגיל 1/2/דירוג), מבחני ובחני עבר עם פתרונות, ומסמכי התאמות מילואים (מימוש התאמות מילואים.pdf, מתווה מילואים...).",
+    "כל השאלות, הדוגמאות, המטריצות, המערכות והתרחישים באתר הם מקוריים ב-100% ולא הועתקו משום קובץ מקור.",
+    "פערים ותקלות מקור שזוהו ומתועדים בשקיפות: (1) בקובץ תרגול 4.pdf הכותרת הפנימית רשומה בטעות 'תרגול 5 (2.11.2026)'; (2) בקובץ תרגול 5.pdf חילוץ הטקסט העברי משובש בקידוד גופנים והחומר אומת במלואו מול ספר הקורס; (3) בתיקיית הקורס אין תרגולים רשמיים לפרק 3 (תרגולים 11 ומעלה) וריכוז המשפטים מסתיים בעמ׳ 86 — לכן שיעורים 8–10 מבוססים ישירות על פרק 3 בספר הקורס.",
+    "סעיפי רשות בספר (מרחב הפונקציות 2.1.4, עקבה ודוגמאות רקורסיביות 3.2.3, נורמות נוספות וסטטיסטיקה 3.3.3, ונספחי אינדוקציה/העתקות לינאריות/שדות) לא שולבו כשאלות חובה."
+  ],
+  "courseFormulas": [
+    {
+      "section": "מערכות לינאריות",
+      "label": "אפיון פתרונות בצורה קנונית (טענה 16)",
+      "formula": "(0...0 | b != 0) => אין פתרון; ללא סתירה: כל המשתנים תלויים => יחיד; יש חופשי => אינסוף",
+      "note": "לכל מערכת משוואות לינארית יש בדיוק 0, 1 או אינסוף פתרונות."
+    },
+    {
+      "section": "מערכות לינאריות",
+      "label": "מבנה קבוצת הפתרונות (טענה 24, משפט 25)",
+      "formula": "S = { p + v_h : A*v_h = 0 }",
+      "note": "צירוף לינארי של פתרונות הומוגניים הוא פתרון הומוגני; w פותר Ax = b <=> w - p פותר Ax = 0."
+    },
+    {
+      "section": "אלגברת מטריצות",
+      "label": "לינאריות, כפל ושחלוף (משפטים 22, 31, 33)",
+      "formula": "A(cu + dv) = cAu + dAv;  (AB)^T = B^T A^T;  A = (A + A^T)/2 + (A - A^T)/2",
+      "note": "בכפל מטריצות כללי AB != BA ואין חוק צמצום; B^T B ו-B B^T תמיד סימטריות."
+    },
+    {
+      "section": "מטריצות הפיכות",
+      "label": "חוקי הופכית ודירוג [A | I_n] (משפטים 38, 41)",
+      "formula": "(AB)^{-1} = B^{-1} A^{-1},  (A^T)^{-1} = (A^{-1})^T;  [A | I_n] -> [I_n | A^{-1}]",
+      "note": "כל מטריצה אלמנטרית הפיכה; A ו-B שקולות שורה <=> B = UA עבור U הפיכה."
+    },
+    {
+      "section": "מטריצות הפיכות",
+      "label": "משפט המטריצה ההופכית המאוחד (משפטים 42, 106; טענות 61, 89)",
+      "formula": "A הפיכה <=> A^T הפיכה <=> A ~ I_n <=> Ax=0 טריוויאלי <=> r(A)=n <=> עמודות/שורות בת״ל <=> det(A) != 0",
+      "note": "תקף למטריצה ריבועית n x n בלבד; כולל שקילות להפיכות מצד אחד (CA = I_n או AD = I_n)."
+    },
+    {
+      "section": "מרחבים ותתי-מרחבים",
+      "label": "קריטריון תת-מרחב (הגדרה 48)",
+      "formula": "0 in H,  וגם לכל u, v in H, alpha, beta in R: alpha*u + beta*v in H",
+      "note": "המרחבים הסטנדרטיים: dim(R^n) = n, dim(M_{m x n}) = mn, dim(R_{<n}[x]) = n."
+    },
+    {
+      "section": "בסיסים וממדים",
+      "label": "שטייניץ, בסיס ותת-מרחב (למה 74, משפטים 75, 79, טענה 78)",
+      "formula": "|בת״ל| <= dim(V) <= |פורשת|;  W subset V => dim(W) <= dim(V) (שוויון <=> W = V)",
+      "note": "במרחב מממד n: קבוצה בת n איברים היא בסיס <=> בת״ל <=> פורשת."
+    },
+    {
+      "section": "דרגה ומעבר בסיס",
+      "label": "משפט הממדים הראשון (משפטים 81, 85; טענה 88)",
+      "formula": "r(A) = dim(Col(A)) = dim(Row(A)) = r(A^T);  dim(Null(A)) + r(A) = n;  r(AB) <= min{r(A), r(B)}",
+      "note": "דירוג משמר Null(A), Row(A) ו-r(A); בסיס ל-Col(A) נלקח מעמודות המוביל של A המקורית."
+    },
+    {
+      "section": "דרגה ומעבר בסיס",
+      "label": "מטריצת מעבר בסיס והצגת מטריצה (הגדרות 95, 99; משפט 96)",
+      "formula": "P^B_C = ([b_1]_C | ... | [b_n]_C),  [v]_C = P^B_C [v]_B,  (P^B_C)^{-1} = P^C_B,  [A]_B = P^E_B A P^B_E",
+      "note": "מקיים [A]_B [v]_B = [Av]_B לכל v in R^n."
+    },
+    {
+      "section": "דטרמיננטה",
+      "label": "תכונות ופעולות שורה/עמודה (משפטים 104–106; מסקנה 107; טענה 108)",
+      "formula": "det(AB) = det(A)det(B),  det(A^T) = det(A),  det(rA) = r^n det(A),  det(A^{-1}) = 1/det(A)",
+      "note": "החלפת שורות/עמודות -> -det; כפל שורה ב-a -> a*det; הוספת כפולת שורה -> ללא שינוי."
+    },
+    {
+      "section": "ערכים עצמיים ולכסון",
+      "label": "פולינום אופייני, לכסון וחזקות (הגדרות 110–112; משפטים 116–117; טענות 118–119)",
+      "formula": "p_A(x) = det(xI_n - A);  A לכסינה <=> sum dim(V_{lambda_i}) = n;  A^k = P^B_E [A]_B^k P^E_B",
+      "note": "V_lambda = Null(lambda*I_n - A); וקטורים עצמיים של ערכים עצמיים שונים הם בת״ל (משפט 113)."
+    },
+    {
+      "section": "מכפלה פנימית וספקטרלי",
+      "label": "משפטי הממדים 2 ו-3, גרם–שמידט והמשפט הספקטרלי (משפטים 126, 136, 139, 144, 149, 153)",
+      "formula": "dim(U+W) = dim(U)+dim(W)-dim(U cap W);  dim(V) = dim(U)+dim(U^perp);  A = P D P^T (P^T P = I) <=> A = A^T",
+      "note": "(Row(A))^perp = Null(A); בבסיס אורתוגונלי [u]_B = ((u, v_i)/||v_i||^2); במטריצה סימטרית V_{lambda_1} perp V_{lambda_2}."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "מערכות משוואות לינאריות, דירוג גאוס–ז׳ורדן ופרמטרים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-01.json",
+      "unitCount": 4,
+      "questionCount": 11,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 1.pdf",
+      "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "פתרון תרגיל 1.pdf",
+        "פתרון תרגיל 2.pdf",
+        "פתרון תרגיל דירוג.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "חשבון וקטורי, המשוואה Ax = b ומערכות הומוגניות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-02.json",
+      "unitCount": 3,
+      "questionCount": 7,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 2.pdf",
+      "auxiliaryFile": "תרגול 3.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "פתרון תרגיל 2.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "אלגברה של מטריצות, שחלוף ומטריצות סימטריות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-03.json",
+      "unitCount": 3,
+      "questionCount": 9,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 3.pdf",
+      "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "ex3.sol.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "מטריצות הפיכות, מטריצות אלמנטריות ומשפט המטריצה ההופכית",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-04.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 4.pdf",
+      "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "ex4.sol.pdf"
+      ],
+      "gaps": [
+        "בקובץ תרגול 4.pdf (ו-TA4.pdf) הכותרת הפנימית ממוספרת בטעות 'תרגול 5 (2 בנובמבר 2026)'."
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "מרחבים וקטוריים ותתי־מרחבים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-05.json",
+      "unitCount": 3,
+      "questionCount": 8,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 5.pdf",
+      "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
+      "verificationNotice": "בקובץ תרגול 5.pdf קיימת תקלת קידוד גופנים בחילוץ טקסט עברי; כל ההגדרות והנוסחאות אומתו במלואן מול ספר הקורס (פרק 2.1 ונספח 4.3).",
+      "excludedFiles": [],
+      "gaps": [
+        "סעיף 2.1.4 (מרחב הפונקציות מ-R ל-R) הוא חומר רשות.",
+        "תקלת קידוד גופן עברי ב-תרגול 5.pdf (התוכן אומת מול ספר הקורס)."
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "תלות לינארית, ספאן (פרישה), בסיסים וממדים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-06.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 6.pdf",
+      "auxiliaryFile": "תרגול 7.pdf, תרגול 8.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "ex6_solution.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "תתי־מרחבים של מטריצה, דרגה, ייצוג לפי בסיס ומטריצות מעבר",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-07.json",
+      "unitCount": 4,
+      "questionCount": 8,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": "תרגול 9.pdf",
+      "auxiliaryFile": "שיטות אלגבריות - תרגול 10 (2).pdf",
+      "verificationNotice": null,
+      "excludedFiles": [],
+      "gaps": [
+        "טקסט עברי בסדר ויזואלי הפוך בקובצי PDF של תרגול 9 ותרגול 10 — נקרא במלואו ואומת מול ספר הקורס."
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "title": "דטרמיננטה — הגדרה, תכונות, דירוג והפיכות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-08.json",
+      "unitCount": 3,
+      "questionCount": 8,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": null,
+      "verificationNotice": "אין תרגול רשמי נפרד לפרק 3.1 בתיקיית הקורס וריכוז המשפטים מסתיים בעמ׳ 86; השיעור מבוסס ישירות על ספר הקורס (עמ׳ 87–98).",
+      "excludedFiles": [],
+      "gaps": [
+        "אין תרגול רשמי (תרגול 11 ומעלה) לפרק 3.1 בתיקיית הקורס."
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "title": "ערכים עצמיים, וקטורים עצמיים ולכסון מטריצות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-09.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": null,
+      "verificationNotice": "אין תרגול רשמי נפרד לפרק 3.2 בתיקיית הקורס; השיעור מבוסס ישירות על ספר הקורס (עמ׳ 98–111).",
+      "excludedFiles": [],
+      "gaps": [
+        "אין תרגול רשמי לפרק 3.2 בתיקיית הקורס.",
+        "עקבה (הגדרה 120) ודוגמאות רקורסיביות (3.2.3) הם חומר רשות."
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "title": "מרחבי מכפלה פנימית, גרם–שמידט, המרחב הניצב ולכסון אורתוגונלי",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-10.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "ספר קורס 11.12.26.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": null,
+      "verificationNotice": "אין תרגול רשמי נפרד לפרקים 3.3–3.5 בתיקיית הקורס; השיעור מבוסס ישירות על ספר הקורס (עמ׳ 123–153).",
+      "excludedFiles": [],
+      "gaps": [
+        "אין תרגול רשמי לפרקים 3.3–3.5 בתיקיית הקורס.",
+        "סעיף 3.3.3 (נורמות נוספות וסטטיסטיקה) הוא חומר רשות."
+      ]
+    }
+  ]
+}

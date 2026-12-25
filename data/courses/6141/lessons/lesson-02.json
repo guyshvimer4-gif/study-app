@@ -1,0 +1,821 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-02",
+  "lessonNumber": 2,
+  "title": "שיעור 2: מחרוזות, אינדקסים, חיתוך (Slicing) ומתודות",
+  "subtitle": "עבודה עם טקסט בפייתון: שרשור, שייכות, גישה באינדקסים חיוביים ושליליים, slicing, אי-שינוי ומתודות מחרוזת",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "בשאלות מחרוזות, זכרו שאינדקסים מתחילים ב-0, אינדקס הסיום ב-slicing אינו כלול (end-1), ומחרוזות הן immutable – כל מתודה מחזירה מחרוזת חדשה ואינה משנה את המקורית.",
+  "officialSources": [
+    {
+      "file": "Lecture02.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–68 (מחרוזות, אינדקסים, slicing, immutability, count/find/rfind/index/rindex/replace/upper/lower)"
+    },
+    {
+      "file": "סיכום שיעור 2 - מחרוזות.txt",
+      "role": "סיכום שיעור רשמי משלים",
+      "coverage": "תווים מיוחדים (escape sequences), שרשור מתודות (chaining) ודוגמאות slicing"
+    },
+    {
+      "file": "מתודות נוספות של מחרוזות plit join.txt",
+      "role": "חומר משלים רשמי",
+      "coverage": "מתודות str.split([sep]) ו-str.join(iterable)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "ליצור מחרוזות בגרשיים בודדים, כפולים ומשולשים ולהשתמש בתווים מיוחדים (\\n, \\t), באופרטורים +, * ו-in/not in ובפונקציה len().",
+    "לשלוף תווים ממחרוזת באמצעות אינדקסים חיוביים (0 עד len-1) ושליליים (-len עד -1) ולהימנע מ-IndexError.",
+    "לחלץ ולהפוך תת-מחרוזות באמצעות slicing בתחביר s[start:stop:step] ולהבין מדוע מחרוזות הן immutable.",
+    "להפעיל מתודות מחרוזת (count, find, rfind, index, rindex, replace, upper, lower, split, join) ולשרשר ביניהן."
+  ],
+  "formulaReference": [
+    {
+      "label": "אורך ובדיקת שייכות",
+      "formula": "len(s), sub in s, sub not in s",
+      "note": "in רגיש לאותיות גדולות/קטנות (case-sensitive); מחרוזת ריקה היא באורך 0 ורווח אחד באורך 1."
+    },
+    {
+      "label": "גישה באינדקס",
+      "formula": "s[0], s[len(s)-1], s[-1], s[-len(s)]",
+      "note": "חריגה מהטווח [0..len(s)-1] או [-len(s)..-1] גורמת ל-IndexError."
+    },
+    {
+      "label": "חיתוך מחרוזת (Slicing)",
+      "formula": "s[start:stop:step]",
+      "note": "כולל start, אינו כולל stop; היפוך מלא: s[::-1]; אינדקס חורג ב-slice אינו גורם לשגיאה."
+    },
+    {
+      "label": "חיפוש: find מול index",
+      "formula": "s.find(sub) / s.index(sub)",
+      "note": "אם sub לא נמצא: find מחזירה -1, ואילו index זורקת ValueError. קיימות גם rfind ו-rindex מימין לשמאל."
+    },
+    {
+      "label": "פיצול ואיחוד",
+      "formula": "s.split(sep) / sep.join(list_of_str)",
+      "note": "split() ללא פרמטר מפצלת לפי רווחים/שורות/טאבים ומשמיטה אותם; join() מחברת אוסף מחרוזות למחרוזת אחת."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "יצירת מחרוזות, אופרטורים ובדיקת שייכות",
+      "englishTitle": "String Creation, Operators & Membership",
+      "summary": "תחביר מחרוזות, תווים מיוחדים, שרשור (+), הכפלה (*), הפונקציה len() ואופרטורי השייכות in / not in.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 2",
+        "officialFile": "Lecture02.pdf",
+        "slides": "שקופיות 2–16",
+        "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מחרוזות, תווים מיוחדים ואורך",
+          "body": "מחרוזת (str) היא סדרה סדורה של תווים. בפייתון אין טיפוס נפרד לתו בודד – תו הוא פשוט מחרוזת באורך 1. ניתן לתחום מחרוזת בגרשיים בודדים, כפולים או משולשים (המאפשרים מעברי שורה). תווים מיוחדים (escape sequences) מתחילים בלוכסן אחורי, כגון \\n לירידת שורה ו-\\t לטאב. הפונקציה len(s) מחזירה את מספר התווים במחרוזת, כולל רווחים.",
+          "bullets": [
+            "המחרוזת הריקה \"\" היא באורך 0, ואילו מחרוזת של רווח אחד \" \" היא באורך 1.",
+            "ניתן לבדוק אם משתנה הוא מחרוזת באמצעות isinstance(x, str) או type(x)."
+          ]
+        },
+        {
+          "heading": "שרשור (+), הכפלה (*) ובדיקת שייכות (in / not in)",
+          "body": "האופרטור + משרשר שתי מחרוזות בלבד (חיבור מחרוזת למספר יגרום ל-TypeError), והאופרטור * משכפל מחרוזת מספר שלם של פעמים. האופרטורים in ו-not in בודקים האם תת-מחרוזת מופיעה ברצף בתוך מחרוזת אחרת ומחזירים True או False.",
+          "bullets": [
+            "הבדיקה עם in רגישה לאותיות גדולות וקטנות (case-sensitive): 'cat' in 'Cat' מחזיר False.",
+            "כל מחרוזת היא תת-מחרוזת של עצמה ('sky' in 'sky' מחזיר True)."
+          ],
+          "codeBlock": "prefix = 'bi'\nword = prefix * 2 + 'rd'\nprint(word, len(word))     # bibird 6\nprint('bi' in word)        # True\nprint('BI' in word)        # False"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב: אין לחבר str עם int באמצעות +",
+        "text": "הביטוי 'Room ' + 104 יגרום ל-TypeError. כדי לשרשר מספר למחרוזת יש להמירו קודם בעזרת str(): 'Room ' + str(104)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l2_q1",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "מה ידפיס קטע הקוד הבא?",
+          "codeBlock": "msg = 'ha' * 2 + ' ' + 'ok'\nprint(len(msg))",
+          "options": [
+            {
+              "id": "a",
+              "label": "6"
+            },
+            {
+              "id": "b",
+              "label": "7"
+            },
+            {
+              "id": "c",
+              "label": "5"
+            },
+            {
+              "id": "d",
+              "label": "תתקבל שגיאת TypeError"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "נכון! המחרוזת msg היא 'haha ok', וכוללת 4 אותיות + תו רווח אחד + 2 אותיות = 7 תווים.",
+          "wrongFeedback": "זכרו שגם תו הרווח (' ') נספר על ידי len() כתו לכל דבר!",
+          "remediation": {
+            "explanation": "האופרטור * קודם ל-+, לכן 'ha' * 2 יוצר 'haha', ואז מצורפים רווח ו-'ok' ליצירת 'haha ok' שאורכה 7.",
+            "example": "במחרוזת 'go' * 3 + '!' נקבל 'gogogo!' שאורכה 7 תווים (6 אותיות וסימן קריאה)."
+          }
+        },
+        {
+          "id": "p6141_l2_q2",
+          "type": "true_false",
+          "difficultyTag": "הבנה",
+          "prompt": "לאחר הרצת הביטוי ('art' in 'Carton') and ('CAR' in 'Carton'), הערך המוחזר הוא True.",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון – הטענה שגויה! החלק הראשון ('art' in 'Carton') הוא True, אך 'CAR' in 'Carton' הוא False בגלל רגישות לאותיות גדולות/קטנות.",
+          "wrongFeedback": "שימו לב לאותיות הגדולות ב-'CAR': האופרטור in בפייתון הוא case-sensitive.",
+          "remediation": {
+            "explanation": "בדיקת שייכות עם in משווה תווים בדיוק כולל רישיות (אות גדולה שונה מאות קטנה). במחרוזת 'Carton' מופיעה 'Car', לא 'CAR'.",
+            "example": "'sun' in 'Sunrise' מחזיר False, ואילו 'Sun' in 'Sunrise' מחזיר True."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "אינדקסים חיוביים ושליליים במחרוזת",
+      "englishTitle": "Positive & Negative String Indexing",
+      "summary": "גישה ישירה לתו לפי מיקום (s[i]), מערכת האינדקסים החיובית (0..len-1) והשלילית (-len..-1), ושגיאת IndexError.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 2",
+        "officialFile": "Lecture02.pdf",
+        "slides": "שקופיות 17–29",
+        "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "שתי מערכות אינדקסים",
+          "body": "כל תו במחרוזת מזוהה בשני אינדקסים במקביל: אינדקס חיובי הסופר משמאל לימין החל מ-0 ועד len(s)-1, ואינדקס שלילי הסופר מימין לשמאל החל מ--1 (התו האחרון) ועד -len(s) (התו הראשון).",
+          "bullets": [
+            "התו הראשון הוא s[0] וגם s[-len(s)].",
+            "התו האחרון הוא s[len(s) - 1] וגם s[-1].",
+            "גישה לאינדקס שאינו קיים (למשל s[len(s)] או s[-len(s) - 1]) גורמת ל-IndexError."
+          ],
+          "codeBlock": "#  0  1  2  3  4  5  6  7  8\n#  H  a  i  f  a     B  a  y\n# -9 -8 -7 -6 -5 -4 -3 -2 -1\ncity = 'Haifa Bay'\nprint(city[0], city[-1], city[-3])  # H y B"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת קלאסית: s[len(s)]",
+        "text": "בגלל שהספירה מתחילה ב-0, אורך המחרוזת len(s) הוא תמיד גדול ב-1 מהאינדקס החוקי האחרון! לכן s[len(s)] תמיד יגרום ל-IndexError, והתו האחרון הוא s[len(s) - 1] או פשוט s[-1]."
+      },
+      "questions": [
+        {
+          "id": "p6141_l2_q3",
+          "type": "fill_blank",
+          "difficultyTag": "יישום",
+          "prompt": "התבוננו במחרוזת הבאה והשלימו את התוצאות (כתבו תווים בודדים ללא מירכאות):",
+          "codeBlock": "city = 'Haifa Bay'\nprint(city[2], city[-3], len(city))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "city[2] הוא "
+            },
+            {
+              "type": "input",
+              "id": "c1",
+              "placeholder": "תו",
+              "expected": "i",
+              "numeric": false,
+              "ariaLabel": "city[2]"
+            },
+            {
+              "type": "text",
+              "value": " , city[-3] הוא "
+            },
+            {
+              "type": "input",
+              "id": "c2",
+              "placeholder": "תו",
+              "expected": "B",
+              "numeric": false,
+              "ariaLabel": "city[-3]"
+            },
+            {
+              "type": "text",
+              "value": " , ו-len(city) הוא "
+            },
+            {
+              "type": "input",
+              "id": "c3",
+              "placeholder": "מספר",
+              "expected": "9",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(city)"
+            }
+          ],
+          "correctFeedback": "מעולה! באינדקס 2 נמצא 'i', שלוש פסיעות מהסוף (-3) נמצא 'B', ובסך הכול יש 9 תווים כולל הרווח.",
+          "wrongFeedback": "ספרו מהתחלה מ-0 (H=0, a=1, i=2) ומהסוף מ--1 (y=-1, a=-2, B=-3), ואל תשכחו לספור את הרווח באורך המחרוזת.",
+          "remediation": {
+            "explanation": "במחרוזת 'Haifa Bay' האינדקסים החיוביים הם 0..8 (אורך 9, כי הרווח הוא באינדקס 5). מימין לשמאל: y=-1, a=-2, B=-3.",
+            "example": "במחרוזת 'Tel Aviv' (אורך 8): האינדקס 2 הוא 'l', והאינדקס -4 הוא 'A'."
+          }
+        },
+        {
+          "id": "p6141_l2_q4",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יקרה בהרצת הקוד הבא?",
+          "codeBlock": "planet = 'Saturn'\nprint(planet[6])",
+          "options": [
+            {
+              "id": "a",
+              "label": "יודפס 'n'"
+            },
+            {
+              "id": "b",
+              "label": "יודפס תו ריק ''"
+            },
+            {
+              "id": "c",
+              "label": "תתקבל שגיאת IndexError: string index out of range"
+            },
+            {
+              "id": "d",
+              "label": "יודפס 'S' כי האינדקס חוזר להתחלה"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "נכון! ל-'Saturn' יש 6 תווים, ולכן האינדקסים החוקיים הם 0 עד 5 בלבד; פנייה לאינדקס 6 זורקת IndexError.",
+          "wrongFeedback": "האינדקס הראשון הוא 0, ולכן התו השישי ('n') נמצא באינדקס 5, לא 6!",
+          "remediation": {
+            "explanation": "למחרוזת באורך N יש אינדקסים חיוביים מ-0 עד N-1. גישה ישירה באמצעות סוגריים מרובעים לאינדקס N תמיד נכשלת ב-IndexError.",
+            "example": "במחרוזת 'Mars' (אורך 4) האינדקס האחרון הוא 3 ('s'), ו-word[4] גורם ל-IndexError."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "חיתוך מחרוזות (Slicing) ואי-שינוי (Immutability)",
+      "englishTitle": "String Slicing & Immutability",
+      "summary": "שליפת תתי-מחרוזות באמצעות s[start:stop:step], ערכי ברירת מחדל, צעד שלילי להיפוך מחרוזת ואיסור שינוי תו במקום.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 2",
+        "officialFile": "Lecture02.pdf",
+        "slides": "שקופיות 30–52",
+        "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תחביר Slicing וערכי ברירת מחדל",
+          "body": "חיתוך (slicing) בתחביר s[i:j:k] יוצר תת-מחרוזת חדשה המתחילה באינדקס i (כולל), נעצרת לפני אינדקס j (כלומר עד j-1), בקפיצות של k. השמטת i מתחילה מהתחלה, השמטת j ממשיכה עד הסוף, והשמטת k קובעת צעד 1. בשונה מגישה לתו בודד, אינדקס חורג ב-slicing אינו גורם לשגיאה אלא נעצר בגבול המחרוזת.",
+          "bullets": [
+            "s[:] מחזיר עותק של כל המחרוזת.",
+            "צעד שלילי (k < 0) סורק מימין לשמאל; s[::-1] הופך את המחרוזת כולה (שימושי לבדיקת פלינדרום).",
+            "כאשר k > 0 ו-i >= j, התוצאה היא מחרוזת ריקה '' (ללא שגיאה)."
+          ],
+          "codeBlock": "code = 'SPECTRUM'\nprint(code[:4])       # SPEC\nprint(code[-3:])      # RUM\nprint(code[1:6:2])    # PCR\nprint(code[::-1])     # MURTCEPS"
+        },
+        {
+          "heading": "מחרוזות הן בלתי ניתנות לשינוי (Immutable)",
+          "body": "לאחר שמחרוזת נוצרה, אי אפשר לשנות תו בתוכה באמצעות השמה כמו s[0] = 'X' – פעולה כזו זורקת TypeError. במקום זאת, בונים מחרוזת חדשה באמצעות slicing ושרשור ומציבים אותה במשתנה.",
+          "bullets": [
+            "s[0] = 'X' -> שגיאת TypeError.",
+            "s = 'X' + s[1:] -> תקין! נוצרת מחרוזת חדשה והמשתנה s מצביע אליה."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב להבדל בין אינדוקס ל-Slicing בחריגת טווח",
+        "text": "אם s = 'abc', הביטוי s[10] זורק IndexError, אבל הביטוי s[0:10] תקין לחלוטין ומחזיר 'abc'!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l2_q5",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "השלימו את תוצאות ה-slicing על המחרוזת הבאה (כתבו ללא מירכאות):",
+          "codeBlock": "code = 'SPECTRUM'\np1 = code[:4]\np2 = code[-3:]\np3 = code[1:6:2]\np4 = code[:4][::-1]",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "p1 = "
+            },
+            {
+              "type": "input",
+              "id": "s1",
+              "placeholder": "p1",
+              "expected": "SPEC",
+              "numeric": false,
+              "ariaLabel": "p1"
+            },
+            {
+              "type": "text",
+              "value": " , p2 = "
+            },
+            {
+              "type": "input",
+              "id": "s2",
+              "placeholder": "p2",
+              "expected": "RUM",
+              "numeric": false,
+              "ariaLabel": "p2"
+            },
+            {
+              "type": "text",
+              "value": " , p3 = "
+            },
+            {
+              "type": "input",
+              "id": "s3",
+              "placeholder": "p3",
+              "expected": "PCR",
+              "numeric": false,
+              "ariaLabel": "p3"
+            },
+            {
+              "type": "text",
+              "value": " , p4 = "
+            },
+            {
+              "type": "input",
+              "id": "s4",
+              "placeholder": "p4",
+              "expected": "CEPS",
+              "numeric": false,
+              "ariaLabel": "p4"
+            }
+          ],
+          "correctFeedback": "בול! שלטתם בכל צורות ה-slicing: קידומת, סיומת עם אינדקס שלילי, דילוג של 2 והיפוך.",
+          "wrongFeedback": "מספרו את האותיות: S(0) P(1) E(2) C(3) T(4) R(5) U(6) M(7). שימו לב ש-1:6:2 לוקח את אינדקסים 1, 3, 5 בלבד (6 אינו כלול).",
+          "remediation": {
+            "explanation": "ב-s[start:stop:step] מתחילים מ-start, מוסיפים step בכל צעד ועוצרים לפני שמגיעים ל-stop. לכן [1:6:2] בוחר את אינדקסים 1, 3, 5 ('P', 'C', 'R').",
+            "example": "עבור w = 'ALGORITHM': w[:4] הוא 'ALGO', w[-3:] הוא 'THM', ו-w[0:5:2] הוא 'AGO'."
+          }
+        },
+        {
+          "id": "p6141_l2_q6",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו מדוע השורה הראשונה נכשלת בשגיאה ואילו השורה השנייה עובדת תקין:",
+          "codeBlock": "tag = 'code'\n# ניסיון א (נכשל):\ntag[0] = 'C'\n# ניסיון ב (עובד):\ntag = 'C' + tag[1:]",
+          "placeholder": "הסבירו מה פירוש immutable במחרוזות ומה ההבדל בין שינוי תו לבין יצירת מחרוזת חדשה...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "זיהוי שמחרוזות הן immutable (בלתי ניתנות לשינוי)",
+              "hintKeywords": [
+                "immutable",
+                "בלתי ניתנ",
+                "לשנות",
+                "קבוע"
+              ],
+              "modelPoint": "מחרוזות בפייתון הן אובייקטים מסוג immutable, כלומר אי אפשר לשנות תו בתוך מחרוזת קיימת."
+            },
+            {
+              "id": "r2",
+              "label": "הסבר מדוע ניסיון א זורק TypeError",
+              "hintKeywords": [
+                "TypeError",
+                "שגיאה",
+                "השמה",
+                "אינדקס",
+                "tag[0]"
+              ],
+              "modelPoint": "השמה ישירה לאינדקס (tag[0] = 'C') מנסה לשנות את המחרוזת במקום ולכן זורקת TypeError."
+            },
+            {
+              "id": "r3",
+              "label": "הסבר מדוע ניסיון ב תקין",
+              "hintKeywords": [
+                "חדש",
+                "שרשור",
+                "slicing",
+                "חיתוך",
+                "מצביע"
+              ],
+              "modelPoint": "הביטוי 'C' + tag[1:] אינו משנה את המחרוזת הישנה אלא יוצר מחרוזת חדשה ('Code') ומשים אותה למשתנה tag."
+            }
+          ],
+          "correctFeedback": "ניסוח מצוין! הבחנתם בבהירות בין שינוי במקום לבין יצירת מחרוזת חדשה והשמתה למשתנה.",
+          "wrongFeedback": "ודאו שהזכרתם שמחרוזות הן immutable, שהשמה ל-tag[0] גורמת ל-TypeError, ושניסיון ב יוצר מחרוזת חדשה.",
+          "remediation": {
+            "explanation": "בפייתון מותר להפנות משתנה למחרוזת חדשה לגמרי, אך אסור לשנות חלק פנימי של מחרוזת קיימת.",
+            "example": "כדי להחליף את התו האחרון של word = 'cat' ב-'r' נכתוב word = word[:-1] + 'r', ולא word[-1] = 'r'."
+          }
+        },
+        {
+          "id": "p6141_l2_u3_cloze1",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה — מחרוזות וחיתוך",
+          "prompt": "השלימו את המונחים החסרים בפסקה על מחרוזות בפייתון:",
+          "wordBank": [
+            "immutable",
+            "mutable",
+            "אינו נכלל",
+            "נכלל",
+            "join()",
+            "split()"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "מחרוזת (str) בפייתון היא טיפוס "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "immutable",
+                "mutable",
+                "hash-free"
+              ],
+              "expected": "immutable",
+              "ariaLabel": "האם מחרוזת משתנה במקום"
+            },
+            {
+              "type": "text",
+              "value": ", ולכן אי אפשר לשנות תו בודד בתוכה במקום באמצעות השמה לפי אינדקס. בחיתוך s[start:stop], האינדקס stop תמיד "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "אינו נכלל",
+                "נכלל",
+                "הפוך"
+              ],
+              "expected": "אינו נכלל",
+              "ariaLabel": "האם stop נכלל בחיתוך"
+            },
+            {
+              "type": "text",
+              "value": " בתוצאה. כדי לפרק משפט לרשימת מילים משתמשים ב-"
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "שם מתודה",
+              "expected": [
+                "split()",
+                "split",
+                "s.split()"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "מתודת פירוק מחרוזת"
+            },
+            {
+              "type": "text",
+              "value": ", וכדי לחבר רשימת מחרוזות חזרה למחרוזת אחת משתמשים ב-"
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "שם מתודה",
+              "expected": [
+                "join()",
+                "join"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "מתודת חיבור רשימה למחרוזת"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מעולה! immutable, stop אינו נכלל, split() מפרק ו-join() מחבר.",
+          "wrongFeedback": "זכרו: מחרוזות אינן ניתנות לשינוי במקום (immutable), וגבול הסיום בחיתוך תמיד בלעדי (exclusive).",
+          "remediation": {
+            "explanation": "כל מתודת מחרוזת (כמו replace או lower) מחזירה מחרוזת חדשה ואינה משנה את המחרוזת המקורית.",
+            "example": "במחרוזת s = 'python': החיתוך s[0:2] מחזיר 'py' בלבד (אינדקסים 0 ו-1), ו-' '.join(['a', 'b']) מחזיר 'a b'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "מתודות מחרוזת: חיפוש, החלפה, split ו-join",
+      "englishTitle": "String Methods: Search, Replace, Split & Join",
+      "summary": "שימוש במתודות count, find/rfind, index/rindex, replace, upper/lower, split ו-join, ושרשור מתודות.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 2",
+        "officialFile": "Lecture02.pdf",
+        "slides": "שקופיות 53–67",
+        "auxiliaryFile": "מתודות נוספות של מחרוזות plit join.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מתודות ספירה, חיפוש, החלפה ורישיות",
+          "body": "מתודה (method) היא פונקציה המופעלת ישירות על אובייקט בעזרת נקודה (s.method()). כיוון שמחרוזות הן immutable, מתודות כמו replace, upper ו-lower מחזירות מחרוזת חדשה מבלי לשנות את s. המתודה count סופרת מופעים שאינם חופפים (non-overlapping).",
+          "bullets": [
+            "s.find(sub[, start, end]) מחזירה את האינדקס הראשון של sub או -1 אם לא נמצאה; rfind מחפשת מימין לשמאל.",
+            "s.index(sub) ו-s.rindex(sub) זהות ל-find/rfind, אך זורקות ValueError אם תת-המחרוזת אינה קיימת.",
+            "s.replace(old, new[, count]) מחליפה את כל המופעים (או עד count מופעים ראשונים).",
+            "ניתן לשרשר מתודות: s.lower().replace('a', '*')."
+          ]
+        },
+        {
+          "heading": "פיצול ואיחוד: split ו-join",
+          "body": "המתודה s.split(sep) מפצלת את המחרוזת לרשימת מחרוזות לפי המפריד sep (שנשמט מהתוצאה). ללא ארגומנט, s.split() מפצלת לפי רצפי רווחים, טאבים וירידות שורה. המתודה ההפוכה sep.join(iterable) מחברת אוסף של מחרוזות למחרוזת אחת כשהמפריד sep ביניהן.",
+          "bullets": [
+            "'red,blue,green'.split(',') -> ['red', 'blue', 'green'].",
+            "'-'.join(['red', 'blue', 'green']) -> 'red-blue-green'."
+          ],
+          "codeBlock": "line = '  oak   pine  cedar '\ntrees = line.split()          # ['oak', 'pine', 'cedar']\nprint(' | '.join(trees))      # oak | pine | cedar"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שתי מלכודות נפוצות: count חופף ואי-שמירת התוצאה",
+        "text": "1) 'ababa'.count('aba') מחזיר 1 ולא 2, כי ספירת count אינה סופרת מופעים חופפים. 2) קריאה ל-s.upper() בלי לשמור את התוצאה (s = s.upper()) משאירה את s ללא שינוי!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l2_q7",
+          "type": "matching",
+          "difficultyTag": "הבנה",
+          "prompt": "התאימו כל מתודה של מחרוזות להתנהגות המדויקת שלה:",
+          "leftItems": [
+            {
+              "id": "m1",
+              "label": "s.find('xyz') כשהמחרוזת לא נמצאת",
+              "correctTargetId": "r_neg1"
+            },
+            {
+              "id": "m2",
+              "label": "s.index('xyz') כשהמחרוזת לא נמצאת",
+              "correctTargetId": "r_err"
+            },
+            {
+              "id": "m3",
+              "label": "s.split('-')",
+              "correctTargetId": "r_list"
+            },
+            {
+              "id": "m4",
+              "label": "'_'.join(words)",
+              "correctTargetId": "r_str"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "r_neg1",
+              "label": "מחזירה -1 ללא שגיאה"
+            },
+            {
+              "id": "r_err",
+              "label": "זורקת שגיאת ValueError"
+            },
+            {
+              "id": "r_list",
+              "label": "מחזירה רשימת תתי-מחרוזות והמפריד נשמט"
+            },
+            {
+              "id": "r_str",
+              "label": "מחברת אוסף מחרוזות למחרוזת אחת עם מפריד"
+            }
+          ],
+          "correctFeedback": "מצוין! הבדלתם בדיוק בין find ל-index ובין כיווני העבודה של split ו-join.",
+          "wrongFeedback": "זכרו: find בטוחה ומחזירה -1 כשאין התאמה, index זורקת ValueError, split עוברת ממחרוזת לרשימה ו-join מרשימה למחרוזת.",
+          "remediation": {
+            "explanation": "ההבדל היחיד בין find ל-index הוא התגובה לאי-מציאה (-1 לעומת ValueError). כמו כן, split ו-join הן פעולות הפוכות זו לזו.",
+            "example": "'a:b:c'.split(':') מחזיר ['a', 'b', 'c'], ו-':'.join(['a', 'b', 'c']) מחזיר בחזרה 'a:b:c'."
+          }
+        },
+        {
+          "id": "p6141_l2_q8",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שתי שורות הפלט של הקוד הבא (המחרוזת ללא מירכאות):",
+          "codeBlock": "line = 'red,blue,green'\nparts = line.split(',')\nres = '-'.join(parts).upper()\nprint(res)\nprint('ababa'.count('aba'))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "שורה 1: "
+            },
+            {
+              "type": "input",
+              "id": "f1",
+              "placeholder": "מחרוזת",
+              "expected": "RED-BLUE-GREEN",
+              "numeric": false,
+              "ariaLabel": "שורת פלט 1"
+            },
+            {
+              "type": "text",
+              "value": " , שורה 2: "
+            },
+            {
+              "type": "input",
+              "id": "f2",
+              "placeholder": "מספר",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "שורת פלט 2"
+            }
+          ],
+          "correctFeedback": "מעולה! parts היא ['red', 'blue', 'green'], join מחבר עם מקף, upper ממיר לאותיות גדולות, ו-count אינו סופר חפיפה ב-'ababa'.",
+          "wrongFeedback": "בדקו שני דברים: ש-.upper() המיר הכול לאותיות גדולות, וש-'ababa'.count('aba') מדלג לאחר המופע הראשון (אינדקסים 0..2) ולכן מוצא רק מופע אחד.",
+          "remediation": {
+            "explanation": "בשרשור מתודות כל מתודה פועלת על התוצאה של קודמתה משמאל לימין. ב-count(), לאחר שנמצא מופע אחד החיפוש ממשיך אחרי סיומו ולכן תתי-מחרוזות חופפות אינן נספרות.",
+            "example": "'aaaa'.count('aa') מחזיר 2 (אינדקסים 0–1 ו-2–3), ולא 3."
+          }
+        },
+        {
+          "id": "p6141_l2_q9",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה format_slug(title) המקבלת מחרוזת כותרת (שעשויה להכיל אותיות גדולות ורווחים מיותרים), ומחזירה 'slug' באותיות קטנות שבו המילים מופרדות במקף יחיד ('-').",
+          "starterCode": "def format_slug(title):\n    # המירו לאותיות קטנות, פצלו למילים וחברו עם '-'\n    pass\n",
+          "testCases": [
+            {
+              "label": "רווחים מרובים ואותיות גדולות",
+              "expr": "format_slug('  Data   Science Lab  ')",
+              "expected": "'data-science-lab'"
+            },
+            {
+              "label": "שתי מילים רגילות",
+              "expr": "format_slug('Hello World')",
+              "expected": "'hello-world'"
+            },
+            {
+              "label": "מילה יחידה עם רווחים",
+              "expr": "format_slug('  PYTHON  ')",
+              "expected": "'python'"
+            },
+            {
+              "label": "מחרוזת ריקה",
+              "expr": "format_slug('   ')",
+              "expected": "''"
+            }
+          ],
+          "solutionHint": "הפעילו title.lower().split() כדי לקבל רשימת מילים נקייה באותיות קטנות, ואז '-'.join(...).",
+          "correctFeedback": "מצוין! השילוב של lower(), split() ללא ארגומנט ו-'-'.join(...) מטפל באלגנטיות גם ברווחים מרובים וגם בקצוות.",
+          "wrongFeedback": "שימו לב: אם השתמשתם ב-replace(' ', '-'), רווחים מרובים יהפכו למקפים מרובים! השתמשו ב-split() ללא פרמטר ולאחר מכן ב-'-'.join(...).",
+          "remediation": {
+            "explanation": "הקריאה s.split() ללא מפריד מסירה רווחים מובילים, סוגרים ורווחים כפולים בין מילים בבת אחת, ומחזירה רק את רשימת המילים עצמן.",
+            "example": "עבור '  A   B  ': '  A   B  '.lower().split() נותן ['a', 'b'], ו-'-'.join(['a', 'b']) נותן 'a-b'."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l2_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה הפלט של print(len(''), len(' '))?",
+      "options": [
+        {
+          "id": "a",
+          "label": "0 0"
+        },
+        {
+          "id": "b",
+          "label": "0 1"
+        },
+        {
+          "id": "c",
+          "label": "1 1"
+        },
+        {
+          "id": "d",
+          "label": "1 2"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "נכון! המחרוזת הריקה '' היא באורך 0, ומחרוזת הכוללת תו רווח אחד ' ' היא באורך 1.",
+      "wrongFeedback": "רווח הוא תו לכל דבר בפייתון, ולכן ' ' אינה מחרוזת ריקה.",
+      "remediation": {
+        "explanation": "len('') == 0 כי אין אף תו בין הגרשיים. לעומת זאת, בין הגרשיים ב-' ' יש תו רווח אחד, ולכן len(' ') == 1.",
+        "example": "בדומה לכך, len('   ') (שלושה רווחים) שווה ל-3."
+      }
+    },
+    {
+      "id": "p6141_l2_r2",
+      "unitId": "u2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "נתונה המחרוזת animal = 'dolphin'. השלימו את התווים המוחזרים (ללא מירכאות):",
+      "codeBlock": "animal = 'dolphin'\nprint(animal[-2], animal[len(animal) - 4])",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "animal[-2] הוא "
+        },
+        {
+          "type": "input",
+          "id": "ra1",
+          "placeholder": "תו",
+          "expected": "i",
+          "numeric": false,
+          "ariaLabel": "animal[-2]"
+        },
+        {
+          "type": "text",
+          "value": " , ו-animal[len(animal) - 4] הוא "
+        },
+        {
+          "type": "input",
+          "id": "ra2",
+          "placeholder": "תו",
+          "expected": "p",
+          "numeric": false,
+          "ariaLabel": "animal[len-4]"
+        }
+      ],
+      "correctFeedback": "מצוין! אורך 'dolphin' הוא 7; -2 מצביע על 'i' ו-7-4=3 מצביע על 'p'.",
+      "wrongFeedback": "רשמו אינדקסים: d(0) o(1) l(2) p(3) h(4) i(5) n(6). מהסוף: n(-1), i(-2).",
+      "remediation": {
+        "explanation": "len('dolphin') הוא 7, לכן len(animal) - 4 הוא 3 (האות 'p'). מימין לשמאל התו האחרון הוא -1 ('n') והתו שלפניו הוא -2 ('i').",
+        "example": "במחרוזת 'penguin' (אורך 7), [-2] הוא 'i' ו-[len-5] הוא אינדקס 2, כלומר 'n'."
+      }
+    },
+    {
+      "id": "p6141_l2_r3",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה מחזיר הביטוי 'bridge'[4:1]?",
+      "options": [
+        {
+          "id": "a",
+          "label": "'gdi'"
+        },
+        {
+          "id": "b",
+          "label": "'' (מחרוזת ריקה)"
+        },
+        {
+          "id": "c",
+          "label": "שגיאת IndexError"
+        },
+        {
+          "id": "d",
+          "label": "'rid'"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! כשהצעד חיובי (ברירת מחדל 1) ואינדקס ההתחלה גדול או שווה לאינדקס הסיום, מוחזרת מחרוזת ריקה ללא שגיאה.",
+      "wrongFeedback": "שימו לב שאין כאן צעד שלילי (כמו ::-1). בצעד ברירת מחדל +1 אי אפשר לצעוד מאינדקס 4 לאינדקס 1.",
+      "remediation": {
+        "explanation": "חיתוך עם צעד חיובי דורש start < stop כדי להכיל תווים. אם start >= stop מתקבלת מחרוזת ריקה '' (בניגוד ל-'bridge'[4:1:-1] שמחזיר 'gdi').",
+        "example": "'rocket'[5:2] מחזיר '', ואילו 'rocket'[5:2:-1] מחזיר 'tek'."
+      }
+    },
+    {
+      "id": "p6141_l2_r4",
+      "unitId": "u4",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יודפס לאחר הרצת הקוד הבא?",
+      "codeBlock": "word = 'level'\nword.replace('l', 'm')\nprint(word)",
+      "options": [
+        {
+          "id": "a",
+          "label": "mevem"
+        },
+        {
+          "id": "b",
+          "label": "mevel"
+        },
+        {
+          "id": "c",
+          "label": "level"
+        },
+        {
+          "id": "d",
+          "label": "שגיאת TypeError"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "נכון מאוד! replace() יוצרת מחרוזת חדשה ואינה משנה את word. כיוון שלא שמרנו את התוצאה בהשמה, word נשארה 'level'.",
+      "wrongFeedback": "היזכרו: מחרוזות הן immutable! מה קורה לתוצאה של word.replace('l', 'm') אם לא שומרים אותה במשתנה?",
+      "remediation": {
+        "explanation": "מתודות מחרוזת אינן משנות את המחרוזת המקורית במקום, אלא מחזירות מחרוזת חדשה. כדי לעדכן את המשתנה חובה לכתוב word = word.replace('l', 'm').",
+        "example": "בדומה לכך, אם s = 'sky' ונריץ s.upper() ללא השמה, s עדיין תהיה 'sky'."
+      }
+    }
+  ]
+}

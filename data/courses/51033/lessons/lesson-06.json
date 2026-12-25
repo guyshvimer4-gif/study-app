@@ -1,0 +1,767 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-06",
+  "lessonNumber": 6,
+  "title": "שיעור 6: ויזואליזציה והיסטוגרמות עם ggplot2",
+  "subtitle": "דקדוק הגרפים של ggplot2 (aes וחיבור שכבות ב-+), היסטוגרמות (geom_histogram, bins/binwidth), פיזור ועמודות, גבולות צירים, פלטות צבע, פיצול פאנלים (facet_wrap) וערכות עיצוב.",
+  "courseCaveat": null,
+  "verificationNotice": "מצגות ולומדת יחידה 6 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית של יחידה 6 (ggplot2) ועל תבנית התרשימים בקורס, עם השלמה ממוקדת ל-bins/binwidth ו-facet_wrap.",
+  "promptGuidance": "הדגש ש-ggplot2 מחברת שכבות עם + (לא %>%), הבחן בין מיפוי בתוך aes() לתכונה קבועה מחוץ ל-aes(), וציין כיצד geom_histogram דורשת רק x.",
+  "officialSources": [
+    {
+      "file": "רשימת פונקציות לפי יחידה.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "יחידה 6, עמ׳ 2–3 (plot, ggplot, aes, geom_point, geom_histogram, geom_col, geom_errorbar, geom_boxplot, geom_smooth, scale_colour_brewer, xlim, ylim, scale_fill_manual, labs, ggtitle, xlab, ylab, theme_classic, theme_dark, theme_minimal)"
+    },
+    {
+      "file": "final_exercise_sem_a_template.txt",
+      "role": "תבנית סגנון רשמית",
+      "coverage": "תבנית בניית היסטוגרמה עם xlim, שמירה במשתנה ו-plot(), ובניית תרשים פיזור עם ggplot (ללא נתוני התרגיל)"
+    }
+  ],
+  "excludedAndGaps": [
+    "מצגות ולומדת יחידה 6 המלאות לא נמצאו בדרייב; התוכן בנוי על כלל פונקציות יחידה 6 ברשימת הפונקציות הרשמית ותבנית הקורס.",
+    "הארגומנטים bins/binwidth של geom_histogram והשכבה facet_wrap נוספו להשלמת השליטה בהיסטוגרמות והשוואת קבוצות.",
+    "כל הטבלאות בשיעור (commute_df, plant_growth) הן סינתטיות ומקוריות לחלוטין."
+  ],
+  "learningObjectives": [
+    "לבנות תרשים ב-ggplot2 משלושת נדבכי היסוד (data, aes, geom_*) ולחבר שכבות באמצעות + ולא %>%.",
+    "להבחין בין מיפוי עמודה למאפיין חזותי בתוך aes(color = group) לבין קביעת צבע קבוע מחוץ ל-aes(), ובין color ל-fill.",
+    "לבחור את הגאומטריה המתאימה לסוג המשתנים: geom_histogram (עם bins/binwidth), geom_point, geom_col, geom_boxplot, geom_errorbar ו-geom_smooth(method = \"lm\").",
+    "לעצב תרשים מלא באמצעות xlim/ylim, labs/ggtitle/xlab/ylab, scale_colour_brewer, scale_fill_manual, facet_wrap ו-theme_*."
+  ],
+  "formulaReference": [
+    {
+      "label": "שלד ggplot2",
+      "formula": "ggplot(df, aes(x = ..., y = ..., col = ..., fill = ...)) + geom_*()",
+      "note": "שכבות מתחברות תמיד עם + (ולא %>%); אפשר לשמור באובייקט ולהציג עם plot(p)"
+    },
+    {
+      "label": "היסטוגרמה (משתנה רציף אחד)",
+      "formula": "geom_histogram(bins = 20)  או  geom_histogram(binwidth = 5)",
+      "note": "מקבלת רק x ב-aes(); הציר האנכי (count) מחושב אוטומטית"
+    },
+    {
+      "label": "פיזור, קו מגמה, תיבות ועמודות",
+      "formula": "geom_point() | geom_smooth(method = \"lm\") | geom_boxplot() | geom_col()",
+      "note": "על geom_col ניתן להוסיף geom_errorbar(aes(ymin = ..., ymax = ...))"
+    },
+    {
+      "label": "גבולות וכותרות",
+      "formula": "xlim(a, b) | ylim(a, b) | labs(title=, x=, y=) | ggtitle/xlab/ylab",
+      "note": "xlim/ylim משמיטות מהגרף תצפיות מחוץ לטווח לפני חישוב היסטוגרמה או קו מגמה"
+    },
+    {
+      "label": "צבעים, פיצול פאנלים ועיצוב",
+      "formula": "scale_colour_brewer() | scale_fill_manual() | facet_wrap(~ var) | theme_minimal()",
+      "note": "ערכות עיצוב נוספות: theme_classic(), theme_dark()"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "יסודות ggplot2, מיפוי aes() וחיבור שכבות ב-+",
+      "englishTitle": "Grammar of Graphics: ggplot, aes & Layers",
+      "summary": "מבנה השכבות ב-ggplot2, מיפוי עמודות בתוך aes() לעומת עיצוב קבוע מחוצה לה, ההבדל בין color ל-fill ושמירת גרף להצגה עם plot().",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 6",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 6, עמ׳ 2",
+        "auxiliaryFile": "final_exercise_sem_a_template.txt",
+        "gaps": [
+          "מצגות יחידה 6 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "שלוש אבני הבניין של תרשים ggplot2",
+          "body": "החבילה ggplot2 בונה כל תרשים משכבות המתחברות זו לזו בסימן פלוס (+) — ולא בפקד ההעברה %>%! ניתן להזרים טבלה מ-dplyr אל ggplot באמצעות %>%, אך מהרגע שפתחנו ggplot(...) כל שכבה נוספת מתחברת אך ורק עם +:",
+          "bullets": [
+            "1. נתונים (data): הטבלה שממנה נלקחים הערכים.",
+            "2. מיפוי אסתטי (mapping = aes(...)): מקשר בין עמודות בטבלה לבין מאפיינים חזותיים — x, y, col/color (צבע נקודה/קו/מסגרת), fill (צבע מילוי עמודה/תיבה) ו-size (גודל).",
+            "3. שכבה גאומטרית (geom_*): קובעת מה מציירים בפועל (נקודות, עמודות, היסטוגרמה וכו׳). בלי geom_* נקבל מערכת צירים ריקה!",
+            "ניתן לשמור תרשים במשתנה (p <- ggplot(...) + geom_point()) ולהציגו בעזרת plot(p) או p."
+          ],
+          "codeBlock": "library(ggplot2)\n\n# מיפוי עמודת species לצבע (בתוך aes) לעומת גודל קבוע 3 (מחוץ ל-aes)\np <- ggplot(plant_growth, aes(x = light_lux, y = leaf_cm2, col = species)) +\n  geom_point(size = 3)\nplot(p)"
+        },
+        {
+          "heading": "בתוך aes() לעומת מחוץ ל-aes()",
+          "body": "זהו הכלל החשוב ביותר להבנת צבעים וגדלים ב-ggplot2: כל דבר שתלוי בערכי עמודה בטבלה נכתב בתוך aes() (למשל aes(col = species)), ויוצר מקרא אוטומטי; כל ערך עיצובי קבוע לכל הנקודות (כמו color = \"steelblue\" או size = 3) נכתב ישירות בתוך ה-geom_*(), מחוץ ל-aes()!"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — שתי שגיאות ggplot2 קלאסיות: %>% במקום + ו-aes(color = \"blue\")!",
+        "text": "(1) חיבור שכבות ggplot עם %>% גורם מיד לשגיאה — חובה להשתמש ב-+ בסוף השורה. (2) אם תכתבו geom_point(aes(color = \"blue\")) בתוך aes(), ggplot2 תחשוב ש-\"blue\" היא שם של קטגוריה קבועה ותצבע את הנקודות בכלל בצבע אדום-אלמוג ברירת מחדל עם מקרא בשם \"blue\"! צבע קבוע כותבים תמיד מחוץ ל-aes()."
+      },
+      "questions": [
+        {
+          "id": "q51033_l6_u1_1",
+          "type": "single_choice",
+          "difficultyTag": "בסיסי",
+          "prompt": "סטודנטית הריצה את קטע הקוד שלהלן כדי לצייר היסטוגרמה של זמני נסיעה לעבודה וקיבלה הודעת שגיאה. מהי השגיאה בקוד וכיצד מתקנים אותה?",
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) %>%\n  geom_histogram()",
+          "options": [
+            {
+              "id": "a",
+              "label": "חוברו שתי שכבות ggplot2 עם %>% במקום עם סימן +"
+            },
+            {
+              "id": "b",
+              "label": "חסר מיפוי y בתוך aes() לפני geom_histogram()"
+            },
+            {
+              "id": "c",
+              "label": "שם העמודה commute_min חייב להיות במירכאות"
+            },
+            {
+              "id": "d",
+              "label": "חובה לכתוב plot() לפני ggplot()"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! בתוך ggplot2 מחברים שכבות אך ורק עם +. אפשר להשתמש ב-%>% לפני ggplot (למשל df %>% filter(...) %>% ggplot(...)), אך מרגע שפתחנו ggplot עוברים ל-+.",
+          "wrongFeedback": "הביטו בקצה השורה הראשונה: באיזה אופרטור חוברו ggplot(...) ו-geom_histogram()?",
+          "remediation": {
+            "explanation": "dplyr משתמשת ב-%>% (העברת טבלה), ואילו ggplot2 משתמשת ב-+ (הוספת שכבה לתרשים). חשוב גם שה-+ יופיע בסוף השורה העליונה ולא בתחילת השורה החדשה.",
+            "example": "תקין: commute_df %>% filter(commute_min < 90) %>% ggplot(aes(x = commute_min)) + geom_histogram()."
+          }
+        },
+        {
+          "id": "q51033_l6_u1_2",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "מה יקרה אם נריץ את הקוד שלהלן, שבו color = \"blue\" נכתב בטעות בתוך aes()?",
+          "codeBlock": "ggplot(plant_growth, aes(x = light_lux, y = leaf_cm2)) +\n  geom_point(aes(color = \"blue\"))",
+          "options": [
+            {
+              "id": "a",
+              "label": "כל הנקודות יצבעו בצבע ברירת המחדל (אדום-אלמוג) ויופיע מקרא עם התווית \"blue\""
+            },
+            {
+              "id": "b",
+              "label": "כל הנקודות יצבעו בכחול ללא מקרא"
+            },
+            {
+              "id": "c",
+              "label": "הקוד ייכשל בשגיאה כי אין עמודה בשם blue"
+            },
+            {
+              "id": "d",
+              "label": "הנקודות יצבעו לפי העמודה light_lux בגווני כחול"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "כל הכבוד! בתוך aes(), המחרוזת \"blue\" מתפרשת כמשתנה קטגוריאלי בעל רמה אחת בשם \"blue\", ולכן ggplot2 מקצה לה את הצבע הראשון בפלטה (אדום-אלמוג) ומציגה מקרא! לצבע כחול קבוע כותבים geom_point(color = \"blue\").",
+          "wrongFeedback": "זכרו את הכלל: aes() מיועדת למיפוי משתנים לקטגוריות/סולמות, לא לבחירת צבע קבוע.",
+          "remediation": {
+            "explanation": "בדקו תמיד: האם אתם רוצים צבע שמשתנה לפי עמודה בטבלה? שימו בתוך aes(color = col_name). האם אתם רוצים צבע קבוע לכל האלמנטים? שימו מחוץ ל-aes(), כלומר geom_point(color = \"blue\").",
+            "example": "geom_histogram(fill = \"steelblue\", color = \"white\") צובעת את כל העמודות בכחול עם מסגרת לבנה וללא מקרא מיותר."
+          }
+        },
+        {
+          "id": "q51033_l6_u1_3",
+          "type": "fill_blank",
+          "difficultyTag": "בסיסי",
+          "prompt": "השלימו את הקוד לבניית תרשים פיזור של טבלת plant_growth, שבו ציר ה-x הוא light_lux, ציר ה-y הוא leaf_cm2, והצבע נקבע לפי העמודה species:",
+          "codeBlock": "______(plant_growth, ___(x = light_lux, y = leaf_cm2, col = species)) _\n  __________()",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "יצירת בסיס: "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "פונקציה",
+              "expected": "ggplot",
+              "caseInsensitive": true,
+              "ariaLabel": "הפונקציה הפותחת תרשים ggplot2"
+            },
+            {
+              "type": "text",
+              "value": "(plant_growth, "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "מיפוי",
+              "expected": "aes",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציית המיפוי האסתטי"
+            },
+            {
+              "type": "text",
+              "value": "(x = light_lux, y = leaf_cm2, col = species)) "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "חיבור שכבה",
+              "expected": "+",
+              "caseInsensitive": true,
+              "ariaLabel": "האופרטור המחבר שכבות ב-ggplot2"
+            },
+            {
+              "type": "text",
+              "value": " "
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "שכבת נקודות",
+              "expected": "geom_point",
+              "caseInsensitive": true,
+              "ariaLabel": "שכבת תרשים פיזור"
+            },
+            {
+              "type": "text",
+              "value": "()"
+            }
+          ],
+          "correctFeedback": "מצוין! ggplot(..., aes(...)) + geom_point() יוצר תרשים פיזור צבעוני לפי זן הצמח.",
+          "wrongFeedback": "בדקו: ggplot פותחת את התרשים, aes ממפה צירים וצבע, + מחבר שכבות, ו-geom_point מציירת נקודות.",
+          "remediation": {
+            "explanation": "תבנית הבסיס של כל תרשים פיזור היא ggplot(data, aes(x = ..., y = ...)) + geom_point().",
+            "example": "ggplot(bikes, aes(x = distance_km, y = duration_min, col = rider_type)) + geom_point()."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "היסטוגרמות (geom_histogram) וגאומטריות מרכזיות",
+      "englishTitle": "Histograms & Core Geoms",
+      "summary": "שליטה בהיסטוגרמות (bins, binwidth), תרשימי פיזור וקו מגמה (geom_smooth), עמודות עם קווי שגיאה (geom_col + geom_errorbar) ותרשימי תיבה (geom_boxplot).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 6",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 6, עמ׳ 2–3",
+        "auxiliaryFile": "final_exercise_sem_a_template.txt",
+        "gaps": [
+          "מצגות יחידה 6 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית עם הרחבה ממוקדת ל-bins/binwidth."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "היסטוגרמה: התפלגות של משתנה רציף אחד",
+          "body": "היסטוגרמה (geom_histogram) מציגה כיצד מתפלגים ערכים של משתנה כמותי אחד (למשל זמני נסיעה או הפרש זמני תגובה). לכן ממפים בה רק את ציר ה-x — ציר ה-y (השכיחות/מספר התצפיות בכל טווח) מחושב אוטומטית על ידי ggplot2!",
+          "bullets": [
+            "bins — קובע את מספר העמודות הכולל (ברירת המחדל ב-ggplot2 היא 30).",
+            "binwidth — קובע את הרוחב של כל עמודה ביחידות של ציר ה-x (למשל binwidth = 5 משמעו כל עמודה מכסה טווח של 5 דקות). ככל ש-binwidth קטן יותר, כך מתקבלות יותר עמודות צרות ומפורטות.",
+            "fill צובע את פנים העמודות ו-color צובע את קווי המתאר שביניהן."
+          ],
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) +\n  geom_histogram(binwidth = 5, fill = \"skyblue\", color = \"black\")"
+        },
+        {
+          "heading": "בחירת הגאומטריה הנכונה לסוגי המשתנים",
+          "body": "רשימת הפונקציות של יחידה 6 מציגה חמש גאומטריות ליבה נוספות לצד ההיסטוגרמה:",
+          "bullets": [
+            "geom_point() — תרשים פיזור לקשר בין שני משתנים כמותיים (x ו-y).",
+            "geom_smooth(method = \"lm\") — מוסיפה קו מגמה ליניארי (רגרסיה) מעל תרשים פיזור.",
+            "geom_col() — תרשים עמודות לערכים מסוכמים שכבר חושבו מראש בטבלה (דורש גם x וגם y!).",
+            "geom_errorbar(aes(ymin = ..., ymax = ...)) — מוסיפה קווי טעות/סטיית תקן מעל עמודות או נקודות ממוצע.",
+            "geom_boxplot() — תרשים תיבה (חציון, רבעונים וחריגים) להשוואת התפלגות של משתנה כמותי בין קבוצות."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — geom_histogram לעומת geom_col, ו-bins לעומת binwidth!",
+        "text": "היסטוגרמה (geom_histogram) מקבלת רק x רציף ומחשבת שכיחויות בעצמה; לעומתה geom_col() דורשת גם x וגם y כי היא מציירת גובה עמודה שכבר חושב בטבלה. בנוסף, בהיסטוגרמה בוחרים או bins (כמה עמודות) או binwidth (רוחב כל עמודה ביחידות x) — לא מבלבלים ביניהם!"
+      },
+      "widget": {
+        "type": "r_pipeline_sim",
+        "title": "מעבדת היסטוגרמה וסינון נתונים",
+        "description": "סננו תצפיות, שנו את מספר העמודות בהיסטוגרמה וצפו כיצד ההתפלגות והמדדים מתעדכנים בזמן אמת."
+      },
+      "questions": [
+        {
+          "id": "q51033_l6_u2_1",
+          "type": "matching",
+          "difficultyTag": "בסיסי",
+          "prompt": "התאימו בין כל מטרת מחקר חזותית לבין שכבת ה-ggplot2 המתאימה ביותר מיחידה 6:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "הצגת פיזור הערכים של משתנה כמותי אחד (זמני נסיעה בדקות)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "בחינת הקשר בין עוצמת אור לשטח עלה (שני משתנים רציפים)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "הוספת קו מגמה ליניארי על גבי תרשים פיזור",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "הצגת ממוצע מחושב מראש לכל קבוצה מתוך טבלת סיכום",
+              "correctTargetId": "t4"
+            },
+            {
+              "id": "l5",
+              "label": "השוואת חציון, רבעונים וחריגים בין 3 קבוצות ניסוי",
+              "correctTargetId": "t5"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t4",
+              "label": "geom_col()"
+            },
+            {
+              "id": "t1",
+              "label": "geom_histogram()"
+            },
+            {
+              "id": "t5",
+              "label": "geom_boxplot()"
+            },
+            {
+              "id": "t3",
+              "label": "geom_smooth(method = \"lm\")"
+            },
+            {
+              "id": "t2",
+              "label": "geom_point()"
+            }
+          ],
+          "correctFeedback": "מצוין! התאמה נכונה של הגאומטריה לסוג המשתנים היא הצעד הראשון והחשוב ביותר בכל ויזואליזציה.",
+          "wrongFeedback": "בדקו כל מטרה: משתנה רציף אחד -> היסטוגרמה; שני רציפים -> פיזור + קו מגמה; ערכי סיכום מוכנים -> geom_col; חציון ורבעונים -> boxplot.",
+          "remediation": {
+            "explanation": "תמיד שאלו את עצמכם: כמה משתנים יש לי ומה סוגם (רציף או קטגוריאלי)? השאלה הזו מכתיבה מיד את ה-geom המתאים.",
+            "example": "לטבלת סיכום של ממוצע מכירות לפי סניף נשתמש ב-geom_col(aes(x = branch, y = avg_sales)); לשעות שינה של 200 נבדקים נשתמש ב-geom_histogram(aes(x = sleep_hrs))."
+          }
+        },
+        {
+          "id": "q51033_l6_u2_2",
+          "type": "calculation",
+          "difficultyTag": "יישום",
+          "prompt": "זמני הנסיעה בטבלת commute_df נעים בטווח נקי שבין 0 ל-60 דקות. החוקרת ציירה היסטוגרמה עם הארגומנט binwidth = 5. לכמה עמודות (bins) שוות-רוחב מחלקת הפקודה את הטווח של 0 עד 60 דקות?",
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) +\n  geom_histogram(binwidth = 5)",
+          "fields": [
+            {
+              "id": "num_bins",
+              "label": "מספר העמודות בטווח 0–60",
+              "expected": 12,
+              "tolerance": 0.01,
+              "unit": "עמודות",
+              "trapChecks": [
+                {
+                  "value": 5,
+                  "tolerance": 0.01,
+                  "message": "5 הוא הרוחב של כל עמודה בדקות (binwidth), לא מספר העמודות!"
+                },
+                {
+                  "value": 60,
+                  "tolerance": 0.01,
+                  "message": "60 הוא הטווח הכולל בדקות — יש לחלק אותו ברוחב כל עמודה (5)."
+                },
+                {
+                  "value": 300,
+                  "tolerance": 0.01,
+                  "message": "הכפלתם 60 × 5 במקום לחלק 60 / 5."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! טווח של 60 דקות המחולק לקטעים ברוחב 5 דקות יוצר 60 / 5 = 12 עמודות.",
+          "wrongFeedback": "הקשר בין טווח, מספר עמודות ורוחב עמודה הוא: מספר עמודות ≈ טווח / binwidth.",
+          "remediation": {
+            "explanation": "bins שולט בכמות העמודות (למשל 12), ואילו binwidth שולט בגודל הצעד על ציר ה-x (למשל כל 5 דקות).",
+            "example": "אם ציוני מבחן נעים מ-0 עד 100 ונגדיר binwidth = 10, נקבל 100 / 10 = 10 עמודות (0–10, 10–20 וכו׳)."
+          }
+        },
+        {
+          "id": "q51033_l6_u2_3",
+          "type": "multi_choice",
+          "difficultyTag": "יישום",
+          "prompt": "התבוננו בקוד ההיסטוגרמה הבא וסמנו את כל ההיגדים הנכונים לגביו:",
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) +\n  geom_histogram(binwidth = 10, fill = \"skyblue\", color = \"black\")",
+          "options": [
+            {
+              "id": "o1",
+              "label": "אין צורך להגדיר y בתוך aes() משום ש-geom_histogram סופרת תצפיות אוטומטית",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "fill = \"skyblue\" צובע את פנים העמודות, ו-color = \"black\" מצייר קווי מסגרת שחורים סביבן",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "הקטנת binwidth מ-10 ל-2 תיצור יותר עמודות, שכל אחת מהן צרה יותר",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "geom_histogram משמשת להצגת הקשר בין שני משתנים רציפים שונים",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! שלושת ההיגדים הראשונים נכונים במלואם, והרביעי שגוי (לקשר בין שני משתנים רציפים משתמשים ב-geom_point).",
+          "wrongFeedback": "בדקו כל היגד: מה עושה fill לעומת color, איך הקטנת binwidth משפיעה על כמות העמודות, ולכמה משתנים נועדה היסטוגרמה.",
+          "remediation": {
+            "explanation": "בצורות בעלות שטח (היסטוגרמה, עמודות, boxplot), fill שולט במילוי הפנימי ו-color שולט במסגרת החיצונית.",
+            "example": "אם נשנה binwidth = 10 ל-binwidth = 2 על טווח 0–60, כמות העמודות תעלה מ-6 ל-30 עמודות צרות."
+          }
+        },
+        {
+          "id": "q51033_l6_u2_4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות בפסקה",
+          "prompt": "קראו בעיון את הפסקה הבאה על יצירת היסטוגרמות ותרשימים ב-ggplot2. האם הפסקה נכונה כולה, או שיש בה טעות? אם יש טעות — סמנו את המשפט השגוי ובחרו את התיקון הנכון:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "בתרשימי ggplot2 מחברים שכבות זו לזו באמצעות הסימן + (ולא באמצעות %>%), וכדי לקבוע צבע קבוע לכל האלמנטים כותבים color = \"steelblue\" מחוץ ל-aes()."
+            },
+            {
+              "id": "s2",
+              "text": "הוספת השכבה xlim(0, 60) לתרשים מוחקת לצמיתות מהטבלה המקורית שבזיכרון את כל השורות שערכן גדול מ-60, כך שגם ממוצע שיחושב אחר כך על אותה טבלה לא יושפע מהן."
+            },
+            {
+              "id": "s3",
+              "text": "בהיסטוגרמה (geom_histogram) ממפים בתוך aes() רק את ציר ה-x הרציף, והארגומנטים bins או binwidth קובעים את מספר העמודות או את רוחבן."
+            },
+            {
+              "id": "s4",
+              "text": "הוספת השכבה facet_wrap(~ mode) מפצלת את הגרף לפאנלים נפרדים — אחד לכל קטגוריה של המשתנה mode."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s2",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "במשפט 2: השכבה xlim(0, 60) מגבילה רק את התצוגה בגרף ואינה משנה את הטבלה המקורית בזיכרון; לסינון אמיתי עבור חישוב ממוצע נדרש filter()."
+            },
+            {
+              "id": "f2",
+              "label": "במשפט 1: ב-ggplot2 חובה לחבר שכבות באמצעות %>% ולא באמצעות +."
+            },
+            {
+              "id": "f3",
+              "label": "במשפט 3: ב-geom_histogram חובה למפות גם x וגם y = count בתוך aes() אחרת הקוד ייכשל."
+            }
+          ],
+          "correctFixId": "f1",
+          "correctFeedback": "מדויק! משפט 2 שגוי: xlim(0, 60) משמיטה שורות מחוץ לטווח אך ורק מהגרף המצויר ואינה משנה את הטבלה המקורית בזיכרון. כדי לסנן את הטבלה עצמה חייבים filter() מפורש עם השמה.",
+          "wrongFeedback": "בדקו היטב את משפט 2: האם שכבה גרפית כמו xlim() משנה את טבלת הנתונים השמורה ב-Environment?",
+          "remediation": {
+            "explanation": "שכבות ggplot2 משפיעות אך ורק על האופן שבו התרשים מוצג. שינוי קבוע של הנתונים לצורך חישובי ממוצע או סטיית תקן מתבצע רק באמצעות dplyr (כמו filter) ושמירה במשתנה.",
+            "example": "אחרי ggplot(df, aes(x = wait_min)) + geom_histogram() + xlim(0, 60), הטבלה df עדיין כוללת את כל השורות שמעל 60; רק df_clean <- df %>% filter(wait_min <= 60) מסננת אותן באמת."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "עיצוב, גבולות צירים, צבעים ופיצול פאנלים",
+      "englishTitle": "Limits, Labels, Palettes, Facets & Themes",
+      "summary": "שליטה בגבולות ציר (xlim, ylim), כותרות ותוויות (labs, ggtitle, xlab, ylab), פלטות צבע (scale_colour_brewer, scale_fill_manual), פיצול פאנלים (facet_wrap) וערכות עיצוב (theme_*).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 6",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 6, עמ׳ 3",
+        "auxiliaryFile": "final_exercise_sem_a_template.txt",
+        "gaps": [
+          "מצגות יחידה 6 אינן בדרייב; נוספה גם השכבה facet_wrap להשלמת השוואת התפלגויות בין תתי-קבוצות."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "גבולות צירים, תוויות, צבעים, פאנלים ועיצוב",
+          "body": "לאחר שבנינו את השכבה הגאומטרית, מוסיפים שכבות עיצוב והבהרה עם + כדי להפוך את התרשים לקריא ובר-פרסום:",
+          "bullets": [
+            "גבולות צירים: xlim(0, 90) ו-ylim(0, 50). שימו לב: xlim() משמיטה מהגרף (מוחקת זמנית מהתצוגה) כל שורה שמחוץ לטווח, אך אינה משנה את הטבלה המקורית בזיכרון!",
+            "כותרות ותוויות: labs(title = \"...\", x = \"...\", y = \"...\", fill = \"...\") מרכזת את כל התוויות במקום אחד; לחלופין ניתן להשתמש ב-ggtitle(), xlab() ו-ylab().",
+            "פלטות צבע: scale_colour_brewer(palette = \"Set1\") בוחרת פלטת צבעים מוכנה ומאוזנת; scale_fill_manual(values = c(\"steelblue\", \"coral\")) מאפשרת לבחור ידנית צבעי מילוי.",
+            "פיצול פאנלים: facet_wrap(~ mode) מפצלת את הגרף לתת-גרפים נפרדים זה לצד זה — פאנל לכל קטגוריה של mode (למשל אוטובוס, רכבת, אופניים).",
+            "ערכות עיצוב (Themes): theme_minimal(), theme_classic() (ללא רשת רקע, סגנון מאמר מדעי) ו-theme_dark()."
+          ],
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min, fill = mode)) +\n  geom_histogram(bins = 15, color = \"white\") +\n  xlim(0, 90) +\n  scale_fill_manual(values = c(\"steelblue\", \"darkorange\", \"seagreen\")) +\n  labs(title = \"התפלגות זמני נסיעה\", x = \"דקות\", y = \"שכיחות\") +\n  facet_wrap(~ mode) +\n  theme_classic()"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — xlim() מסננת רק את התצוגה בגרף, לא את הטבלה!",
+        "text": "הגבלת ציר באמצעות xlim(0, 60) מציגה אזהרה (Removed k rows...) ומעלימה מהגרף ערכים מעל 60, אך היא אינה מסירה אותם מהאובייקט commute_df. אם תחשבו ממוצע על commute_df בלי filter(), הערכים החריגים עדיין ייכללו בו!"
+      },
+      "questions": [
+        {
+          "id": "q51033_l6_u3_1",
+          "type": "fill_blank",
+          "difficultyTag": "יישום",
+          "prompt": "השלימו את שכבות העיצוב של ההיסטוגרמה: הגבלת ציר x לטווח 0–90, הוספת כותרות מרוכזות, פיצול לפאנלים לפי mode, וערכת עיצוב נקייה minimal:",
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) +\n  geom_histogram(bins = 15, fill = \"steelblue\") +\n  ____(0, 90) +\n  ____(title = \"Commute Times\", x = \"Minutes\", y = \"Count\") +\n  __________(~ mode) +\n  _____________()",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "גבול ציר x: "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "גבול x",
+              "expected": "xlim",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לקביעת גבולות ציר ה-x"
+            },
+            {
+              "type": "text",
+              "value": "(0, 90) + כותרות: "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "תוויות",
+              "expected": "labs",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה להגדרת כותרות ותוויות צירים"
+            },
+            {
+              "type": "text",
+              "value": "(...) + פאנלים: "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "פיצול פאנלים",
+              "expected": "facet_wrap",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לפיצול הגרף לפאנלים"
+            },
+            {
+              "type": "text",
+              "value": "(~ mode) + עיצוב: "
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "ערכת עיצוב",
+              "expected": "theme_minimal",
+              "caseInsensitive": true,
+              "ariaLabel": "ערכת עיצוב מינימלית"
+            },
+            {
+              "type": "text",
+              "value": "()"
+            }
+          ],
+          "correctFeedback": "מצוין! xlim(0, 90), labs(...), facet_wrap(~ mode) ו-theme_minimal() הופכים היסטוגרמה בסיסית לתרשים ברור ומקצועי.",
+          "wrongFeedback": "בדקו את שמות ארבע השכבות: xlim לגבולות ציר x, labs לכותרות, facet_wrap לפיצול פאנלים עם ~, ו-theme_minimal לעיצוב.",
+          "remediation": {
+            "explanation": "שימו לב לסימן הטילדה (~) בתוך facet_wrap(~ mode): הוא אומר ל-ggplot2 לפצל לפי הקטגוריות של העמודה mode.",
+            "example": "אפשר גם להשתמש ב-ggtitle(\"...\") + xlab(\"...\") + ylab(\"...\") במקום labs(), וב-theme_classic() לעיצוב ללא קווי רשת."
+          }
+        },
+        {
+          "id": "q51033_l6_u3_2",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "מהו ההבדל החזותי בין הוספת fill = mode בתוך aes() בלבד, לבין הוספת השכבה + facet_wrap(~ mode) על היסטוגרמה של commute_min?",
+          "options": [
+            {
+              "id": "a",
+              "label": "fill = mode מציגה את כל אמצעי התחבורה באותה מערכת צירים בצבעים שונים, ואילו facet_wrap(~ mode) יוצרת פאנל היסטוגרמה נפרד לכל אמצעי תחבורה"
+            },
+            {
+              "id": "b",
+              "label": "facet_wrap(~ mode) ממירה את ההיסטוגרמה לתרשים פיזור"
+            },
+            {
+              "id": "c",
+              "label": "fill = mode מסננת החוצה את כל הקטגוריות חוץ מהראשונה"
+            },
+            {
+              "id": "d",
+              "label": "אין הבדל חזותי — שניהם רק משנים את צבע הרקע"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! כשיש 3–4 קבוצות והעמודות שלהן חופפות או מוערמות זו על זו, facet_wrap(~ mode) נותנת לכל קבוצה פאנל נקי משלה עם צירים משותפים להשוואה קלה.",
+          "wrongFeedback": "חשבו מה רואים על המסך: fill רק צובעת קבוצות בתוך אותו גרף יחיד, ואילו facet_wrap משכפלת את הגרף לפאנלים נפרדים לפי קטגוריה.",
+          "remediation": {
+            "explanation": "אפשר בהחלט לשלב את שניהם יחד (fill = mode וגם facet_wrap(~ mode)) כדי לקבל פאנלים נפרדים שכל אחד מהם צבוע בצבע מזהה משלו.",
+            "example": "אם משווים התפלגות ציונים ב-4 פקולטות, facet_wrap(~ faculty) מונעת עומס חזותי ומאפשרת לראות מיד כל צורת התפלגות."
+          }
+        },
+        {
+          "id": "q51033_l6_u3_3",
+          "type": "self_explain",
+          "difficultyTag": "העמקה",
+          "prompt": "חוקרת ציירה היסטוגרמה של commute_min והוסיפה + xlim(0, 60) כדי להתמקד בזמני הנסיעה השכיחים, בעוד 7 נסיעות בטבלה ארכו כ-95 דקות. בקונסול הופיעה האזהרה: \"Removed 7 rows containing non-finite outside the scale range\". הסבירו: (1) מה בדיוק עשתה xlim(0, 60) ל-7 השורות הללו; (2) האם הן הוסרו מהטבלה commute_df; (3) מה עליה לעשות אם היא רוצה שהממוצע המספרי לא יכלול נסיעות מעל 60 דקות.",
+          "codeBlock": "ggplot(commute_df, aes(x = commute_min)) +\n  geom_histogram(bins = 20) +\n  xlim(0, 60)",
+          "placeholder": "הסבירו מה השפעת xlim על הגרף לעומת על הטבלה commute_df, ואיזו פקודת dplyr נדרשת לסינון אמיתי...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "הבנת פעולת xlim(0, 60) בתרשים",
+              "hintKeywords": [
+                "הושמטו",
+                "הוצאו",
+                "גרף",
+                "טווח",
+                "60",
+                "תצוגה",
+                "אזהרה"
+              ],
+              "modelPoint": "xlim(0, 60) מגבילה את ציר ה-x לטווח 0–60 ומשמיטה מחישוב ההיסטוגרמה את 7 השורות שערכן גדול מ-60 (מכאן האזהרה)."
+            },
+            {
+              "id": "r2",
+              "label": "הבחנה שהטבלה המקורית commute_df לא השתנתה",
+              "hintKeywords": [
+                "לא הוסרו",
+                "נשארות",
+                "מקורית",
+                "commute_df",
+                "לא משנה"
+              ],
+              "modelPoint": "שכבת xlim() משפיעה רק על הגרף המצויר ואינה מוחקת את 7 השורות מהטבלה commute_df שבזיכרון."
+            },
+            {
+              "id": "r3",
+              "label": "הצעת סינון מפורש באמצעות filter() לפני חישוב מדדים",
+              "hintKeywords": [
+                "filter",
+                "<= 60",
+                "< 60",
+                "לסנן",
+                "טבלה חדשה"
+              ],
+              "modelPoint": "כדי שהממוצע ושאר המדדים המספריים לא יושפעו מ-7 החריגים, יש לסנן אותם במפורש באמצעות commute_clean <- commute_df %>% filter(commute_min <= 60)."
+            }
+          ],
+          "correctFeedback": "ניתוח מעולה! הפרדתם היטב בין סינון חזותי בגרף (xlim) לבין סינון נתונים אמיתי בטבלה (filter).",
+          "wrongFeedback": "ודאו שהתייחסתם לשלוש השאלות: מה קרה ל-7 השורות בגרף, האם commute_df השתנתה, ואיך מסננים אותן במפורש לפני חישוב ממוצע.",
+          "remediation": {
+            "explanation": "זו בדיוק הסיבה שבמחקר נהוג קודם להסתכל בהיסטוגרמה (עם xlim לבחינת ההתפלגות), ורק לאחר החלטה מודעת על סף פסילה לבצע filter() מפורש ולשמור טבלה מסוננת.",
+            "example": "commute_filtered <- commute_df %>% filter(commute_min <= 60); mean(commute_filtered$commute_min)."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l6_r1",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "ב-ggplot2 חובה לציין גם x וגם y בתוך aes() לפני שמוסיפים + geom_histogram(), אחרת הקוד לא יפעל.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון — הטענה שקרית! geom_histogram() מקבלת רק x ומחשבת את ציר ה-y (השכיחות) בעצמה; למעשה, ציון y בתוך aes() עם geom_histogram() יגרום לשגיאה!",
+      "wrongFeedback": "היסטוגרמה מתארת משתנה רציף אחד בלבד (x); את גובה העמודות (מספר התצפיות) מחשבת ggplot2 אוטומטית.",
+      "remediation": {
+        "explanation": "רק גאומטריות דו-משתניות (כמו geom_point, geom_col) דורשות גם x וגם y ב-aes().",
+        "example": "תקין: ggplot(commute_df, aes(x = commute_min)) + geom_histogram(bins = 20)."
+      }
+    },
+    {
+      "id": "q51033_l6_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "בידינו טבלת סיכום summary_plants הכוללת לכל זן (species) את הגובה הממוצע (mean_h) ואת טעות התקן (se_h). איזה שילוב שכבות יצייר תרשים עמודות של הממוצעים יחד עם קווי טעות?",
+      "codeBlock": "ggplot(summary_plants, aes(x = species, y = mean_h)) + ...",
+      "options": [
+        {
+          "id": "a",
+          "label": "geom_col() + geom_errorbar(aes(ymin = mean_h - se_h, ymax = mean_h + se_h))"
+        },
+        {
+          "id": "b",
+          "label": "geom_histogram() + geom_smooth(method = \"lm\")"
+        },
+        {
+          "id": "c",
+          "label": "geom_boxplot() + geom_errorbar(aes(x = se_h))"
+        },
+        {
+          "id": "d",
+          "label": "geom_col() %>% geom_errorbar(ymin = mean_h - se_h, ymax = mean_h + se_h)"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! geom_col() מציירת עמודות לגבהים המחושבים מראש, ו-geom_errorbar(aes(ymin = ..., ymax = ...)) מציירת את קווי הטעות סביב כל ממוצע — בחיבור עם +.",
+      "wrongFeedback": "שימו לב לשלושה פרטים: geom_col לעמודות ממוצע מחושב, ymin ו-ymax בתוך aes() של geom_errorbar, וחיבור שכבות בסימן + (לא %>%).",
+      "remediation": {
+        "explanation": "geom_errorbar חייבת לדעת מה הגבול התחתון (ymin) ומה הגבול העליון (ymax) של כל קו טעות, וכיוון שהם תלויים בעמודות הטבלה הם נכתבים בתוך aes().",
+        "example": "ggplot(sum_df, aes(x = group, y = avg)) + geom_col(fill = \"gray70\") + geom_errorbar(aes(ymin = avg - sd, ymax = avg + sd), width = 0.2)."
+      }
+    },
+    {
+      "id": "q51033_l6_r3",
+      "unitId": "u3",
+      "type": "matching",
+      "difficultyTag": "חיזוק",
+      "prompt": "התאימו בין כל שכבת עיצוב ב-ggplot2 לבין ההשפעה שלה על התרשים:",
+      "leftItems": [
+        {
+          "id": "l1",
+          "label": "xlim(0, 100)",
+          "correctTargetId": "t1"
+        },
+        {
+          "id": "l2",
+          "label": "labs(title = \"...\", x = \"...\", y = \"...\")",
+          "correctTargetId": "t2"
+        },
+        {
+          "id": "l3",
+          "label": "scale_fill_manual(values = c(\"navy\", \"gold\"))",
+          "correctTargetId": "t3"
+        },
+        {
+          "id": "l4",
+          "label": "facet_wrap(~ city_zone)",
+          "correctTargetId": "t4"
+        },
+        {
+          "id": "l5",
+          "label": "theme_classic()",
+          "correctTargetId": "t5"
+        }
+      ],
+      "rightTargets": [
+        {
+          "id": "t3",
+          "label": "קביעה ידנית של צבעי המילוי של הקטגוריות"
+        },
+        {
+          "id": "t5",
+          "label": "רקע לבן נקי עם צירי x ו-y ברורים וללא קווי רשת"
+        },
+        {
+          "id": "t1",
+          "label": "הגבלת טווח ציר ה-x לערכים שבין 0 ל-100"
+        },
+        {
+          "id": "t4",
+          "label": "פיצול התרשים לתת-תרשימים נפרדים לכל אזור בעיר"
+        },
+        {
+          "id": "t2",
+          "label": "הגדרת כותרת ראשית ותוויות לצירים בפקודה אחת"
+        }
+      ],
+      "correctFeedback": "מצוין! אתם מכירים את כל ארגז כלי העיצוב והגשה של ggplot2 מיחידה 6.",
+      "wrongFeedback": "עברו על המילים באנגלית: lim = limits (גבולות), labs = labels (תוויות), manual = ידני, facet = פיצול פאנלים, theme = ערכת עיצוב.",
+      "remediation": {
+        "explanation": "קריאת שמות הפונקציות ב-ggplot2 לפי הקידומת שלהן (geom_, scale_, facet_, theme_) עוזרת לזכור מיד מה תפקיד כל שכבה.",
+        "example": "scale_colour_brewer(palette = \"Dark2\") משנה פלטת צבע נקודות/קווים, ו-theme_dark() הופכת את הרקע לכהה."
+      }
+    }
+  ]
+}

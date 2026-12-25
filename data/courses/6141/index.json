@@ -1,0 +1,343 @@
+{
+  "courseId": "6141",
+  "code": "6141",
+  "name": "תכנות מונחה עצמים בפייתון",
+  "semester": "סמסטר א׳ תשפ״ז",
+  "folderItemCount": 53,
+  "readingKeyNote": "במפתח הקריאה לא אומתה הפניה לספר מסוים עם חלק מוגדר לקורס זה. התוכן נשען על מצגות ההרצאה הרשמיות, קובצי הדוגמה והסיכומים המאושרים.",
+  "courseCaveat": "הרצת קוד בתרגילי האתר פועלת אך ורק בסביבת WebAssembly מבודדת (Pyodide Web Worker) בדפדפן, ללא גישה לקבצי המחשב או לרשת. בשיעור 12 הקבצים מדומים בזיכרון (virtualFiles).",
+  "varianceConventionNote": "הערה לסביבת התרגול: בהיעדר חיבור אינטרנט בטעינה הראשונה של Pyodide, התרגילים עוברים אוטומטית למצב בדיקה עצמית (אופליין) מול רמז פתרון.",
+  "referenceTitle": "דף עזר, תחביר ומתודות — פייתון (6141)",
+  "referenceFootnote": "מבוסס על מצגות הקורס הרשמיות (Lecture01–Lecture11), moreOnLoops, טבלאות מעקב וסיכומי השיעורים המאושרים.",
+  "promptGuidance": "כתוב שאלות פייתון בסגנון חיזוי פלט, מעקב קריאות פונקציה (טבלת מעקב) ומימוש קצר ממפרט עם בדיקות יחידה — ללא גישה לקבצים חיצוניים או לרשת.",
+  "sourcePolicyNotes": [
+    "נקראו מצגות ההרצאה הרשמיות (Lecture01–Lecture11, moreOnLoops.pdf, טבלאות מעקב.pdf, debugging_presentation_images..pdf) וקובצי הקוד/הסיכום המאושרים.",
+    "פתרונות מבחני עבר (6141 _2025_semsterA_ sol_v2.py, 6141 moed b sol.py) ומבחני העבר (MoedA, MoedB) הוחרגו במכוון.",
+    "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) שולב לאחר אישור מפורש מהמשתמש ולאחר בדיקת פרטיות מלאה (אפס ת״ז/פרטים אישיים).",
+    "הערת מספור: Lecture04.pdf נושא כותרת פנימית על מחרוזות/בוליאניים/התניות ושולב בשיעור 3 לפי רצף הקורס; Lecture0376631ListRangeFor.pdf שולב בשיעור 4."
+  ],
+  "courseFormulas": [
+    {
+      "section": "טיפוסים ואופרטורים",
+      "label": "חילוק שלם ושארית",
+      "formula": "// (חילוק שלם),  % (מודולו/שארית),  ** (חזקה)",
+      "note": "/ תמיד מחזיר float"
+    },
+    {
+      "section": "מחרוזות (immutable)",
+      "label": "חיתוך (Slicing)",
+      "formula": "s[start:stop:step]  (stop לא נכלל)",
+      "note": "s[::-1] הופך; s[:] יוצר עותק"
+    },
+    {
+      "section": "מחרוזות",
+      "label": "split / join / strip",
+      "formula": "s.split(sep),  sep.join(lst),  s.strip()",
+      "note": "מתודות מחרוזת מחזירות מחרוזת חדשה"
+    },
+    {
+      "section": "רשימות (mutable)",
+      "label": "מיון במקום מול חדש",
+      "formula": "lst.sort() -> None  |  new = sorted(lst)",
+      "note": "append/pop/reverse משנות במקום"
+    },
+    {
+      "section": "לולאות",
+      "label": "range ובקרה",
+      "formula": "range(start, stop, step)  |  break / continue",
+      "note": "break עוצר לולאה; continue מדלג לאיטרציה הבאה"
+    },
+    {
+      "section": "רשומות (tuple)",
+      "label": "איבר יחיד ו-unpacking",
+      "formula": "t = (5,)  |  a, b = pair",
+      "note": "immutable; רשימה בתוך tuple עדיין mutable"
+    },
+    {
+      "section": "קבוצות (set)",
+      "label": "פעולות מתמטיות",
+      "formula": "A | B (איחוד), A & B (חיתוך), A - B (הפרש), A ^ B (סימטרי)",
+      "note": "remove זורק KeyError; discard שקטה"
+    },
+    {
+      "section": "מילונים (dict)",
+      "label": "גישה בטוחה ומונים",
+      "formula": "d.get(k, 0)  |  d.keys(), d.values(), d.items()",
+      "note": "מפתחות חייבים להיות ייחודיים ו-hashable"
+    },
+    {
+      "section": "פונקציות",
+      "label": "החזרה ו-scope",
+      "formula": "def f(a, b=0): return val  (בלי return -> None)",
+      "note": "aliasing: b = a לעומת עותק רדוד b = a[:]"
+    },
+    {
+      "section": "קומפרהנשן וקבצים",
+      "label": "תחביר מקוצר וקבצים",
+      "formula": "[e for x in s if c]  |  with open(p, 'r'/'w'/'a') as f:",
+      "note": "'w' דורס; 'a' מוסיף; f.seek(0) מאפס סמן"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "מבוא לפייתון, טיפוסים, ביטויים אריתמטיים ומשתנים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-01.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "Lecture01.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": [
+        "שקופיות 75–84 במצגת Lecture01.pdf מסומנות כהרחבה בשלב שיעור 1, והמושגים המרכזיים בהן (השמה מרובה ו-math.pow) שולבו כאן עם הסבר ברור."
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "מחרוזות, אינדקסים, חיתוך (Slicing) ומתודות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-02.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "Lecture02.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt, מתודות נוספות של מחרוזות plit join.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "ערכים בוליאניים, אופרטורים לוגיים והתניות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-03.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "Lecture04.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "Common Mistake_ if and.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": [
+        "הקובץ Lecture04.pdf נושא כותרת פנימית 'שיעור ב – מחרוזות, ערכים בוליאניים והתניות' ומכיל את מלוא נושא ההתניות והלוגיקה הבוליאנית."
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "רשימות, הפונקציה range(), לולאת for ומיון",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-04.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "Lecture0376631ListRangeFor.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "sort vs sorted.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "לולאות while, מספרים אקראיים ובקרת לולאה",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-05.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "Lecture0576631While.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "moreOnLoops.pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "לולאות מקוננות ורשומות (Tuples)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-06.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "Lecture0676631Tuple.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "moreOnLoops.pdf, nested for examples.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "קבוצות (Sets) והמודול string",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-07.json",
+      "unitCount": 4,
+      "questionCount": 9,
+      "officialFile": "Lecture07Sets.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "wordle_sets.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "title": "מילונים (Dictionaries), מילוני שכיחויות ו-hash()",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-08.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "Lecture08Dictionaries.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "דוגמה ליצירת מילון שכיחויות(מונים).txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "title": "פונקציות — הגדרה, זימון, return ופירוק בעיות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-09.json",
+      "unitCount": 4,
+      "questionCount": 10,
+      "officialFile": "Lecture0910Functions.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": null,
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "title": "עוד על פונקציות — ברירות מחדל, נראות משתנים, mutable ואיטרטורים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-10.json",
+      "unitCount": 4,
+      "questionCount": 11,
+      "officialFile": "Lecture0910Functions.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "סיכום שיעור 10 - עוד על פונקציות - מעודכן2.txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "title": "תחביר רשימות מקוצר, טבלאות מעקב וניפוי שגיאות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-11.json",
+      "unitCount": 4,
+      "questionCount": 11,
+      "officialFile": "סיכום שיעור 12 - תחביר רשימות מקוצר -אסף.txt",
+      "practiceFile": null,
+      "auxiliaryFile": "טבלאות מעקב.pdf, סיכום שיעור 13 - טבלאות מעקב - אסף.txt, debugging_presentation_images..pdf",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": [
+        "המצגת debugging_presentation_images..pdf מורכבת מתמונות שקפים ללא שכבת טקסט; תכניה נבדקו חזותית במלואם ושולבו ביחידה 4."
+      ]
+    },
+    {
+      "id": "lesson-12",
+      "number": 12,
+      "title": "עבודה עם קבצי טקסט — פתיחה, קריאה, כתיבה וסמן קובץ",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6141/lessons/lesson-12.json",
+      "unitCount": 4,
+      "questionCount": 12,
+      "officialFile": "Lecture11TXTFiles.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.txt",
+      "verificationNotice": "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) שולב לאחר אישור מפורש מהמשתמש ולאחר בדיקת פרטיות; כל ההרצות באתר רצות על קבצים וירטואליים בזיכרון בלבד.",
+      "excludedFiles": [
+        "6141 _2025_semsterA_ sol_v2.py",
+        "6141 moed b sol.py",
+        "Python6141_2025_MoedA___V6.pdf",
+        "Python6141_2025_MoedB_V6.pdf"
+      ],
+      "gaps": [
+        "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים) שולב לאחר אישור מפורש מהמשתמש ולאחר אימות פרטיות; כל שמות הקבצים, הדוגמאות והתרגילים כאן מקוריים לחלוטין."
+      ]
+    }
+  ]
+}

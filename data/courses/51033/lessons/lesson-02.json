@@ -1,0 +1,789 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-02",
+  "lessonNumber": 2,
+  "title": "שיעור 2: וקטורים, מדדים סטטיסטיים, מחרוזות ופקטורים",
+  "subtitle": "יצירה וחיתוך של וקטורים (אינדוקס מ-1), חישוב מדדי מרכז ופיזור עם na.rm, מניפולציית טקסט, פקטורים והמרת טיפוסים.",
+  "courseCaveat": null,
+  "verificationNotice": "מצגות ולומדת יחידה 3 המלאות לא נמצאו בדרייב; יחידות השיעור נבנו ישירות על בסיס רשימת הפונקציות הרשמית של יחידה 3.",
+  "promptGuidance": "הקפד לציין שאינדוקס ב-R מתחיל מ-1, ש-which.max/which.min מחזירות מיקום ולא ערך, וכיצד NA משפיע על mean/sum לעומת length.",
+  "officialSources": [
+    {
+      "file": "רשימת פונקציות לפי יחידה.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "יחידה 3, עמ׳ 1–2 (וקטורים, מדדים, מחרוזות, פקטורים וטיפוסים)"
+    },
+    {
+      "file": "פונקציות יחידה 2 ו3.pdf",
+      "role": "מקור משלים רשמי",
+      "coverage": "יחידה 3, עמ׳ 1–2"
+    }
+  ],
+  "excludedAndGaps": [
+    "מצגות ולומדת יחידה 3 המלאות לא נמצאו בתיקיית הדרייב; התוכן מבוסס ישירות על כלל הפונקציות הרשמיות ברשימת הפונקציות של יחידה 3.",
+    "כל הווקטורים והנתונים בשיעור הם סינתטיים ומקוריים."
+  ],
+  "learningObjectives": [
+    "ליצור וקטורים עם c() ו-rep(), למיין אותם (sort), להסיר כפילויות (unique) ולבצע חיתוך לפי אינדקס המתחיל מ-1.",
+    "לחשב מדדים סטטיסטיים בוקטור מספרי (sum, mean, var, sd, min, max, round) ולהתמודד עם ערכי NA באמצעות na.rm = TRUE.",
+    "להבחין בין max()/min() (הערך עצמו) לבין which.max()/which.min() (המיקום של הערך בוקטור).",
+    "לעבד מחרוזות עם nchar, substr, tolower, paste, grep ו-gsub.",
+    "לבדוק ולהמיר סוגי נתונים (class, as.numeric, as.character) ולנהל משתנים קטגוריאליים כפקטור (factor, as.factor, levels)."
+  ],
+  "formulaReference": [
+    {
+      "label": "יצירה וחיתוך וקטור",
+      "formula": "c(...)  |  v[index]  |  rep(x, times)",
+      "note": "אינדוקס ב-R מתחיל מ-1; אינדקס שלילי v[-2] משמיט מיקום"
+    },
+    {
+      "label": "סידור, אורך וכפילויות",
+      "formula": "length(v)  |  unique(v)  |  sort(v)",
+      "note": "length() סופרת גם NA; sort() מחזירה עותק ממוין"
+    },
+    {
+      "label": "מדדים מספריים",
+      "formula": "sum, mean, var, sd, min, max (na.rm = TRUE)",
+      "note": "בלי na.rm = TRUE נוכחות NA מחזירה NA; round(x, digits = 2)"
+    },
+    {
+      "label": "אינדקס קיצון",
+      "formula": "which.max(v)  |  which.min(v)",
+      "note": "מחזירות את האינדקס (המיקום) של הערך הגבוה/הנמוך ביותר"
+    },
+    {
+      "label": "פונקציות מחרוזת",
+      "formula": "nchar, substr(x,start,stop), tolower, paste(sep,collapse), grep, gsub",
+      "note": "grep מחזירה מיקומים של התאמות; gsub מחליפה תת-מחרוזת"
+    },
+    {
+      "label": "פקטורים וטיפוסים",
+      "formula": "factor, as.factor, levels, class, as.numeric, as.character",
+      "note": "levels() שולפת או משנה את הרמות הקטגוריאליות בפקטור"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "יצירת וקטורים, אינדוקס מ-1, חזרות ומיון",
+      "englishTitle": "Vectors, 1-Based Indexing, rep, sort & unique",
+      "summary": "בניית אוספים חד-ממדיים עם c() ו-rep(), חיתוך לפי מיקום או תנאי לוגי, והסרת כפילויות ומיון.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 2",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 3, עמ׳ 1",
+        "auxiliaryFile": "פונקציות יחידה 2 ו3.pdf",
+        "gaps": [
+          "לומדת יחידה 3 המלאה אינה בדרייב; היחידה נבנתה לפי רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "יצירת וקטור והומוגניות טיפוסים",
+          "body": "וקטור (Vector) הוא אוסף סדור של ערכים מאותו סוג (מספרים, מחרוזות או ערכים לוגיים). יוצרים וקטור באמצעות c() (קיצור של combine). אם מערבבים מספרים ומחרוזות בתוך אותו וקטור, R ממירה את כולם אוטומטית למחרוזות (Coercion).",
+          "bullets": [
+            "rep(x, times = 3) משכפלת את כל הווקטור 3 פעמים; rep(x, each = 2) משכפלת כל איבר פעמיים ברצף.",
+            "length(v) מחזירה את מספר האיברים הכולל בוקטור.",
+            "unique(v) מחזירה עותק של הווקטור ללא ערכים כפולים (לפי סדר ההופעה הראשון).",
+            "sort(v) מחזירה עותק ממוין מהקטן לגדול (ועם decreasing = TRUE מהגדול לקטן)."
+          ],
+          "codeBlock": "steps <- c(4200, 6500, 5100, 6500, 3900)\nlength(steps)           # 5\nunique(steps)           # 4200 6500 5100 3900\nsort(steps)             # 3900 4200 5100 6500 6500\nrep(c(\"A\", \"B\"), 2)     # \"A\" \"B\" \"A\" \"B\""
+        },
+        {
+          "heading": "חיתוך מתוך וקטור: vector[index]",
+          "body": "בניגוד לשפות כמו פייתון, האינדוקס ב-R מתחיל מ-1! כלומר v[1] הוא האיבר הראשון. ניתן לחתוך בעזרת מיקום בודד, טווח, וקטור מיקומים, אינדקס שלילי או תנאי לוגי:",
+          "bullets": [
+            "v[2] — שולף את האיבר השני; v[2:4] — שולף את האיברים 2 עד 4 (כולל 4).",
+            "v[c(1, 5)] — שולף את האיבר הראשון והחמישי בלבד.",
+            "v[-2] — מחזיר עותק של הווקטור ללא האיבר השני.",
+            "v[v > 5000] — שולף את כל האיברים שערכם גדול מ-5000."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — אינדוקס מ-1 ושמירת תוצאת sort / unique",
+        "text": "שתי טעויות שכיחות: (1) לחשוב שהאיבר הראשון הוא v[0] — ב-R האיבר הראשון הוא תמיד v[1]; (2) להריץ sort(steps) בלי לשמור את התוצאה במשתנה חדש — הפונקציות sort() ו-unique() מחזירות עותק חדש ואינן משנות את steps המקורי."
+      },
+      "questions": [
+        {
+          "id": "q51033_l2_u1_1",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "מהו הערך שיישמר במשתנה result בסיום הרצת שתי השורות הבאות?",
+          "codeBlock": "steps <- c(4200, 6500, 5100, 6500, 3900)\nresult <- sort(unique(steps))[2]",
+          "options": [
+            {
+              "id": "a",
+              "label": "4200"
+            },
+            {
+              "id": "b",
+              "label": "5100"
+            },
+            {
+              "id": "c",
+              "label": "6500"
+            },
+            {
+              "id": "d",
+              "label": "3900"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מצוין! unique(steps) נותן c(4200, 6500, 5100, 3900), לאחר מכן sort() ממיין ל-c(3900, 4200, 5100, 6500), והאיבר במקום [2] (אינדוקס מ-1) הוא 4200.",
+          "wrongFeedback": "חשבו מבפנים החוצה: קודם unique מסירה את הכפילות של 6500, אחר כך sort ממיינת מהקטן לגדול, ולבסוף [2] בוחר את האיבר השני (לא השלישי!).",
+          "remediation": {
+            "explanation": "ב-R סוגריים מרובעים אחרי ביטוי חותכים את התוצאה שלו לפי אינדוקס המתחיל מ-1: [1] הוא המינימום בווקטור הממוין ו-[2] הוא הערך השני בקוטנו.",
+            "example": "עבור x <- c(9, 4, 9, 2): unique(x) הוא c(9, 4, 2), sort(unique(x)) הוא c(2, 4, 9), ולכן האיבר [2] הוא 4."
+          }
+        },
+        {
+          "id": "q51033_l2_u1_2",
+          "type": "fill_blank",
+          "difficultyTag": "בסיסי",
+          "prompt": "השלימו את קטע הקוד ליצירת וקטור משמרות, שכפולו 3 פעמים, ובדיקת אורכו הכולל:",
+          "codeBlock": "base_shifts <- _(\"morning\", \"evening\")\nweek_shifts <- ___(base_shifts, times = 3)\ntotal_count <- ______(week_shifts)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "יצירה: "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "פונקציה",
+              "expected": "c",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה ליצירת וקטור"
+            },
+            {
+              "type": "text",
+              "value": "(\"morning\", \"evening\")  |  שכפול: "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "פונקציה",
+              "expected": "rep",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לשכפול וקטור"
+            },
+            {
+              "type": "text",
+              "value": "(base_shifts, times = 3)  |  אורך: "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "פונקציה",
+              "expected": "length",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לחישוב אורך וקטור"
+            },
+            {
+              "type": "text",
+              "value": "(week_shifts)"
+            }
+          ],
+          "correctFeedback": "מעולה! c() יוצרת את הווקטור, rep() משכפלת אותו ל-6 איברים, ו-length() מחזירה 6.",
+          "wrongFeedback": "בדקו את שמות שלוש הפונקציות מיחידה 3: c ליצירת וקטור, rep לחזרה על וקטור, ו-length לספירת האיברים.",
+          "remediation": {
+            "explanation": "שילוב c() עם rep() נפוץ מאוד בבניית תנאי ניסוי או תוויות קבוצות חוזרות, ו-length() מאמתת שקיבלנו את מספר התצפיות הצפוי.",
+            "example": "rep(c(1, 2), times = 4) יוצר וקטור באורך length() השווה ל-8: 1, 2, 1, 2, 1, 2, 1, 2."
+          }
+        },
+        {
+          "id": "q51033_l2_u1_3",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "נתון הווקטור v <- c(5, 2, 5, 8). התאימו בין כל ביטוי ב-R לבין הפלט המדויק שלו:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "length(v)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "unique(v)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "sort(v)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "v[-2]",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t3",
+              "label": "2 5 5 8"
+            },
+            {
+              "id": "t1",
+              "label": "4"
+            },
+            {
+              "id": "t4",
+              "label": "5 5 8"
+            },
+            {
+              "id": "t2",
+              "label": "5 2 8"
+            }
+          ],
+          "correctFeedback": "מדויק! length מחזירה 4, unique מסירה את ה-5 השני (5 2 8), sort ממיינת תוך שמירת כפילויות (2 5 5 8), ו-v[-2] משמיטה את האיבר השני (2).",
+          "wrongFeedback": "שימו לב: unique שומרת על הסדר המקורי ומסירה כפילויות, sort שומרת כפילויות אך ממיינת, ואינדקס שלילי [-2] מסיר את המיקום השני.",
+          "remediation": {
+            "explanation": "כל פונקציה מבצעת פעולה ממוקדת אחת: unique לא ממיינת, ו-sort לא מסירה כפילויות. אינדקס שלילי [-k] משמיט את האיבר שבמיקום k (ולא שולף מהסוף כמו בפייתון!).",
+            "example": "עבור u <- c(10, 30, 20): u[-1] מחזיר c(30, 20) — כלומר הווקטור בלי האיבר הראשון."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "מדדים סטטיסטיים בוקטור, na.rm ואינדקס קיצון",
+      "englishTitle": "Numeric Summaries, na.rm, which.max & round",
+      "summary": "חישוב סכום, ממוצע, שונות, סטיית תקן וערכי קיצון, התמודדות עם NA, וההבדל בין max ל-which.max.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 2",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 3, עמ׳ 1",
+        "auxiliaryFile": "פונקציות יחידה 2 ו3.pdf",
+        "gaps": [
+          "לומדת יחידה 3 המלאה אינה בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "פונקציות סיכום מספריות והתנהגות NA",
+          "body": "R מספקת פונקציות מובנות לסיכום וקטורים מספריים: sum() לסכום, mean() לממוצע, var() לשונות מדגמית, sd() לסטיית תקן מדגמית (חלוקה ב-n-1), min() למינימום, max() למקסימום ו-round(x, digits = k) לעיגול ל-k ספרות אחרי הנקודה.",
+          "bullets": [
+            "אם בוקטור יש אפילו ערך חסר אחד (NA), הפונקציות sum, mean, var, sd, min ו-max יחזירו כברירת מחדל NA!",
+            "כדי לחשב את המדד על בסיס הערכים הקיימים בלבד, מוסיפים את הארגומנט na.rm = TRUE (קיצור של NA remove).",
+            "שימו לב: length(v) תמיד סופרת את כל התאים בוקטור כולל NA, בעוד mean(v, na.rm = TRUE) מחלקת רק במספר הערכים הלא-חסרים."
+          ],
+          "codeBlock": "rain_mm <- c(12, NA, 18, 24)\nmean(rain_mm)                  # NA\nmean(rain_mm, na.rm = TRUE)    # (12 + 18 + 24) / 3 = 18\nround(sd(rain_mm, na.rm = TRUE), digits = 2)"
+        },
+        {
+          "heading": "max / min לעומת which.max / which.min",
+          "body": "הבחנה קריטית בבחנים היא בין הערך הקיצוני עצמו לבין המיקום (האינדקס) שלו בוקטור:",
+          "bullets": [
+            "max(v) ו-min(v) מחזירות את הערך הגבוה או הנמוך ביותר.",
+            "which.max(v) ו-which.min(v) מחזירות את מספר האינדקס (המיקום) שבו מופיע הערך הגבוה או הנמוך ביותר (מתעלמות אוטומטית מ-NA אך שומרות על המיקומים המקוריים!).",
+            "שימוש קלאסי: מציאת שם היום שבו ירד הכי הרבה גשם בעזרת days[which.max(rain_mm)]."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — NA תופס מיקום ב-which.max!",
+        "text": "אם הווקטור הוא c(4, 6, NA, 10, 8), הפונקציה which.max() אינה נתקעת בגלל ה-NA, אך ה-NA עדיין תופס את אינדקס 3! לכן המיקום של הערך 10 הוא 4 (ולא 3)."
+      },
+      "questions": [
+        {
+          "id": "q51033_l2_u2_1",
+          "type": "calculation",
+          "difficultyTag": "יישום",
+          "prompt": "נתון וקטור מרחקי הליכה יומיים בק״מ של מטיילת (ביום השלישי השעון לא הקליט ולכן נרשם NA). חשבו את שני הערכים שיישמרו ב-avg_km וב-idx_max:",
+          "codeBlock": "walk_km <- c(4, 6, NA, 10, 8)\navg_km <- mean(walk_km, na.rm = TRUE)\nidx_max <- which.max(walk_km)",
+          "fields": [
+            {
+              "id": "avg_km",
+              "label": "הממוצע (avg_km)",
+              "expected": 7,
+              "tolerance": 0.01,
+              "unit": "ק״מ",
+              "trapChecks": [
+                {
+                  "value": 5.6,
+                  "tolerance": 0.01,
+                  "message": "חילקתם ב-5 (אורך הווקטור כולל NA) במקום ב-4 (מספר הערכים הלא-חסרים)."
+                },
+                {
+                  "value": 28,
+                  "tolerance": 0.01,
+                  "message": "חישבתם את הסכום (sum = 28) במקום הממוצע (28 / 4 = 7)."
+                }
+              ]
+            },
+            {
+              "id": "idx_max",
+              "label": "אינדקס המקסימום (idx_max)",
+              "expected": 4,
+              "tolerance": 0.01,
+              "unit": "מיקום",
+              "trapChecks": [
+                {
+                  "value": 10,
+                  "tolerance": 0.01,
+                  "message": "10 הוא הערך המקסימלי (max), ואילו which.max מחזירה את המיקום (האינדקס) שלו."
+                },
+                {
+                  "value": 3,
+                  "tolerance": 0.01,
+                  "message": "זכרו: האינדוקס מתחיל מ-1 וגם ה-NA תופס מיקום (אינדקס 3), ולכן 10 נמצא במקום 4."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! הממוצע על 4 הערכים הלא-חסרים הוא (4+6+10+8)/4 = 7, והערך הגדול ביותר (10) ממוקם באינדקס 4.",
+          "wrongFeedback": "בדקו: ב-mean(..., na.rm = TRUE) מחלקים רק במספר הערכים שאינם NA (4 ערכים), וב-which.max סופרים מיקומים מ-1 כולל התא של NA.",
+          "remediation": {
+            "explanation": "na.rm = TRUE מסירה את NA מהחישוב כך שהמכנה בממוצע קטן בהתאם, אך אינה משנה את מספרי התאים המקוריים כשמפעילים which.max().",
+            "example": "עבור v <- c(NA, 15, 25): mean(v, na.rm = TRUE) הוא (15+25)/2 = 20, ו-which.max(v) הוא 3 (כי 25 בתא השלישי)."
+          }
+        },
+        {
+          "id": "q51033_l2_u2_2",
+          "type": "single_choice",
+          "difficultyTag": "בסיסי",
+          "prompt": "מה יוחזר בקונסול מהרצת הפקודה הבאה (ללא הארגומנט na.rm)?",
+          "codeBlock": "scores <- c(12, 18, NA, 30)\nmean(scores)",
+          "options": [
+            {
+              "id": "a",
+              "label": "NA"
+            },
+            {
+              "id": "b",
+              "label": "20"
+            },
+            {
+              "id": "c",
+              "label": "15"
+            },
+            {
+              "id": "d",
+              "label": "הודעת שגיאה (Error) שמפסיקה את ההרצה"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! ב-R ברירת המחדל היא na.rm = FALSE, ולכן נוכחות ערך חסר גורמת ל-mean() להחזיר NA (ולא 20 ולא שגיאה), כדי להתריע בפני החוקר שיש נתונים חסרים.",
+          "wrongFeedback": "ב-R הפונקציה mean() אינה מדלגת על NA מעצמה ואינה קורסת בשגיאה — היא מחזירה NA עד שמציינים במפורש na.rm = TRUE.",
+          "remediation": {
+            "explanation": "ההיגיון של R זהיר: אם ערך אחד אינו ידוע, אי אפשר לדעת בוודאות את הממוצע האמיתי, ולכן התוצאה היא \"לא ידוע\" (NA) אלא אם אישרתם במפורש na.rm = TRUE.",
+            "example": "sum(c(5, 10, NA)) מחזיר NA, ואילו sum(c(5, 10, NA), na.rm = TRUE) מחזיר 15."
+          }
+        },
+        {
+          "id": "q51033_l2_u2_3",
+          "type": "fill_blank",
+          "difficultyTag": "יישום",
+          "prompt": "השלימו את הקוד כך שיחשב את סטיית התקן של וקטור הטמפרטורות temps תוך התעלמות מערכים חסרים, ויעגל את התוצאה ל-2 ספרות אחרי הנקודה:",
+          "codeBlock": "temps <- c(21.4, 23.8, NA, 19.6, 22.1)\nsd_clean <- _____(__(temps, _____ = TRUE), ______ = 2)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "sd_clean <- "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "עיגול",
+              "expected": "round",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציית העיגול"
+            },
+            {
+              "type": "text",
+              "value": "("
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "סטיית תקן",
+              "expected": "sd",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציית סטיית התקן"
+            },
+            {
+              "type": "text",
+              "value": "(temps, "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "ארגומנט NA",
+              "expected": "na.rm",
+              "caseInsensitive": true,
+              "ariaLabel": "ארגומנט להסרת ערכים חסרים"
+            },
+            {
+              "type": "text",
+              "value": " = TRUE), "
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "ארגומנט ספרות",
+              "expected": "digits",
+              "caseInsensitive": true,
+              "ariaLabel": "ארגומנט מספר הספרות לעיגול"
+            },
+            {
+              "type": "text",
+              "value": " = 2)"
+            }
+          ],
+          "correctFeedback": "מדויק! round(sd(temps, na.rm = TRUE), digits = 2) מחשבת תחילה את סטיית התקן ללא NA ומעגלת אותה ל-2 ספרות עשרוניות.",
+          "wrongFeedback": "בדקו את שמות הפונקציות והארגומנטים מרשימת הפונקציות של יחידה 3: round עם digits, ו-sd עם na.rm.",
+          "remediation": {
+            "explanation": "אפשר לקנן פונקציות ב-R: הפונקציה הפנימית sd(temps, na.rm = TRUE) מחזירה מספר עשרוני ארוך, והפונקציה החיצונית round(..., digits = 2) מעגלת אותו.",
+            "example": "round(var(c(2, 5, 9), na.rm = TRUE), digits = 1) מחזיר 12.3."
+          }
+        },
+        {
+          "id": "q51033_l2_u2_4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות בפסקה",
+          "prompt": "קראו בעיון את הפסקה הבאה על עבודה עם וקטורים וערכים חסרים ב-R. האם הפסקה נכונה כולה, או שיש בה טעות? אם יש טעות — סמנו את המשפט השגוי ובחרו את התיקון הנכון:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "בווקטור מספרי ב-R האינדוקס מתחיל תמיד מ-1, כך ש-v[1] שולף את האיבר הראשון ו-v[-2] משמיט את האיבר השני."
+            },
+            {
+              "id": "s2",
+              "text": "כאשר קיים בוקטור ערך חסר (NA), הפונקציה mean(v) מחזירה NA עד שמוסיפים את הארגומנט na.rm = TRUE."
+            },
+            {
+              "id": "s3",
+              "text": "הפונקציה which.max(v) מחזירה את הערך המספרי הגבוה ביותר בוקטור, ומוחקת תחילה את תאי ה-NA כך שהאינדקסים של האיברים שאחריהם זזים שמאלה."
+            },
+            {
+              "id": "s4",
+              "text": "לעומת זאת, הפונקציה length(v) סופרת תמיד את כל התאים בוקטור, כולל תאי NA."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "במשפט 1: אינדוקס ב-R מתחיל מ-0 ולכן v[0] הוא האיבר הראשון ו-v[-2] שולף את האיבר השני מהסוף."
+            },
+            {
+              "id": "f2",
+              "label": "במשפט 3: which.max(v) מחזירה את האינדקס (המיקום) של הערך הגבוה ביותר — לא את הערך עצמו — וערכי NA שומרים על מיקומם המקורי בוקטור."
+            },
+            {
+              "id": "f3",
+              "label": "במשפט 4: הפונקציה length(v) מתעלמת אוטומטית מתאי NA וסופרת רק ערכים מספריים תקינים."
+            }
+          ],
+          "correctFixId": "f2",
+          "correctFeedback": "עין חדה! משפט 3 מכיל שתי טעויות קלאסיות: which.max(v) מחזירה את המיקום (האינדקס) ולא את הערך המקסימלי (שאותו מחזירה max(v)), ותאי NA אינם מוזיזים את האינדקסים של שאר האיברים.",
+          "wrongFeedback": "קראו שוב בעיון את משפט 3: מה ההבדל בין max() ל-which.max(), והאם NA משנה את המיקומים של האיברים שאחריו?",
+          "remediation": {
+            "explanation": "max(v, na.rm = TRUE) מחזירה את הערך עצמו, ואילו which.max(v) מחזירה את המיקום המקורי שלו בוקטור (מ-1), כאשר כל NA שומר על משבצת האינדקס שלו.",
+            "example": "עבור rain <- c(5, NA, 14, 9): max(rain, na.rm = TRUE) הוא 14, ואילו which.max(rain) הוא 3 (ולא 2 ולא 14), כי ה-NA תופס את מיקום 2."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "מחרוזות, פקטורים והמרת סוגי נתונים",
+      "englishTitle": "Strings, Factors & Type Conversion",
+      "summary": "עבודה עם טקסט (nchar, substr, tolower, paste, grep, gsub), משתנים קטגוריאליים כפקטורים (factor, levels) והמרת טיפוסים (class, as.numeric, as.character).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 2",
+        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+        "slides": "יחידה 3, עמ׳ 1–2",
+        "auxiliaryFile": "פונקציות יחידה 2 ו3.pdf",
+        "gaps": [
+          "לומדת יחידה 3 המלאה אינה בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "כלי עיבוד מחרוזות (Strings)",
+          "body": "בנתוני מחקר רבים מופיעים קודי נבדקים, תוויות תנאים או תגובות טקסטואליות. יחידה 3 כוללת שש פונקציות מפתח לעיבוד מחרוזות:",
+          "bullets": [
+            "nchar(x) — סופרת כמה תווים יש בכל מחרוזת (שונה מ-length() שסופרת כמה מחרוזות יש בוקטור!).",
+            "substr(x, start, stop) — גוזרת תת-מחרוזת לפי מיקומי התחלה וסיום (כולל שני הקצוות).",
+            "tolower(x) — ממירה את כל האותיות באנגלית לאותיות קטנות (שימושי לאחידות לפני השוואות).",
+            "paste(..., sep = \" \", collapse = NULL) — מחברת מחרוזות יחד עם מפריד sep (ו-paste0 מחברת ללא מפריד); collapse מאחדת את כל איברי הווקטור למחרוזת אחת.",
+            "grep(pattern, x) — מחזירה את האינדקסים של האיברים בוקטור x שמכילים את התבנית pattern.",
+            "gsub(pattern, replacement, x) — מחליפה את כל ההופעות של pattern בתוך x במחרוזת replacement."
+          ],
+          "codeBlock": "codes <- c(\"PSY-104\", \"BIO-208\", \"PSY-312\")\nnchar(codes)                  # 7 7 7\nsubstr(codes, 1, 3)           # \"PSY\" \"BIO\" \"PSY\"\ngrep(\"PSY\", codes)            # 1 3\ngsub(\"-\", \"_\", codes)         # \"PSY_104\" \"BIO_208\" \"PSY_312\""
+        },
+        {
+          "heading": "פקטורים (Factors) ובדיקת/המרת סוגים",
+          "body": "פקטור (factor) מייצג משתנה קטגוריאלי בעל קבוצת ערכים מוגדרת הנקראת רמות (levels), למשל קבוצות ניסוי או רמות שינה. חשוב להכיר את כלי הטיפוסים:",
+          "bullets": [
+            "class(x) — מחזירה את סוג האובייקט (\"numeric\", \"character\", \"logical\", \"factor\").",
+            "as.numeric(x) ו-as.character(x) — ממירות בין מספרים למחרוזות (המרת טקסט לא-מספרי עם as.numeric מחזירה NA ואזהרה).",
+            "factor(x) / as.factor(x) — יוצרות פקטור; levels(f) שולפת או מעדכנת את שמות הרמות של הפקטור."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — nchar לעומת length, ו-grep מחזירה אינדקסים!",
+        "text": "שתי מלכודות נפוצות: (1) עבור v <- c(\"cat\", \"horse\"), הפונקציה length(v) מחזירה 2 (שני איברים), ואילו nchar(v) מחזירה c(3, 5) (מספר התווים בכל מילה). (2) כברירת מחדל grep(\"PSY\", codes) מחזירה את המיקומים c(1, 3), ולא את הטקסט עצמו!"
+      },
+      "questions": [
+        {
+          "id": "q51033_l2_u3_1",
+          "type": "single_choice",
+          "difficultyTag": "יישום",
+          "prompt": "מה יהיו הערכים של res1 ושל res2 בסיום הרצת קטע הקוד הבא?",
+          "codeBlock": "codes <- c(\"PSY-104\", \"BIO-208\", \"PSY-312\", \"ART-115\")\nres1 <- grep(\"PSY\", codes)\nres2 <- tolower(substr(codes[2], 1, 3))",
+          "options": [
+            {
+              "id": "a",
+              "label": "res1 הוא c(1, 3), ו-res2 הוא \"bio\""
+            },
+            {
+              "id": "b",
+              "label": "res1 הוא c(\"PSY-104\", \"PSY-312\"), ו-res2 הוא \"bio\""
+            },
+            {
+              "id": "c",
+              "label": "res1 הוא c(1, 3), ו-res2 הוא \"bi\""
+            },
+            {
+              "id": "d",
+              "label": "res1 הוא 2, ו-res2 הוא \"BIO\""
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מצוין! grep() מחזירה את האינדקסים של האיברים המתאימים לתבנית (1 ו-3). codes[2] הוא \"BIO-208\", substr(..., 1, 3) גוזרת תווים 1 עד 3 כולל (\"BIO\"), ו-tolower() הופכת ל-\"bio\".",
+          "wrongFeedback": "בדקו שני פרטים: grep() מחזירה כברירת מחדל אינדקסים (לא טקסט), ו-substr(x, 1, 3) כוללת גם את התו ה-3.",
+          "remediation": {
+            "explanation": "כדי לקבל את המילים עצמן מ-grep נכתוב codes[grep(\"PSY\", codes)]. ב-substr הארגומנטים start ו-stop שניהם כוללניים (מ-1 עד 3 = שלוש אותיות).",
+            "example": "עבור tags <- c(\"LAB-A\", \"HOME-B\"): grep(\"HOME\", tags) מחזיר 2, ו-tolower(substr(tags[1], 1, 3)) מחזיר \"lab\"."
+          }
+        },
+        {
+          "id": "q51033_l2_u3_2",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו בין כל פקודת R לבין הפלט שהיא מייצרת:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "nchar(\"coffee\")",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "gsub(\" \", \"-\", \"cold brew\")",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "paste(\"day\", 1:2, sep = \"_\")",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "levels(factor(c(\"low\", \"high\", \"low\")))",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t3",
+              "label": "c(\"day_1\", \"day_2\")"
+            },
+            {
+              "id": "t1",
+              "label": "6"
+            },
+            {
+              "id": "t4",
+              "label": "c(\"high\", \"low\")"
+            },
+            {
+              "id": "t2",
+              "label": "\"cold-brew\""
+            }
+          ],
+          "correctFeedback": "מדויק! nchar סופרת 6 אותיות, gsub מחליפה רווח במקף, paste מחברת עם מפריד _, ו-levels מחזירה את הרמות הייחודיות של הפקטור (בסדר אלפביתי כברירת מחדל).",
+          "wrongFeedback": "עברו על כל פונקציה: nchar סופרת תווים, gsub מחליפה תת-מחרוזת, paste מחברת עם sep, ו-levels מחזירה רמות ייחודיות של פקטור.",
+          "remediation": {
+            "explanation": "שימו לב ש-factor() מסדרת את levels בסדר אלפביתי כברירת מחדל (\"high\" לפני \"low\"), ו-paste() מפעילה מיחזור (recycling) על \"day\" מול 1:2.",
+            "example": "paste(\"S\", 1:3, sep = \"-\") מייצרת c(\"S-1\", \"S-2\", \"S-3\"), ו-gsub(\"-\", \"\", \"S-1\") מייצרת \"S1\"."
+          }
+        },
+        {
+          "id": "q51033_l2_u3_3",
+          "type": "multi_choice",
+          "difficultyTag": "העמקה",
+          "prompt": "נתונים שני הווקטורים הבאים. סמנו את כל ההיגדים הנכונים לגביהם:",
+          "codeBlock": "raw_nums <- c(\"15\", \"20\", \"25\")\nmixed <- c(10, \"20\", 30)",
+          "options": [
+            {
+              "id": "o1",
+              "label": "class(raw_nums) מחזירה \"character\"",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "sum(as.numeric(raw_nums)) מחזירה 60",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "class(mixed) מחזירה \"numeric\" כי רוב האיברים הם מספרים",
+              "correct": false
+            },
+            {
+              "id": "o4",
+              "label": "sum(raw_nums) עובדת תקין ומחזירה 60 גם בלי המרה",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "כל הכבוד! וקטור ב-R חייב להיות מטיפוס אחיד, ולכן אפילו מחרוזת אחת הופכת את mixed כולו ל-\"character\". כדי לסכום מספרים השמורים כטקסט חובה להמיר תחילה עם as.numeric().",
+          "wrongFeedback": "זכרו שני כללים חשובים: (1) מחרוזת אחת בתוך c() ממירה את כל הווקטור ל-\"character\"; (2) אי אפשר לבצע פעולות חשבון כמו sum() על וקטור character בלי as.numeric().",
+          "remediation": {
+            "explanation": "כאשר קובץ נתונים מכיל בטעות מילה כמו \"missing\" בעמודה מספרית, R קוראת את כל העמודה כ-character. בודקים זאת עם class() וממירים עם as.numeric().",
+            "example": "עבור z <- c(5, \"8\"): class(z) הוא \"character\", ו-mean(as.numeric(z)) הוא 6.5."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l2_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "נתון הווקטור prices <- c(18, 25, 12, 30). מה מחזיר הביטוי prices[prices >= 18]?",
+      "options": [
+        {
+          "id": "a",
+          "label": "c(18, 25, 30)"
+        },
+        {
+          "id": "b",
+          "label": "c(25, 30)"
+        },
+        {
+          "id": "c",
+          "label": "c(TRUE, TRUE, FALSE, TRUE)"
+        },
+        {
+          "id": "d",
+          "label": "c(1, 2, 4)"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! הביטוי הפנימי prices >= 18 יוצר וקטור לוגי c(TRUE, TRUE, FALSE, TRUE), והחיתוך prices[...] משאיר את הערכים שבהם התנאי TRUE: 18, 25 ו-30.",
+      "wrongFeedback": "שימו לב ש-18 מקיים >= 18 (גדול או שווה), ושהסוגריים המרובעים מחזירים את ערכי הווקטור עצמם (לא את הווקטור הלוגי).",
+      "remediation": {
+        "explanation": "חיתוך לוגי ב-R עובד בשני צעדים: יצירת מסכה של TRUE/FALSE, ושליפת האיברים במיקומי ה-TRUE מתוך הווקטור.",
+        "example": "עבור temps <- c(15, 22, 19): temps[temps < 20] מחזיר c(15, 19)."
+      }
+    },
+    {
+      "id": "q51033_l2_r2",
+      "unitId": "u2",
+      "type": "calculation",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר הקוד הבא על וקטור ציוני בוחן וחשבו את n_items ואת min_pos:",
+      "codeBlock": "scores <- c(80, 92, NA, 74, 92)\nn_items <- length(scores)\nmin_pos <- which.min(scores)",
+      "fields": [
+        {
+          "id": "n_items",
+          "label": "אורך הווקטור (n_items)",
+          "expected": 5,
+          "tolerance": 0.01,
+          "unit": "איברים",
+          "trapChecks": [
+            {
+              "value": 4,
+              "tolerance": 0.01,
+              "message": "length() סופרת את כל האיברים בוקטור כולל ה-NA, ולכן התוצאה היא 5 ולא 4."
+            }
+          ]
+        },
+        {
+          "id": "min_pos",
+          "label": "אינדקס המינימום (min_pos)",
+          "expected": 4,
+          "tolerance": 0.01,
+          "unit": "מיקום",
+          "trapChecks": [
+            {
+              "value": 74,
+              "tolerance": 0.01,
+              "message": "74 הוא ערך המינימום (min), ואילו which.min מחזירה את המיקום שלו (4)."
+            },
+            {
+              "value": 3,
+              "tolerance": 0.01,
+              "message": "שימו לב ש-NA נמצא במקום 3, ולכן 74 נמצא במקום 4 (באינדוקס מ-1)."
+            }
+          ]
+        }
+      ],
+      "correctFeedback": "מצוין! אורך הווקטור כולל NA הוא 5, והערך הקטן ביותר (74) נמצא במיקום הרביעי.",
+      "wrongFeedback": "זכרו ש-length() כוללת תאי NA, ו-which.min() מחזירה את מספר המיקום (מ-1) שבו יושב הערך הקטן ביותר.",
+      "remediation": {
+        "explanation": "NA הוא מציין מקום חוקי בתוך וקטור: הוא נספר ב-length() ושומר על אינדקס משלו, כך שהאיברים שאחריו לא זזים שמאלה.",
+        "example": "עבור b <- c(NA, 3, 1): length(b) הוא 3, ו-which.min(b) הוא 3."
+      }
+    },
+    {
+      "id": "q51033_l2_r3",
+      "unitId": "u3",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "השלימו את הקוד כך שיחליף כל מקף (\"-\") בקו תחתון (\"_\") ויהפוך את כל האותיות לקטנות:",
+      "codeBlock": "raw_id <- \"LAB-NORTH-04\"\nclean_id <- _______(____(\"-\", \"_\", raw_id))",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "clean_id <- "
+        },
+        {
+          "type": "input",
+          "id": "b1",
+          "placeholder": "אותיות קטנות",
+          "expected": "tolower",
+          "caseInsensitive": true,
+          "ariaLabel": "פונקציה להפיכת מחרוזת לאותיות קטנות"
+        },
+        {
+          "type": "text",
+          "value": "("
+        },
+        {
+          "type": "input",
+          "id": "b2",
+          "placeholder": "החלפת תת-מחרוזת",
+          "expected": "gsub",
+          "caseInsensitive": true,
+          "ariaLabel": "פונקציה להחלפת תת-מחרוזת"
+        },
+        {
+          "type": "text",
+          "value": "(\"-\", \"_\", raw_id))"
+        }
+      ],
+      "correctFeedback": "יפה מאוד! gsub() מחליפה את כל המקפים לקו תחתון (\"LAB_NORTH_04\"), ו-tolower() ממירה ל-\"lab_north_04\".",
+      "wrongFeedback": "להחלפת תת-מחרוזות משתמשים ב-gsub(pattern, replacement, x), ולהמרה לאותיות קטנות ב-tolower().",
+      "remediation": {
+        "explanation": "שרשור פונקציות טקסט שימושי מאוד בניקוי מזהי נבדקים ותוויות שנקלדו בצורות לא אחידות.",
+        "example": "tolower(gsub(\" \", \"_\", \"Group A\")) מחזיר \"group_a\"."
+      }
+    }
+  ]
+}

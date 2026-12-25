@@ -1,0 +1,462 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-07",
+  "lessonNumber": 7,
+  "title": "שיעור 7: קבוצות (Sets) והמודול string",
+  "subtitle": "אוסף לא-סדור ללא כפילויות (set), פעולות הוספה והסרה, פעולות קבוצות (-, |, &, ^), הכלה והמודול string",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "זכרו שקבוצה ריקה נוצרת עם set() ולא עם {} (שהוא מילון ריק), שאין לקבוצה אינדקסים, שאיבריה חייבים להיות immutable, ושההבדל בין remove ל-discard הוא התגובה למחיקת איבר שאינו קיים.",
+  "officialSources": [
+    {
+      "file": "Lecture07Sets.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–35 (הגדרת set, הסרת כפילויות, add/remove/discard, איסור אינדוקס, -, |, &, ^, השוואת קבוצות, מודול string)"
+    },
+    {
+      "file": "wordle_sets.txt",
+      "role": "קוד תרגול רשמי",
+      "coverage": "שימוש בפעולות קבוצות (|, &, -, <) וב-string.ascii_lowercase לסינון מילים מועמדות"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "ליצור קבוצות עם set() או סוגריים מסולסלים, להסיר כפילויות מאוספים ולהבין מדוע אי אפשר לפנות לקבוצה לפי אינדקס.",
+    "להשתמש ב-add(), remove() ו-discard() ולהבין מדוע איברי קבוצה חייבים להיות immutable.",
+    "לחשב איחוד (|), חיתוך (&), הפרש (-) והפרש סימטרי (^) הן באופרטורים והן במתודות (union, intersection, difference, symmetric_difference).",
+    "לבדוק יחסי הכלה (<, <=, ==) ולהשתמש בקבועי המודול string (ascii_lowercase, ascii_letters) לסינון טקסט."
+  ],
+  "formulaReference": [
+    {
+      "label": "קבוצה ריקה לעומת מילון ריק",
+      "formula": "set() -> קבוצה ריקה  |  {} -> מילון ריק",
+      "note": "כדי ליצור קבוצה ריקה חייבים לקרוא ל-set(), לא ל-{}!"
+    },
+    {
+      "label": "הוספה והסרה",
+      "formula": "s.add(x), s.remove(x), s.discard(x)",
+      "note": "remove זורקת KeyError אם x אינו קיים; discard אינה זורקת שגיאה. x חייב להיות immutable."
+    },
+    {
+      "label": "פעולות בין קבוצות",
+      "formula": "A | B (איחוד), A & B (חיתוך), A - B (הפרש), A ^ B (הפרש סימטרי)",
+      "note": "למתודות המקבילות (union, intersection, difference) אפשר להעביר גם רשימה או מחרוזת."
+    },
+    {
+      "label": "הכלה והמודול string",
+      "formula": "A < B (חלקית ממש), A <= B (חלקית); string.ascii_lowercase",
+      "note": "string.ascii_lowercase מכיל 26 אותיות קטנות; string.ascii_letters מכיל 52 אותיות (קטנות וגדולות)."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "קבוצות (Sets), הסרת כפילויות והיעדר אינדקסים",
+      "englishTitle": "Sets, Deduplication & Unordered Access",
+      "summary": "יצירת קבוצה, ביטול כפילויות מרשימה או מחרוזת, ההבדל בין set() ל-{}, בדיקת שייכות ב-in ואיסור אינדוקס.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 7",
+        "officialFile": "Lecture07Sets.pdf",
+        "slides": "שקופיות 2–8, 17–19",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "תכונות היסוד של קבוצה (set)",
+          "body": "קבוצה (set) היא אוסף איברים לא-סדור שכל איבר מופיע בו לכל היותר פעם אחת (אין כפילויות). שימוש נפוץ מאוד בקבוצה הוא להסיר כפילויות מרשימה או למצוא את התווים הייחודיים במחרוזת באמצעות set(seq). בגלל שאין סדר מוגדר לקבוצה, ניסיון גישה לפי אינדקס (s[0]) גורם ל-TypeError – אך ניתן לסרוק את איבריה בלולאת for ולבדוק שייכות עם in.",
+          "bullets": [
+            "קבוצה ריקה יוצרים אך ורק בעזרת set()! הסוגריים {} יוצרים מילון (dict) ריק.",
+            "len(s) מחזירה את מספר האיברים הייחודיים בקבוצה."
+          ],
+          "codeBlock": "letters = set('balloon')   # {'b', 'a', 'l', 'o', 'n'}\nprint(len(letters))        # 5\nprint('l' in letters)      # True"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת נפוצה: s = {} יוצר מילון, לא קבוצה!",
+        "text": "אם כותבים s = {} ואז s.add(5), תתקבל AttributeError כי ל-dict אין מתודה add. תמיד אתחלו קבוצה ריקה עם s = set()."
+      },
+      "questions": [
+        {
+          "id": "p6141_l7_q1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יודפס בעקבות הרצת קטע הקוד הבא?",
+          "codeBlock": "x = {}\ny = set()\nprint(type(x), type(y))",
+          "options": [
+            { "id": "a", "label": "<class 'set'> <class 'set'>" },
+            { "id": "b", "label": "<class 'dict'> <class 'set'>" },
+            { "id": "c", "label": "<class 'dict'> <class 'dict'>" },
+            { "id": "d", "label": "<class 'set'> <class 'dict'>" }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! סוגריים מסולסלים ריקים {} הם תמיד מילון (dict), ורק set() יוצרת קבוצה ריקה.",
+          "wrongFeedback": "זכרו: אמנם קבוצה לא-ריקה מוצגת בסוגריים מסולסלים כמו {1, 2}, אך {} ריק שמור למילון!",
+          "remediation": {
+            "explanation": "בפייתון, {1, 2} הוא set, {'a': 1} הוא dict, ו-{} ללא איברים מוגדר תמיד כ-dict ריק. ליצירת set ריק כותבים set().",
+            "example": "אם ננסה {}.add(1) נקבל שגיאה, בעוד s = set(); s.add(1) יצליח וייצור {1}."
+          }
+        },
+        {
+          "id": "p6141_l7_q2",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את הפלט של קטע הקוד הבא:",
+          "codeBlock": "letters = set('balloon')\nprint(len(letters), 'l' in letters)",
+          "templateParts": [
+            { "type": "text", "value": "len(letters) = " },
+            { "type": "input", "id": "sl", "placeholder": "אורך", "expected": "5", "numeric": true, "tolerance": 0, "ariaLabel": "אורך הקבוצה" },
+            { "type": "text", "value": " , 'l' in letters = " },
+            { "type": "select", "id": "sin", "options": ["בחרו...", "True", "False"], "expected": "True", "ariaLabel": "בדיקת שייכות" }
+          ],
+          "correctFeedback": "מצוין! האותיות הייחודיות ב-'balloon' הן b, a, l, o, n (5 אותיות, כי l ו-o הכפולות נספרות פעם אחת בלבד).",
+          "wrongFeedback": "הסירו את הכפילויות מהמילה 'balloon' (יש שתי l ושתי o) וספרו כמה תווים ייחודיים נשארו.",
+          "remediation": {
+            "explanation": "המרה ל-set שומרת מופע אחד בלבד מכל איבר. מ-7 התווים של 'balloon' נותרים 5 תווים ייחודיים: {'b', 'a', 'l', 'o', 'n'}.",
+            "example": "למילה 'coffee' (6 תווים) יש 4 תווים ייחודיים: set('coffee') == {'c', 'o', 'f', 'e'}."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "הוספה, הסרה (remove מול discard) ודרישת אי-שינוי",
+      "englishTitle": "add, remove vs. discard & Immutable Elements",
+      "summary": "הוספת איברים ב-add(), מחיקה עם remove() לעומת discard(), ודרישת היות האיברים immutable.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 7",
+        "officialFile": "Lecture07Sets.pdf",
+        "slides": "שקופיות 9–16",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "add(), remove() ו-discard()",
+          "body": "הקבוצה עצמה היא mutable (אפשר להוסיף ולהסיר ממנה איברים), אך כל איבר שמוכנס לתוכה חייב להיות immutable (בלתי ניתן לשינוי, כגון מספר, מחרוזת או tuple של איברים בלתי ניתנים לשינוי). להוספה משתמשים ב-s.add(x). להסרת איבר קיימות שתי מתודות:",
+          "bullets": [
+            "s.remove(x): מוחקת את x; אם x אינו בקבוצה, זורקת שגיאת KeyError.",
+            "s.discard(x): מוחקת את x אם הוא קיים; אם אינו קיים, אינה עושה דבר ואינה זורקת שגיאה.",
+            "ניסיון להוסיף רשימה או קבוצה אחרת לתוך set יגרום ל-TypeError: unhashable type."
+          ],
+          "codeBlock": "tags = {'lab', 'bio'}\ntags.add(('v', 1))    # תקין – tuple של immutables\ntags.discard('math')  # תקין – לא קיים, אין שגיאה\n# tags.remove('math') # KeyError!\n# tags.add([1, 2])    # TypeError!"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב להבדל: הקבוצה mutable, האיברים שבה immutable",
+        "text": "הרבה מתבלבלים: מותר לשנות קבוצה (להוסיף/למחוק ממנה איברים), אבל אסור לשים בתוכה אובייקט mutable כמו רשימה או מילון!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l7_q3",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "נתונה הקבוצה s = set(). סמנו את כל הערכים שניתן להוסיף לקבוצה בעזרת s.add(val) בלי שתתקבל שגיאה:",
+          "options": [
+            { "id": "v1", "label": "42", "correct": true },
+            { "id": "v2", "label": "'sky'", "correct": true },
+            { "id": "v3", "label": "(1, 2)", "correct": true },
+            { "id": "v4", "label": "[1, 2]", "correct": false },
+            { "id": "v5", "label": "{1, 2}", "correct": false },
+            { "id": "v6", "label": "([1], 2)", "correct": false }
+          ],
+          "correctFeedback": "מעולה! מספרים, מחרוזות ורשומות טהורות (שמכילות רק ערכים בלתי ניתנים לשינוי) הם חוקיים, ואילו רשימות, קבוצות ורשומה שמכילה רשימה נדחות ב-TypeError.",
+          "wrongFeedback": "בדקו היטב את ([1], 2): אף שהמעטפת היא tuple, יש בתוכה רשימה (mutable), ולכן אי אפשר להכניסה לקבוצה!",
+          "remediation": {
+            "explanation": "איבר בקבוצה חייב להיות בלתי ניתן לשינוי באופן מלא (hashable). לכן int, float, str ו-tuple של immutables מותרים, בעוד list, set, dict ו-tuple המכיל list אסורים.",
+            "example": "s.add((3, 'a')) מצליח, אך s.add(([3], 'a')) זורק TypeError: unhashable type: 'list'."
+          }
+        },
+        {
+          "id": "p6141_l7_q4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו שני דברים: (1) מה ההבדל המעשי בין s.remove(x) לבין s.discard(x)? (2) מדוע אי אפשר להוסיף רשימה (list) כאיבר בתוך קבוצה (set)?",
+          "placeholder": "הסבירו מה קורה כש-x לא קיים בכל מתודה, ומדוע איברי קבוצה חייבים להיות immutable...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "התנהגות remove כשהאיבר חסר",
+              "hintKeywords": ["remove", "KeyError", "שגיאה"],
+              "modelPoint": "אם x אינו נמצא בקבוצה, s.remove(x) זורקת שגיאת KeyError."
+            },
+            {
+              "id": "r2",
+              "label": "התנהגות discard כשהאיבר חסר",
+              "hintKeywords": ["discard", "ללא שגיאה", "לא קורה", "בבטחה", "בלי שגיאה"],
+              "modelPoint": "אם x אינו נמצא בקבוצה, s.discard(x) אינה זורקת שגיאה ופשוט משאירה את הקבוצה ללא שינוי."
+            },
+            {
+              "id": "r3",
+              "label": "סיבת האיסור על list כאיבר בקבוצה",
+              "hintKeywords": ["mutable", "immutable", "ניתן לשינוי", "במקום", "hash", "TypeError"],
+              "modelPoint": "איברי קבוצה חייבים להיות בלתי ניתנים לשינוי (immutable/hashable); רשימה היא mutable וניתנת לשינוי במקום ולכן הוספתה גורמת ל-TypeError."
+            }
+          ],
+          "correctFeedback": "תשובה בהירה ומדויקת! שלטתם הן בהבדל בין remove ל-discard והן בעיקרון ה-immutability של איברי set.",
+          "wrongFeedback": "ודאו שעניתם על שני חלקי השאלה: ההבדל בין remove ל-discard במקרה שאיבר חסר, ומדוע רשימה אינה מותרת כאיבר ב-set.",
+          "remediation": {
+            "explanation": "נבחר ב-discard כשרוצים 'לוודא שאיבר איננו בקבוצה' בלי לחשוש מקריסה, וב-remove כשאי-המצאות האיבר מעידה על באג שרוצים לתפוס. לגבי איברים: קבוצות מאחסנות איברים לפי ערך קבוע (hash), ולכן רק אובייקטים immutable מותרים.",
+            "example": "במקום להוסיף [1, 2] לקבוצה, ממירים קודם לרשומה: s.add(tuple([1, 2]))."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "פעולות קבוצות: איחוד, חיתוך, הפרש והפרש סימטרי",
+      "englishTitle": "Set Operations: Union, Intersection, Difference & XOR",
+      "summary": "הפעלת האופרטורים |, &, -, ^ והמתודות union, intersection, difference, symmetric_difference בין קבוצות.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 7",
+        "officialFile": "Lecture07Sets.pdf",
+        "slides": "שקופיות 20–29",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "ארבע פעולות היסוד בין קבוצות",
+          "body": "קבוצות בפייתון תומכות ישירות בפעולות מתמטיות מתורת הקבוצות, המחזירות קבוצה חדשה מבלי לשנות את הקבוצות המקוריות:",
+          "bullets": [
+            "איחוד (A | B או A.union(B)): כל האיברים שב-A או ב-B (או בשתיהן).",
+            "חיתוך (A & B או A.intersection(B)): רק האיברים המשותפים לשתי הקבוצות (גם ב-A וגם ב-B).",
+            "הפרש (A - B או A.difference(B)): האיברים שב-A שאינם ב-B (סדר הפעולה חשוב: A - B שונה מ-B - A!).",
+            "הפרש סימטרי (A ^ B או A.symmetric_difference(B)): האיברים שנמצאים בדיוק באחת מהקבוצות (לא בשתיהן)."
+          ],
+          "codeBlock": "A = {1, 2, 3}\nB = {3, 4, 5}\nprint(A | B)  # {1, 2, 3, 4, 5}\nprint(A & B)  # {3}\nprint(A - B)  # {1, 2}\nprint(A ^ B)  # {1, 2, 4, 5}"
+        }
+      ],
+      "pitfallBox": {
+        "title": "יתרון המתודות על פני האופרטורים",
+        "text": "האופרטורים |, &, -, ^ מחייבים ששני הצדדים יהיו מסוג set. לעומת זאת, למתודות כמו A.difference(b) או A.union(b) אפשר להעביר גם list או str ישירות!"
+      },
+      "questions": [
+        {
+          "id": "p6141_l7_q5",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "עבור הקבוצות A = {1, 2, 3} ו-B = {3, 4, 5}, התאימו כל ביטוי לתוצאה המדויקת שלו:",
+          "leftItems": [
+            { "id": "op1", "label": "A | B (איחוד)", "correctTargetId": "res_u" },
+            { "id": "op2", "label": "A & B (חיתוך)", "correctTargetId": "res_i" },
+            { "id": "op3", "label": "A - B (הפרש)", "correctTargetId": "res_d" },
+            { "id": "op4", "label": "A ^ B (הפרש סימטרי)", "correctTargetId": "res_x" }
+          ],
+          "rightTargets": [
+            { "id": "res_u", "label": "{1, 2, 3, 4, 5}" },
+            { "id": "res_i", "label": "{3}" },
+            { "id": "res_d", "label": "{1, 2}" },
+            { "id": "res_x", "label": "{1, 2, 4, 5}" }
+          ],
+          "correctFeedback": "מושלם! התאמתם נכון כל אחת מארבע פעולות הקבוצות.",
+          "wrongFeedback": "הבחינו במיוחד בין הפרש A - B (רק מה שב-A בלבד: {1, 2}) לבין הפרש סימטרי A ^ B (מה שייחודי לכל צד, כלומר בלי החיתוך {3}).",
+          "remediation": {
+            "explanation": "איחוד | מחבר הכול, חיתוך & שומר רק משותפים ({3}), הפרש A - B מוריד מ-A את איברי B ({1, 2}), והפרש סימטרי ^ שומר הכול פרט למשותפים ({1, 2, 4, 5}).",
+            "example": "עבור X = {'a', 'b'} ו-Y = {'b', 'c'}: X&Y={'b'}, X|Y={'a','b','c'}, X-Y={'a'}, X^Y={'a','c'}."
+          }
+        },
+        {
+          "id": "p6141_l7_q6",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שלושת המספרים שידפיס קטע הקוד הבא:",
+          "codeBlock": "w1 = 'garden'\nw2 = 'danger'\nw3 = 'orange'\nprint(len(set(w1) - set(w2)))\nprint(len(set(w3) & set(w1)))\nprint(len(set(w3) - set(w1)))",
+          "templateParts": [
+            { "type": "text", "value": "שורה 1: " },
+            { "type": "input", "id": "f1", "placeholder": "מספר", "expected": "0", "numeric": true, "tolerance": 0, "ariaLabel": "הפרש w1 ו-w2" },
+            { "type": "text", "value": " , שורה 2: " },
+            { "type": "input", "id": "f2", "placeholder": "מספר", "expected": "5", "numeric": true, "tolerance": 0, "ariaLabel": "חיתוך w3 ו-w1" },
+            { "type": "text", "value": " , שורה 3: " },
+            { "type": "input", "id": "f3", "placeholder": "מספר", "expected": "1", "numeric": true, "tolerance": 0, "ariaLabel": "הפרש w3 ו-w1" }
+          ],
+          "correctFeedback": "מדויק! 'garden' ו-'danger' מורכבות מאותן 6 אותיות בדיוק (הפרש 0); בין 'orange' ל-'garden' יש 5 אותיות משותפות (a,e,g,n,r), ורק האות 'o' נמצאת ב-'orange' ולא ב-'garden'.",
+          "wrongFeedback": "רשמו את קבוצת האותיות של כל מילה והשוו: set('garden') = {a,d,e,g,n,r}, set('danger') = {a,d,e,g,n,r}, set('orange') = {a,e,g,n,o,r}.",
+          "remediation": {
+            "explanation": "לשתי מילים שהן אנגרמות (אותן אותיות בסדר שונה) יש קבוצות אותיות זהות ולכן הפרשן הוא קבוצה ריקה (אורך 0). ב-'orange' חסרה 'd' ובמקומה יש 'o', לכן 5 משותפות ו-1 בהפרש.",
+            "example": "למילים 'listen' ו-'silent' יש set זהה, ולכן len(set('listen') - set('silent')) == 0."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "יחסי הכלה, המודול string וסינון מילים עם קבוצות",
+      "englishTitle": "Subsets, the string Module & Word Filtering",
+      "summary": "השוואת קבוצות (<, <=, ==), קבועי המודול string (ascii_lowercase, ascii_letters) ויישום קבוצות לסינון מועמדים.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 7",
+        "officialFile": "Lecture07Sets.pdf",
+        "slides": "שקופיות 30–35",
+        "auxiliaryFile": "wordle_sets.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "השוואת קבוצות (הכלה) והמודול string",
+          "body": "אופרטורי ההשוואה על קבוצות בודקים הכלה (ולא רק אורך!): A <= B מחזיר True אם כל איברי A נמצאים ב-B (קבוצה חלקית); A < B מחזיר True רק אם A היא קבוצה חלקית ממש של B (כלומר A <= B וגם A != B). המודול string מספק קבועי מחרוזת שימושיים כגון string.ascii_lowercase (26 אותיות קטנות באנגלית) ו-string.ascii_letters (52 אותיות קטנות וגדולות).",
+          "bullets": [
+            "עבור כל קבוצה s: הביטוי s <= s הוא True, ואילו s < s הוא False!",
+            "שילוב קבוצות מאפשר סינון מהיר וברור של מילים: required <= set(word) בודק שכל האותיות הנדרשות קיימות במילה, ו-not (set(word) & forbidden) בודק שאין אף אות אסורה."
+          ],
+          "codeBlock": "import string\nalpha = set(string.ascii_lowercase)  # 26 אותיות\nprint({2, 4} < {1, 2, 3, 4})         # True\nprint({2, 4} < {2, 4})               # False\nprint({2, 4} <= {2, 4})              # True"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב: A < B אינו בודק len(A) < len(B)!",
+        "text": "הביטוי {9} < {1, 2, 3} הוא False! אף ש-{9} קצרה יותר, האיבר 9 אינו נמצא ב-{1, 2, 3}. האופרטור < בודק הכלה ממש (proper subset)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l7_q7",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה יודפס בעקבות הרצת קטע הקוד הבא?",
+          "codeBlock": "s1 = {2, 4}\ns2 = {2, 4}\ns3 = {1, 2, 3, 4}\nprint(s1 < s2, s1 <= s2, s1 < s3)",
+          "options": [
+            { "id": "a", "label": "True True True" },
+            { "id": "b", "label": "False True True" },
+            { "id": "c", "label": "False False True" },
+            { "id": "d", "label": "False True False" }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! s1 שווה ל-s2 ולכן אינה תת-קבוצה ממש שלה (s1 < s2 הוא False), אך s1 <= s2 הוא True, ו-s1 היא תת-קבוצה ממש של s3 (True).",
+          "wrongFeedback": "הבחינו בין < (הכלה ממש – חייב להיות איבר נוסף בקבוצה הגדולה) לבין <= (הכלה הכוללת שוויון).",
+          "remediation": {
+            "explanation": "A < B דורש שכל איבר ב-A נמצא ב-B וגם שב-B יש לפחות איבר אחד נוסף שאינו ב-A. לכן קבוצה לעולם אינה חלקית ממש לעצמה.",
+            "example": "{1, 2} < {1, 2} הוא False, בעוד {1, 2} <= {1, 2} הוא True."
+          }
+        },
+        {
+          "id": "p6141_l7_q8",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה filter_candidates(words, required_letters, forbidden_letters) עבור עוזר תשבצים: הפונקציה מקבלת רשימת מילים words, מחרוזת אותיות חובה required_letters ומחרוזת אותיות אסורות forbidden_letters, ומחזירה רשימה (בסדר המקורי) של כל המילים המכילות את כל אותיות החובה ואינן מכילות אף אות אסורה. השתמשו בפעולות קבוצות.",
+          "starterCode": "def filter_candidates(words, required_letters, forbidden_letters):\n    # המירו ל-set ובדקו הכלה (<=) ואי-חיתוך (not (w_set & forb_set))\n    pass\n",
+          "testCases": [
+            { "label": "סינון לפי חובה ואיסור", "expr": "filter_candidates(['stone', 'storm', 'scale', 'store'], 'st', 'am')", "expected": "['stone', 'store']" },
+            { "label": "אותיות משותפות ואיסור יחיד", "expr": "filter_candidates(['cloud', 'proud', 'bound'], 'ou', 'c')", "expected": "['proud', 'bound']" },
+            { "label": "אין מועמדים מתאימים", "expr": "filter_candidates(['apple', 'peach'], 'z', '')", "expected": "[]" },
+            { "label": "ללא אותיות חובה", "expr": "filter_candidates(['mint', 'pine'], '', 'z')", "expected": "['mint', 'pine']" }
+          ],
+          "solutionHint": "הגדירו req = set(required_letters) ו-forb = set(forbidden_letters). לכל מילה w: אם req <= set(w) and not (set(w) & forb), צרפו את w לתוצאה.",
+          "correctFeedback": "מצוין! השתמשתם בהכלה (<=) ובחיתוך (&) של קבוצות לפתרון נקי, קריא ומהיר.",
+          "wrongFeedback": "שימו לב להשתמש ב-<= (ולא ב-<!), כי ייתכן שאותיות המילה זהות בדיוק לאותיות החובה. כמו כן ודאו שאין אף אות משותפת עם forbidden_letters.",
+          "remediation": {
+            "explanation": "req <= w_set בודק שכל האותיות ב-req מופיעות במילה w (כולל מקרה של שוויון או req ריקה). התנאי len(w_set & forb) == 0 (או not (w_set & forb)) מבטיח שאף אות אסורה אינה מופיעה ב-w.",
+            "example": "עבור w='stone', req={'s','t'}, forb={'a','m'}: {'s','t'} <= {'s','t','o','n','e'} הוא True, ו-{'s','t','o','n','e'} & {'a','m'} היא קבוצה ריקה."
+          }
+        },
+        {
+          "id": "p6141_l7_q9",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "מה ידפיס קטע הקוד הבא המשתמש במודול string?",
+          "codeBlock": "import string\nused = set('abcdef')\nleft = set(string.ascii_lowercase) - used\nprint(len(left))",
+          "options": [
+            { "id": "a", "label": "20" },
+            { "id": "b", "label": "46" },
+            { "id": "c", "label": "6" },
+            { "id": "d", "label": "26" }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! ב-string.ascii_lowercase יש 26 אותיות קטנות באנגלית, ובהפרש של 6 אותיות נותרות 20 אותיות.",
+          "wrongFeedback": "זכרו את ההבדל בין ascii_lowercase (26 אותיות קטנות) ל-ascii_letters (52 אותיות קטנות וגדולות).",
+          "remediation": {
+            "explanation": "string.ascii_lowercase מכיל את כל 26 אותיות ה-a..z. החסרת 6 אותיות ייחודיות (a..f) משאירה 26 - 6 = 20 אותיות.",
+            "example": "אילו היינו משתמשים ב-string.ascii_letters (52 אותיות), ההפרש היה באורך 52 - 6 = 46."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l7_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יקרה בהרצת הקוד s = {10, 20, 30}; print(s[0])?",
+      "options": [
+        { "id": "a", "label": "יודפס 10" },
+        { "id": "b", "label": "יודפס איבר אקראי מהקבוצה" },
+        { "id": "c", "label": "תתקבל שגיאת TypeError כי קבוצות אינן תומכות באינדוקס" },
+        { "id": "d", "label": "תתקבל שגיאת IndexError" }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! קבוצה היא מבנה לא-סדור ללא אינדקסים, ולכן s[0] זורק TypeError: 'set' object is not subscriptable.",
+      "wrongFeedback": "היזכרו: האם לאיברי set יש אינדקסים (0, 1, 2...)?",
+      "remediation": {
+        "explanation": "כיוון שאין סדר אינדקסים מוגדר בקבוצה, האופרטור [] אינו מוגדר עליה כלל (ולכן זו TypeError, לא IndexError).",
+        "example": "כדי לעבור על איברי קבוצה משתמשים בלולאת for x in s: או ממירים לרשימה list(s)."
+      }
+    },
+    {
+      "id": "p6141_l7_r2",
+      "unitId": "u2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "לאחר הפעלת s.remove(5) על קבוצה s שהכילה את 5, ייתכן שיישאר בקבוצה עותק נוסף של 5.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! בקבוצה כל איבר מופיע לכל היותר פעם אחת, ולכן לאחר מחיקת 5 הוא אינו קיים עוד כלל ב-s.",
+      "wrongFeedback": "חשבו על תכונת הייחודיות של set: האם ייתכנו בכלל שני עותקים של 5 בקבוצה?",
+      "remediation": {
+        "explanation": "בשונה מרשימה (שבה remove(5) מוחק רק את המופע הראשון), בקבוצה אין כפילויות כלל, לכן לאחר remove(5) מובטח ש-5 not in s.",
+        "example": "אם s = {5, 8} ונקרא s.remove(5), נקבל {8}, וקריאה נוספת s.remove(5) תזרוק KeyError."
+      }
+    },
+    {
+      "id": "p6141_l7_r3",
+      "unitId": "u3",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "נתונות שתי הקבוצות A ו-B. השלימו את אורכי שלוש תוצאות הפעולות:",
+      "codeBlock": "A = {1, 2, 3, 4}\nB = {3, 4, 5}\nprint(len(A | B), len(A & B), len(A ^ B))",
+      "templateParts": [
+        { "type": "text", "value": "len(A | B) = " },
+        { "type": "input", "id": "ru", "placeholder": "איחוד", "expected": "5", "numeric": true, "tolerance": 0, "ariaLabel": "אורך איחוד" },
+        { "type": "text", "value": " , len(A & B) = " },
+        { "type": "input", "id": "ri", "placeholder": "חיתוך", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "אורך חיתוך" },
+        { "type": "text", "value": " , len(A ^ B) = " },
+        { "type": "input", "id": "rx", "placeholder": "הפרש סימטרי", "expected": "3", "numeric": true, "tolerance": 0, "ariaLabel": "אורך הפרש סימטרי" }
+      ],
+      "correctFeedback": "מצוין! איחוד: {1,2,3,4,5} (5), חיתוך: {3,4} (2), והפרש סימטרי: {1,2,5} (3).",
+      "wrongFeedback": "חשבו מהם האיברים המשותפים ({3, 4}), וזכרו שההפרש הסימטרי כולל רק איברים שלא נמצאים בחיתוך ({1, 2, 5}).",
+      "remediation": {
+        "explanation": "מתקיים תמיד: |A ^ B| = |A | B| - |A & B|. כאן 5 - 2 = 3 איברים ({1, 2, 5}).",
+        "example": "עבור {10, 20} ו-{20, 30}: איחוד באורך 3, חיתוך באורך 1, והפרש סימטרי באורך 2."
+      }
+    },
+    {
+      "id": "p6141_l7_r4",
+      "unitId": "u4",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה מחזיר הביטוי len(string.ascii_letters) לאחר import string?",
+      "options": [
+        { "id": "a", "label": "26" },
+        { "id": "b", "label": "52" },
+        { "id": "c", "label": "62" },
+        { "id": "d", "label": "32" }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "נכון! string.ascii_letters כולל את 26 האותיות הקטנות ועוד 26 האותיות הגדולות באנגלית = 52 תווים.",
+      "wrongFeedback": "הבדילו בין string.ascii_lowercase (26 אותיות קטנות בלבד) ל-string.ascii_letters (קטנות + גדולות).",
+      "remediation": {
+        "explanation": "string.ascii_letters הוא שרשור של ascii_lowercase ('a'..'z') ו-ascii_uppercase ('A'..'Z'), ולכן אורכו 26 + 26 = 52.",
+        "example": "'a' in string.ascii_letters וגם 'Z' in string.ascii_letters מחזירים True, אך '5' in string.ascii_letters מחזיר False."
+      }
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-05",
+  "lessonNumber": 5,
+  "title": "שיעור 5: לולאות while, מספרים אקראיים ובקרת לולאה",
+  "subtitle": "המודול random, לולאת while (זקיף ודגל בוליאני), זיהוי לולאות אינסופיות ופקודות break, continue ו-else בלולאות",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "הבדילו היטב בין break (עוצר את הלולאה ומדלג על else של הלולאה) לבין continue (מדלג רק על שאר הסיבוב הנוכחי), וודאו שבתוך כל לולאת while קיים עדכון שמקרב את התנאי ל-False או break נגיש.",
+  "officialSources": [
+    {
+      "file": "Lecture0576631While.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–32 (random.random, random.randint, לולאת while, זקיף, דגל בוליאני, break, continue, for/while...else, לולאות אינסופיות)"
+    },
+    {
+      "file": "moreOnLoops.pdf",
+      "role": "מצגת משלימה רשמית",
+      "coverage": "שקופיות 1–12 (break, continue, for...else, while...else)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "לייבא את המודול random ולהבדיל בין random.random() ל-random.randint(x, y) כולל גבולות הטווח.",
+    "לבחור מתי להשתמש ב-while לעומת for, ולממש דפוסי זקיף (sentinel), דגל בוליאני (flag) וסכימה עד סף.",
+    "לזהות לולאות אינסופיות (infinite loops) ולהבין כיצד while True עם break עוצר בבטחה.",
+    "לחזות במדויק התנהגות של break, continue ומבני for...else ו-while...else."
+  ],
+  "formulaReference": [
+    {
+      "label": "מספרים אקראיים",
+      "formula": "random.random() / random.randint(a, b)",
+      "note": "random() מחזיר float בטווח [0, 1) (לא כולל 1); randint(a, b) מחזיר int בין a ל-b כולל שני הקצוות."
+    },
+    {
+      "label": "לולאת while",
+      "formula": "while condition: ...",
+      "note": "מתאימה כשמספר הסיבובים אינו ידוע מראש ותלוי בתנאי דינמי או קלט זקיף."
+    },
+    {
+      "label": "break לעומת continue",
+      "formula": "break (יציאה מיידית) / continue (דילוג לסיבוב הבא)",
+      "note": "שתי הפקודות עובדות גם ב-for וגם ב-while."
+    },
+    {
+      "label": "for...else / while...else",
+      "formula": "loop ... else: ...",
+      "note": "בלוק ה-else מתבצע אך ורק אם הלולאה הסתיימה באופן טבעי, כלומר ללא ביצוע break."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "מספרים אקראיים והמודול random",
+      "englishTitle": "Random Numbers & the random Module",
+      "summary": "ייבוא המודול random ושימוש בפונקציות random.random() ו-random.randint(x, y).",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 5",
+        "officialFile": "Lecture0576631While.pdf",
+        "slides": "שקופיות 3–5",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "random.random() לעומת random.randint(x, y)",
+          "body": "המודול random מאפשר לייצר מספרים אקראיים לאחר ייבוא מפורש (import random). בקורס אנו מכירים שתי פונקציות יסוד במודול זה:",
+          "bullets": [
+            "random.random() אינה מקבלת ארגומנטים ומחזירה מספר ממשי (float) אקראי בטווח [0.0, 1.0) – כולל 0.0, אך לעולם לא 1.0.",
+            "random.randint(x, y) מקבלת שני שלמים ומחזירה מספר שלם (int) אקראי בין x ל-y כולל שני הקצוות (כלומר גם x וגם y אפשריים!)."
+          ],
+          "codeBlock": "import random\nprob = random.random()       # 0.0 <= prob < 1.0\ndie = random.randint(1, 6)   # 1, 2, 3, 4, 5, או 6"
+        }
+      ],
+      "pitfallBox": {
+        "title": "הבדל גבולות קריטי: randint כולל את הקצה העליון!",
+        "text": "שלא כמו range(1, 6) שמייצר 1..5 (בלי 6), הפונקציה random.randint(1, 6) כן כוללת את 6! זו מלכודת קלאסית בשיעור זה."
+      },
+      "questions": [
+        {
+          "id": "p6141_l5_q1",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מהו ההבדל הנכון בין הטווח של random.randint(1, 6) לבין הטווח של range(1, 6)?",
+          "options": [
+            { "id": "a", "label": "random.randint(1, 6) יכולה להחזיר גם 6, ואילו range(1, 6) מגיעה רק עד 5" },
+            { "id": "b", "label": "שניהם מגיעים רק עד 5 ואינם כוללים את 6" },
+            { "id": "c", "label": "random.randint(1, 6) מחזירה מספר ממשי (float) ואילו range מחזירה שלמים" },
+            { "id": "d", "label": "random.randint(1, 6) אינה כוללת את 1" }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! randint(a, b) כוללת את שני הקצוות [a, b], בעוד range(a, b) עוצרת ב-b-1.",
+          "wrongFeedback": "השוו בין שני הכללים: range חצי-פתוח (לא כולל stop), ואילו randint סגור משני צדדיו (כולל גם x וגם y).",
+          "remediation": {
+            "explanation": "כדי לדמות הטלת קובייה רגילה (1 עד 6) משתמשים ב-random.randint(1, 6), ואילו כדי לרוץ בלולאה על המספרים 1 עד 6 כותבים range(1, 7).",
+            "example": "random.randint(0, 1) מחזיר 0 או 1 (הטלת מטבע), בעוד list(range(0, 1)) הוא [0] בלבד."
+          }
+        },
+        {
+          "id": "p6141_l5_q2",
+          "type": "true_false",
+          "difficultyTag": "בסיסי",
+          "prompt": "הקריאה random.random() יכולה להחזיר את הערך 1.0.",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון – הטענה שגויה! random.random() מחזירה float בטווח [0.0, 1.0), כלומר קטן ממש מ-1.",
+          "wrongFeedback": "בדקו את ההגדרה המדויקת: 0 כלול, 1 אינו כלול.",
+          "remediation": {
+            "explanation": "random.random() מייצרת מספר ממשי x המקיים 0.0 <= x < 1.0, ולכן 1.0 לעולם אינו מתקבל.",
+            "example": "תוצאות אפשריות הן 0.0, 0.4182 או 0.99999, אך לא 1.0."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "לולאת while, דפוסי זקיף ודגל בוליאני",
+      "englishTitle": "while Loops, Sentinels & Boolean Flags",
+      "summary": "תחביר while, השוואה מול for, קליטה עד ערך זקיף, שימוש במשתנה בוליאני (flag) ומעקב אחר ערכי קצה בסיום הלולאה.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 5",
+        "officialFile": "Lecture0576631While.pdf",
+        "slides": "שקופיות 6–17",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מתי while ומתי for?",
+          "body": "לולאת while condition: חוזרת על גוף הלולאה כל עוד condition מתקיים (True). כאשר מספר החזרות ידוע מראש (כגון מעבר על רשימה או 1..10), נעדיף לולאת for. כאשר מספר הסיבובים אינו ידוע מראש – למשל קליטת קלטים עד להקלדת ערך עצירה (זקיף כמו -1), משחק ניחושים, או צבירת סכום עד מעבר סף – נשתמש ב-while.",
+          "bullets": [
+            "דפוס דגל בוליאני (flag): מאתחלים keep_going = True, מריצים while keep_going:, וברגע שמתקבל ערך תקין מעדכנים keep_going = False.",
+            "שימו לב לערך המונה ביציאה מהלולאה: לעיתים המונה עלה פעם אחת נוספת לפני שהתנאי הפך ל-False."
+          ],
+          "codeBlock": "n = 1\ntotal = 0\nwhile total < 10:\n    total += n\n    n += 1\nprint(total, n - 1)  # 10 4"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות אופיינית ב-while: off-by-one ביציאה מהלולאה",
+        "text": "כשמקדמים מונה (n += 1) בסוף כל איטרציה, ברגע שהלולאה מסתיימת ערכו של n הוא לרוב גדול ב-1 מהאיבר האחרון שנוסף! עקבו בטבלה קטנה לפני שמדפיסים n או n - 1."
+      },
+      "questions": [
+        {
+          "id": "p6141_l5_q3",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב לולאה",
+          "prompt": "עקבו אחר לולאת ה-while הבאה והשלימו את שני המספרים שידפיס הקוד:",
+          "codeBlock": "n = 1\ntotal = 0\nwhile total < 10:\n    total += n\n    n += 1\nprint(total, n - 1)",
+          "templateParts": [
+            { "type": "text", "value": "total = " },
+            { "type": "input", "id": "wt", "placeholder": "סכום", "expected": "10", "numeric": true, "tolerance": 0, "ariaLabel": "ערך total" },
+            { "type": "text", "value": " , n - 1 = " },
+            { "type": "input", "id": "wn", "placeholder": "n-1", "expected": "4", "numeric": true, "tolerance": 0, "ariaLabel": "ערך n-1" }
+          ],
+          "correctFeedback": "מעולה! הסכום מצטבר: 1 -> 3 -> 6 -> 10 (עוצר כי 10 < 10 הוא False). בשלב זה n הוא 5, ולכן n - 1 הוא 4 (נוספו 4 איברים: 1, 2, 3, 4).",
+          "wrongFeedback": "רשמו טבלה של (total, n) אחרי כל סיבוב: (1,2), (3,3), (6,4), (10,5). מתי התנאי total < 10 הופך ל-False?",
+          "remediation": {
+            "explanation": "התנאי נבדק בתחילת כל סיבוב. אחרי הוספת n=4, הסכום total מגיע ל-10 ו-n מתקדם ל-5. בבדיקה הבאה 10 < 10 הוא False, הלולאה נעצרת, ו-n - 1 מחזיר 4 (מספר האיברים שהתווספו).",
+            "example": "אילו התנאי היה while total < 6: היינו עוצרים אחרי הוספת 1, 2, 3 (total=6, n=4, ולכן n-1=3)."
+          }
+        },
+        {
+          "id": "p6141_l5_q4",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "באיזה מבין התרחישים הבאים מתאים במיוחד להשתמש בלולאת while במקום בלולאת for?",
+          "options": [
+            { "id": "a", "label": "הדפסת כל האותיות של מחרוזת נתונה" },
+            { "id": "b", "label": "חישוב סכום איברי רשימה נתונה" },
+            { "id": "c", "label": "קליטת מספרים מהמשתמש שוב ושוב עד שיוקלד מספר זוגי תקין" },
+            { "id": "d", "label": "הדפסת המספרים מ-1 עד 50" }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "נכון! כאשר מספר הניסיונות אינו ידוע מראש ותלוי בתנאי עצירה דינמי, לולאת while היא הבחירה הטבעית.",
+          "wrongFeedback": "חשבו באיזה תרחיש אי אפשר לדעת מראש כמה סיבובים יידרשו לפני שהלולאה תסתיים.",
+          "remediation": {
+            "explanation": "במעבר על מחרוזת, רשימה או טווח קבוע (1..50) מספר החזרות קבוע וידוע מראש, ולכן for קצרה ובטוחה יותר. בקליטה עד ערך תקין מספר הניסיונות אינו ידוע מראש ולכן משתמשים ב-while.",
+            "example": "כך גם במשחק ניחוש מספר אקראי: while guess != secret: ממשיכה עד שהשחקן קולע."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "לולאות אינסופיות וזיהוי תנאי עצירה",
+      "englishTitle": "Infinite Loops & Termination Conditions",
+      "summary": "מדוע נוצרת לולאה אינסופית, כיצד מזהים משתנה בקרה שאינו מתקדם, ושימוש מבוקר ב-while True עם break.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 5",
+        "officialFile": "Lecture0576631While.pdf",
+        "slides": "שקופיות 29–32",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "לולאה אינסופית (Infinite Loop) מול while True מבוקר",
+          "body": "לולאה אינסופית מתרחשת כאשר תנאי ה-while נשאר True לנצח ואין פקודת break המופעלת. הדבר קורה לרוב כששוכחים לקדם את משתנה הבקרה, מאפסים אותו בטעות בתוך הלולאה, או מקדמים אותו בכיוון ההפוך לתנאי העצירה. מנגד, מבנה while True: אינו בהכרח אינסופי אם קיים בתוכו תנאי עצירה נגיש המפעיל break.",
+          "codeBlock": "k = 0\nacc = 0\nwhile True:\n    k += 1\n    if k > 6:\n        break\n    if k == 4:\n        continue\n    acc += k\nprint(acc)  # 1+2+3+5+6 = 17"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת continue לפני קידום המונה ב-while",
+        "text": "אם בלולאת while כותבים if i == 4: continue לפני השורה i += 1, ה-continue ידלג על i += 1 ו-i יישאר 4 לנצח – לולאה אינסופית! לכן קדמו את i לפני ה-continue או בתוך ענף ה-if."
+      },
+      "questions": [
+        {
+          "id": "p6141_l5_q5",
+          "type": "single_choice",
+          "difficultyTag": "איתור באג",
+          "prompt": "מה יקרה בעת הרצת קטע הקוד הבא?",
+          "codeBlock": "step = 2\ntotal = 0\nwhile step < 10:\n    total += step\n    step = 2\nprint(total)",
+          "options": [
+            { "id": "a", "label": "יודפס 20" },
+            { "id": "b", "label": "יודפס 10" },
+            { "id": "c", "label": "התוכנית תיתקע בלולאה אינסופית ופקודת print לא תתבצע" },
+            { "id": "d", "label": "יודפס 0" }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "מדויק! השורה step = 2 מציבה 2 מחדש בכל סיבוב במקום להגדיל את step (step += 2), ולכן step < 10 תמיד נשאר True.",
+          "wrongFeedback": "התבוננו בשורה האחרונה בגוף הלולאה: כתוב step = 2 (השמה), לא step += 2 (חיבור)!",
+          "remediation": {
+            "explanation": "כדי שלולאת while תסתיים, ערך המשתנה שבתנאי חייב להתקדם לעבר מצב שבו התנאי יהפוך ל-False. כאן step נשאר 2 תמיד.",
+            "example": "תיקון הקוד הוא לשנות ל-step += 2, ואז step יעבור 2, 4, 6, 8, 10 והלולאה תסתיים עם total = 20."
+          }
+        },
+        {
+          "id": "p6141_l5_q6",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "הלולאה הבאה אינה אינסופית בזכות break. חזו מה המספר שיודפס:",
+          "codeBlock": "k = 0\nacc = 0\nwhile True:\n    k += 1\n    if k > 6:\n        break\n    if k == 4:\n        continue\n    acc += k\nprint(acc)",
+          "templateParts": [
+            { "type": "text", "value": "הפלט הוא: " },
+            { "type": "input", "id": "wacc", "placeholder": "סכום", "expected": "17", "numeric": true, "tolerance": 0, "ariaLabel": "ערך acc" }
+          ],
+          "correctFeedback": "מעולה! k עובר מ-1 עד 6, מדלג על 4 בגלל continue, ויוצא ב-break כש-k מגיע ל-7. הסכום: 1+2+3+5+6 = 17.",
+          "wrongFeedback": "שימו לב ש-k += 1 מתבצע בתחילת הלולאה: לכן 4 מדולג, 6 כן מתווסף, וב-k=7 מתבצע break.",
+          "remediation": {
+            "explanation": "המספרים שמגיעים אל acc += k הם 1, 2, 3 (4 מדולג ע\"י continue), 5, 6 (ב-7 מתבצע break). סכומם 1 + 2 + 3 + 5 + 6 = 17.",
+            "example": "אילו תנאי היציאה היה k >= 6, גם 6 לא היה נוסף והסכום היה 11."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "פקודות break, continue ומבני for...else / while...else",
+      "englishTitle": "break, continue & Loop else Clauses",
+      "summary": "שליטה בזרימת לולאות באמצעות break ו-continue, והבנת בלוק ה-else של לולאה המתבצע רק בסיום טבעי.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 5",
+        "officialFile": "moreOnLoops.pdf",
+        "slides": "שקופיות 1–12 (+ Lecture0576631While.pdf שקופיות 18–28)",
+        "auxiliaryFile": "Lecture0576631While.pdf",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "break, continue ו-else של לולאה",
+          "body": "הפקודה break יוצאת מיד מהלולאה שבתוכה היא נמצאת. הפקודה continue מדלגת על שאר ההוראות בסיבוב הנוכחי וממשיכה ישירות לסיבוב הבא. בפייתון ניתן להצמיד בלוק else ללולאת for או while – והוא מתבצע אך ורק אם הלולאה הסתיימה באופן טבעי (כלומר ללא ביצוע break).",
+          "bullets": [
+            "שימוש קלאסי ב-for...else: חיפוש איבר – אם מוצאים מבצעים break, ואם הלולאה מסתיימת בלי למצוא נכנסים ל-else.",
+            "אם בלולאה אין כלל break (או שה-break לא הופעל), בלוק ה-else יתבצע תמיד בסיום הלולאה."
+          ],
+          "codeBlock": "for ch in 'river':\n    if ch == 'v':\n        break\nelse:\n    print('Not found')  # לא יודפס כי היה break!"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות הבנה נפוצה לגבי for...else",
+        "text": "המילה else בלולאה אינה אומרת 'אם הלולאה לא רצה'! פירושה הוא 'אם הלולאה לא נעצרה על ידי break' (no-break). אם התבצע break, ה-else מדולג."
+      },
+      "questions": [
+        {
+          "id": "p6141_l5_q7",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שתי המחרוזות שידפיסו שתי הלולאות (ללא מירכאות):",
+          "codeBlock": "out1 = ''\nfor ch in 'river':\n    if ch == 'v':\n        break\n    out1 += ch\nelse:\n    out1 += '!'\n\nout2 = ''\nfor ch in 'river':\n    if ch == 'z':\n        break\n    out2 += ch\nelse:\n    out2 += '!'\nprint(out1, out2)",
+          "templateParts": [
+            { "type": "text", "value": "out1 = " },
+            { "type": "input", "id": "o1", "placeholder": "out1", "expected": "ri", "numeric": false, "ariaLabel": "ערך out1" },
+            { "type": "text", "value": " , out2 = " },
+            { "type": "input", "id": "o2", "placeholder": "out2", "expected": "river!", "numeric": false, "ariaLabel": "ערך out2" }
+          ],
+          "correctFeedback": "מצוין! ב-out1 התבצע break באות 'v' ולכן '!' לא צורף; ב-out2 לא היה break ולכן ה-else רץ וצירף '!'.",
+          "wrongFeedback": "בדקו: האם ה-break פעל לפני ש-'v' צורפה ל-out1? והאם ב-out2 ה-else התבצע?",
+          "remediation": {
+            "explanation": "בלולאה הראשונה 'r' ו-'i' מתווספות, ואז ב-'v' מתבצע break מיד לפני out1 += ch וגם מדלג על ה-else. בלולאה השנייה 'z' לא מופיעה, הלולאה מסתיימת טבעית וה-else מוסיף '!'.",
+            "example": "אם נסרוק [2, 4, 6] עם if x % 2 == 1: break ו-else: print('all even'), יודפס 'all even' כי לא היה break."
+          }
+        },
+        {
+          "id": "p6141_l5_q8",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה count_until_limit(nums, limit) המקבלת רשימת מספרים חיוביים nums ומספר סף limit. הפונקציה סורקת את nums מתחילתה וצוברת סכום, ועוצרת מיד לפני האיבר הראשון שהוספתו תחרוג מ-limit (כלומר תהפוך את הסכום לגדול ממש מ-limit). הפונקציה תחזיר כמה איברים נכללו בסכום.",
+          "starterCode": "def count_until_limit(nums, limit):\n    # צברו איברים מהתחלה ועצרו ב-break או בתנאי while לפני חריגה מ-limit\n    pass\n",
+          "testCases": [
+            { "label": "עצירה באמצע הרשימה", "expr": "count_until_limit([3, 4, 5, 2], 8)", "expected": "2" },
+            { "label": "כל האיברים נכנסים בדיוק בגבול", "expr": "count_until_limit([2, 2, 2], 6)", "expected": "3" },
+            { "label": "אפילו האיבר הראשון חורג", "expr": "count_until_limit([10, 1, 1], 5)", "expected": "0" },
+            { "label": "רשימה ריקה", "expr": "count_until_limit([], 10)", "expected": "0" }
+          ],
+          "solutionHint": "אתחלו total = 0 ו-count = 0. בלולאה על nums: אם total + x > limit בצעו break; אחרת עדכנו total += x ו-count += 1.",
+          "correctFeedback": "מצוין! עצרתם בדיוק לפני החריגה וטיפלתם נכון גם במקרה שבו כל האיברים נכנסים וגם ברשימה ריקה.",
+          "wrongFeedback": "בדקו שאתם בודקים total + x > limit לפני ההוספה, ושאתם עוצרים לגמרי (break) ולא רק מדלגים (continue) לאיברים מאוחרים יותר!",
+          "remediation": {
+            "explanation": "ההבדל בין break ל-continue קריטי כאן: עבור [3, 4, 5, 2] עם limit=8, אחרי 3+4=7 האיבר 5 חורג מהגבול ולכן עוצרים מיד (break) ומחזירים 2 – לא מדלגים אל 2 שבהמשך.",
+            "example": "במבנה while: while i < len(nums) and total + nums[i] <= limit: total += nums[i]; i += 1 ואז return i."
+          }
+        },
+        {
+          "id": "p6141_l5_q9",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו במילים שלכם את ההבדל בין break ל-continue בתוך לולאה, ומתי בדיוק מתבצע בלוק ה-else המוצמד ללולאת for או while.",
+          "placeholder": "הסבירו מה עושה break, מה עושה continue, ומתי רץ בלוק else של לולאה...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "תפקיד break",
+              "hintKeywords": ["יוצא", "עוצר", "מפסיק", "מסיים", "לגמרי", "break"],
+              "modelPoint": "break מפסיקה מיד את הלולאה כולה וממשיכה לקוד שאחרי הלולאה."
+            },
+            {
+              "id": "r2",
+              "label": "תפקיד continue",
+              "hintKeywords": ["מדלג", "סיבוב הבא", "איטרציה הבאה", "continue"],
+              "modelPoint": "continue מדלגת רק על המשך ההוראות בסיבוב הנוכחי ועוברת מיד לבדיקה/לסיבוב הבא של הלולאה."
+            },
+            {
+              "id": "r3",
+              "label": "תנאי הביצוע של else בלולאה",
+              "hintKeywords": ["טבעי", "ללא break", "בלי break", "לא הופעל break", "else"],
+              "modelPoint": "בלוק ה-else של הלולאה מתבצע אך ורק אם הלולאה הסתיימה באופן טבעי ללא הפעלת break."
+            }
+          ],
+          "correctFeedback": "הסבר מדויק וברור! שלטתם בכל מנגנוני הבקרה של לולאות בפייתון.",
+          "wrongFeedback": "ודאו שכיסיתם את שלושת המרכיבים: break (יציאה מלאה), continue (דילוג לסיבוב הבא) ו-else (רץ רק כשלא היה break).",
+          "remediation": {
+            "explanation": "break שוברת את הלולאה ומדלגת על else; continue רק מקצרת את האיטרציה הנוכחית ואינה מונעת מה-else לרוץ בסיום טבעי.",
+            "example": "אם בלולאת חיפוש מופעל continue על איברים מסוימים אך לעולם לא מופעל break, בלוק ה-else כן ירוץ בסוף."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l5_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מהי קבוצת כל הערכים האפשריים שהקריאה random.randint(3, 5) יכולה להחזיר?",
+      "options": [
+        { "id": "a", "label": "3 או 4 בלבד" },
+        { "id": "b", "label": "3, 4 או 5" },
+        { "id": "c", "label": "4 בלבד" },
+        { "id": "d", "label": "כל מספר ממשי בין 3.0 ל-5.0" }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "נכון! randint(3, 5) מחזירה מספר שלם הכולל גם את 3 וגם את 5.",
+      "wrongFeedback": "זכרו ש-randint מחזירה רק מספרים שלמים (int) וכוללת את שני הקצוות.",
+      "remediation": {
+        "explanation": "random.randint(a, b) מחזירה שלם אקראי המקיים a <= n <= b.",
+        "example": "random.randint(7, 9) יכולה להחזיר 7, 8 או 9."
+      }
+    },
+    {
+      "id": "p6141_l5_r2",
+      "unitId": "u2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר הספירה לאחור והשלימו כמה פעמים רצה הלולאה ומה ערכו הסופי של x:",
+      "codeBlock": "x = 10\nruns = 0\nwhile x > 0:\n    runs += 1\n    x -= 3\nprint(runs, x)",
+      "templateParts": [
+        { "type": "text", "value": "runs = " },
+        { "type": "input", "id": "rr", "placeholder": "מספר ריצות", "expected": "4", "numeric": true, "tolerance": 0, "ariaLabel": "runs" },
+        { "type": "text", "value": " , x = " },
+        { "type": "input", "id": "rx", "placeholder": "ערך x", "expected": "-2", "numeric": true, "tolerance": 0, "ariaLabel": "ערך x הסופי" }
+      ],
+      "correctFeedback": "מצוין! ערכי x בתחילת כל סיבוב הם 10, 7, 4, 1 (4 ריצות), ואחרי הסיבוב הרביעי x הופך ל-1 - 3 = -2 והלולאה נעצרת.",
+      "wrongFeedback": "אל תשכחו שגם כש-x = 1 התנאי x > 0 עדיין מתקיים, ואז x יורד ב-3 ל--2!",
+      "remediation": {
+        "explanation": "מעקב: (10->7, runs=1), (7->4, runs=2), (4->1, runs=3), (1->-2, runs=4). כעת -2 > 0 הוא False ונעצרים.",
+        "example": "אילו התחלנו מ-x = 9, ערכי x היו 9->6->3->0 (3 ריצות וערך סופי 0)."
+      }
+    },
+    {
+      "id": "p6141_l5_r3",
+      "unitId": "u3",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "כל לולאה המתחילה בשורה while True: היא בהכרח לולאה אינסופית.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! אם בגוף הלולאה יש תנאי שמתקיים ומפעיל break (או return בתוך פונקציה), הלולאה תסתיים בבטחה.",
+      "wrongFeedback": "היזכרו בדוגמה שבסוף שיעור 5: כיצד ניתן לצאת מלולאת while True?",
+      "remediation": {
+        "explanation": "while True היא תבנית מקובלת ללולאות שתנאי העצירה שלהן נבדק באמצע או בסוף הגוף באמצעות break.",
+        "example": "לדוגמה: while True: s = input(); if s == 'quit': break."
+      }
+    },
+    {
+      "id": "p6141_l5_r4",
+      "unitId": "u4",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה ידפיס קטע הקוד הבא המשתמש ב-continue?",
+      "codeBlock": "total = 0\nfor n in range(1, 6):\n    if n == 2:\n        continue\n    total += n * n\nprint(total)",
+      "options": [
+        { "id": "a", "label": "1" },
+        { "id": "b", "label": "55" },
+        { "id": "c", "label": "51" },
+        { "id": "d", "label": "53" }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! סכום הריבועים של 1, 3, 4, 5 (בלי 2) הוא 1 + 9 + 16 + 25 = 51.",
+      "wrongFeedback": "זכרו: continue מדלג רק על n=2 (ולא עוצר את הלולאה כמו break!), ומחברים ריבועים (n*n).",
+      "remediation": {
+        "explanation": "סכום כל הריבועים 1..5 הוא 1 + 4 + 9 + 16 + 25 = 55. מכיוון ש-continue דילגה על n=2, מורידים 2*2=4 ומקבלים 51.",
+        "example": "אילו היה כתוב break במקום continue, הלולאה הייתה נעצרת ב-n=2 והסכום היה 1 בלבד."
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.DS_Store
+data/sync-state.json
+sync_scan.py
+scan_updates.sh
+__pycache__/

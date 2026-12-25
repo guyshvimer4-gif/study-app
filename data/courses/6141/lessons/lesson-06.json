@@ -1,0 +1,474 @@
+{
+  "courseId": "6141",
+  "courseName": "תכנות מונחה עצמים בפייתון",
+  "lessonId": "lesson-06",
+  "lessonNumber": 6,
+  "title": "שיעור 6: לולאות מקוננות ורשומות (Tuples)",
+  "subtitle": "קינון לולאות for וסריקת זוגות, ומבנה הנתונים tuple: יצירה, איבר יחיד, אי-שינוי, קינון ופירוק אריזה (Unpacking)",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "בלולאות מקוננות עקבו אחר הלולאה הפנימית שרצה במלואה בכל סיבוב של החיצונית; ברשומות זכרו את הפסיק החובה באיבר יחיד (x,), את היותן immutable, ואת ההבדל בין שינוי רשומה לשינוי רשימה המקוננת בתוכה.",
+  "officialSources": [
+    {
+      "file": "Lecture0676631Tuple.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "שקופיות 1–45 (הגדרת tuple, יצירה, איבר יחיד, המרות, index/count/in/slicing/+, קינון רשימה ברשומה, del, פירוק אריזה, איטרציה)"
+    },
+    {
+      "file": "moreOnLoops.pdf",
+      "role": "מצגת משלימה רשמית",
+      "coverage": "שקופיות 13–15 (קינון לולאות וריצה מקבילה על רשימות שוות גודל)"
+    },
+    {
+      "file": "nested for examples.txt",
+      "role": "דוגמאות תרגול רשמיות",
+      "coverage": "דפוסי לולאות מקוננות (טבלאות, צירופים, זוגות עם i+1, רשימות דו-ממדיות)"
+    }
+  ],
+  "excludedAndGaps": [
+    "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס."
+  ],
+  "learningObjectives": [
+    "לכתוב ולעקוב אחר לולאות for מקוננות (כולל סריקת זוגות עם j החל מ-i+1) ולהבחין בינן לבין מעבר מקביל באינדקס משותף.",
+    "ליצור רשומות (כולל ריקה () ובעלת איבר יחיד (x,)), להמיר בין list, str ו-tuple, ולהבין את משמעות היותן immutable.",
+    "להפעיל פעולות על רשומות (אינדוקס, slicing, שרשור +, count, index, in) ולהבחין בין list.append ל-tup += (x,).",
+    "להבין קינון רשימה בתוך רשומה ולבצע פירוק אריזה (tuple unpacking) והחלפת ערכים."
+  ],
+  "formulaReference": [
+    {
+      "label": "סריקת זוגות ללא כפילויות",
+      "formula": "for i in range(len(L)): for j in range(i+1, len(L)): ...",
+      "note": "בודק כל זוג איברים ייחודי פעם אחת ומונע השוואת איבר עם עצמו."
+    },
+    {
+      "label": "רשומה בעלת איבר יחיד",
+      "formula": "t = (45,)  או  t = 45,",
+      "note": "בלי הפסיק, (45) הוא פשוט המספר 45 מטיפוס int ולא tuple!"
+    },
+    {
+      "label": "המרות ומתודות tuple",
+      "formula": "tuple(seq), list(tup), t.count(x), t.index(x)",
+      "note": "index(x) זורקת ValueError אם x אינו נמצא; אי אפשר לעשות t[i] = v או del t[i]."
+    },
+    {
+      "label": "פירוק אריזה (Unpacking)",
+      "formula": "a, b, c = (1, 2, 3)  /  a, b = b, a",
+      "note": "מספר המשתנים משמאל חייב להיות שווה למספר האיברים מימין, אחרת ValueError."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "לולאות מקוננות ומעבר מקביל על רשימות",
+      "englishTitle": "Nested Loops & Parallel List Iteration",
+      "summary": "עיקרון ההרצה של לולאה בתוך לולאה, סריקת כל הזוגות ללא כפילויות (i+1), וההבדל מריצה מקבילה על שתי רשימות.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 6",
+        "officialFile": "moreOnLoops.pdf",
+        "slides": "שקופיות 13–15",
+        "auxiliaryFile": "nested for examples.txt",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "לולאות מקוננות (Nested Loops)",
+          "body": "בלולאה מקוננת, על כל איטרציה בודדת של הלולאה החיצונית – הלולאה הפנימית מתבצעת במלואה מחדש מתחילתה ועד סופה. לכן אם החיצונית רצה M פעמים והפנימית N פעמים, גוף הלולאה הפנימית מתבצע M × N פעמים. למציאת זוגות איברים ברשימה אחת ללא חזרה וללא צימוד איבר לעצמו, מתחילים את j מ-i + 1.",
+          "bullets": [
+            "צירופים של שתי רשימות (מכפלה קרטזית): שתי לולאות מקוננות (M × N תוצאות).",
+            "פעולה על איברים מקבילים בשתי רשימות שוות אורך: לולאה יחידה עם אינדקס משותף for i in range(len(u)): (M תוצאות בלבד!)."
+          ],
+          "codeBlock": "# סריקת זוגות ייחודיים:\nvals = [3, 5, 7, 1, 9]\nfor i in range(len(vals)):\n    for j in range(i + 1, len(vals)):\n        if vals[i] + vals[j] == 10:\n            print(vals[i], vals[j])"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות שכיחה: לולאה מקוננת במקום אינדקס משותף",
+        "text": "אם רוצים לחבר כל איבר ב-u עם האיבר המקביל לו ב-v (כלומר u[0]+v[0], u[1]+v[1]), נדרשת לולאה אחת בלבד על range(len(u)). שימוש בשתי לולאות מקוננות יחבר כל איבר ב-u עם כל האיברים ב-v!"
+      },
+      "widget": {
+        "type": "python_trace_stepper",
+        "title": "מעקב לולאות מקוננות (i, j)",
+        "description": "עקבו צעד אחר צעד כיצד משתנה הלולאה הפנימי j משלים סבב מלא עבור כל ערך של i.",
+        "config": {
+          "title": "מעקב לולאות מקוננות",
+          "preset": "nested_grid"
+        }
+      },
+      "questions": [
+        {
+          "id": "p6141_l6_q1",
+          "type": "ordering",
+          "difficultyTag": "מעקב לולאות",
+          "prompt": "סדרו את ארבע שורות הפלט של הלולאה המקוננת לפי סדר הדפסתן המדויק:",
+          "codeBlock": "for row in [1, 2]:\n    for col in ['A', 'B']:\n        print(str(row) + col)",
+          "items": [
+            { "id": "o2a", "label": "2A" },
+            { "id": "o1b", "label": "1B" },
+            { "id": "o1a", "label": "1A" },
+            { "id": "o2b", "label": "2B" }
+          ],
+          "correctOrder": ["o1a", "o1b", "o2a", "o2b"],
+          "correctFeedback": "מעולה! כאשר row=1, הלולאה הפנימית מסיימת את 'A' ו-'B' (1A, 1B), ורק אז row עובר ל-2 (2A, 2B).",
+          "wrongFeedback": "זכרו: הלולאה הפנימית רצה עד הסוף לפני שהלולאה החיצונית מתקדמת לערך הבא.",
+          "remediation": {
+            "explanation": "הערך החיצוני row נשאר קבוע (1) בזמן ש-col סורק את כל איברי ['A', 'B']. רק לאחר מכן row מתעדכן ל-2 ו-col סורק שוב את ['A', 'B'].",
+            "example": "עבור for x in [10, 20]: for y in [1, 2]: מתקבלים הזוגות (10,1), (10,2), (20,1), (20,2)."
+          }
+        },
+        {
+          "id": "p6141_l6_q2",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "כמה זוגות ייספרו בקוד הבא (שימו לב שהלולאה הפנימית מתחילה מ-i + 1)?",
+          "codeBlock": "vals = [3, 5, 7, 1, 9]\npairs = 0\nfor i in range(len(vals)):\n    for j in range(i + 1, len(vals)):\n        if vals[i] + vals[j] == 10:\n            pairs += 1\nprint(pairs)",
+          "templateParts": [
+            { "type": "text", "value": "המספר שיודפס הוא: " },
+            { "type": "input", "id": "pr", "placeholder": "מספר זוגות", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "מספר הזוגות" }
+          ],
+          "correctFeedback": "מדויק! הזוגות הייחודיים שסכומם 10 הם (3, 7) ו-(1, 9) – בסך הכול 2 זוגות. בזכות j החל מ-i+1, האיבר 5 לא חובר לעצמו וכל זוג נספר פעם אחת בלבד.",
+          "wrongFeedback": "שימו לב: מכיוון ש-j מתחיל מ-i+1, הזוג (5, 5) אינו נבדק, ו-(7, 3) אינו נספר שוב אחרי (3, 7)!",
+          "remediation": {
+            "explanation": "התחלת j ב-i + 1 מבטיחה ש-i < j תמיד. לכן בודקים כל זוג אינדקסים שונים פעם אחת בלבד: רק (0,2)->3+7=10 ו-(3,4)->1+9=10 מקיימים את התנאי.",
+            "example": "אילו j היה מתחיל מ-0, היינו מקבלים 5 התאמות: (3,7), (5,5), (7,3), (1,9), (9,1)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "רשומות (Tuples): יצירה, איבר יחיד ואי-שינוי",
+      "englishTitle": "Tuples: Creation, Single-Element Syntax & Immutability",
+      "summary": "מתי מעדיפים tuple על list, יצירת רשומה ריקה או בעלת איבר יחיד (x,), המרות tuple()/list(), אי-שינוי ו-del.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 6",
+        "officialFile": "Lecture0676631Tuple.pdf",
+        "slides": "שקופיות 2–18, 23, 35–36",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מהי רשומה (Tuple) ואיך יוצרים אותה?",
+          "body": "רשומה (tuple) היא אוסף סדור שיכול להכיל איברים מכל טיפוס (עם אינדקסים כמו רשימה), אך בניגוד לרשימה היא בלתי ניתנת לשינוי (immutable) – אי אפשר להוסיף, למחוק או להחליף איבר בתוכה. נבחר ברשומה כשרוצים להגן על נתונים מפני שינוי מקרי (כגון קואורדינטות או רשומת תאריך) או כמפתח במילון.",
+          "bullets": [
+            "רשומה ריקה: () עם אורך 0. רשומה מרובת איברים: (10, 20, 'hi').",
+            "רשומה בעלת איבר יחיד מחייבת פסיק: (12,) או 12,! בלי הפסיק, (12) הוא סתם int.",
+            "ניתן להמיר אוסף לרשומה עם tuple(seq) (למשל tuple('abc') -> ('a', 'b', 'c')) ולהפך עם list(tup).",
+            "אי אפשר למחוק איבר (del t[0] -> TypeError), אך אפשר למחוק את המשתנה כולו (del t)."
+          ],
+          "codeBlock": "a = (12)      # <class 'int'>\nb = (12,)     # <class 'tuple'>\nc = tuple([1, 2])  # (1, 2)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "הפסיק הקריטי ברשומה של איבר אחד",
+        "text": "הסוגריים העגולים לבדם משמשים גם לחשבון ולסדר פעולות! לכן ('hello') הוא str, ורק ('hello',) עם פסיק הוא tuple באורך 1."
+      },
+      "questions": [
+        {
+          "id": "p6141_l6_q3",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יודפס בעקבות הרצת הקוד הבא?",
+          "codeBlock": "a = (12)\nb = (12,)\nprint(type(a), type(b))",
+          "options": [
+            { "id": "a", "label": "<class 'tuple'> <class 'tuple'>" },
+            { "id": "b", "label": "<class 'int'> <class 'tuple'>" },
+            { "id": "c", "label": "<class 'int'> <class 'int'>" },
+            { "id": "d", "label": "שגיאת SyntaxError בגלל הפסיק" }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! בלי פסיק, (12) מתפרש כמספר 12 בסוגריים (int); הפסיק ב-(12,) הוא שהופך אותו ל-tuple באורך 1.",
+          "wrongFeedback": "היזכרו מה קובע יצירת tuple בעל איבר אחד: לא הסוגריים העגולים, אלא הפסיק!",
+          "remediation": {
+            "explanation": "פייתון משתמשת בסוגריים עגולים גם לקיבוץ ביטויים אריתמטיים, ולכן (12) זהה ל-12. כדי ליצור tuple של איבר בודד חייבים פסיק נגרר: (12,).",
+            "example": "בדומה לכך, type(('ok')) הוא str, בעוד type(('ok',)) הוא tuple."
+          }
+        },
+        {
+          "id": "p6141_l6_q4",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "נתונה הרשומה t = (10, 20, 30). סמנו את כל הפעולות החוקיות שאינן זורקות שגיאה:",
+          "options": [
+            { "id": "c1", "label": "len(t)", "correct": true },
+            { "id": "c2", "label": "t[1] = 99", "correct": false },
+            { "id": "c3", "label": "t[1:]", "correct": true },
+            { "id": "c4", "label": "del t[0]", "correct": false },
+            { "id": "c5", "label": "t + (40,)", "correct": true },
+            { "id": "c6", "label": "del t", "correct": true }
+          ],
+          "correctFeedback": "מעולה! כל פעולה שקוראת, יוצרת tuple חדש (חיתוך או שרשור) או מוחקת את המשתנה כולו (del t) היא חוקית, ואילו שינוי או מחיקת איבר פנימי אסורים.",
+          "wrongFeedback": "שימו לב להבדל בין del t[0] (מנסה לשנות את הרשומה – אסור!) לבין del t (מוחק את המשתנה כולו – מותר!).",
+          "remediation": {
+            "explanation": "אי-שינוי (immutability) מונע שינוי תוכן פנימי (t[1]=99, del t[0]), אך מאפשר קריאה (len), יצירת רשומה חדשה (t[1:], t + (40,)) ומחיקת המשתנה כולו (del t).",
+            "example": "עבור t = (1, 2): t2 = t + (3,) תקין ומייצר רשומה חדשה (1, 2, 3), בעוד t.append(3) יזרוק AttributeError."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "פעולות על רשומות ושרשור מול append",
+      "englishTitle": "Tuple Operations & Concatenation vs. append",
+      "summary": "שימוש ב-count, index, in, slicing, שרשור רשומות עם +, והשוואת בניית רשימה ב-append לבניית רשומה ב-+=.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 6",
+        "officialFile": "Lecture0676631Tuple.pdf",
+        "slides": "שקופיות 19–29, 42–45",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מתודות ושרשור ברשומות",
+          "body": "לרשומות יש שתי מתודות עיקריות: t.count(x) המחזירה כמה פעמים x מופיע ברשומה, ו-t.index(x) המחזירה את האינדקס הראשון של x (או זורקת ValueError אם אינו קיים). כמו כן נתמכים אופרטור השייכות in, חיתוך t[i:j], ושרשור t1 + t2 היוצר רשומה חדשה.",
+          "bullets": [
+            "כשבונים רשומה בהדרגה בלולאה באמצעות tup += (item,), בכל סיבוב נוצר אובייקט tuple חדש לגמרי בזיכרון (לעומת lst.append(item) שמשנה את אותה רשימה במקום).",
+            "לעיתים יעיל יותר לבנות רשימה עם append ובסוף להמיר פעם אחת בעזרת tuple(lst)."
+          ],
+          "codeBlock": "rec = ('Haifa', 30, 'Tel-Aviv', 30)\nprint(rec.count(30))     # 2\nprint(rec.index(30))     # 1\nprint('haifa' in rec)    # False"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת בשרשור לרשומה: tup += (item) בלי פסיק",
+        "text": "כתיבת tup += (item) תגרום ל-TypeError כי (item) אינו tuple! חייבים לכתוב tup += (item,) עם פסיק."
+      },
+      "questions": [
+        {
+          "id": "p6141_l6_q5",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שלוש התוצאות שידפיס קטע הקוד הבא:",
+          "codeBlock": "rec = ('Haifa', 30, 'Tel-Aviv', 30)\nprint(rec.count(30))\nprint(rec.index(30))\nprint('haifa' in rec)",
+          "templateParts": [
+            { "type": "text", "value": "rec.count(30) = " },
+            { "type": "input", "id": "rc", "placeholder": "מספר", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "count" },
+            { "type": "text", "value": " , rec.index(30) = " },
+            { "type": "input", "id": "ri", "placeholder": "אינדקס", "expected": "1", "numeric": true, "tolerance": 0, "ariaLabel": "index" },
+            { "type": "text", "value": " , 'haifa' in rec = " },
+            { "type": "select", "id": "rin", "options": ["בחרו...", "True", "False"], "expected": "False", "ariaLabel": "בדיקת שייכות" }
+          ],
+          "correctFeedback": "מעולה! 30 מופיע פעמיים, האינדקס הראשון שלו הוא 1, ו-'haifa' באות קטנה אינה שווה ל-'Haifa'.",
+          "wrongFeedback": "בדקו: index() מחזיר את המופע הראשון (אינדקס 1), ו-in בודק התאמה מדויקת כולל אות גדולה/קטנה.",
+          "remediation": {
+            "explanation": "ב-rec האינדקסים הם 0:'Haifa', 1:30, 2:'Tel-Aviv', 3:30. לכן count(30)=2, index(30)=1, ו-'haifa' in rec הוא False כי ברשומה נמצאת 'Haifa'.",
+            "example": "עבור t = ('A', 5, 'A'): t.count('A') == 2, t.index('A') == 0, ו-'a' in t == False."
+          }
+        },
+        {
+          "id": "p6141_l6_q6",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "כתבו את הפונקציה split_by_type(items) המקבלת רשימה items המכילה ערכים מטיפוס int ו-str מעורבבים, ומחזירה רשומה של שתי רשומות: (nums_tuple, strs_tuple) – הראשונה מכילה את כל השלמים לפי סדר הופעתם והשנייה את כל המחרוזות לפי סדר הופעתן.",
+          "starterCode": "def split_by_type(items):\n    # השתמשו ב-isinstance(x, int) ו-isinstance(x, str)\n    pass\n",
+          "testCases": [
+            { "label": "רשימה מעורבת", "expr": "split_by_type([4, 'hi', 9, 'ok'])", "expected": "((4, 9), ('hi', 'ok'))" },
+            { "label": "רק מחרוזות", "expr": "split_by_type(['a', 'b'])", "expected": "((), ('a', 'b'))" },
+            { "label": "איבר יחיד", "expr": "split_by_type([7])", "expected": "((7,), ())" },
+            { "label": "רשימה ריקה", "expr": "split_by_type([])", "expected": "((), ())" }
+          ],
+          "solutionHint": "אפשר לצבור לתוך שתי רשימות (או שתי רשומות עם += (x,)) לפי isinstance(x, int) ו-isinstance(x, str), ולהחזיר (tuple(nums), tuple(strs)).",
+          "correctFeedback": "עבודה נהדרת! בדקתם נכון את הטיפוסים והחזרתם רשומה של שתי רשומות (כולל מקרי קצה של רשומה ריקה ורשומה בת איבר יחיד).",
+          "wrongFeedback": "ודאו שאתם מחזירים tuple של שני tuples (ולא רשימות!), ושאם בניתם ישירות כרשומה כתבתם (x,) עם פסיק.",
+          "remediation": {
+            "explanation": "פתרון נקי ויעיל הוא ליצור nums = [] ו-strs = [], להוסיף ב-append לפי isinstance, ולהחזיר (tuple(nums), tuple(strs)).",
+            "example": "עבור [1, 'x']: nums=[1], strs=['x'], והתוצאה ((1,), ('x',))."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "קינון רשימה ברשומה ופירוק אריזה (Unpacking)",
+      "englishTitle": "Mutable Items Inside Tuples & Tuple Unpacking",
+      "summary": "שינוי איבר בתוך רשימה השמורה בתוך tuple, פירוק אריזה (a, b, c = tup) והחלפת ערכים בקיצור.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 6",
+        "officialFile": "Lecture0676631Tuple.pdf",
+        "slides": "שקופיות 30–34, 37–41",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "רשימה בתוך רשומה",
+          "body": "רשומה יכולה להכיל בתוכה רשומות או רשימות (nesting). אי-השינוי של הרשומה מגן על ההפניות שבתוכה – אי אפשר להחליף את האיבר box[0] באובייקט אחר (box[0] = [5, 6] יזרוק TypeError). עם זאת, אם box[0] היא רשימה (mutable), מותר לשנות את תוכנה הפנימי של אותה רשימה: box[0][1] = 99 עובד תקין!",
+          "codeBlock": "box = ([1, 2], [3, 4])\nbox[0][1] = 99    # תקין! box הופך ל-([1, 99], [3, 4])\n# box[0] = [5, 6] # TypeError!"
+        },
+        {
+          "heading": "פירוק אריזה (Tuple Unpacking)",
+          "body": "פירוק אריזה מאפשר להציב את איברי רשומה לתוך כמה משתנים בפקודה אחת: a, b, c = (10, 20, 30). מספר המשתנים משמאל חייב להתאים בדיוק לאורך הרשומה מימין. תכונה זו מאפשרת גם החלפה אלגנטית של ערכי שני משתנים ללא משתנה עזר: p, q = q, p.",
+          "codeBlock": "p, q, r = (10, 20, 30, 40, 50, 60)[1::2]  # (20, 40, 60)\np, q = q, p                               # p=40, q=20"
+        }
+      ],
+      "pitfallBox": {
+        "title": "זכרו: רשומה עם רשימה בתוכה אינה יכולה לשמש כמפתח במילון",
+        "text": "כיוון שניתן לשנות את הרשימה הפנימית שבתוך ([1, 2], [3, 4]), רשומה כזו אינה 'immutable לגמרי' ולכן אינה חוקית כמפתח במילון או כאיבר ב-set (נרחיב על כך בשיעורים 7–8)."
+      },
+      "questions": [
+        {
+          "id": "p6141_l6_q7",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את ערכי המשתנים p, q, r לאחר ביצוע החיתוך, פירוק האריזה וההחלפה:",
+          "codeBlock": "p, q, r = (10, 20, 30, 40, 50, 60)[1::2]\np, q = q, p\nprint(p, q, r)",
+          "templateParts": [
+            { "type": "text", "value": "p = " },
+            { "type": "input", "id": "up", "placeholder": "p", "expected": "40", "numeric": true, "tolerance": 0, "ariaLabel": "p" },
+            { "type": "text", "value": " , q = " },
+            { "type": "input", "id": "uq", "placeholder": "q", "expected": "20", "numeric": true, "tolerance": 0, "ariaLabel": "q" },
+            { "type": "text", "value": " , r = " },
+            { "type": "input", "id": "ur", "placeholder": "r", "expected": "60", "numeric": true, "tolerance": 0, "ariaLabel": "r" }
+          ],
+          "correctFeedback": "מצוין! החיתוך [1::2] שולף את (20, 40, 60), וההשמה p, q = q, p מחליפה את p ו-q ל-40 ו-20 בהתאמה.",
+          "wrongFeedback": "בדקו שני שלבים: תחילה אילו אינדקסים נבחרים ב-[1::2] (אינדקסים 1, 3, 5), ואז ש-p ו-q מוחלפים בו-זמנית.",
+          "remediation": {
+            "explanation": "אינדקסים 1, 3, 5 ברשומה הם 20, 40, 60 -> p=20, q=40, r=60. בשורה השנייה צד ימין (q, p) מחושב כ-(40, 20) ומושם ל-p, q.",
+            "example": "עבור a, b = (5, 9); a, b = b, a -> נקבל a=9 ו-b=5."
+          }
+        },
+        {
+          "id": "p6141_l6_q8",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "התבוננו בקטע הקוד הבא. הסבירו מדוע הפקודה הראשונה מצליחה למרות ש-box היא tuple, ואילו השנייה זורקת TypeError:",
+          "codeBlock": "box = ([1, 2], [3, 4])\nbox[0][1] = 99     # מצליח\nbox[0] = [5, 6]    # TypeError",
+          "placeholder": "הסבירו מהו הטיפוס של box, מהו הטיפוס של box[0], ומה כל שורה מנסה לשנות...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "אי-שינוי הרשומה החיצונית box",
+              "hintKeywords": ["immutable", "רשומה", "tuple", "הפניה", "להחליף"],
+              "modelPoint": "box היא רשומה (tuple) ולכן אי אפשר להחליף את האיברים/ההפניות שבה – לכן box[0] = [5, 6] זורק TypeError."
+            },
+            {
+              "id": "r2",
+              "label": "היות box[0] רשימה בת-שינוי (mutable)",
+              "hintKeywords": ["list", "רשימה", "mutable", "ניתנת לשינוי"],
+              "modelPoint": "האיבר box[0] עצמו הוא אובייקט מסוג list, שהוא mutable (ניתן לשינוי במקום)."
+            },
+            {
+              "id": "r3",
+              "label": "מהות הפעולה box[0][1] = 99",
+              "hintKeywords": ["תוכן", "פנימי", "במקום", "אותה רשימה", "99"],
+              "modelPoint": "השורה box[0][1] = 99 אינה מחליפה את האובייקט שבמקום 0 ב-box אלא מעדכנת תא פנימי בתוך הרשימה הקיימת, ולכן היא חוקית."
+            }
+          ],
+          "correctFeedback": "הסבר מבריק! הבנתם במדויק את מודל ההפניות בפייתון בין אובייקט immutable לאובייקט mutable בתוכו.",
+          "wrongFeedback": "ודאו שהסברתם גם מדוע box[0] = ... נכשל (הרשומה עצמה immutable) וגם מדוע box[0][1] = 99 מצליח (הרשימה הפנימית היא mutable).",
+          "remediation": {
+            "explanation": "רשומה נועלת את ההפניות לאובייקטים שבה, אך אם אחד האובייקטים הוא רשימה, אפשר לשנות את תוכן אותה רשימה (למשל גם עם box[0].append(7)).",
+            "example": "באותו אופן, עבור t = ([10], 20): t[0].append(30) תקין ויהפוך את t ל-([10, 30], 20), אבל t[1] = 30 יזרוק TypeError."
+          }
+        },
+        {
+          "id": "p6141_l6_q9",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "מה יודפס בעקבות הרצת הקוד הבא (שימו לב שזהו מעבר מקביל, לא לולאה מקוננת)?",
+          "codeBlock": "u = [2, 3]\nv = [5, 10]\nres = []\nfor i in range(len(u)):\n    res.append(u[i] + v[i])\nprint(res)",
+          "options": [
+            { "id": "a", "label": "[7, 13]" },
+            { "id": "b", "label": "[7, 12, 8, 13]" },
+            { "id": "c", "label": "[10, 30]" },
+            { "id": "d", "label": "[2, 3, 5, 10]" }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! האינדקס המשותף i מקבל 0 ואז 1, ומחבר זוגות מקבילים בלבד: 2+5=7 ו-3+10=13.",
+          "wrongFeedback": "בדקו כמה לולאות for יש בקוד: זו לולאה אחת בלבד הסורקת i=0 ואז i=1.",
+          "remediation": {
+            "explanation": "כאשר עוברים עם אינדקס i משותף על שתי רשימות שוות אורך, נוצרים רק len(u) איברים: u[0]+v[0]=7 ו-u[1]+v[1]=13.",
+            "example": "אילו היינו כותבים שתי לולאות מקוננות (for x in u: for y in v:), היינו מקבלים 4 תוצאות: [7, 12, 8, 13]."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "p6141_l6_r1",
+      "unitId": "u1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "כמה פעמים בסך הכול תתבצע השורה count += 1 בלולאה המקוננת הבאה?",
+      "codeBlock": "count = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\nprint(count)",
+      "templateParts": [
+        { "type": "text", "value": "הפלט הוא: " },
+        { "type": "input", "id": "rn", "placeholder": "מספר", "expected": "12", "numeric": true, "tolerance": 0, "ariaLabel": "ערך count" }
+      ],
+      "correctFeedback": "נכון! 3 איטרציות חיצוניות כפול 4 איטרציות פנימיות = 12.",
+      "wrongFeedback": "הכפילו את מספר הסיבובים של החיצונית (3) במספר הסיבובים של הפנימית (4) – אל תחברו!",
+      "remediation": {
+        "explanation": "בלולאות מקוננות בלתי תלויות, מספר הביצועים הכולל הוא מכפלת האורכים: 3 × 4 = 12.",
+        "example": "עבור range(5) ובתוכה range(2), גוף הלולאה הפנימית ירוץ 5 × 2 = 10 פעמים."
+      }
+    },
+    {
+      "id": "p6141_l6_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה מחזירה הקריאה tuple('cat')?",
+      "options": [
+        { "id": "a", "label": "('cat',)" },
+        { "id": "b", "label": "('c', 'a', 't')" },
+        { "id": "c", "label": "['c', 'a', 't']" },
+        { "id": "d", "label": "שגיאת TypeError" }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! הפונקציה tuple() מפרקת את ה-iterable שהועבר לה לאיבריו; איברי המחרוזת 'cat' הם התווים 'c', 'a', 't'.",
+      "wrongFeedback": "הפונקציה tuple(seq) עוברת על איברי seq אחד-אחד – ומהם איברי מחרוזת?",
+      "remediation": {
+        "explanation": "מכיוון שמחרוזת היא סדרה של תווים, tuple('cat') יוצרת רשומה בת 3 תווים ('c', 'a', 't'). כדי לקבל רשומה בת איבר אחד שהוא המילה 'cat' כותבים ('cat',).",
+        "example": "באופן דומה, list('hi') מחזיר ['h', 'i'] ולא ['hi']."
+      }
+    },
+    {
+      "id": "p6141_l6_r3",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה ההבדל המהותי מאחורי הקלעים בין בניית רשימה בלולאה עם lst.append(i) לבין בניית רשומה בלולאה עם tup += (i,)?",
+      "options": [
+        { "id": "a", "label": "lst.append(i) משנה את אותה רשימה במקום, ואילו tup += (i,) יוצרת אובייקט tuple חדש לגמרי בכל סיבוב" },
+        { "id": "b", "label": "שניהם משנים את האובייקט הקיים במקום בזיכרון" },
+        { "id": "c", "label": "tup += (i,) מהיר יותר כי רשומות הן mutable" },
+        { "id": "d", "label": "lst.append(i) יוצרת רשימה חדשה בכל סיבוב" }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון מאוד! כיוון שרשומה היא immutable, האופרטור += נאלץ ליצור בכל איטרציה רשומה חדשה ולהעתיק אליה את האיברים הקודמים.",
+      "wrongFeedback": "חשבו איזה מבנה הוא mutable (ניתן לשינוי במקום) ואיזה מבנה הוא immutable.",
+      "remediation": {
+        "explanation": "למרות הסימון += הדומה, עבור רשימות append() מוסיף לאותו אובייקט בזיכרון, בעוד עבור רשומות tup += (i,) שקול ל-tup = tup + (i,) ובונה בכל פעם אובייקט חדש.",
+        "example": "לכן כשצוברים אלפי איברים, עדיף לצבור ב-list עם append ובסוף לבצע tuple(lst)."
+      }
+    },
+    {
+      "id": "p6141_l6_r4",
+      "unitId": "u4",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יקרה בהרצת השורה x, y = (1, 2, 3)?",
+      "options": [
+        { "id": "a", "label": "x=1, y=2 והערך 3 מתעלם בשקט" },
+        { "id": "b", "label": "x=1 ו-y=(2, 3)" },
+        { "id": "c", "label": "תתקבל שגיאת ValueError כי מספר הערכים אינו שווה למספר המשתנים" },
+        { "id": "d", "label": "x=(1, 2) ו-y=3" }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! פירוק אריזה רגיל דורש התאמה מדויקת בין מספר המשתנים למספר האיברים, אחרת מתקבלת ValueError: too many values to unpack.",
+      "wrongFeedback": "בדקו כמה משתנים יש משמאל (2) לעומת כמה איברים יש ברשומה מימין (3).",
+      "remediation": {
+        "explanation": "בפירוק אריזה a, b = tup, אם האורך של tup שונה מ-2 (יותר מדי או פחות מדי ערכים), פייתון עוצרת עם ValueError.",
+        "example": "כדי לפרק את (1, 2, 3) נדרשים שלושה משתנים: x, y, z = (1, 2, 3)."
+      }
+    }
+  ]
+}

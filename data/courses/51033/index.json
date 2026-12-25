@@ -1,0 +1,280 @@
+{
+  "courseId": "51033",
+  "code": "51033",
+  "name": "יישום ותכנות ב-R",
+  "semester": "סמסטר א׳ תשפ״ז",
+  "folderItemCount": 3,
+  "readingKeyNote": "השנתון מציין שאין חומר חובה לקריאה בקורס זה. חלק מהיחידות נשענות על רשימת הפונקציות הרשמית ותבנית הקורס בהיעדר מצגות מלאות בדרייב (מסומן כפער בכל יחידה רלוונטית).",
+  "courseCaveat": "בתיקיית הדרייב נמצאו 3 פריטים בלבד (תוגברו ב-4 קבצים רשמיים/עזר מתיקיית הקורס המקומית). הלומדות האינטראקטיביות (Rcourse) ומצגות מלאות ליחידות 3–7 אינן בתיקיית הדרייב; לפיכך שיעורים 2–7 נבנו ישירות על בסיס רשימת הפונקציות הרשמית לפי יחידה ותבנית הקורס, תוך שימוש בנתונים סינתטיים ומקוריים בלבד.",
+  "varianceConventionNote": "הערת מוסכמות ב-R: (1) אינדוקס בוקטורים ובטבלאות מתחיל תמיד מ-1 ולא מ-0. (2) var() ו-sd() מחשבות שונות וסטיית תקן מדגמית (חלוקה ב-n-1). (3) ערכים חסרים מסומנים ב-NA ומחייבים na.rm = TRUE בפונקציות סיכום. (4) ב-dplyr מחברים פעולות עם %>%, וב-ggplot2 מחברים שכבות עם +.",
+  "referenceTitle": "דף עזר ופונקציות ליבה (R / tidyverse) — יישום ותכנות ב-R (51033)",
+  "referenceFootnote": "מבוסס על רשימת הפונקציות הרשמית לפי יחידה (51033, סמסטר א׳), תמלול תרגול הפתיחה ותבנית התרגיל המסכם.",
+  "promptGuidance": "הסבר כל שורת קוד R בנפרד, הבחן בין וקטור לטבלה, ציין השפעת NA ו-na.rm = TRUE, והדגם תמיד על מערכי נתונים סינתטיים קצרים.",
+  "sourcePolicyNotes": [
+    "תיקיית הדרייב הרשמית של הקורס הכילה 3 פריטים בלבד (כולל רשימת הפונקציות הרשמית ותבנית סמסטר א׳), ותוגברה ב-4 קבצים רשמיים/קובצי עזר מתיקיית הלימוד המקומית (תואר יאיייי): רשימת פונקציות לפי יחידה, פונקציות יחידה 2 ו-3, תרגול פתיחה מ-14.10.26 וסיכום פתיחה מ-13.10.26.",
+    "לומדות חבילת הקורס (IsaacFradkin/Rcourse) ומצגות ההוראה של יחידות 3–7 אינן כלולות בתיקיית הדרייב; פער זה מסומן בשקיפות בכל שיעור ויחידה רלוונטיים.",
+    "כל מערכי הנתונים, השאלות, הדוגמאות וקטעי הקוד באתר הם סינתטיים ומקוריים לחלוטין (בתי קפה, אופניים עירוניים, קריאה ושינה, חממה, ספרייה, מרפאה, זיכרון אקוסטי ופודקאסטים) — ללא כל העתקה מקבצי הנתונים או ממשימות התרגול של הקורס."
+  ],
+  "courseFormulas": [
+    {
+      "section": "יחידות 1–2: יסודות ואופרטורים",
+      "label": "טעינת חבילה וקריאה מפורשת",
+      "formula": "install.packages(\"pkg\") | library(pkg) | pkg::fn()",
+      "note": "מתקינים פעם אחת; טוענים עם library() בכל פתיחה חדשה של RStudio"
+    },
+    {
+      "section": "יחידות 1–2: יסודות ואופרטורים",
+      "label": "השמה והדפסה",
+      "formula": "x <- 5  |  x = 5  |  print(x)",
+      "note": "השמה יוצרת עותק ערך ב-Environment; # פותח הערה"
+    },
+    {
+      "section": "יחידות 1–2: יסודות ואופרטורים",
+      "label": "פעולות אריתמטיות",
+      "formula": "+  -  *  /  ^",
+      "note": "סדר קדימות: סוגריים -> חזקה (^) -> כפל/חילוק -> חיבור/חיסור"
+    },
+    {
+      "section": "יחידות 1–2: יסודות ואופרטורים",
+      "label": "פעולות יחסיות ולוגיות",
+      "formula": "==  !=  <  >  <=  >=  |  &  |  !",
+      "note": "מחזירות TRUE/FALSE; השוואה היא == (לא =)"
+    },
+    {
+      "section": "יחידה 3: וקטורים, מדדים, טקסט ופקטורים",
+      "label": "יצירה, חיתוך וסידור וקטור",
+      "formula": "c(...) | v[index] | rep(x, times) | length(v) | unique(v) | sort(v)",
+      "note": "אינדוקס מ-1; v[-2] משמיט מיקום 2; v[v > 10] חיתוך לוגי"
+    },
+    {
+      "section": "יחידה 3: וקטורים, מדדים, טקסט ופקטורים",
+      "label": "מדדים מספריים ועיגול",
+      "formula": "sum, mean, var, sd, min, max (na.rm = TRUE) | round(x, digits = 2)",
+      "note": "בלי na.rm = TRUE נוכחות NA מחזירה NA"
+    },
+    {
+      "section": "יחידה 3: וקטורים, מדדים, טקסט ופקטורים",
+      "label": "אינדקס ערך קיצוני",
+      "formula": "which.max(v)  |  which.min(v)",
+      "note": "מחזירות את האינדקס (מיקום מ-1), לא את הערך עצמו; NA שומר על מקומו"
+    },
+    {
+      "section": "יחידה 3: וקטורים, מדדים, טקסט ופקטורים",
+      "label": "עיבוד מחרוזות",
+      "formula": "nchar | substr(x,start,stop) | tolower | paste(sep,collapse) | paste0 | grep | gsub",
+      "note": "grep מחזירה אינדקסים של התאמות; gsub מחליפה תת-מחרוזות"
+    },
+    {
+      "section": "יחידה 3: וקטורים, מדדים, טקסט ופקטורים",
+      "label": "פקטורים והמרת טיפוסים",
+      "formula": "factor | as.factor | levels(f) | class(x) | as.numeric | as.character",
+      "note": "וקטור חייב להיות מטיפוס אחיד; ערבוב מספר וטקסט ממיר הכול לטקסט"
+    },
+    {
+      "section": "יחידה 4: טבלאות וייבוא/ייצוא CSV",
+      "label": "יצירה וחיתוך טבלה",
+      "formula": "data.frame(...) | 1:6 | df[rows, cols] | df$col",
+      "note": "df[2, ] מחזירה שורה 2; df[, 2] מחזירה עמודה 2"
+    },
+    {
+      "section": "יחידה 4: טבלאות וייבוא/ייצוא CSV",
+      "label": "תיקיית עבודה ו-CSV",
+      "formula": "getwd() | setwd() | readr::read_csv() | read.csv() | write.csv()",
+      "note": "read_csv() דורשת library(readr); נתיבים נכתבים בלוכסן קדמי /"
+    },
+    {
+      "section": "יחידה 4: טבלאות וייבוא/ייצוא CSV",
+      "label": "חקירה ובקרת איכות",
+      "formula": "dim(df) | nrow(df) | ncol(df) | head(df) | tail(df) | names(df) | summary(df)",
+      "note": "dim מחזירה c(שורות, עמודות); summary חושפת NA וחריגים"
+    },
+    {
+      "section": "יחידה 5: עיבוד טבלאות (dplyr + tidyr)",
+      "label": "צינור, בחירה, שליפה וניקוי",
+      "formula": "%>% | select() | pull() | rename(new = old) | distinct()",
+      "note": "select מחזירה טבלה; pull מחזירה וקטור לשימוש עם length או %in%"
+    },
+    {
+      "section": "יחידה 5: עיבוד טבלאות (dplyr + tidyr)",
+      "label": "סינון, שייכות ומיון",
+      "formula": "filter(cond1, cond2) | x %in% vec | !(x %in% bad) | arrange(desc(col))",
+      "note": "מול רשימת ערכים משתמשים תמיד ב-%in% ולא ב-=="
+    },
+    {
+      "section": "יחידה 5: עיבוד טבלאות (dplyr + tidyr)",
+      "label": "עמודות נגזרות ותנאים",
+      "formula": "mutate(y = ifelse(cond, a, b)) | mutate(z = case_when(c1 ~ v1, TRUE ~ def))",
+      "note": "ב-case_when כותבים תנאים מהמחמיר לכללי — ההתאמה הראשונה מנצחת"
+    },
+    {
+      "section": "יחידה 5: עיבוד טבלאות (dplyr + tidyr)",
+      "label": "קיבוץ, סיכום וטיפול ב-NA",
+      "formula": "group_by() %>% summarise(n = n(), m = mean(x, na.rm = TRUE)) | drop_na() | replace_na()",
+      "note": "בודקים NA עם is.na() (לא == NA); replace_na(0) מטה מטה את הממוצע"
+    },
+    {
+      "section": "יחידה 5: עיבוד טבלאות (dplyr + tidyr)",
+      "label": "שינוי צורת טבלה וצירוף טבלאות",
+      "formula": "pivot_longer() | pivot_wider() | bind_rows | bind_cols | left/right/inner/full_join",
+      "note": "pivot_wider מאפשרת חישוב הפרשים בין תנאים; left_join/inner_join מונעות החזרת נבדקים פסולים"
+    },
+    {
+      "section": "יחידה 6: ויזואליזציה והיסטוגרמות (ggplot2)",
+      "label": "בסיס ggplot2 וחיבור שכבות",
+      "formula": "ggplot(df, aes(x, y, col, fill, size)) + geom_*() | plot(p)",
+      "note": "שכבות מתחברות עם + (לא %>%); ערך קבוע מחוץ ל-aes(), מיפוי עמודה בתוך aes()"
+    },
+    {
+      "section": "יחידה 6: ויזואליזציה והיסטוגרמות (ggplot2)",
+      "label": "גאומטריות מרכזיות",
+      "formula": "geom_histogram(bins/binwidth) | geom_point | geom_col | geom_boxplot | geom_errorbar | geom_smooth(method=\"lm\")",
+      "note": "geom_histogram דורשת רק x; geom_errorbar דורשת ymin ו-ymax ב-aes()"
+    },
+    {
+      "section": "יחידה 6: ויזואליזציה והיסטוגרמות (ggplot2)",
+      "label": "גבולות, תוויות, צבעים, פאנלים ועיצוב",
+      "formula": "xlim/ylim | labs/ggtitle/xlab/ylab | scale_colour_brewer | scale_fill_manual | facet_wrap(~ var) | theme_classic/minimal/dark",
+      "note": "xlim מסננת את הגרף בלבד (לא משנה את הטבלה המקורית)"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "סביבת RStudio, משתנים, השמה ופעולות בסיסיות (יחידות 1–2)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-01.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": "R 14.10.26 תרגול .pdf",
+      "auxiliaryFile": "סיכום R 13.10.26 .txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "לומדות Rcourse (מופעלות מתוך RStudio בלבד)"
+      ],
+      "gaps": [
+        "סרטוני ההדרכה והלומדה של יחידות 1–2 אינם שמורים בדרייב; התוכן נבנה מתמלול תרגול הפתיחה ורשימת הפונקציות הרשמית."
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "title": "וקטורים, מדדים סטטיסטיים, מחרוזות ופקטורים (יחידה 3)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-02.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": "פונקציות יחידה 2 ו3.pdf",
+      "auxiliaryFile": null,
+      "verificationNotice": "מצגות ולומדת יחידה 3 אינן בדרייב; מבוסס על רשימת הפונקציות הרשמית של יחידה 3.",
+      "excludedFiles": [],
+      "gaps": [
+        "מצגות ולומדת יחידה 3 המלאות חסרות בדרייב; הכיסוי נשען על רשימת הפונקציות הרשמית."
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "title": "טבלאות (data.frame), ייבוא וייצוא CSV ובדיקת נתונים (יחידה 4)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-03.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "final_exercise_sem_a_template.txt",
+      "verificationNotice": "מצגות ולומדת יחידה 4 אינן בדרייב; מבוסס על רשימת הפונקציות הרשמית ותבנית הייבוא.",
+      "excludedFiles": [
+        "נתוני התרגיל המסכם (הוחלפו בנתונים סינתטיים מלאים)"
+      ],
+      "gaps": [
+        "מצגות ולומדת יחידה 4 המלאות חסרות בדרייב."
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "title": "סינון, בחירה, סידור ועמודות נגזרות ב-dplyr (יחידה 5 — חלק א׳)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-04.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "final_exercise_sem_a_template.txt",
+      "verificationNotice": "מצגות ולומדת יחידה 5 אינן בדרייב; מבוסס על רשימת הפונקציות הרשמית ותבנית הקורס (כולל הרחבה ל-case_when).",
+      "excludedFiles": [
+        "נתוני התרגיל המסכם (הוחלפו בנתונים סינתטיים מלאים)"
+      ],
+      "gaps": [
+        "מצגות ולומדת יחידה 5 חסרות בדרייב; נוספה גם הפונקציה case_when() כהרחבה ל-ifelse()."
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "title": "קיבוץ וסיכום, ערכים חסרים (NA), שינוי צורת טבלה וצירוף טבלאות (יחידה 5 — חלק ב׳)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-05.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "final_exercise_sem_a_template.txt",
+      "verificationNotice": "מצגות ולומדת יחידה 5 אינן בדרייב; מבוסס על רשימת הפונקציות הרשמית (dplyr + tidyr) ותבנית הקורס.",
+      "excludedFiles": [
+        "נתוני התרגיל המסכם (הוחלפו בנתונים סינתטיים מלאים)"
+      ],
+      "gaps": [
+        "מצגות ולומדת יחידה 5 חסרות בדרייב."
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "title": "ויזואליזציה והיסטוגרמות עם ggplot2 (יחידה 6)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-06.json",
+      "unitCount": 3,
+      "questionCount": 10,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": null,
+      "auxiliaryFile": "final_exercise_sem_a_template.txt",
+      "verificationNotice": "מצגות ולומדת יחידה 6 אינן בדרייב; מבוסס על רשימת הפונקציות הרשמית של ggplot2 עם השלמה ל-bins/binwidth ו-facet_wrap.",
+      "excludedFiles": [
+        "נתוני התרגיל המסכם (הוחלפו בנתונים סינתטיים מלאים)"
+      ],
+      "gaps": [
+        "מצגות ולומדת יחידה 6 חסרות בדרייב; נוספו הארגומנטים bins/binwidth והשכבה facet_wrap."
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "title": "שרשרת ניתוח מחקרית שלמה, קריאת קוד ותיקון באגים (יחידה 8 — אינטגרציה)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-07.json",
+      "unitCount": 3,
+      "questionCount": 11,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": "R 14.10.26 תרגול .pdf",
+      "auxiliaryFile": "final_exercise_sem_a_template.txt",
+      "verificationNotice": "יחידה 7 (משאבים נוספים) ולומדת יחידה 8 אינן בדרייב; שיעור אינטגרציה על נתונים סינתטיים במתכונת שלבי התבנית והבחנים.",
+      "excludedFiles": [
+        "נתוני ומשימות התרגיל המסכם המקוריים (הוחלפו בנתונים סינתטיים מלאים)"
+      ],
+      "gaps": [
+        "יחידה 7 (משאבים נוספים) ולומדת יחידה 8 אינן בתיקיית הדרייב."
+      ]
+    }
+  ]
+}

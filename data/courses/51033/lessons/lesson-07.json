@@ -1,0 +1,917 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-07",
+  "lessonNumber": 7,
+  "title": "שיעור 7: שרשרת ניתוח מחקרית שלמה, קריאת קוד ותיקון באגים",
+  "subtitle": "חיבור כלל יחידות סמסטר א׳ לצינור ניתוח אחד (ייבוא, עמודות נגזרות, סינון מדורג, סיכום, pivot_wider, join ו-ggplot2), התאמת קוד לפלט ואיתור שגיאות נפוצות.",
+  "courseCaveat": null,
+  "verificationNotice": "יחידה 7 (משאבים נוספים) ולומדת יחידה 8 אינן נמצאות בקבצי הדרייב; שיעור אינטגרציה זה מדמה את שלבי הניתוח המשולבים של תבנית סמסטר א׳ על גבי מערכי נתונים סינתטיים ומקוריים לחלוטין.",
+  "promptGuidance": "קרא צינורות קוד שורה-אחר-שורה, עקוב אחר מספר השורות והעמודות בכל תחנה, ובדוק באגים קלאסיים כמו סולם 0–1 מול 0–100, == מול %in%, ו-full_join מול left_join.",
+  "officialSources": [
+    {
+      "file": "רשימת פונקציות לפי יחידה.pdf",
+      "role": "מקור ראשי רשמי",
+      "coverage": "יחידות 2–6 במלואן (עמ׳ 1–3)"
+    },
+    {
+      "file": "final_exercise_sem_a_template.txt",
+      "role": "תבנית סגנון רשמית",
+      "coverage": "ארכיטקטורת שלבי ניתוח מחקרית: ייבוא, עמודות נגזרות, סיכום איכות, סינון מדורג, pivot_wider, צירוף טבלאות ותרשימים (ללא שימוש בקובץ הנתונים או במטלות המקור)"
+    },
+    {
+      "file": "R 14.10.26 תרגול .pdf",
+      "role": "מקור תרגול רשמי",
+      "coverage": "עמ׳ 1, 5 (מתכונת הבחנים: שאלות הבנת קוד וזיהוי פלט, ומבנה יחידה 8 — תרגיל מסכם)"
+    }
+  ],
+  "excludedAndGaps": [
+    "יחידה 7 (\"משאבים נוספים\") והנחיות הלומדה המלאות של יחידה 8 לא נמצאו בתיקיית הדרייב.",
+    "קובץ הנתונים והמשימות המקוריות של תרגיל סמסטר א׳ לא הועתקו כלל; כל התרחישים בשיעור (auditory_memory, podcast_listeners) הם מערכי נתונים סינתטיים ומקוריים לחלוטין."
+  ],
+  "learningObjectives": [
+    "לתכנן את סדר השלבים הנכון בשרשרת ניתוח מחקרית שלמה מרגע הייבוא ועד הפקת הגרפים.",
+    "להסביר מדוע סיכום איכות ודיוק ברמת נבדק חייב להתבצע לפני סינון סבבים שגויים.",
+    "לעקוב ידנית אחר צינורות dplyr ו-tidyr כדי לחזות מספר שורות, ממוצעים והפרשים בטבלת הפלט.",
+    "לאתר ולתקן את 6 השגיאות הנפוצות ביותר בפרויקטים ובבחנים ב-R (סולם 0–1 לעומת 0–100, == לעומת %in%, full_join לעומת left_join, חוסר na.rm = TRUE, %>% במקום + ב-ggplot2, ושכחת השמה)."
+  ],
+  "formulaReference": [
+    {
+      "label": "ספירת שורות שסוננו בכל שלב",
+      "formula": "n_rem <- nrow(df_before) - nrow(df_after); paste0(n_rem, \" rows removed\")",
+      "note": "משווים מול השלב הקודם מיד (לא מול הגולמי) כדי למדוד הסרה תוספתית"
+    },
+    {
+      "label": "פסילת רשימת נבדקים",
+      "formula": "bad <- sum_df %>% filter(acc_pct < 60) %>% pull(pid); df %>% filter(!(pid %in% bad))",
+      "note": "תמיד pull() ליצירת וקטור, ותמיד !(pid %in% bad) ולא pid != bad"
+    },
+    {
+      "label": "חישוב הפרש תוך-נבדקי",
+      "formula": "group_by(pid, cond) %>% summarise(m = mean(val)) %>% pivot_wider(...) %>% mutate(diff = B - A)",
+      "note": "שימו לב לכיוון החיסור (B - A לעומת A - B) ולנוכחות na.rm = TRUE"
+    },
+    {
+      "label": "צירוף ללא החזרת פסולים",
+      "formula": "left_join(valid_diff, initial_acc, by = \"pid\")  או  inner_join(...)",
+      "note": "הימנעו מ-full_join כשהטבלה הימנית עדיין כוללת נבדקים שנפסלו"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "ארכיטקטורת שרשרת הניתוח המחקרית",
+      "englishTitle": "End-to-End Research Pipeline Architecture",
+      "summary": "חיבור נכון של ייבוא, יצירת עמודות נגזרות, בקרת איכות ברמת נבדק, סינון מדורג, שינוי צורה וויזואליזציה.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 7",
+        "officialFile": "final_exercise_sem_a_template.txt",
+        "slides": "מבנה שלבי הניתוח הכללי בסמסטר א׳ (ללא נתוני התרגיל)",
+        "auxiliaryFile": "רשימת פונקציות לפי יחידה.pdf",
+        "gaps": [
+          "יחידה 7 (משאבים נוספים) ולומדת יחידה 8 אינן בדרייב; היחידה מתרגלת אינטגרציה של יחידות 2–6 על נתונים סינתטיים חדשים."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מדוע סדר השלבים בצינור ניתוח קובע את תקפות הממצאים?",
+          "body": "במחקר פסיכולוגי או התנהגותי, הקוד אינו אוסף מקרי של פקודות אלא שרשרת תלויות שבה כל שלב מכין את הקלט לשלב הבא. החלפת סדר של שני שלבים עלולה לרוץ בלי שום הודעת שגיאה — אך להפיק תוצאה מדעית שגויה לחלוטין!",
+          "bullets": [
+            "1. טעינת חבילות וייבוא (library + read_csv + head/summary).",
+            "2. יצירת עמודות נגזרות ברמת הסבב (mutate + ifelse/case_when), למשל האם התשובה נכונה ומהו התנאי.",
+            "3. חישוב טבלת סיכום ראשונית ברמת נבדק (group_by + summarise) הכוללת מספר סבבים ואחוז דיוק — חייב להתבצע לפני שמוחקים סבבים שגויים!",
+            "4. סינון מדורג: קודם תצפיות חריגות בזמן תגובה (לאחר הצצה בהיסטוגרמה), אחר כך תצפיות שגויות, ואחר כך פסילת נבדקים עם דיוק נמוך (pull + !(id %in% rejected)).",
+            "5. סיכום ממוצעים לפי נבדק×תנאי -> pivot_wider -> חישוב הפרש בין תנאים (mutate) -> צירוף לדיוק הראשוני (left_join/inner_join) -> תרשימים (ggplot2)."
+          ],
+          "codeBlock": "# דוגמת סינון נבדקים עם דיוק מתחת ל-60% בניסוי זיכרון אקוסטי\nlow_acc_ids <- acc_summary %>%\n  filter(acc_pct < 60) %>%\n  pull(participant_id)\n\nclean_trials <- trials_f2 %>%\n  filter(!(participant_id %in% low_acc_ids))"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — תמיד מחשבים אחוז דיוק לפני שמסננים החוצה טעויות!",
+        "text": "אם תסננו קודם filter(is_correct == 1) ורק אחר כך תחשבו אחוז דיוק לכל נבדק, תקבלו 100% דיוק לכל הנבדקים ולא תוכלו לזהות נבדקים שניחשו באקראי! לכן טבלת הסיכום הראשונית (acc_summary) נוצרת תמיד על הנתונים שלפני סינון השגיאות."
+      },
+      "questions": [
+        {
+          "id": "q51033_l7_u1_1",
+          "type": "ordering",
+          "difficultyTag": "יישום",
+          "prompt": "סדרו את 6 שלבי הניתוח המחקרי של ניסוי זיכרון אקוסטי בסדר הלוגי הנכון מהתחלה ועד הסוף:",
+          "items": [
+            {
+              "id": "s4",
+              "label": "סינון סבבים חריגים, סבבים שגויים ונבדקים פסולים באמצעות filter() ו-!(id %in% low_acc_ids)"
+            },
+            {
+              "id": "s2",
+              "label": "יצירת עמודות נגזרות ברמת הסבב (mutate + ifelse/case_when)"
+            },
+            {
+              "id": "s6",
+              "label": "צירוף טבלת ההפרשים לדיוק הראשוני (left_join) ויצירת היסטוגרמה ותרשים פיזור (ggplot)"
+            },
+            {
+              "id": "s1",
+              "label": "טעינת חבילות (library) וייבוא טבלת הנתונים הגולמית (read_csv)"
+            },
+            {
+              "id": "s5",
+              "label": "חישוב ממוצע לכל נבדק×תנאי, מעבר לפורמט רחב (pivot_wider) וחישוב הפרש (mutate)"
+            },
+            {
+              "id": "s3",
+              "label": "חישוב טבלת סיכום ראשונית ברמת נבדק (דיוק) ושליפת מזהי נבדקים לפסילה עם pull()"
+            }
+          ],
+          "correctOrder": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6"
+          ],
+          "correctFeedback": "מצוין! זהו בדיוק סדר העבודה התקין של צינור ניתוח מחקרי מלא ב-R: ייבוא -> עמודות נגזרות -> סיכום איכות ראשוני -> סינון מדורג -> סיכום×תנאי+pivot_wider -> צירוף וויזואליזציה.",
+          "wrongFeedback": "בדקו שתי תלויות קריטיות: סיכום האיכות והדיוק (s3) חייב לבוא לפני סינון השגיאות (s4), וחישוב ההפרש בין התנאים (s5) חייב לבוא לפני הצגתו בגרף (s6).",
+          "remediation": {
+            "explanation": "חשבו על הנתונים כעל נהר שזורם קדימה: קודם קוראים ומעשירים (1–2), מודדים איכות לפני שזורקים שגיאות (3), מנקים (4), מחשבים את המדד המחקרי (5) ולבסוף מאחדים ומציירים (6).",
+            "example": "אילו היינו מחליפים את s3 ו-s4, כל הנבדקים שנותרו אחרי s4 היו מציגים 100% דיוק ב-s3."
+          }
+        },
+        {
+          "id": "q51033_l7_u1_2",
+          "type": "single_choice",
+          "difficultyTag": "העמקה",
+          "prompt": "מדוע בניתוח ניסוי זיכרון אקוסטי (auditory_memory) חובה לחשב את טבלת אחוז הדיוק לכל נבדק (acc_summary) לפני שמריצים filter(is_correct == 1)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "מפני שאחרי filter(is_correct == 1) נשארים רק סבבים נכונים, ולכן אחוז הדיוק של כל נבדק ייראה 100% ולא נזהה נבדקים בעייתיים"
+            },
+            {
+              "id": "b",
+              "label": "מפני ש-group_by() אינה עובדת על טבלאות שכבר עברו filter()"
+            },
+            {
+              "id": "c",
+              "label": "מפני ש-filter(is_correct == 1) מוחקת את עמודת participant_id"
+            },
+            {
+              "id": "d",
+              "label": "אין חשיבות לסדר — אחוז הדיוק יישאר זהה בשני המקרים"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! סינון שגיאות משאיר רק ערכי 1 בעמודת is_correct, ולכן mean(is_correct) * 100 הופך ל-100% באופן מלאכותי לכל הנבדקים.",
+          "wrongFeedback": "חשבו מהם הערכים שנותרים בעמודת is_correct מיד אחרי filter(is_correct == 1): רק אחדות (1)! ומה הממוצע של וקטור המכיל רק 1?",
+          "remediation": {
+            "explanation": "כדי למדוד שיעור הצלחה (או שיעור טעות), חייבים לשמור במכנה גם את הטעויות. רק לאחר שמדדנו דיוק ושלפנו את הנבדקים שנפסלו, מסירים סבבים שגויים לצורך חישוב זמני תגובה נכונים.",
+            "example": "נבדק שענה נכון ב-4 מתוך 10 סבבים (40% דיוק): לפני הסינון mean = 0.4; אחרי filter(is_correct == 1) נותרים 4 סבבים של 1, ו-mean = 1.0 (100%)!"
+          }
+        },
+        {
+          "id": "q51033_l7_u1_3",
+          "type": "fill_blank",
+          "difficultyTag": "יישום",
+          "prompt": "השלימו את קטע הקוד לשליפת וקטור מזהי הנבדקים שדיוקם נמוך מ-60%, ולאחר מכן להסרתם מטבלת הסבבים trials_df:",
+          "codeBlock": "low_acc_ids <- acc_summary %>%\n  filter(acc_pct < 60) %>%\n  ____(participant_id)\n\nclean_df <- trials_df %>%\n  filter(!(participant_id ____ low_acc_ids))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "שליפת וקטור מזהים: "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "שליפת וקטור",
+              "expected": "pull",
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לשליפת עמודה כוקטור"
+            },
+            {
+              "type": "text",
+              "value": "(participant_id)  |  הסרתם ב-filter: !(participant_id "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "אופרטור שייכות",
+              "expected": "%in%",
+              "caseInsensitive": true,
+              "ariaLabel": "אופרטור בדיקת שייכות לוקטור"
+            },
+            {
+              "type": "text",
+              "value": " low_acc_ids)"
+            }
+          ],
+          "correctFeedback": "מצוין! pull() הופכת את העמודה לוקטור אמיתי, ו-!(participant_id %in% low_acc_ids) מסירה בבטחה את כל הנבדקים שמופיעים ברשימה.",
+          "wrongFeedback": "זכרו: select() מחזירה טבלה (לא וקטור) ולכן משתמשים ב-pull(); לבדיקת שייכות לוקטור מזהים משתמשים ב-%in%.",
+          "remediation": {
+            "explanation": "השילוב pull() -> !(id %in% list) הוא התבנית הסטנדרטית ב-tidyverse לפסילת תת-קבוצה של מזהים על סמך טבלת סיכום נפרדת.",
+            "example": "inactive_users <- user_sum %>% filter(visits == 0) %>% pull(user_id); active_logs <- logs %>% filter(!(user_id %in% inactive_users))."
+          }
+        },
+        {
+          "id": "q51033_l7_u1_4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה",
+          "prompt": "השלימו את המונחים החסרים בפסקה המסכמת את תכנון צינור הסינון ופסילת הנבדקים במחקר התנהגותי ב-R:",
+          "wordBank": [
+            "לפני",
+            "אחרי",
+            "במקום",
+            "pull",
+            "select",
+            "%in%",
+            "=="
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "כדי למדוד במדויק את אחוז הדיוק של כל נבדק, חובה לבנות את טבלת הסיכום הראשונית "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "לפני",
+                "אחרי",
+                "במקום"
+              ],
+              "expected": "לפני",
+              "ariaLabel": "האם לחשב אחוז דיוק לפני או אחרי סינון סבבים שגויים"
+            },
+            {
+              "type": "text",
+              "value": " שמסירים סבבים שגויים בעזרת filter(is_correct == 1), אחרת כל הנבדקים ייראו בעלי 100% דיוק. לאחר שמסננים את טבלת הסיכום לנבדקים שדיוקם נמוך מהסף, שולפים את מזהיהם כווקטור באמצעות הפונקציה "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "שליפת וקטור",
+              "expected": [
+                "pull",
+                "pull()"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "פונקציה לשליפת עמודת מזהים כווקטור"
+            },
+            {
+              "type": "text",
+              "value": " (ולא באמצעות "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "select",
+                "pull",
+                "mutate"
+              ],
+              "expected": "select",
+              "ariaLabel": "הפונקציה שמחזירה טבלה במקום וקטור"
+            },
+            {
+              "type": "text",
+              "value": ", שמחזירה טבלה). לבסוף, כדי להסיר מטבלת הסבבים את כל הנבדקים שברשימת הפסילה, כותבים תנאי סינון עם שלילה והאופרטור "
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "אופרטור שייכות",
+              "expected": [
+                "%in%"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "אופרטור שייכות לוקטור מזהים"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מצוין! תיארתם במדויק את ארבעת כללי הזהב של סינון נבדקים: חישוב דיוק לפני הסרת טעויות, שליפת וקטור עם pull() ולא select(), ופסילה בטוחה עם !(id %in% rejected).",
+          "wrongFeedback": "בדקו כל מונח: דיוק מחשבים לפני סינון טעויות; pull() מחזירה וקטור בעוד select() מחזירה טבלה; ומול וקטור מזהים משתמשים ב-%in%.",
+          "remediation": {
+            "explanation": "אפילו סטייה אחת מהרצף הזה יוצרת באג שקט: חישוב דיוק אחרי סינון נותן 100% לכולם, select() מחזירה טבלה ש-%in% לא עובד עליה כמצופה, ו-!= במקום !(id %in% ...) מפעיל מיחזור וקטורים.",
+            "example": "rejected <- acc_tbl %>% filter(acc_pct < 60) %>% pull(pid); clean_df <- trials_f2 %>% filter(!(pid %in% rejected))."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "קריאת קוד והתאמה לפלט טבלאי",
+      "englishTitle": "Code-to-Output Tracing & Table Prediction",
+      "summary": "מעקב מדויק שורה-אחר-שורה אחרי צינורות dplyr ו-tidyr לחיזוי מספר השורות, ממוצעים והפרשים בטבלת הפלט — במתכונת בחני הקורס.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 7",
+        "officialFile": "R 14.10.26 תרגול .pdf",
+        "slides": "עמ׳ 1 (סגנון הבחנים: הבנת מה הקוד עושה)",
+        "auxiliaryFile": "רשימת פונקציות לפי יחידה.pdf",
+        "gaps": [
+          "אין מאגר בחנים רשמי בדרייב; השאלות מדמות את סגנון הבוחן המתואר בתרגול הפתיחה על גבי מערכי נתונים סינתטיים חדשים."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "איך קוראים צינור קוד לא מוכר בלי להריץ אותו?",
+          "body": "בבחנים ב-R נדרשת לרוב קריאה מדויקת של קוד וחיזוי הפלט שלו. עבודה שיטתית בארבעה צעדים מונעת טעויות:",
+          "bullets": [
+            "1. מזהים את טבלת הקלט וממדיה ההתחלתיים (כמה שורות, אילו עמודות).",
+            "2. מסמנים בעיפרון אילו שורות נופלות בכל filter() — שימו לב ל-< מול <= ול-& מול |.",
+            "3. בודקים אם יש group_by(): לכל קבוצה מחשבים בנפרד את n(), mean() וכו׳ (ובודקים אם יש NA בלי na.rm = TRUE!).",
+            "4. ב-pivot_wider() בודקים אילו שמות עמודות חדשים נוצרו, ומה כיוון החיסור ב-mutate() (למשל cafe - quiet ולא ההפך)."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — כיוון החיסור והבדל בין סינון תוספתי למצטבר!",
+        "text": "שתי מלכודות דקות במעקב קוד: (1) cafe - quiet שווה להפרש חיובי כשזמן השליפה ברעש איטי יותר, ואילו quiet - cafe הופך את הסימן למינוס! (2) nrow(f1) - nrow(f2) סופר רק את השורות שנפלו בשלב 2 מעבר לשלב 1, ולא את הסך הכולל מתחילת הדרך."
+      },
+      "questions": [
+        {
+          "id": "q51033_l7_u2_1",
+          "type": "calculation",
+          "difficultyTag": "ניתוח קוד",
+          "prompt": "התבוננו בטבלת הניסוי הסינתטית auditory_memory (8 סבבים של שני נבדקים בשני תנאי רעש: quiet ו-cafe) ובצינור העיבוד שלהלן. חשבו: (1) כמה שורות נותרות בטבלה f2; (2) מהו הערך של noise_cost עבור הנבדק P01 בטבלה p_diff?",
+          "dataTable": {
+            "caption": "טבלת auditory_memory (זמן שליפת מילה במילישניות ודיוק)",
+            "headers": [
+              "participant_id",
+              "noise_level",
+              "recall_ms",
+              "is_correct"
+            ],
+            "rows": [
+              [
+                "P01",
+                "quiet",
+                "500",
+                "1"
+              ],
+              [
+                "P01",
+                "quiet",
+                "700",
+                "1"
+              ],
+              [
+                "P01",
+                "cafe",
+                "840",
+                "1"
+              ],
+              [
+                "P01",
+                "cafe",
+                "2500",
+                "1"
+              ],
+              [
+                "P01",
+                "cafe",
+                "900",
+                "0"
+              ],
+              [
+                "P02",
+                "quiet",
+                "600",
+                "1"
+              ],
+              [
+                "P02",
+                "cafe",
+                "750",
+                "1"
+              ],
+              [
+                "P02",
+                "cafe",
+                "850",
+                "1"
+              ]
+            ]
+          },
+          "codeBlock": "f1 <- auditory_memory %>% filter(recall_ms < 2000)\nf2 <- f1 %>% filter(is_correct == 1)\n\np_diff <- f2 %>%\n  group_by(participant_id, noise_level) %>%\n  summarise(mean_ms = mean(recall_ms)) %>%\n  pivot_wider(names_from = noise_level, values_from = mean_ms) %>%\n  mutate(noise_cost = cafe - quiet)",
+          "fields": [
+            {
+              "id": "rows_f2",
+              "label": "מספר השורות בטבלה f2 (nrow(f2))",
+              "expected": 6,
+              "tolerance": 0.01,
+              "unit": "שורות",
+              "trapChecks": [
+                {
+                  "value": 8,
+                  "tolerance": 0.01,
+                  "message": "8 הוא מספר השורות לפני הסינון; שתי שורות של P01 הוסרו (2500 ms והשגיאה 0)."
+                },
+                {
+                  "value": 7,
+                  "tolerance": 0.01,
+                  "message": "הסרתם רק שורה אחת — בדקו גם recall_ms < 2000 (מסירה 2500) וגם is_correct == 1 (מסירה 900 עם 0)."
+                }
+              ]
+            },
+            {
+              "id": "p01_cost",
+              "label": "ערך noise_cost עבור P01",
+              "expected": 240,
+              "tolerance": 0.01,
+              "unit": "ms",
+              "trapChecks": [
+                {
+                  "value": 270,
+                  "tolerance": 0.01,
+                  "message": "270 מתקבל אם שכחתם לסנן את השורה השגויה (900, is_correct = 0) של P01 בתנאי cafe."
+                },
+                {
+                  "value": -240,
+                  "tolerance": 0.01,
+                  "message": "הפכתם את סדר החיסור! בקוד כתוב cafe - quiet (840 - 600 = 240), לא quiet - cafe."
+                },
+                {
+                  "value": 200,
+                  "tolerance": 0.01,
+                  "message": "200 הוא ההפרש של P02 (800 - 600), ואילו בשאלה התבקש הערך עבור P01."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "כל הכבוד! f1 מסירה את שורה 4 (2500 ms -> 7 שורות), f2 מסירה את שורה 5 (is_correct = 0 -> 6 שורות). עבור P01 נשארים quiet: (500+700)/2 = 600 ו-cafe: 840, ולכן noise_cost = 840 - 600 = 240 ms.",
+          "wrongFeedback": "עברו צעד-צעד על שורות P01: מוחקים את 2500 (חריג) ואת 900 (שגוי), מחשבים ממוצע quiet (600) וממוצע cafe (840), ומחסרים cafe - quiet.",
+          "remediation": {
+            "explanation": "בטבלת P01 לאחר שני הסינונים נותרות 3 שורות בלבד: שתי שורות quiet (500, 700) ושורה אחת cafe (840). pivot_wider ממקמת 600 ו-840 באותה שורה ומאפשרת לחסר ביניהן.",
+            "example": "באותו אופן עבור P02 (שלא איבד אף שורה): quiet = 600, cafe = (750+850)/2 = 800, ולכן noise_cost = 800 - 600 = 200."
+          }
+        },
+        {
+          "id": "q51033_l7_u2_2",
+          "type": "single_choice",
+          "difficultyTag": "ניתוח קוד",
+          "prompt": "התבוננו בטבלת ההאזנה לפודקאסטים podcast_listeners ובקטע הקוד שמתחתיה. איזו טבלת פלט תתקבל?",
+          "dataTable": {
+            "caption": "טבלת podcast_listeners (האזנות לפרקי פודקאסט)",
+            "headers": [
+              "user_id",
+              "tier",
+              "listen_min",
+              "completed"
+            ],
+            "rows": [
+              [
+                "U1",
+                "free",
+                "20",
+                "1"
+              ],
+              [
+                "U2",
+                "free",
+                "40",
+                "0"
+              ],
+              [
+                "U3",
+                "pro",
+                "30",
+                "1"
+              ],
+              [
+                "U4",
+                "pro",
+                "50",
+                "1"
+              ],
+              [
+                "U5",
+                "pro",
+                "10",
+                "0"
+              ],
+              [
+                "U6",
+                "free",
+                "30",
+                "1"
+              ]
+            ]
+          },
+          "codeBlock": "podcast_listeners %>%\n  filter(completed == 1) %>%\n  group_by(tier) %>%\n  summarise(n_eps = n(), avg_min = mean(listen_min))",
+          "options": [
+            {
+              "id": "a",
+              "label": "2 שורות: free (n_eps = 2, avg_min = 25) ו-pro (n_eps = 2, avg_min = 40)"
+            },
+            {
+              "id": "b",
+              "label": "2 שורות: free (n_eps = 3, avg_min = 30) ו-pro (n_eps = 3, avg_min = 30)"
+            },
+            {
+              "id": "c",
+              "label": "שורה אחת: n_eps = 4, avg_min = 32.5"
+            },
+            {
+              "id": "d",
+              "label": "2 שורות: free (n_eps = 2, avg_min = 30) ו-pro (n_eps = 2, avg_min = 30)"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! filter(completed == 1) משאירה את U1 (free, 20), U6 (free, 30), U3 (pro, 30) ו-U4 (pro, 50). מכאן: free עם 2 תצפיות וממוצע 25, ו-pro עם 2 תצפיות וממוצע 40.",
+          "wrongFeedback": "סננו תחילה את U2 ו-U5 (שבהם completed == 0), ורק אחר כך קבצו לפי tier וחשבו n() וממוצע לכל קבוצה בנפרד.",
+          "remediation": {
+            "explanation": "תמיד בצעו את filter() לפני group_by() + summarise() על הנייר: אחרי הסרת השורות שבהן completed == 0, נותרים רק שני ערכים בכל קבוצה.",
+            "example": "עבור free: (20 + 30) / 2 = 25; עבור pro: (30 + 50) / 2 = 40."
+          }
+        },
+        {
+          "id": "q51033_l7_u2_3",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו בין כל ביטוי R מתוך סקריפט ניתוח מחקרי לבין מה שהוא מייצר בפועל:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "nrow(df_raw) - nrow(df_f1)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "paste0(n_rem, \" rows were filtered\")",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "acc_tbl %>% filter(acc_pct < 60) %>% pull(pid)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "left_join(valid_diff, acc_tbl, by = \"pid\")",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t3",
+              "label": "וקטור המכיל רק את מזהי הנבדקים שדיוקם מתחת ל-60%"
+            },
+            {
+              "id": "t1",
+              "label": "מספר יחיד: כמות השורות שהוסרו בשלב הסינון הראשון"
+            },
+            {
+              "id": "t4",
+              "label": "טבלה המאחדת לכל נבדק תקין את הפרש הזמנים ואת אחוז הדיוק שלו"
+            },
+            {
+              "id": "t2",
+              "label": "מחרוזת טקסט קריאה לדיווח מספר התצפיות שסוננו"
+            }
+          ],
+          "correctFeedback": "מעולה! זיהיתם במהירות הן את המשמעות המחקרית והן את טיפוס הפלט (מספר, מחרוזת, וקטור, טבלה) של כל ביטוי.",
+          "wrongFeedback": "בדקו איזה סוג אובייקט מחזיר כל ביטוי: הפרש nrow -> מספר; paste0 -> מחרוזת; pull -> וקטור; left_join -> טבלה.",
+          "remediation": {
+            "explanation": "ידיעת סוג האובייקט שכל שורה מייצרת (מספר, מחרוזת, וקטור או טבלה) היא מפתח הזהב לקריאת קוד R ולמציאת באגים.",
+            "example": "paste0(14, \" rows were filtered\") מייצרת את המחרוזת \"14 rows were filtered\" (ללא רווח אוטומטי, ולכן הכנסנו רווח בתחילת המחרוזת השנייה)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "איתור ותיקון שגיאות בשרשרת ניתוח (Pipeline Debugging)",
+      "englishTitle": "Spotting & Fixing Logic and Syntax Bugs",
+      "summary": "זיהוי ותיקון של 6 הבאגים השקטים והתחביריים הנפוצים ביותר: פער סולמות 0–1 מול 0–100, == מול %in%, full_join מול left_join, חוסר na.rm, ו-%>% במקום + ב-ggplot2.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "שיעור 7",
+        "officialFile": "final_exercise_sem_a_template.txt",
+        "slides": "נקודות בקרה ושגיאות נפוצות בניתוח נתונים (הערות תבנית הקורס)",
+        "auxiliaryFile": "רשימת פונקציות לפי יחידה.pdf",
+        "gaps": [
+          "חלק מתרחישי הניפוי הורחבו על בסיס מלכודות יחידות 2–6 ועל הערות הזהירות בתבנית הקורס."
+        ]
+      },
+      "explanationBlocks": [
+        {
+          "heading": "ששת הבאגים השכיחים ביותר בצינורות R — צ׳קליסט ניפוי",
+          "body": "הבאגים המסוכנים ביותר ב-R אינם אלה שזורקים Error אדום, אלא \"באגים שקטים\" שהקוד בהם רץ חלק אך מחזיר תשובה מוטעית! הנה רשימת הבדיקה שלכם:",
+          "bullets": [
+            "1. פער סולם (0–1 לעומת 0–100): חישוב acc = mean(is_correct) נותן ערך בין 0 ל-1; אם מסננים מיד acc < 50, כל הנבדקים נופלים בתנאי! יש להשוות ל-0.5 או לכפול מראש ב-100.",
+            "2. == / != מול וקטור מרובה ערכים: שימוש ב-pid != bad_ids במקום !(pid %in% bad_ids) מפעיל מיחזור וקטורים שקט ומסוכן.",
+            "3. full_join / right_join אחרי סינון: מחזירים בחזרה נבדקים שנפסלו מהטבלה הראשונית (הפתרון: left_join כשהטבלה המסוננת משמאל, או inner_join).",
+            "4. שכחת na.rm = TRUE: ערך NA יחיד הופך ממוצע קבוצה שלם ל-NA.",
+            "5. חיבור שכבות ggplot2 עם %>% במקום + (שגיאת תחביר מיידית).",
+            "6. סינון שגיאות לפני חישוב אחוז דיוק, או שכחת השמה (<-) כך שממשיכים לעבוד על הטבלה הישנה."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — באג שקט גרוע משגיאת Error!",
+        "text": "כשמופיעה שגיאה אדומה בקונסול אתם יודעים מיד שמשהו נשבר. אבל בבאגים כמו acc < 50 על פרופורציות או full_join עם נבדקים פסולים, R לא צועקת בכלל! לכן תמיד בדקו nrow() ו-summary() אחרי כל שלב מרכזי בצינור."
+      },
+      "questions": [
+        {
+          "id": "q51033_l7_u3_1",
+          "type": "single_choice",
+          "difficultyTag": "ניתוח קוד",
+          "prompt": "חוקרת רצתה לאתר נבדקים שאחוז הדיוק שלהם נמוך מ-50% (העמודה is_correct מכילה 0 או 1). כשהריצה את הקוד שלהלן, התברר ש-length(rejected) שווה למספר כל הנבדקים בניסוי! מהו הבאג?",
+          "codeBlock": "acc_tbl <- trials %>%\n  group_by(pid) %>%\n  summarise(acc = mean(is_correct))\n\nrejected <- acc_tbl %>%\n  filter(acc < 50) %>%\n  pull(pid)",
+          "options": [
+            {
+              "id": "a",
+              "label": "acc חושב כפרופורציה (בין 0 ל-1) אך הסינון בדק acc < 50 (באחוזים), ולכן כל הנבדקים קיימו את התנאי"
+            },
+            {
+              "id": "b",
+              "label": "pull(pid) שולפת תמיד את כל הנבדקים בלי קשר ל-filter()"
+            },
+            {
+              "id": "c",
+              "label": "mean(is_correct) מחזירה תמיד 0 על ערכים של 0 ו-1"
+            },
+            {
+              "id": "d",
+              "label": "חסרה שכבת arrange() לפני filter()"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! mean(is_correct) נמצא בטווח 0–1 (למשל 0.92), וכמובן ש-0.92 < 50 הוא TRUE לכל נבדק! התיקון הוא filter(acc < 0.5) או חישוב מראש של acc = mean(is_correct) * 100.",
+          "wrongFeedback": "בדקו באילו יחידות נמצא הערך שמוחזר מ-mean(c(1, 1, 0, 1)): 0.75 (פרופורציה) או 75 (אחוז)?",
+          "remediation": {
+            "explanation": "תמיד בדקו את הסולם של העמודה באמצעות summary(acc_tbl) לפני שאתם כותבים תנאי סף ב-filter().",
+            "example": "אם acc הוא 0.85, אז 0.85 < 50 מחזיר TRUE (באג!). תיקון: acc_pct = mean(is_correct) * 100 ואז filter(acc_pct < 50)."
+          }
+        },
+        {
+          "id": "q51033_l7_u3_2",
+          "type": "multi_choice",
+          "difficultyTag": "ניתוח קוד",
+          "prompt": "התבוננו בסקריפט הקצר שלהלן שבו הוטמעו כמה תקלות. סמנו את כל התקלות האמיתיות שמופיעות בקוד (שימו לב: יש גם אפשרויות שאינן תקלות!):",
+          "codeBlock": "bad_ids <- c(\"P04\", \"P09\", \"P12\")\nclean <- trials %>% filter(pid != bad_ids)\nfinal_tbl <- full_join(valid_diff, initial_acc, by = \"pid\")\nggplot(final_tbl, aes(x = noise_cost)) %>%\n  geom_histogram(bins = 15)",
+          "options": [
+            {
+              "id": "o1",
+              "label": "השימוש ב-pid != bad_ids מול וקטור בן 3 מזהים הוא באג; יש לכתוב !(pid %in% bad_ids)",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "full_join(valid_diff, initial_acc, by = \"pid\") יחזיר לטבלה הסופית גם נבדקים שנפסלו ונמצאים ב-initial_acc",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "חיבור ggplot(...) עם geom_histogram() באמצעות %>% במקום + יגרום לשגיאה",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "העברת הארגומנט bins = 15 ל-geom_histogram() אינה חוקית",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "השורה bad_ids <- c(\"P04\", \"P09\", \"P12\") אינה תקינה תחבירית",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "עין חדה של מפתחים! איתרתם בדיוק את שלושת הבאגים האמיתיים (==/!= במקום %in%, full_join שמחזיר פסולים, ו-%>% במקום + ב-ggplot2) ולא התבלבלתם מהשורות התקינות.",
+          "wrongFeedback": "עברו שורה-שורה על הסקריפט: שורה 1 תקינה, וב-geom_histogram(bins = 15) אין שום בעיה. אתרו את שלוש התקלות האמיתיות בשורות 2, 3 ו-4.",
+          "remediation": {
+            "explanation": "תיקון מלא של הסקריפט: filter(!(pid %in% bad_ids)), אחר כך left_join(valid_diff, initial_acc, by = \"pid\"), ובגרף ggplot(...) + geom_histogram(bins = 15).",
+            "example": "בדיקת שפיות מהירה: אחרי left_join(valid_diff, initial_acc, by = \"pid\") חייב להתקיים nrow(final_tbl) == nrow(valid_diff)."
+          }
+        },
+        {
+          "id": "q51033_l7_u3_3",
+          "type": "self_explain",
+          "difficultyTag": "העמקה",
+          "prompt": "סטודנט בנה את קטע הקוד שלהלן במטרה לחשב אחוז דיוק לכל נבדק, לחשב ממוצע זמן שליפה (על סבבים נכונים, כשקיימים מדי פעם ערכי NA ב-recall_ms), ולצרף נתונים דמוגרפיים רק לנבדקים שנותרו. אתרו והסבירו את שלושת הבאגים בקוד וציינו איך לתקן כל אחד מהם:",
+          "codeBlock": "trials_ok <- raw_trials %>% filter(is_correct == 1)\nacc_tbl   <- trials_ok %>% group_by(pid) %>% summarise(acc = mean(is_correct) * 100)\nrt_tbl    <- trials_ok %>% group_by(pid) %>% summarise(avg_rt = mean(recall_ms))\nfinal_tbl <- full_join(rt_tbl, all_demographics, by = \"pid\")",
+          "placeholder": "פרטו כל אחד משלושת הבאגים (סדר חישוב הדיוק, ערכי NA, וסוג ה-join) ואת התיקון המדויק שלו...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "באג 1: חישוב acc_tbl אחרי filter(is_correct == 1)",
+              "hintKeywords": [
+                "100",
+                "דיוק",
+                "לפני",
+                "raw_trials",
+                "שגיאות",
+                "filter",
+                "is_correct"
+              ],
+              "modelPoint": "חישוב אחוז הדיוק בוצע על trials_ok שכבר סונן ל-is_correct == 1, ולכן כל הנבדקים יקבלו 100%. יש לחשב acc_tbl על raw_trials לפני סינון השגיאות."
+            },
+            {
+              "id": "r2",
+              "label": "באג 2: חסר na.rm = TRUE ב-mean(recall_ms)",
+              "hintKeywords": [
+                "na.rm",
+                "NA",
+                "חסרים",
+                "mean",
+                "drop_na"
+              ],
+              "modelPoint": "מאחר שקיימים ערכי NA בעמודת recall_ms, קריאה ל-mean(recall_ms) בלי na.rm = TRUE תחזיר NA לכל נבדק שיש לו תא חסר. יש להוסיף na.rm = TRUE (או drop_na)."
+            },
+            {
+              "id": "r3",
+              "label": "באג 3: שימוש ב-full_join במקום left_join / inner_join",
+              "hintKeywords": [
+                "left_join",
+                "inner_join",
+                "full_join",
+                "פסולים",
+                "מחזיר",
+                "נוספים"
+              ],
+              "modelPoint": "full_join מול all_demographics תכניס לטבלה הסופית גם נבדקים שלא היו ב-rt_tbl (למשל נבדקים שנפסלו). יש להחליף ל-left_join(rt_tbl, all_demographics, by = \"pid\") או inner_join."
+            }
+          ],
+          "correctFeedback": "ניתוח קוד ברמה גבוהה מאוד! איתרתם את כל שלושת הבאגים השקטים ותיקנתם אותם בצורה מדויקת.",
+          "wrongFeedback": "ודאו שמצאתם ותיקנתם את כל שלושת הבאגים: (1) חישוב הדיוק על trials_ok במקום raw_trials, (2) חוסר na.rm = TRUE ב-mean, (3) full_join שמחזיר נבדקים מ-all_demographics.",
+          "remediation": {
+            "explanation": "בכל סקריפט ניתוח כדאי לבצע 3 בדיקות קבועות: על איזו טבלה מחושב הדיוק? האם הוספתי na.rm = TRUE? והאם ה-join שומר בדיוק את מספר השורות הצפוי?",
+            "example": "קוד מתוקן: acc_tbl על raw_trials -> trials_ok מסונן -> mean(recall_ms, na.rm = TRUE) -> left_join(rt_tbl, all_demographics, by = \"pid\")."
+          }
+        },
+        {
+          "id": "q51033_l7_u3_4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות בפסקה",
+          "prompt": "קראו בעיון את הפסקה הבאה המסכמת עקרונות בקרת איכות וניפוי שגיאות בצינור R. האם הפסקה נכונה כולה, או שיש בה טעות? אם יש טעות — סמנו את המשפט השגוי ובחרו את התיקון הנכון:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "כאשר מחשבים דיוק כפרופורציה בעזרת mean(is_correct) על ערכי 0 ו-1, הערכים נעים בין 0 ל-1 ולכן סינון של פחות מ-50% חייב לבדוק acc < 0.5 (או לכפול מראש ב-100 ולבדוק acc_pct < 50)."
+            },
+            {
+              "id": "s2",
+              "text": "כדי לסנן שורות שאין בהן ערך חסר בעמודה recall_ms משתמשים ב-filter(!is.na(recall_ms)) או ב-drop_na(recall_ms), ולא ב-filter(recall_ms != NA)."
+            },
+            {
+              "id": "s3",
+              "text": "כדי למדוד כמה שורות נוספות הוסרו בשלב הסינון השני מעבר לשלב הראשון, מחסרים nrow(f1) - nrow(f2) (ולא nrow(raw) - nrow(f2))."
+            },
+            {
+              "id": "s4",
+              "text": "כאשר מצרפים טבלת הפרשים של נבדקים תקינים (valid_diff) לטבלת דיוק ראשונית מלאה (initial_acc), שימוש ב-left_join(valid_diff, initial_acc, by = \"pid\") מונע החזרה של נבדקים שנפסלו."
+            }
+          ],
+          "hasError": false,
+          "errorSegmentId": null,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "במשפט 1: הפונקציה mean(is_correct) מחזירה תמיד אחוזים (0 עד 100) ולכן תמיד יש לכתוב acc < 50."
+            },
+            {
+              "id": "f2",
+              "label": "במשפט 2: הפקודה filter(recall_ms != NA) עובדת תקין וזהה לחלוטין ל-drop_na(recall_ms)."
+            },
+            {
+              "id": "f3",
+              "label": "במשפט 4: רק full_join מונעת החזרה של נבדקים שנפסלו, ואילו left_join מכניסה אותם מחדש."
+            }
+          ],
+          "correctFixId": null,
+          "correctFeedback": "מצוין! כל ארבעת המשפטים בפסקה נכונים ומדויקים לחלוטין — זיהיתם בצדק שאין בה שום טעות ולא נפלתם באף אחד משלושת המסיחים.",
+          "wrongFeedback": "בדקו שוב כל משפט בנפרד: סולם 0–1 מול 0–100 (נכון), !is.na מול != NA (נכון), הפרש תוספתי nrow(f1) - nrow(f2) (נכון), ו-left_join כשהטבלה המסוננת משמאל (נכון).",
+          "remediation": {
+            "explanation": "ארבעת העקרונות הללו מהווים צ׳קליסט מדויק לבדיקת כל סקריפט מחקר ב-R לפני הגשה.",
+            "example": "אחרי left_join(valid_diff, initial_acc, by = \"pid\"), בדיקת nrow(final_tbl) == nrow(valid_diff) מאשרת שאף נבדק פסול לא הסתנן חזרה."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l7_r1",
+      "unitId": "u1",
+      "type": "ordering",
+      "difficultyTag": "חיזוק",
+      "prompt": "סדרו את 4 שלבי הקוד הבאים ליצירת היסטוגרמה של הפרשי זמני תגובה בין תנאי \"hard\" לתנאי \"easy\" לכל נבדק:",
+      "items": [
+        {
+          "id": "s3",
+          "label": "mutate(diff = hard - easy) %>%"
+        },
+        {
+          "id": "s1",
+          "label": "clean_df %>% group_by(pid, cond) %>% summarise(m = mean(rt, na.rm = TRUE)) %>%"
+        },
+        {
+          "id": "s4",
+          "label": "ggplot(aes(x = diff)) + geom_histogram(bins = 15)"
+        },
+        {
+          "id": "s2",
+          "label": "pivot_wider(names_from = cond, values_from = m) %>%"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "correctFeedback": "מצוין! קודם מסכמים לכל נבדק×תנאי, אחר כך פורסים לעמודות hard ו-easy עם pivot_wider, מחשבים את ההפרש עם mutate, ולבסוף מעבירים להיסטוגרמה ב-ggplot.",
+      "wrongFeedback": "בדקו מה כל שלב דורש: אי אפשר לחשב hard - easy לפני ש-pivot_wider יצר את העמודות הללו, ואי אפשר לצייר x = diff לפני ש-mutate יצר את diff.",
+      "remediation": {
+        "explanation": "מעקב אחר שמות העמודות החדשות (m -> hard/easy -> diff) מראה מיד את הסדר היחיד האפשרי של הצינור.",
+        "example": "ניתן לשמור את התוצאה של שלבים 1–3 בטבלה diff_tbl, ורק אז להריץ ggplot(diff_tbl, aes(x = diff)) + geom_histogram()."
+      }
+    },
+    {
+      "id": "q51033_l7_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "הטבלה הגולמית raw מכילה 1,000 שורות. לאחר הסינון הראשון f1 מכילה 920 שורות, ולאחר הסינון השני f2 מכילה 850 שורות. מה יהיו הערכים של n1 ו-n2?",
+      "codeBlock": "n1 <- nrow(raw) - nrow(f1)\nn2 <- nrow(f1)  - nrow(f2)",
+      "options": [
+        {
+          "id": "a",
+          "label": "n1 = 80 (סוננו בשלב 1), n2 = 70 (סוננו בשלב 2 בלבד מעבר לשלב 1)"
+        },
+        {
+          "id": "b",
+          "label": "n1 = 80, n2 = 150 (סך כל השורות שסוננו מתחילת הדרך)"
+        },
+        {
+          "id": "c",
+          "label": "n1 = 920, n2 = 850"
+        },
+        {
+          "id": "d",
+          "label": "n1 = 70, n2 = 80"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! 1000 - 920 = 80 שורות סוננו בשלב 1, ו-920 - 850 = 70 שורות נוספות סוננו בשלב 2 (בסך הכול 150 = 80 + 70).",
+      "wrongFeedback": "שימו לב למחסור ב-n2: מחסרים מ-nrow(f1) (920), לא מ-nrow(raw) (1000)!",
+      "remediation": {
+        "explanation": "כדי לדווח כמה תצפיות נפסלו בכל קריטריון סינון בנפרד, מחסרים בכל פעם את גודל הטבלה החדשה מגודל הטבלה של השלב הקודם מיד.",
+        "example": "אילו רצינו את סך הסינון המצטבר משני השלבים יחד, היינו כותבים nrow(raw) - nrow(f2) = 150."
+      }
+    },
+    {
+      "id": "q51033_l7_r3",
+      "unitId": "u3",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "בקטע הקוד שלהלן היו שני באגים (!= במקום שייכות לוקטור, ו-%>% במקום חיבור שכבות ggplot2). השלימו את הקוד המתוקן:",
+      "codeBlock": "valid_tbl <- summary_tbl %>%\n  filter(!(pid ____ bad_ids))\n\nggplot(valid_tbl, aes(x = acc_pct, y = noise_cost)) _\n  geom_point()",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "תיקון הסינון: filter(!(pid "
+        },
+        {
+          "type": "input",
+          "id": "b1",
+          "placeholder": "אופרטור שייכות",
+          "expected": "%in%",
+          "caseInsensitive": true,
+          "ariaLabel": "אופרטור שייכות לוקטור"
+        },
+        {
+          "type": "text",
+          "value": " bad_ids))  |  תיקון חיבור השכבה: ggplot(...) "
+        },
+        {
+          "type": "input",
+          "id": "b2",
+          "placeholder": "חיבור שכבות",
+          "expected": "+",
+          "caseInsensitive": true,
+          "ariaLabel": "אופרטור חיבור שכבות ב-ggplot2"
+        },
+        {
+          "type": "text",
+          "value": " geom_point()"
+        }
+      ],
+      "correctFeedback": "מצוין! %in% לטיפול בטוח ברשימת מזהים, ו-+ לחיבור שכבות ב-ggplot2.",
+      "wrongFeedback": "בדקו את שני האופרטורים: %in% בתוך filter(!(pid %in% bad_ids)), ו-+ בין ggplot() ל-geom_point().",
+      "remediation": {
+        "explanation": "זכרו את זוג הכללים: %in% לרשימת ערכים ב-filter(), ו-+ לשכבות ב-ggplot2.",
+        "example": "df %>% filter(group %in% c(\"A\", \"B\")) %>% ggplot(aes(x = x, y = y)) + geom_point()."
+      }
+    }
+  ]
+}
