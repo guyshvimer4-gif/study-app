@@ -7,8 +7,8 @@
   "subtitle": "צמצום מרחב המדגם, היפוך התניה, כלל הכפל, נוסחת ההסתברות השלמה, זרות מול אי-תלות וכשל המהמר",
   "officialSources": [
     {
-      "file": "lecture_10_Conditional_Probability _1.pptx",
-      "role": "מקור ראשי רשמי (35 שקופיות, סמסטר א׳ תשפ״ז)",
+      "file": "lecture_10_Conditional_Probability _1.pdf",
+      "role": "מקור ראשי רשמי (35 שקופיות, סמסטר א׳ תשפ״ז — גרסת PDF זהה ל-PPTX)",
       "coverage": "שקופיות 1–35"
     },
     {
@@ -18,13 +18,14 @@
     },
     {
       "file": "נוסחאון_תשפו.doc.pdf",
-      "role": "עזר נוסחאות (תשפ״ו)",
+      "role": "עזר נוסחאות (תשפ״ו — נוסחאון תשפ״ז טרם אומת)",
       "coverage": "עמ׳ 4 (הסתברות מותנית, אי-תלות)"
     }
   ],
   "excludedAndGaps": [
-    "פער: שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מצגת שיעור 11 אינה נמצאת בתיקיית הדרייב ולכן הנושא אינו מכוסה באתר.",
-    "עזר הנוסחאות הוא מתשפ״ו."
+    "דולג העותק הכפול lecture_10_Conditional_Probability _1.pptx (כפילות פורמט זהה בת 35 שקופיות — אינו נספר כשיעור נפרד).",
+    "פער פתוח: שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן הנושא אינו מכוסה ולא הומצא עבורו תוכן.",
+    "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
   ],
   "learningObjectives": [
     "לחשב הסתברות מותנית P(A|B) = P(A∩B)/P(B) ולהיזהר מהיפוך התניה P(A|B) ≠ P(B|A).",
@@ -64,7 +65,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 10",
-        "officialFile": "lecture_10_Conditional_Probability _1.pptx",
+        "officialFile": "lecture_10_Conditional_Probability _1.pdf",
         "slides": "שקופיות 2–8",
         "taFile": "תרגול 10 הסתברות מותנית ותלות.pptx (שקופיות 2, 23–27)",
         "auxiliaryFile": "נוסחאון_תשפו.doc.pdf (עמ׳ 4)"
@@ -179,7 +180,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 10",
-        "officialFile": "lecture_10_Conditional_Probability _1.pptx",
+        "officialFile": "lecture_10_Conditional_Probability _1.pdf",
         "slides": "שקופיות 9–15",
         "taFile": "תרגול 10 הסתברות מותנית ותלות.pptx (שקופיות 11–13)"
       },
@@ -308,7 +309,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 10",
-        "officialFile": "lecture_10_Conditional_Probability _1.pptx",
+        "officialFile": "lecture_10_Conditional_Probability _1.pdf",
         "slides": "שקופיות 16–20",
         "taFile": "תרגול 10 הסתברות מותנית ותלות.pptx (שקופיות 3–10, 14–20)"
       },
@@ -394,7 +395,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 10",
-        "officialFile": "lecture_10_Conditional_Probability _1.pptx",
+        "officialFile": "lecture_10_Conditional_Probability _1.pdf",
         "slides": "שקופיות 21–34",
         "taFile": "תרגול 10 הסתברות מותנית ותלות.pptx (שקופיות 21–22)",
         "auxiliaryFile": "נוסחאון_תשפו.doc.pdf (עמ׳ 4)"
@@ -630,5 +631,6 @@
         "example": "שליפת קלף אדום ומלך מחפיסה הם לא זרים, אך בלתי תלויים (2/52 = 26/52 · 4/52)."
       }
     }
-  ]
+  ],
+  "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה כזהה לגרסת ה-PPTX (35 שקופיות) ונקבעה כמקור הראשי האחיד; התאמה סופית למקור Moodle טרם אומתה ישירות. לא נוסף תוכן לשיעור בייס בהיעדר מקור מאומת."
 }

@@ -49,19 +49,61 @@ def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
 class _VirtualFile(io.StringIO):
     def __init__(self, name, mode, store):
         self._vname = name
-        self._vmode = mode
+        self._vmode = str(mode)
         self._vstore = store
-        init = store.get(name, '') if ('r' in mode or 'a' in mode) else ''
+        self._can_read = ('r' in self._vmode) or ('+' in self._vmode)
+        self._can_write = any(ch in self._vmode for ch in ('w', 'a', 'x', '+'))
+        self._is_append = 'a' in self._vmode
+        init = store.get(name, '') if ('r' in self._vmode or 'a' in self._vmode) else ''
         super().__init__(init)
-        if 'a' in mode:
+        if self._is_append:
             self.seek(0, io.SEEK_END)
+        elif 'w' in self._vmode or 'x' in self._vmode:
+            self._sync()
+    def _sync(self):
+        if self._can_write:
+            self._vstore[self._vname] = self.getvalue()
+    def read(self, size=-1):
+        if not self._can_read:
+            raise io.UnsupportedOperation("not readable")
+        return super().read(size)
+    def readline(self, size=-1):
+        if not self._can_read:
+            raise io.UnsupportedOperation("not readable")
+        return super().readline(size)
+    def readlines(self, hint=-1):
+        if not self._can_read:
+            raise io.UnsupportedOperation("not readable")
+        return super().readlines(hint)
+    def __next__(self):
+        if not self._can_read:
+            raise io.UnsupportedOperation("not readable")
+        return super().__next__()
+    def write(self, s):
+        if not self._can_write:
+            raise io.UnsupportedOperation("not writable")
+        if self._is_append:
+            self.seek(0, io.SEEK_END)
+        n = super().write(s)
+        self._sync()
+        return n
+    def writelines(self, lines):
+        if not self._can_write:
+            raise io.UnsupportedOperation("not writable")
+        if self._is_append:
+            self.seek(0, io.SEEK_END)
+        super().writelines(lines)
+        self._sync()
+    def flush(self):
+        super().flush()
+        self._sync()
     def __enter__(self):
         return self
     def __exit__(self, exc_type, exc, tb):
         self.close()
     def close(self):
-        if not self.closed and ('w' in self._vmode or 'a' in self._vmode or '+' in self._vmode):
-            self._vstore[self._vname] = self.getvalue()
+        if not self.closed:
+            self._sync()
         super().close()
 
 def _run_sandboxed(user_code, tests_json, vfiles_json):
@@ -70,11 +112,16 @@ def _run_sandboxed(user_code, tests_json, vfiles_json):
 
     def _safe_open(file, mode='r', *args, **kwargs):
         fname = str(file)
+        m = str(mode)
         if not vstore:
             raise PermissionError("גישה לקבצים מקומיים חסומה בסביבת הבדיקה המבודדת.")
-        if 'r' in mode and fname not in vstore:
+        if 'b' in m:
+            raise PermissionError("מצב בינארי אינו נתמך בקבצים הווירטואליים של התרגיל.")
+        if 'r' in m and fname not in vstore:
             raise FileNotFoundError(f"הקובץ הווירטואלי '{fname}' אינו קיים בסביבת התרגיל.")
-        return _VirtualFile(fname, mode, vstore)
+        if 'x' in m and fname in vstore:
+            raise FileExistsError(f"הקובץ הווירטואלי '{fname}' כבר קיים בסביבת התרגיל.")
+        return _VirtualFile(fname, m, vstore)
 
     safe_builtins = {}
     allowed_names = [
@@ -88,7 +135,8 @@ def _run_sandboxed(user_code, tests_json, vfiles_json):
         'super', 'tuple', 'type', 'zip',
         'Exception', 'ValueError', 'TypeError', 'KeyError', 'IndexError',
         'ZeroDivisionError', 'StopIteration', 'RuntimeError', 'AssertionError',
-        'FileNotFoundError', 'PermissionError', 'NameError', 'AttributeError',
+        'FileNotFoundError', 'FileExistsError', 'PermissionError', 'NameError',
+        'AttributeError', 'OSError',
         'True', 'False', 'None', '__build_class__'
     ]
     for k in allowed_names:

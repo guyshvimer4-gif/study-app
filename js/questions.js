@@ -646,7 +646,7 @@ function mountCalculation(body, q, saved, submit) {
 
     const lbl = document.createElement('label');
     lbl.htmlFor = `calc-${q.id}-${f.id}`;
-    lbl.textContent = f.label;
+    lbl.innerHTML = formatRtlSafeHtml(f.label);
     box.appendChild(lbl);
 
     const row = document.createElement('div');
@@ -662,7 +662,7 @@ function mountCalculation(body, q, saved, submit) {
 
     const unit = document.createElement('span');
     unit.className = 'unit-tag';
-    unit.textContent = `יחידות: ${f.unit}`;
+    unit.innerHTML = `יחידות: ${formatRtlSafeHtml(f.unit)}`;
 
     const tol = document.createElement('span');
     tol.className = 'tol-tag';
@@ -682,7 +682,7 @@ function mountCalculation(body, q, saved, submit) {
     cBox.className = 'calc-field';
     const cLbl = document.createElement('label');
     cLbl.htmlFor = `calc-choice-${q.id}`;
-    cLbl.textContent = q.choiceSupplement.label;
+    cLbl.innerHTML = formatRtlSafeHtml(q.choiceSupplement.label);
     cBox.appendChild(cLbl);
 
     const cSel = document.createElement('select');
@@ -698,7 +698,7 @@ function mountCalculation(body, q, saved, submit) {
     for (const o of q.choiceSupplement.options) {
       const opt = document.createElement('option');
       opt.value = o.id;
-      opt.textContent = o.label;
+      opt.textContent = isolateLtrPlain(o.label);
       if (choiceSelectVal === o.id) opt.selected = true;
       cSel.appendChild(opt);
     }
@@ -823,14 +823,14 @@ function mountSelfExplain(body, q, saved, submit) {
       const head = document.createElement('div');
       head.className = 'rubric-item-head';
       head.innerHTML = `
-        <span class="rubric-item-label">${escapeHtml(item.label)}</span>
+        <span class="rubric-item-label">${formatRtlSafeHtml(item.label)}</span>
         <span class="badge ${hit ? 'badge-accent' : 'badge-pending'}">${hit ? 'רמז עזר: זוהה מושג קרוב בטיוטה' : 'רמז עזר: בדקו ידנית בטיוטה'}</span>
       `;
       row.appendChild(head);
 
       const model = document.createElement('p');
       model.className = 'rubric-model';
-      model.innerHTML = `<strong>נקודת מופת להשוואה:</strong> ${escapeHtml(item.modelPoint)}`;
+      model.innerHTML = `<strong>נקודת מופת להשוואה:</strong> ${formatRtlSafeHtml(item.modelPoint)}`;
       row.appendChild(model);
 
       const radios = document.createElement('div');
@@ -1552,7 +1552,8 @@ function mountSpotError(body, q, saved, submit) {
   segList.forEach((seg, idx) => {
     const o = document.createElement('option');
     o.value = seg.id;
-    o.textContent = `משפט ${idx + 1}: ${seg.text.slice(0, 72)}${seg.text.length > 72 ? '…' : ''}`;
+    const preview = isolateLtrPlain(seg.text);
+    o.textContent = `משפט ${idx + 1}: ${preview.slice(0, 72)}${preview.length > 72 ? '…' : ''}`;
     segSel.appendChild(o);
   });
   segSel.addEventListener('change', () => {

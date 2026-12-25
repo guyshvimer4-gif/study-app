@@ -13,7 +13,7 @@ import { renderWidget } from './widgets.js';
 import { renderQuestionCard } from './questions.js';
 import { renderMasteryView } from './mastery.js';
 import { buildExportPrompt } from './prompt-export.js';
-import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml } from './bidi.js';
+import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, setRenderCourseContext } from './bidi.js';
 import { renderSyncDialogBody, renderManageDialogBody } from './sync-ui.js';
 
 const cache = {
@@ -26,6 +26,13 @@ let pendingConfirmAction = null;
 let currentCourseId = null;
 let currentLessonContext = null; // { courseId, lessonId, lessonData }
 let currentPracticeUnitIds = null;
+
+function getLessonLabel(lessonObj, fallbackMeta) {
+  if (lessonObj && lessonObj.displayLabel) return lessonObj.displayLabel;
+  if (fallbackMeta && fallbackMeta.displayLabel) return fallbackMeta.displayLabel;
+  const num = (lessonObj && (lessonObj.number ?? lessonObj.lessonNumber)) ?? (fallbackMeta && fallbackMeta.number) ?? '';
+  return `שיעור ${num}`;
+}
 
 async function fetchJson(path) {
   const res = await fetch(path);
@@ -77,11 +84,13 @@ async function getCourseIndex(courseId, indexPath) {
     const meta = {
       id: cl.lessonId,
       number: cl.lessonNumber || base.lessons.length + 1,
+      displayLabel: cl.displayLabel || (existingIdx >= 0 ? base.lessons[existingIdx].displayLabel : undefined),
       title: (cl.title || cl.lessonId).replace(/^שיעור\s+\d+:\s*/, ''),
       status: 'ready',
-      statusLabel: 'מותאם אישית (מיובא)',
+      statusLabel: existingIdx >= 0 ? 'ייבוא מקומי (גובר על ברירת המחדל)' : 'מותאם אישית (מיובא)',
       dataPath: null,
       isCustom: true,
+      overridesDefault: existingIdx >= 0,
       unitCount: (cl.units || []).length,
       questionCount: (cl.units || []).reduce((a, u) => a + (u.questions || []).length, 0),
       officialFile: (cl.officialSources && cl.officialSources[0] && cl.officialSources[0].file) || 'קובץ מיובא',
@@ -217,15 +226,29 @@ async function openSourcesDialog() {
     `;
   }
 
+  const breakdown = sum.usageApprovalBreakdown || {};
+  const breakdownItems = [
+    breakdown.physicalItemsNote,
+    breakdown.displayedSourcesNote,
+    breakdown.approvalStatusNote
+  ].filter(Boolean);
+
   body.innerHTML = `
     ${lessonSection}
     <section>
-      <h3 style="margin:0 0 0.5rem;">מדיניות בחירת מקורות ופרטיות</h3>
+      <h3 style="margin:0 0 0.5rem;">מדיניות בחירת מקורות, ספירה ופרטיות</h3>
       <p style="margin:0 0 0.6rem;font-size:0.92rem;color:var(--ink-secondary);">
-        נסרקו ${sum.courseFoldersCount} תיקיות קורסים (${sum.filesInCourseFolders} קבצים בדרייב + השלמות רשמיות מהתיקייה המקומית). <strong>דולגו כל ${sum.rootFilesSkipped} הקבצים</strong> הנמצאים ישירות בשורש הדרייב וכל המסמכים האישיים/תעודות הזהות.
+        נסרקו ${sum.courseFoldersCount} תיקיות קורסים (תאריך מניפסט מסונן: <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span>):
+        <strong>${sum.displayedStudySourcesCount || 0} מקורות לימוד ייחודיים</strong> מוצגים על פני <strong>${sum.lessonsCount || 0} שיעורים/נושאים</strong> (מתוך ${sum.physicalItemsInCourseFolders || sum.filesInCourseFolders} פריטים פיזיים בתיקיות הקורסים בדרייב, לא כולל ${sum.rootFilesSkipped} פריטים בשורש שדולגו).
         מפתח הקריאה: ${escapeHtml(sum.readingKeyStatus)}.
       </p>
-      <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.9rem;">
+      ${breakdownItems.length > 0 ? `
+        <ul style="margin:0 0 0.7rem;padding-inline-start:1.2rem;font-size:0.88rem;color:var(--ink-secondary);">
+          ${breakdownItems.map((note) => `<li>${formatRtlSafeHtml(note)}</li>`).join('')}
+        </ul>
+      ` : ''}
+      <h4 style="margin:0.4rem 0 0.35rem;font-size:0.92rem;">החרגות שהופעלו:</h4>
+      <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.88rem;">
         ${sum.exclusionsApplied.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}
       </ul>
     </section>
@@ -261,13 +284,13 @@ async function openReferenceDialog(overrideCourseId) {
   if (ld && Array.isArray(ld.formulaReference) && ld.formulaReference.length > 0) {
     const lRows = ld.formulaReference.map((f) => `
       <tr>
-        <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label)}</td>
-        <td><span class="formula-pill">${escapeHtml(f.formula)}</span></td>
-        <td style="text-align:start;font-size:0.84rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '')}</td>
+        <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label, { courseId: courseMeta.id })}</td>
+        <td><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId: courseMeta.id })}</span></td>
+        <td style="text-align:start;font-size:0.84rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '', { courseId: courseMeta.id })}</td>
       </tr>
     `).join('');
     lessonSection = `
-      <h3 style="margin:0 0 0.5rem;">עזר לשיעור הפעיל — ${formatRtlSafeHtml(ld.title)}</h3>
+      <h3 style="margin:0 0 0.5rem;">עזר לשיעור הפעיל — ${formatRtlSafeHtml(ld.title, { courseId: courseMeta.id })}</h3>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead><tr><th>נושא</th><th>נוסחה / תחביר / מושג</th><th>הערה</th></tr></thead>
@@ -281,9 +304,9 @@ async function openReferenceDialog(overrideCourseId) {
   const courseRows = allFormulas.map((f) => `
     <tr>
       <td style="text-align:start;font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(f.section || '')}</td>
-      <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label)}</td>
-      <td><span class="formula-pill">${escapeHtml(f.formula)}</span></td>
-      <td style="text-align:start;font-size:0.82rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '')}</td>
+      <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label, { courseId: courseMeta.id })}</td>
+      <td><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId: courseMeta.id })}</span></td>
+      <td style="text-align:start;font-size:0.82rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '', { courseId: courseMeta.id })}</td>
     </tr>
   `).join('');
 
@@ -316,7 +339,7 @@ async function openReferenceDialog(overrideCourseId) {
 
   body.innerHTML = `
     ${selectorHtml}
-    ${courseIndex.varianceConventionNote ? `<p style="margin:0 0 0.85rem;font-size:0.88rem;color:var(--ink-secondary);">${formatRtlSafeHtml(courseIndex.varianceConventionNote)}</p>` : ''}
+    ${courseIndex.varianceConventionNote ? `<p style="margin:0 0 0.85rem;font-size:0.88rem;color:var(--ink-secondary);">${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId: courseMeta.id })}</p>` : ''}
     ${lessonSection}
     ${courseRows ? `
       <h3 style="margin:${lessonSection ? '1.15rem' : '0'} 0 0.5rem;">דף עזר מלא — ${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h3>
@@ -374,6 +397,7 @@ function setBreadcrumbs(items) {
 async function renderHome() {
   currentCourseId = null;
   currentLessonContext = null;
+  setRenderCourseContext('');
   const app = document.getElementById('app');
   const catalog = await getCatalog();
   setBreadcrumbs([{ label: 'בחירת קורס' }]);
@@ -400,10 +424,10 @@ async function renderHome() {
         </div>
       </div>
       <div class="inventory-stats">
-        <span class="stat-pill"><strong>${activeCount}</strong> קורסים פעילים</span>
-        <span class="stat-pill"><strong>${sum.filesInCourseFolders}</strong> קבצים בדרייב + השלמות רשמיות</span>
-        <span class="stat-pill"><strong>${sum.rootFilesSkipped}</strong> קבצי שורש דולגו</span>
-        <span class="stat-pill">ללא פרטים אישיים / ת״ז</span>
+        <span class="stat-pill"><strong>${activeCount}</strong> קורסים · <strong>${sum.lessonsCount || 88}</strong> שיעורים/נושאים</span>
+        <span class="stat-pill"><strong>${sum.displayedStudySourcesCount || 142}</strong> מקורות לימוד מוצגים (מתוך ${sum.physicalItemsInCourseFolders || sum.filesInCourseFolders} פריטים פיזיים בדרייב)</span>
+        <span class="stat-pill"><strong>${sum.rootFilesSkipped}</strong> פריטי שורש דולגו</span>
+        <span class="stat-pill">מניפסט מסונן <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span> · ללא פרטים אישיים</span>
       </div>
     </section>
 
@@ -427,14 +451,14 @@ async function renderHome() {
         <span class="badge ${isActive ? 'badge-active' : 'badge-pending'}">${escapeHtml(c.statusLabel)}</span>
       </div>
       <h3>${escapeHtml(c.name)}</h3>
-      <p class="course-note">${formatRtlSafeHtml(c.sourceNote)}</p>
+      <p class="course-note">${formatRtlSafeHtml(c.sourceNote, { courseId: c.id })}</p>
       <div class="style-chips">
         ${(c.questionStyles || []).slice(0, 4).map((s) => `<span class="style-chip">${escapeHtml(s)}</span>`).join('')}
       </div>
       <div class="course-card-footer">
-        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} שיעורים` : `${c.folderItemCount} פריטים בתיקייה`}</span>
+        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} ${c.id === '51184' ? 'נושאים/יחידות' : 'שיעורים'}${c.displayedSourceCount ? ` · ${c.displayedSourceCount} מקורות מוצגים` : ''}` : `${c.folderItemCount} פריטים בתיקייה`}</span>
         ${isActive
-          ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">בחירת שיעור</a>`
+          ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">${c.id === '51184' ? 'בחירת נושא' : 'בחירת שיעור'}</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>ממתין לאישור</button>`}
       </div>
     `;
@@ -445,6 +469,7 @@ async function renderHome() {
 async function renderCourseView(courseId) {
   currentCourseId = courseId;
   currentLessonContext = null;
+  setRenderCourseContext(courseId);
   const app = document.getElementById('app');
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
@@ -476,7 +501,7 @@ async function renderCourseView(courseId) {
   app.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} שיעורים זמינים ללמידה עצלה לפי שיעור.</p>
+      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseIndex.courseId === '51184' ? 'נושאים/יחידות זמינים' : 'שיעורים זמינים'} ללמידה עצלה לפי יחידה.</p>
       ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">ℹ ${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:1rem;">
         <div class="progress-label-row">
@@ -488,14 +513,14 @@ async function renderCourseView(courseId) {
         </div>
       </div>
       <div class="pilot-callout">
-        <p><strong>${(courseIndex.lessons || []).length} שיעורים פעילים:</strong> לכל שיעור הסבר מדורג לפי המקור הרשמי, שאלות מקוריות, משוב מידי + דוגמה חלופית בטעות, מפת חוזקות ופרומפט נקי.</p>
-        ${firstReady ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה משיעור ${firstReady.number}</a>` : ''}
+        <p><strong>${(courseIndex.lessons || []).length} ${courseIndex.courseId === '51184' ? 'נושאים/יחידות פעילים' : 'שיעורים פעילים'}:</strong> לכל יחידה הסבר מדורג לפי המקור הרשמי, שאלות מקוריות, משוב מידי + דוגמה חלופית בטעות, מפת חוזקות ופרומפט נקי.</p>
+        ${firstReady ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה: ${escapeHtml(getLessonLabel(firstReady))}</a>` : ''}
       </div>
     </section>
 
     <div class="section-heading">
-      <h2>כל השיעורים בקורס והמקורות הרשמיים</h2>
-      <span>כל שיעור נטען בנפרד (טעינה עצלה) רק בעת פתיחתו</span>
+      <h2>${courseIndex.courseId === '51184' ? 'נושאי הסילבוס והמקורות הרשמיים בקורס' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
+      <span>כל יחידה נטענת בנפרד (טעינה עצלה) רק בעת פתיחתה</span>
     </div>
     <section class="lesson-list" id="lesson-list"></section>
 
@@ -514,7 +539,7 @@ async function renderCourseView(courseId) {
     const lp = lessonProg[l.id] || { done: 0, total: 0 };
     const row = document.createElement('article');
     row.className = 'lesson-row' + (l.status === 'ready' ? (isVerify ? ' is-ready is-verify' : ' is-ready') : '');
-    const badgeCls = isVerify ? 'badge-warn' : l.status === 'ready' ? 'badge-active' : 'badge-pending';
+    const badgeCls = (isVerify || l.overridesDefault) ? 'badge-warn' : l.status === 'ready' ? 'badge-active' : 'badge-pending';
     const warnHtml = l.verificationNotice
       ? `<p class="lesson-warning">⚠ ${formatRtlSafeHtml(l.verificationNotice)}</p>`
       : '';
@@ -528,7 +553,7 @@ async function renderCourseView(courseId) {
     row.innerHTML = `
       <div class="lesson-row-main">
         <div class="lesson-row-head">
-          <span class="lesson-number">שיעור ${l.number}</span>
+          <span class="lesson-number">${escapeHtml(getLessonLabel(l))}</span>
           <span class="badge ${badgeCls}">${escapeHtml(l.statusLabel)}</span>
           ${lp.total > 0 ? `<span class="lesson-progress-chip">${lp.done}/${lp.total} שאלות</span>` : ''}
         </div>
@@ -539,7 +564,7 @@ async function renderCourseView(courseId) {
       </div>
       <div>
         ${l.status === 'ready'
-          ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}" class="btn btn-primary btn-sm">${lp.done > 0 ? 'המשך שיעור' : 'התחל שיעור'}</a>`
+          ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}" class="btn btn-primary btn-sm">${lp.done > 0 ? 'המשך לימוד' : 'התחל לימוד'}</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>לא זמין</button>`}
       </div>
     `;
@@ -549,6 +574,7 @@ async function renderCourseView(courseId) {
 
 async function renderLessonView(courseId, lessonId) {
   currentCourseId = courseId;
+  setRenderCourseContext(courseId);
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
   if (!courseMeta) { window.location.hash = '#/'; return; }
@@ -568,7 +594,7 @@ async function renderLessonView(courseId, lessonId) {
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
     { label: courseIndex.name, href: `#/course/${courseId}` },
-    { label: `שיעור ${lessonData.lessonNumber}` }
+    { label: getLessonLabel(lessonData, lessonMeta) }
   ]);
 
   const totalQuestions = lessonData.units.reduce((acc, u) => acc + u.questions.length, 0);
@@ -612,6 +638,16 @@ async function renderLessonView(courseId, lessonId) {
     vb.setAttribute('role', 'note');
     vb.innerHTML = `<strong>הערת אימות מקור:</strong> ${formatRtlSafeHtml(verNote)}`;
     app.appendChild(vb);
+  }
+
+  if (lessonMeta.isCustom) {
+    const ov = document.createElement('div');
+    ov.className = 'verification-banner';
+    ov.setAttribute('role', 'note');
+    ov.innerHTML = lessonMeta.overridesDefault
+      ? '<strong>ייבוא מקומי פעיל (גובר על ברירת המחדל):</strong> שיעור זה נטען מייבוא מקומי בדפדפן זה בלבד ואינו משנה את נתוני ברירת המחדל למשתמשים אחרים. להשוואה מול גרסת ברירת המחדל הנקייה פתחו חלון פרטי נקי, או הסירו את הייבוא דרך <strong>📦 ייבוא / ייצוא</strong> בלי לאפס נתוני לימוד.'
+      : '<strong>ייבוא מקומי בדפדפן זה בלבד:</strong> שיעור מותאם זה נשמר בדפדפן זה בלבד ואינו משנה את נתוני ברירת המחדל למשתמשים אחרים.';
+    app.appendChild(ov);
   }
 
   const prog = document.createElement('div');
@@ -690,7 +726,7 @@ async function renderLessonView(courseId, lessonId) {
     <div class="provenance-bar">
       <strong>מקור:</strong>
       <span>${escapeHtml(prov.course || courseIndex.name)}</span> ·
-      <span>${escapeHtml(prov.lesson || `שיעור ${lessonData.lessonNumber}`)}</span> ·
+      <span>${escapeHtml(prov.lesson || getLessonLabel(lessonData, lessonMeta))}</span> ·
       ${formatFilenameHtml(prov.officialFile || lessonMeta.officialFile)} (${escapeHtml(prov.slides || '')})${auxText}${gapsText}
     </div>
     <div class="unit-header">
@@ -826,14 +862,15 @@ async function renderLessonView(courseId, lessonId) {
   const prevL = lIdx > 0 ? courseIndex.lessons[lIdx - 1] : null;
   const nextL = lIdx >= 0 && lIdx < courseIndex.lessons.length - 1 ? courseIndex.lessons[lIdx + 1] : null;
   lessonNav.innerHTML = `
-    ${prevL ? `<a href="#/course/${courseId}/lesson/${prevL.id}" class="btn btn-ghost btn-sm">→ שיעור קודם: ${formatRtlSafeHtml(prevL.title)}</a>` : '<span></span>'}
-    ${nextL ? `<a href="#/course/${courseId}/lesson/${nextL.id}" class="btn btn-secondary btn-sm">שיעור הבא: ${formatRtlSafeHtml(nextL.title)} ←</a>` : `<a href="#/course/${courseId}" class="btn btn-secondary btn-sm">חזרה לכל השיעורים</a>`}
+    ${prevL ? `<a href="#/course/${courseId}/lesson/${prevL.id}" class="btn btn-ghost btn-sm">→ ${prevL.displayLabel ? 'הקודם' : 'שיעור קודם'}: ${formatRtlSafeHtml(prevL.title)}</a>` : '<span></span>'}
+    ${nextL ? `<a href="#/course/${courseId}/lesson/${nextL.id}" class="btn btn-secondary btn-sm">${nextL.displayLabel ? 'הבא' : 'שיעור הבא'}: ${formatRtlSafeHtml(nextL.title)} ←</a>` : `<a href="#/course/${courseId}" class="btn btn-secondary btn-sm">חזרה לכל היחידות בקורס</a>`}
   `;
   app.appendChild(lessonNav);
 }
 
 async function renderMasteryPage(courseId, lessonId) {
   currentCourseId = courseId;
+  setRenderCourseContext(courseId);
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
   const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
@@ -845,7 +882,7 @@ async function renderMasteryPage(courseId, lessonId) {
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
     { label: courseIndex.name, href: `#/course/${courseId}` },
-    { label: `שיעור ${lessonData.lessonNumber}`, href: `#/course/${courseId}/lesson/${lessonId}` },
+    { label: getLessonLabel(lessonData, lessonMeta), href: `#/course/${courseId}/lesson/${lessonId}` },
     { label: 'מפת חוזקות' }
   ]);
 
@@ -878,6 +915,7 @@ async function renderMasteryPage(courseId, lessonId) {
 
 async function renderPracticePage(courseId, lessonId) {
   currentCourseId = courseId;
+  setRenderCourseContext(courseId);
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
   const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
@@ -893,7 +931,7 @@ async function renderPracticePage(courseId, lessonId) {
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
     { label: courseIndex.name, href: `#/course/${courseId}` },
-    { label: `שיעור ${lessonData.lessonNumber}`, href: `#/course/${courseId}/lesson/${lessonId}` },
+    { label: getLessonLabel(lessonData, lessonMeta), href: `#/course/${courseId}/lesson/${lessonId}` },
     { label: 'תרגול חדש ממוקד' }
   ]);
 

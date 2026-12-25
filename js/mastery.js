@@ -27,7 +27,7 @@ export function renderMasteryView(container, lessonData, state, callbacks) {
   topbar.className = 'lesson-topbar';
   topbar.innerHTML = `
     <div>
-      <h1>מפת חוזקות לפי נושא — ${lessonData.title}</h1>
+      <h1>מפת חוזקות לפי נושא — ${formatRtlSafeHtml(lessonData.title)}</h1>
       <p>בדקו אילו יחידות כבר בשליטה, בחרו נושאים לתרגול חדש, אפסו קטע מסוים או ייצאו פרומפט נקי להמשך תרגול במודל אחר.</p>
     </div>
     <div class="lesson-topbar-actions">

@@ -75,7 +75,7 @@
       "section": "קומפרהנשן וקבצים",
       "label": "תחביר מקוצר וקבצים",
       "formula": "[e for x in s if c]  |  with open(p, 'r'/'w'/'a') as f:",
-      "note": "'w' דורס; 'a' מוסיף; f.seek(0) מאפס סמן"
+      "note": "'w' דורס; 'a' מתחיל בסוף ומוסיף; במצב טקסט tell() אטום (seek(0) או ערך מ-tell()); flush() לזרם/מ״ה (לדיסק: os.fsync())"
     }
   ],
   "lessons": [
@@ -327,8 +327,8 @@
       "questionCount": 12,
       "officialFile": "Lecture11TXTFiles.pdf",
       "practiceFile": null,
-      "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.txt",
-      "verificationNotice": "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) שולב לאחר אישור מפורש מהמשתמש ולאחר בדיקת פרטיות; כל ההרצות באתר רצות על קבצים וירטואליים בזיכרון בלבד.",
+      "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+      "verificationNotice": "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות; ההסברים והשאלות עודכנו ואומתו מול תיעוד פייתון 3 (מצב 'a', שורה אחרונה ללא '\\n', tell() אטום ו-flush מול os.fsync). כל ההרצות באתר רצות על קבצים וירטואליים בזיכרון בלבד.",
       "excludedFiles": [
         "6141 _2025_semsterA_ sol_v2.py",
         "6141 moed b sol.py",
