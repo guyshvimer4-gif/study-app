@@ -1,4 +1,5 @@
 import { renderExtraWidget } from './widgets-extra.js';
+import { formatRtlSafeHtml } from './bidi.js';
 
 // Abramowitz & Stegun approximation for standard normal CDF Φ(z)
 export function normalCdf(z) {
