@@ -38,13 +38,13 @@ export function renderWidget(container, widgetConfig) {
   box.setAttribute('aria-label', widgetConfig.title || 'הדמיה אינטראקטיבית');
 
   const h3 = document.createElement('h3');
-  h3.textContent = widgetConfig.title;
+  h3.innerHTML = formatRtlSafeHtml(widgetConfig.title || '');
   box.appendChild(h3);
 
   if (widgetConfig.description) {
     const p = document.createElement('p');
     p.className = 'widget-desc';
-    p.textContent = widgetConfig.description;
+    p.innerHTML = formatRtlSafeHtml(widgetConfig.description);
     box.appendChild(p);
   }
 

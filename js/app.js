@@ -788,7 +788,7 @@ async function renderLessonView(courseId, lessonId) {
   if (activeUnit.pitfallBox) {
     const pf = document.createElement('div');
     pf.className = 'pitfall-box';
-    pf.innerHTML = `<strong>${escapeHtml(activeUnit.pitfallBox.title)}</strong><p>${formatRtlSafeHtml(activeUnit.pitfallBox.text)}</p>`;
+    pf.innerHTML = `<strong>${formatRtlSafeHtml(activeUnit.pitfallBox.title)}</strong><p>${formatRtlSafeHtml(activeUnit.pitfallBox.text)}</p>`;
     unitCard.appendChild(pf);
   }
 

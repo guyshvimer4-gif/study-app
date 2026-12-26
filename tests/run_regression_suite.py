@@ -215,7 +215,7 @@ def test_math_bidi_regressions():
             def walk(o, pk=""):
                 if isinstance(o, dict):
                     for k, v in o.items():
-                        if k in ("codeBlock","starterCode","testCases","virtualFiles","officialFile","practiceFile","auxiliaryFile","file","id","dataPath","indexPath","englishTitle","expected","hintKeywords","courseId","lessonId","code","type","difficultyTag","status","statusLabel"):
+                        if k in ("codeBlock","starterCode","testCases","virtualFiles","officialFile","practiceFile","auxiliaryFile","file","id","dataPath","indexPath","englishTitle","expected","hintKeywords","courseId","lessonId","code","type","status","statusLabel"):
                             continue
                         walk(v, k)
                 elif isinstance(o, list):
@@ -263,6 +263,20 @@ assert(ling.includes('a_a') && ling.includes('so-pi-ga'), 'linguistics altered: 
 const plainAbs = renderPlainMathText('||-3v|| = |-3|*||v||', { courseId: '6116' });
 assert(!plainAbs.includes('⊢') && plainAbs.includes('‖−3v‖'), 'plain math abs/norm failed: ' + plainAbs);
 
+const thetaInt = renderMathTextHtml('הזווית theta in [0, pi] (ברדיאנים!)', { courseId: '6116' });
+const thetaStrip = thetaInt.replace(/<[^>]+>/g, '');
+assert(thetaStrip.includes('θ ∈ [0, π]') && !thetaStrip.includes('in [0'), 'theta interval membership failed: ' + thetaStrip);
+
+const cautionT = renderMathTextHtml('שימו לב: ||c*v|| = |c|*||v|| (עם ערך מוחלט!) ולא c*||v||', { courseId: '6116' });
+const cautionStrip = cautionT.replace(/<[^>]+>/g, '');
+assert(!cautionStrip.includes('||') && !cautionStrip.includes('*') && !cautionStrip.includes('⊢') && cautionStrip.includes('‖') && cautionStrip.includes('|c|'), 'caution title failed: ' + cautionStrip);
+
+const qHead = renderMathTextHtml('זכירה — תכונות גרף ẑ_y = r · z_x', { courseId: '51102' });
+assert(qHead.includes('<sub>y</sub>') && qHead.includes('<sub>x</sub>') && !qHead.includes('ẑ_y') && !qHead.includes('z_x'), 'question heading sub failed: ' + qHead);
+
+const plainPoly = renderPlainMathText('מרחב הפולינומים R_{<3}[x] מכיל', { courseId: '6116' });
+assert(plainPoly.includes('ℝ(<3)[x]') && !plainPoly.includes('_{') && !plainPoly.includes('}'), 'plain dropdown poly failed: ' + plainPoly);
+
 // 2. Full-corpus scan across ALL strings in all 9 courses
 let leaked = 0, unbalanced = 0, turnErr = 0, heMinErr = 0, tagSplit = 0;
 const tagRe = /<(\\/?)(span|bdi|sub|sup|var|br)\\b[^>]*>/g;
@@ -289,7 +303,7 @@ print('MATH_BIDI_OK: strings=' + allStrings.length);
 
     try:
         p = subprocess.run([str(JSC), js_path], capture_output=True, text=True, check=True)
-        print(f"[C] MATH_BIDI_REGRESSION: PASS | 10 bug-class assertions + {p.stdout.strip()}")
+        print(f"[C] MATH_BIDI_REGRESSION: PASS | 14 bug-class assertions + {p.stdout.strip()}")
     finally:
         Path(js_path).unlink(missing_ok=True)
 
@@ -398,14 +412,33 @@ print('JS_CLASSIFY_OK');
 
 
 def test_privacy_static_and_js_syntax():
-    # 1. JS syntax check on every js/*.js
+    # 1. JS syntax + static helper-import check on every js/*.js
     js_files = sorted((ROOT / "js").glob("*.js"))
+    helper_names = ("formatRtlSafeHtml", "formatMathFormulaHtml", "formatFilenameHtml", "isolateLtrPlain", "escapeHtml")
     for jf in js_files:
         src = jf.read_text(encoding="utf-8")
         p = subprocess.run([str(JSC), "-e", f"checkModuleSyntax({json.dumps(src)})"], capture_output=True, text=True)
         if p.returncode != 0:
             p2 = subprocess.run([str(JSC), "-e", f"checkSyntax({json.dumps(src)})"], capture_output=True, text=True)
             assert p2.returncode == 0, f"JS syntax error in {jf.name}: {p.stderr} | {p2.stderr}"
+        for hn in helper_names:
+            if re.search(rf"\b{hn}\s*\(", src):
+                has_decl = re.search(rf"\b(?:function|const|let|var)\s+{hn}\b", src)
+                has_imp = re.search(rf"import\s*\{{[^}}]*\b{hn}\b[^}}]*\}}\s*from\b", src)
+                assert has_decl or has_imp, f"Missing import/declaration for {hn} in js/{jf.name}!"
+
+    # 1b. Statistics (51102) provenance exact-match consistency checks
+    idx51102 = json.loads((ROOT / "data/courses/51102/index.json").read_text(encoding="utf-8"))
+    assert len(idx51102["lessons"]) == 10, "51102 must have exactly 10 lessons (no duplicates)"
+    lmap = {l["id"]: l for l in idx51102["lessons"]}
+    assert lmap["lesson-03"]["officialFile"] == "עותק של lecture_03_Dispersion.pptx" and lmap["lesson-03"]["sourceVerificationStatus"] == "verified_exact"
+    assert "181159" in lmap["lesson-03"]["verificationNotice"]
+    assert lmap["lesson-06"]["sourceVerificationStatus"] == "verified_exact" and "199958" in lmap["lesson-06"]["verificationNotice"] and "199959" in lmap["lesson-06"]["verificationNotice"]
+    assert lmap["lesson-10"]["sourceVerificationStatus"] == "verified_exact" and "223787" in lmap["lesson-10"]["verificationNotice"] and "טרם אומתה ישירות" not in lmap["lesson-10"]["verificationNotice"]
+    l3_d = json.loads((ROOT / "data/courses/51102/lessons/lesson-03.json").read_text(encoding="utf-8"))
+    assert l3_d["officialSources"][0]["file"] == "עותק של lecture_03_Dispersion.pptx"
+    l10_d = json.loads((ROOT / "data/courses/51102/lessons/lesson-10.json").read_text(encoding="utf-8"))
+    assert "223787" in l10_d["verificationNotice"] and "טרם אומתה ישירות" not in l10_d["verificationNotice"]
 
     # 2. Privacy & static-site scan across ALL public files in ROOT
     scanned = 0

@@ -11,8 +11,8 @@
     "דולגו כל 17 הפריטים הנפרדים ברמת התיקייה הראשית של הדרייב (כולל עותקים כפולים ותרגומים).",
     "הוחרגו כל פתרונות המטלות המקוריים (תרגיל 1-פתרון, תרגיל 2 פתרון, תרגיל 3 תשפה פתרון, פתרון תרגיל 5, פתרון תרגיל 6, תרגיל 7 רגרסיה פתרון, תרגיל 8 קרמר תשפז פתרון) וכל מבחני העבר עם תשובות.",
     "תרגולים 1 ו-5 (תרגול 1 תשפז.pptx ו-תרגול 5 טרנספורמציה לינארית ומדדי מיקום יחסי.pptx) וכן מסמכי ההרצאות שנוספו מאומתים כעת גם בתיקיית הדרייב הרשמית של הקורס.",
-    "כפילויות פורמט (PDF מול PPTX) שזוהו ודולגו כדי לא לספור פעמיים: lecture_01_Introduction.pptx, עותק של lecture_03_Dispersion.pptx, lecture_04_Visualization.pptx, Lecture_05_Standard_score.pptx, lecture_06_Correlation.pptx (48 שקופיות — זהה ל-מצגת שיעור 6.pdf), lecture_08_ChiSquare_Cramer.pptx, lecture_09_Probability_Basics.pptx ו-lecture_10_Conditional_Probability _1.pptx (35 שקופיות — זהה ל-lecture_10_Conditional_Probability _1.pdf).",
-    "שיעורים 3 ו-6: הכותרות והתוכן (שיעור 3: מדדי פיזור, 36 שקופיות; שיעור 6: קשר בין משתנים, 48 שקופיות) אומתו מחדש מול תרגולים 3 ו-6 ועותקי ה-PPTX, אך טרם בוצע אימות ישיר מול ייצוא Moodle ולכן הם מסומנים בהתאם (התוכן שנבדק נשמר ללא שינוי).",
+    "כפילויות פורמט (PDF מול PPTX) שדולגו כדי לא לספור שיעור פעמיים: lecture_01_Introduction.pptx, lecture_03_Dispersion.pdf (בשיעור 3 ההתאמה המדויקת היא ל-עותק של lecture_03_Dispersion.pptx, Moodle 181159), lecture_04_Visualization.pptx, Lecture_05_Standard_score.pptx, lecture_08_ChiSquare_Cramer.pptx, lecture_09_Probability_Basics.pptx ו-lecture_10_Conditional_Probability _1.pptx (35 שקופיות — זהה ל-PDF 223787). בשיעור 6 שתי הגרסאות (מצגת שיעור 6.pdf — Moodle 199958 ו-lecture_06_Correlation.pptx — Moodle 199959) אומתו כהתאמות מדויקות ומאוחדות בשיעור אחד בלבד.",
+    "אימות Moodle לשיעורים 3, 6 ו-10: שיעור 3 אומת בהתאמת בייטים מדויקת ל-עותק של lecture_03_Dispersion.pptx (Moodle 181159); שיעור 6 אומת בהתאמה מדויקת הן ל-מצגת שיעור 6.pdf (Moodle 199958) והן ל-lecture_06_Correlation.pptx (Moodle 199959) ללא הכפלת שיעורים; שיעור 10 אומת בהתאמה מדויקת ל-lecture_10_Conditional_Probability _1.pdf (Moodle 223787).",
     "הפרדת נוסחאונים ופערים פתוחים: עזר הנוסחאות הזמין והמאומת הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf) בלבד; נוסחאון לתשפ״ז טרם אומת ואינו קיים בדרייב. שקופית 35 בשיעור 10 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן לא הומצא תוכן לנושא זה."
   ],
   "courseFormulas": [
@@ -233,23 +233,22 @@
       "number": 3,
       "title": "מדדי פיזור וההתפלגות הנורמלית",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-03.json",
       "unitCount": 4,
       "questionCount": 25,
-      "officialFile": "lecture_03_Dispersion.pdf",
+      "officialFile": "עותק של lecture_03_Dispersion.pptx",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 3 תשפז - .pptx",
-      "verificationNotice": "כותרת המצגת (שיעור 3: מדדי פיזור, 51102 תשפ״ז, 36 שקופיות) ותוכנה אומתו מחדש מול תרגול 3 תשפז - .pptx. עם זאת, הקובץ אינו מוצג כהתאמה ודאית למקור Moodle עד להשוואה ישירה מול Moodle. העותק הכפול (עותק של lecture_03_Dispersion.pptx) דולג.",
+      "verificationNotice": "מצגת ההרצאה (עותק של lecture_03_Dispersion.pptx, 36 שקופיות, תשפ״ז) אומתה בהתאמת בייטים מדויקת למקור Moodle (מזהה 181159). קובץ ה-PDF בעל השם הדומה (lecture_03_Dispersion.pdf) אינו ההתאמה המדויקת ל-Moodle ואינו נספר כשיעור נפרד.",
       "excludedFiles": [
-        "עותק של lecture_03_Dispersion.pptx (כפילות פורמט — לא אונדקס)",
+        "lecture_03_Dispersion.pdf (קובץ PDF בעל שם דומה — אינו ההתאמה המדויקת ל-Moodle 181159 ולא נספר כשיעור נפרד)",
         "תרגיל 3 תשפה פתרון.pdf (תשובת מקור למטלה — הוחרג)"
       ],
       "gaps": [
-        "השוואה ישירה מול הקובץ ב-Moodle טרם בוצעה.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "sourceVerificationStatus": "content_verified_unmatched_moodle",
+      "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     },
     {
@@ -297,24 +296,23 @@
       "number": 6,
       "title": "קשר בין משתנים (פירסון וספירמן)",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-06.json",
       "unitCount": 4,
       "questionCount": 25,
       "officialFile": "מצגת שיעור 6.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 6 מדדי קשר תשפז.pptx",
-      "verificationNotice": "כותרת המצגת (שיעור 6: קשר בין משתנים, 51102 תשפ״ז, 48 שקופיות) ותוכנה אומתו מחדש מול תרגול 6 מדדי קשר תשפז.pptx ומול העותק הכפול lecture_06_Correlation.pptx (48 שקופיות זהות). עם זאת, הקובץ אינו מוצג כהתאמה ודאית למקור Moodle עד להשוואה ישירה.",
+      "verificationNotice": "שתי גרסאות ההרצאה של שיעור 6 (48 שקופיות, תשפ״ז) אומתו בהתאמה מדויקת למקורות Moodle: מצגת שיעור 6.pdf (Moodle 199958) ו-lecture_06_Correlation.pptx (Moodle 199959). שתי הגרסאות מייצגות שיעור אחד בלבד ואינן נספרות כשני שיעורים.",
       "excludedFiles": [
-        "lecture_06_Correlation.pptx (כפילות פורמט זהה ל-PDF — לא אונדקס)",
         "פתרון תרגיל 6.pdf (תשובת מקור למטלה — הוחרג)"
       ],
       "gaps": [
-        "השוואה ישירה מול הקובץ ב-Moodle טרם בוצעה.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "sourceVerificationStatus": "content_verified_unmatched_moodle",
-      "reinforcementCount": 12
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12,
+      "pairedExactMatchFile": "lecture_06_Correlation.pptx"
     },
     {
       "id": "lesson-07",
@@ -399,7 +397,7 @@
         "שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן הנושא אינו מכוסה באתר.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה כזהה לגרסת ה-PPTX (35 שקופיות) ונקבעה כמקור הראשי האחיד; התאמה סופית לקובץ ב-Moodle מומלצת לאימות ישיר. שקופית 35 מפנה לשיעור הבא (חוק בייס) שטרם אומת ולכן אינו מכוסה.",
+      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה בהתאמה מדויקת למקור Moodle (מזהה 223787; זהה לגרסת ה-PPTX בת 35 השקופיות שאינה נספרת כשיעור נפרד). שקופית 35 מפנה לשיעור הבא (חוק בייס), שטרם אומת ולכן לא הומצא עבורו תוכן.",
       "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     }

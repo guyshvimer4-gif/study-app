@@ -5,11 +5,11 @@
   "lessonNumber": 3,
   "title": "שיעור 3: מדדי פיזור וההתפלגות הנורמלית",
   "subtitle": "טווח, טווח בין-רבעוני, אחוז טעויות, שונות, סטיית תקן, וכלל 68/95/99.7 בהתפלגות הנורמלית",
-  "verificationNotice": "כותרת המצגת (שיעור 3: מדדי פיזור, 51102 תשפ״ז, 36 שקופיות) ותוכנה אומתו מחדש מול תרגול 3 תשפז - .pptx. עם זאת, המצגת אינה מוצגת כהתאמה ודאית למקור Moodle עד להשוואה ישירה מול Moodle. העותק הכפול (עותק של lecture_03_Dispersion.pptx) דולג.",
+  "verificationNotice": "מצגת ההרצאה (עותק של lecture_03_Dispersion.pptx, 36 שקופיות, תשפ״ז) אומתה בהתאמת בייטים מדויקת למקור Moodle (מזהה 181159). קובץ ה-PDF בעל השם הדומה (lecture_03_Dispersion.pdf) אינו ההתאמה המדויקת ל-Moodle ואינו נספר כשיעור נפרד.",
   "officialSources": [
     {
-      "file": "lecture_03_Dispersion.pdf",
-      "role": "מקור ראשי (36 שקופיות, תשפ״ז — אומת תוכן, לא התאמה ודאית למודל)",
+      "file": "עותק של lecture_03_Dispersion.pptx",
+      "role": "מקור ראשי רשמי (36 שקופיות, תשפ״ז — התאמת בייטים מדויקת למקור Moodle 181159)",
       "coverage": "שקופיות 1–36"
     },
     {
@@ -25,8 +25,7 @@
   ],
   "excludedAndGaps": [
     "הוחרג תרגיל 3 תשפה פתרון.pdf (תשובת מקור למטלה — לא נפתח ולא אונדקס).",
-    "דולג העותק הכפול עותק של lecture_03_Dispersion.pptx (כפילות פורמט — אינו נספר כשיעור נפרד).",
-    "השוואה ישירה של lecture_03_Dispersion.pdf מול הקובץ המדויק ב-Moodle טרם בוצעה.",
+    "דולג קובץ ה-PDF בעל השם הדומה lecture_03_Dispersion.pdf (אינו קובץ ה-PPTX המאומת בהתאמת בייטים מול Moodle 181159 ואינו נספר כשיעור נפרד).",
     "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
   ],
   "learningObjectives": [
@@ -72,7 +71,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 3",
-        "officialFile": "lecture_03_Dispersion.pdf",
+        "officialFile": "עותק של lecture_03_Dispersion.pptx",
         "slides": "שקופיות 3–14",
         "taFile": "תרגול 3 תשפז - .pptx (שקופיות 6–9)"
       },
@@ -321,7 +320,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 3",
-        "officialFile": "lecture_03_Dispersion.pdf",
+        "officialFile": "עותק של lecture_03_Dispersion.pptx",
         "slides": "שקופיות 15–18",
         "taFile": "תרגול 3 תשפז - .pptx (שקופיות 4, 10)",
         "auxiliaryFile": "נוסחאון_תשפו.doc.pdf (עמ׳ 1)"
@@ -573,7 +572,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 3",
-        "officialFile": "lecture_03_Dispersion.pdf",
+        "officialFile": "עותק של lecture_03_Dispersion.pptx",
         "slides": "שקופיות 19–26",
         "taFile": "תרגול 3 תשפז - .pptx (שקופיות 12–17)",
         "auxiliaryFile": "נוסחאון_תשפו.doc.pdf (עמ׳ 1)"
@@ -901,7 +900,7 @@
       "provenance": {
         "course": "חשיבה סטטיסטית בפסיכולוגיה (51102)",
         "lesson": "שיעור 3",
-        "officialFile": "lecture_03_Dispersion.pdf",
+        "officialFile": "עותק של lecture_03_Dispersion.pptx",
         "slides": "שקופיות 27–35",
         "auxiliaryFile": "נוסחאון_תשפו.doc.pdf (עמ׳ 2)"
       },

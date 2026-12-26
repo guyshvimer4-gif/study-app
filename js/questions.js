@@ -60,7 +60,7 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
     : '<span class="badge badge-pending">טרם נפתר</span>';
 
   meta.innerHTML = `
-    <span class="question-index">${formatRtlSafeHtml(indexLabel)} · ${escapeHtml(question.difficultyTag || '')}</span>
+    <span class="question-index">${formatRtlSafeHtml(indexLabel)} · ${formatRtlSafeHtml(question.difficultyTag || '')}</span>
     ${statusBadge}
   `;
   card.appendChild(meta);

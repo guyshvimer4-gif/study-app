@@ -8,7 +8,7 @@
   "officialSources": [
     {
       "file": "lecture_10_Conditional_Probability _1.pdf",
-      "role": "מקור ראשי רשמי (35 שקופיות, סמסטר א׳ תשפ״ז — גרסת PDF זהה ל-PPTX)",
+      "role": "מקור ראשי רשמי (35 שקופיות, סמסטר א׳ תשפ״ז — התאמה מדויקת ל-Moodle 223787)",
       "coverage": "שקופיות 1–35"
     },
     {
@@ -1476,6 +1476,6 @@
       }
     }
   ],
-  "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה כזהה לגרסת ה-PPTX (35 שקופיות) ונקבעה כמקור הראשי האחיד; התאמה סופית למקור Moodle טרם אומתה ישירות. לא נוסף תוכן לשיעור בייס בהיעדר מקור מאומת.",
+  "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה בהתאמה מדויקת למקור Moodle (מזהה 223787; זהה לגרסת ה-PPTX בת 35 השקופיות שאינה נספרת כשיעור נפרד). שקופית 35 מפנה לשיעור הבא (חוק בייס), שטרם אומת ולכן לא הומצא עבורו תוכן.",
   "sourceVerificationStatus": "verified_exact"
 }
