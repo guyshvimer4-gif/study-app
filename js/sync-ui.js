@@ -1,4 +1,5 @@
-// Incremental Sync Diff Checker (Baseline vs Sync + SHA-256) & Course/Lesson JSON Import/Export UI
+// Incremental Sync Diff Checker (Baseline vs Full SHA-256 Default + 6-Category Diff)
+// & Local Course/Lesson JSON Import/Export UI with Readiness Review Gate
 import { escapeHtml, formatRtlSafeHtml } from './bidi.js';
 import {
   loadCustomBundles,
@@ -7,6 +8,7 @@ import {
   deleteCustomLesson,
   deleteCustomCourse
 } from './storage.js';
+import { evaluateLessonReadiness } from './readiness-check.js';
 
 const ID_RE = /\b\d{8,9}\b/;
 const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -19,10 +21,83 @@ const EXCLUDED_PATTERNS = [
   'sync-state.json', 'תפיסת נסיבות.pdf'
 ];
 
-function isExcludedPath(relPath) {
+export function isExcludedPath(relPath) {
   if (ID_RE.test(relPath)) return true;
   if (relPath.includes('/data/courses/') || relPath.includes('/.git/')) return true;
   return EXCLUDED_PATTERNS.some((p) => relPath.includes(p));
+}
+
+// Pure 6-category diff engine (exported for automated regression tests):
+// modified, mtimeOnly, added, duplicate, renamed (ONLY when old path no longer exists), removed (even when newFiles is empty)
+export function classifyFileChanges(oldFiles, newFiles) {
+  const oldMap = new Map();
+  for (const f of oldFiles || []) oldMap.set(f.key, f);
+  const newMap = new Map();
+  for (const f of newFiles || []) newMap.set(f.key, f);
+
+  const unchanged = [];
+  const modified = [];
+  const mtimeOnly = [];
+  const existingHashes = new Set();
+
+  // 1. Keys present in BOTH old and new
+  for (const [k, nv] of newMap.entries()) {
+    if (!oldMap.has(k)) continue;
+    const ov = oldMap.get(k);
+    if (ov.sha256 && nv.sha256 && ov.sha256 !== nv.sha256) {
+      modified.push(nv);
+    } else if (ov.size !== nv.size) {
+      modified.push(nv);
+    } else if (Math.abs((ov.mtime || 0) - (nv.mtime || 0)) > 2) {
+      mtimeOnly.push(nv);
+    } else {
+      unchanged.push(nv);
+    }
+    if (nv.sha256) existingHashes.add(nv.sha256);
+  }
+
+  // 2. Old keys that NO LONGER EXIST in newMap
+  const missingOldKeys = [];
+  const missingByHash = new Map();
+  for (const [k, ov] of oldMap.entries()) {
+    if (newMap.has(k)) continue;
+    missingOldKeys.push(k);
+    if (ov.sha256) {
+      if (!missingByHash.has(ov.sha256)) missingByHash.set(ov.sha256, []);
+      missingByHash.get(ov.sha256).push(k);
+    }
+  }
+
+  // 3. New keys not present in oldMap -> renamed (old path gone) | duplicate (content exists at another live path) | added
+  const added = [];
+  const duplicate = [];
+  const renamed = [];
+  const matchedMissing = new Set();
+
+  for (const [k, nv] of newMap.entries()) {
+    if (oldMap.has(k)) continue;
+    const h = nv.sha256;
+    const missingQueue = h ? missingByHash.get(h) : null;
+    if (missingQueue && missingQueue.length > 0) {
+      const oldKey = missingQueue.shift();
+      renamed.push({ oldKey, key: nv.key, size: nv.size, mtime: nv.mtime, sha256: h });
+      matchedMissing.add(oldKey);
+      existingHashes.add(h);
+    } else if (h && existingHashes.has(h)) {
+      duplicate.push(nv);
+    } else {
+      added.push(nv);
+      if (h) existingHashes.add(h);
+    }
+  }
+
+  // 4. Remaining unmatched missing old keys -> removed (even when newFiles is empty!)
+  const removed = [];
+  for (const k of missingOldKeys) {
+    if (!matchedMissing.has(k)) removed.push(oldMap.get(k));
+  }
+
+  return { unchanged, modified, mtimeOnly, added, duplicate, renamed, removed };
 }
 
 function loadBrowserBaseline() {
@@ -80,7 +155,7 @@ function downloadJsonFile(filename, obj) {
 }
 
 function resolveBaseline(syncState, browserBaseline) {
-  if (browserBaseline && Array.isArray(browserBaseline.files) && browserBaseline.files.length > 0) {
+  if (browserBaseline && Array.isArray(browserBaseline.files)) {
     return {
       source: 'browser',
       timestamp: browserBaseline.savedAt,
@@ -109,10 +184,10 @@ export async function renderSyncDialogBody(container, fetchJson) {
   let activeBaseline = resolveBaseline(syncState, browserBaseline);
   let lastSnapshot = null;
 
-  const baselineStatusText = activeBaseline
-    ? (activeBaseline.source === 'browser'
-      ? `קו בסיס מקומי בדפדפן (${new Date(activeBaseline.timestamp).toLocaleString('he-IL')} · ${activeBaseline.files.length} קבצים)`
-      : `מניפסט פרטי מקומי (${new Date(activeBaseline.timestamp).toLocaleString('he-IL')} · ${activeBaseline.files.length} קבצים)`)
+  const formatBaselineLabel = (bl) => bl
+    ? (bl.source === 'browser'
+      ? `קו בסיס מקומי בדפדפן (${new Date(bl.timestamp).toLocaleString('he-IL')} · ${bl.files.length} קבצים)`
+      : `מניפסט פרטי מקומי (${new Date(bl.timestamp).toLocaleString('he-IL')} · ${bl.files.length} קבצים)`)
     : 'טרם נקבע קו בסיס';
 
   const courseRows = syncState && syncState.courses
@@ -124,19 +199,19 @@ export async function renderSyncDialogBody(container, fetchJson) {
           <td><span class="ltr-inline">${info.localCount || 0}</span></td>
         </tr>
       `).join('')
-    : '<tr><td colspan="4" style="text-align:start;"><strong>טרם נקבע קו בסיס פרטי בשרת:</strong> קובץ המניפסט הפרטי (<code class="ltr-inline">data/sync-state.json</code>) אינו מתווסף לענף הציבורי לשמירה על פרטיות. כדי לקבוע קו בסיס מקומי בדפדפן זה בחרו תיקייה למטה, או הריצו מקומית <code class="ltr-inline">sync_scan_template.py</code>.</td></tr>';
+    : '<tr><td colspan="4" style="text-align:start;"><strong>טרם נקבע קו בסיס בשרת:</strong> קובץ המניפסט הפרטי (<code class="ltr-inline">data/sync-state.json</code>) אינו עולה לענף הציבורי. קבעו קו בסיס מקומי בדפדפן בלחיצה מפורשת למטה, או הריצו מקומית <code class="ltr-inline">sync_scan_template.py</code>.</td></tr>';
 
   const defaultPrompt = buildIncrementalPrompt(activeBaseline, []);
 
   container.innerHTML = `
     <section style="margin-block-end:1rem;padding:0.85rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-subtle);">
       <p style="margin:0 0 0.45rem;font-size:0.92rem;">
-        מצב קו בסיס נוכחי: <strong id="sync-baseline-label">${escapeHtml(baselineStatusText)}</strong>
+        מצב קו בסיס נוכחי: <strong id="sync-baseline-label">${escapeHtml(formatBaselineLabel(activeBaseline))}</strong>
       </p>
       <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.84rem;color:var(--ink-secondary);">
-        <li><strong>הפרדת קו בסיס מסנכרון:</strong> כשאין מניפסט קודם מוצג <strong>״טרם נקבע קו בסיס״</strong> — בחירת תיקייה ראשונה קובעת קו בסיס בלי לדווח שכל הקבצים חדשים ובלי להציג את האתר כאילו פורסם מחדש.</li>
-        <li><strong>סינון ראשוני + SHA-256:</strong> שם/נתיב, גודל וזמן שינוי משמשים סינון ראשוני בלבד; כשנדרש אימות תכולה מתבצעת השוואת <strong>SHA-256</strong>. קובץ ששינה שם או זמן בלבד אינו דורש חידוש שיעור.</li>
-        <li><strong>פעולה מקומית לדפדפן בלבד:</strong> בחירת תיקייה וייבוא JSON פועלים מקומית בדפדפן זה בלבד ואינם מפרסמים את האתר — <strong>רק בנייה ופרסום מחליפים את נתוני ברירת המחדל לכולם</strong>.</li>
+        <li><strong>קו בסיס מקומי בפעולה מפורשת בלבד:</strong> ללא קו בסיס קודם מוצג <strong>״טרם נקבע קו בסיס״</strong> בלי לדווח שכל הקבצים חדשים — קו הבסיס נשמר או מתעדכן רק בלחיצה מפורשת על כפתור השמירה.</li>
+        <li><strong>אימות SHA-256 מלא כברירת מחדל:</strong> כל קובץ מתאים נבדק לפי תוכן (SHA-256) כדי לזהות גם עריכה ללא שינוי בגודל או בחותמת הזמן, ולהבחין בין עריכת תוכן, שינוי חותמת זמן בלבד, קובץ חדש, עותק כפול, שינוי שם אמיתי והסרה.</li>
+        <li><strong>מקומי לדפדפן ואינו מפרסם:</strong> סריקה או ייבוא מקומי אינם מוחקים/משנים שיעורים אוטומטית ואינם מפרסמים את האתר — <strong>רק בנייה, בדיקות מוכנות ופרסום מחליפים את נתוני ברירת המחדל לכולם</strong>.</li>
       </ul>
     </section>
 
@@ -150,20 +225,20 @@ export async function renderSyncDialogBody(container, fetchJson) {
     </section>
 
     <section style="margin-block-end:1.1rem;padding:0.9rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-subtle);">
-      <h3 style="margin:0 0 0.45rem;font-size:1rem;">1. בדיקת שינויים מקומית בדפדפן (ללא העלאת קבצים)</h3>
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">1. בדיקת שינויים מקומית בדפדפן (בדיקת SHA-256 מלאה כברירת מחדל)</h3>
       <p style="margin:0 0 0.6rem;font-size:0.86rem;color:var(--ink-secondary);">
-        בחרו את תיקיית הקורסים המקומית במחשב. הקבצים נבדקים מקומית בדפדפן בלבד (סינון ראשוני לפי נתיב/גודל/זמן שינוי ואימות תכולה באמצעות <span class="ltr-inline">SHA-256</span>). פעולה זו אינה משנה את נתוני הלימוד שלכם ואינה מפרסמת את האתר.
+        בחרו תיקיית קורסים מקומית במחשב. הקבצים נבדקים מקומית בדפדפן בלבד ללא העלאה, ללא שינוי או מחיקה של שיעורים וללא איפוס התקדמות.
       </p>
-      <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.84rem;margin-block-end:0.65rem;cursor:pointer;">
-        <input type="checkbox" id="sync-force-sha256" />
-        <span>אמת <span class="ltr-inline">SHA-256</span> מלא לכל הקבצים (גם אם גודל וזמן שינוי לא השתנו)</span>
+      <label style="display:flex;align-items:flex-start;gap:0.45rem;font-size:0.83rem;margin-block-end:0.65rem;cursor:pointer;color:var(--ink-secondary);">
+        <input type="checkbox" id="sync-fast-prefilter" style="margin-block-start:0.2rem;" />
+        <span><strong>מצב בדיקה מהירה ראשונית בלבד</strong> (סינון לפי גודל וחותמת זמן — אזהרה: עלול להחמיץ עריכות תוכן כשהגודל וחותמת הזמן נשארים זהים)</span>
       </label>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
         <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-          📂 בחירת תיקייה (קביעת קו בסיס / השוואה)
+          📂 בחירת תיקייה לסריקה מקומית
           <input type="file" id="sync-dir-input" webkitdirectory multiple hidden />
         </label>
-        <button type="button" id="btn-save-browser-baseline" class="btn btn-secondary btn-sm" hidden>💾 שמור תמונת מצב כקו בסיס בדפדפן</button>
+        <button type="button" id="btn-save-browser-baseline" class="btn btn-primary btn-sm" hidden>💾 שמור / עדכן קו בסיס מקומי בדפדפן</button>
         <button type="button" id="btn-clear-browser-baseline" class="btn btn-ghost btn-sm" ${browserBaseline ? '' : 'hidden'}>איפוס קו בסיס מקומי</button>
         <span id="sync-diff-status" style="font-size:0.85rem;color:var(--ink-muted);" role="status" aria-live="polite"></span>
       </div>
@@ -171,9 +246,10 @@ export async function renderSyncDialogBody(container, fetchJson) {
     </section>
 
     <section style="margin-block-end:1rem;">
-      <h3 style="margin:0 0 0.4rem;font-size:1rem;">2. פקודה מוכנה לסריקה מקומית / סוכן</h3>
+      <h3 style="margin:0 0 0.4rem;font-size:1rem;">2. פקודה מוכנה לסריקה מקומית (CLI / סוכן)</h3>
       <p style="margin:0 0 0.45rem;font-size:0.85rem;color:var(--ink-secondary);">
-        בטרמינל מקומי (עם מניפסט פרטי שאינו עולה לענף הציבורי): <code class="ltr-inline">python3 sync_scan_template.py --local &lt;courses_dir&gt; --state &lt;private_manifest.json&gt;</code> — או הדביקו את הפרומפט הבא לסוכן:
+        בטרמינל מקומי (בדיקת SHA-256 מלאה כברירת מחדל, עם מניפסט פרטי שאינו עולה לענף הציבורי):
+        <code class="ltr-inline">python3 sync_scan_template.py --local &lt;courses_dir&gt; --state &lt;private_manifest.json&gt;</code>
       </p>
       <textarea id="sync-prompt-ta" class="prompt-preview" style="min-block-size:9.5rem;" readonly>${escapeHtml(defaultPrompt)}</textarea>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-block-start:0.5rem;">
@@ -184,7 +260,7 @@ export async function renderSyncDialogBody(container, fetchJson) {
   `;
 
   const dirInput = container.querySelector('#sync-dir-input');
-  const forceShaCb = container.querySelector('#sync-force-sha256');
+  const fastPrefilterCb = container.querySelector('#sync-fast-prefilter');
   const baselineLabel = container.querySelector('#sync-baseline-label');
   const saveBaselineBtn = container.querySelector('#btn-save-browser-baseline');
   const clearBaselineBtn = container.querySelector('#btn-clear-browser-baseline');
@@ -196,26 +272,27 @@ export async function renderSyncDialogBody(container, fetchJson) {
     if (!lastSnapshot) return;
     const savedObj = {
       savedAt: new Date().toISOString(),
+      hashAlgorithm: 'sha256',
       files: lastSnapshot
     };
     saveBrowserBaseline(savedObj);
     browserBaseline = savedObj;
     activeBaseline = resolveBaseline(syncState, browserBaseline);
-    baselineLabel.textContent = `קו בסיס מקומי בדפדפן (${new Date(savedObj.savedAt).toLocaleString('he-IL')} · ${savedObj.files.length} קבצים)`;
+    baselineLabel.textContent = formatBaselineLabel(activeBaseline);
     saveBaselineBtn.hidden = true;
     clearBaselineBtn.hidden = false;
-    diffStatus.textContent = '✓ קו הבסיס המקומי בדפדפן עודכן (מקומי לדפדפן זה בלבד; האתר לא פורסם מחדש ונתוני הלימוד לא אופסו).';
+    diffStatus.textContent = `✓ קו הבסיס המקומי בדפדפן נשמר במפורש (${savedObj.files.length} קבצים עם SHA-256; האתר לא פורסם מחדש ונתוני הלימוד לא אופסו).`;
+    promptTa.value = buildIncrementalPrompt(activeBaseline, []);
   });
 
   clearBaselineBtn.addEventListener('click', () => {
     clearBrowserBaseline();
     browserBaseline = null;
     activeBaseline = resolveBaseline(syncState, null);
-    baselineLabel.textContent = activeBaseline
-      ? `מניפסט פרטי מקומי (${new Date(activeBaseline.timestamp).toLocaleString('he-IL')} · ${activeBaseline.files.length} קבצים)`
-      : 'טרם נקבע קו בסיס';
+    baselineLabel.textContent = formatBaselineLabel(activeBaseline);
     clearBaselineBtn.hidden = true;
     saveBaselineBtn.hidden = true;
+    lastSnapshot = null;
     diffResults.innerHTML = '';
     diffStatus.textContent = 'קו הבסיס המקומי בדפדפן נוקה (נתוני הלימוד וההתקדמות נשמרו ללא שינוי).';
     promptTa.value = buildIncrementalPrompt(activeBaseline, []);
@@ -225,7 +302,10 @@ export async function renderSyncDialogBody(container, fetchJson) {
     const files = Array.from(dirInput.files || []);
     if (files.length === 0) return;
 
-    diffStatus.textContent = `מבצע סינון ראשוני ואימות SHA-256 עבור ${files.length} קבצים...`;
+    const useFastPrefilter = Boolean(fastPrefilterCb && fastPrefilterCb.checked);
+    diffStatus.textContent = useFastPrefilter
+      ? `מבצע בדיקה ראשונית מהירה (${files.length} קבצים)...`
+      : `מבצע בדיקת SHA-256 מלאה לכל ${files.length} הקבצים...`;
     diffResults.innerHTML = '';
     saveBaselineBtn.hidden = true;
 
@@ -247,118 +327,74 @@ export async function renderSyncDialogBody(container, fetchJson) {
 
     const cryptoAvailable = Boolean(window.crypto && window.crypto.subtle);
 
-    // Case A: No prior baseline -> establish initial baseline without reporting all files as new!
+    // Case A: No prior baseline -> NEVER report all files as new, NEVER auto-save baseline!
     if (!activeBaseline) {
       const snapshot = [];
       for (const item of eligible) {
         const sha256 = cryptoAvailable ? await computeSha256Hex(item.file) : null;
         snapshot.push({ key: item.key, size: item.size, mtime: item.mtime, sha256 });
       }
-      const savedObj = { savedAt: new Date().toISOString(), files: snapshot };
-      saveBrowserBaseline(savedObj);
-      browserBaseline = savedObj;
-      activeBaseline = resolveBaseline(syncState, browserBaseline);
       lastSnapshot = snapshot;
-
-      baselineLabel.textContent = `קו בסיס מקומי בדפדפן (${new Date(savedObj.savedAt).toLocaleString('he-IL')} · ${snapshot.length} קבצים)`;
-      clearBaselineBtn.hidden = false;
-      diffStatus.textContent = `נקבע קו בסיס ראשוני בדפדפן (${snapshot.length} קבצים תקינים, ${skippedExcluded} מוחרגים/פרטיים דולגו).`;
+      saveBaselineBtn.hidden = false;
+      diffStatus.textContent = `טרם נקבע קו בסיס · נסרקו ${snapshot.length} קבצים מתאימים (${skippedExcluded} מוחרגים/פרטיים דולגו).`;
       diffResults.innerHTML = `
-        <div style="padding:0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);font-size:0.86rem;">
-          <p style="margin:0 0 0.4rem;"><strong>טרם נקבע קו בסיס קודם</strong> — ולכן התיקייה נשמרה כעת כ<strong>קו בסיס ראשוני מקומי בדפדפן זה בלבד</strong> (${cryptoAvailable ? 'כולל טביעות SHA-256' : 'ללא SHA-256 — נדרש HTTPS או localhost'}).</p>
-          <p style="margin:0;color:var(--ink-secondary);">הקבצים <strong>לא</strong> דווחו כחדשים והאתר <strong>לא</strong> פורסם מחדש. בבדיקה הבאה של התיקייה יוצגו רק שינויי תוכן אמיתיים מול קו בסיס זה.</p>
+        <div style="padding:0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);font-size:0.86rem;">
+          <p style="margin:0 0 0.4rem;"><strong>טרם נקבע קו בסיס קודם:</strong> נמצאו ${snapshot.length} קבצים מתאימים (${cryptoAvailable ? 'חושבו טביעות SHA-256 מלאות' : 'נדרש HTTPS או localhost לחישוב SHA-256'}). הקבצים <strong>לא</strong> מדווחים כחדשים וקו הבסיס <strong>טרם נשמר</strong>.</p>
+          <p style="margin:0;color:var(--ink-secondary);">לחצו במפורש על <strong>💾 שמור / עדכן קו בסיס מקומי בדפדפן</strong> כדי לקבוע תמונת מצב זו כקו בסיס (פעולה מקומית בלבד; אינה משנה שיעורים ואינה מפרסמת את האתר).</p>
         </div>
       `;
-      promptTa.value = buildIncrementalPrompt(activeBaseline, []);
+      promptTa.value = buildIncrementalPrompt(null, []);
       return;
     }
 
-    // Case B: Prior baseline exists -> pre-filter by (key, size, mtime), verify content via SHA-256
-    const knownByKey = new Map();
-    const knownByHash = new Map();
-    for (const prev of activeBaseline.files) {
-      knownByKey.set(prev.key, prev);
-      if (prev.sha256) {
-        if (!knownByHash.has(prev.sha256)) knownByHash.set(prev.sha256, []);
-        knownByHash.get(prev.sha256).push(prev.key);
-      }
-    }
+    // Case B: Prior baseline exists -> Full SHA-256 by default (optional preliminary fast prefilter only if explicitly checked)
+    const oldByKey = new Map();
+    for (const prev of activeBaseline.files) oldByKey.set(prev.key, prev);
 
-    const forceFullSha = Boolean(forceShaCb && forceShaCb.checked);
-    const added = [];
-    const modified = [];
-    const modifiedNoBaselineHash = [];
-    const renamedOnly = [];
-    const mtimeOnly = [];
-    const nextSnapshot = [];
-
+    const currentSnapshot = [];
     for (const item of eligible) {
-      const prev = knownByKey.get(item.key);
-      const fastMatch = Boolean(
+      const prev = oldByKey.get(item.key);
+      const canFastSkip = Boolean(
+        useFastPrefilter &&
         prev &&
+        prev.sha256 &&
         prev.size === item.size &&
-        Math.abs((prev.mtime || 0) - item.mtime) <= 5
+        Math.abs((prev.mtime || 0) - item.mtime) <= 2
       );
-
-      if (fastMatch && !forceFullSha) {
-        nextSnapshot.push({
-          key: item.key,
-          size: item.size,
-          mtime: item.mtime,
-          sha256: prev.sha256 || null
-        });
-        continue;
-      }
-
-      const curHash = cryptoAvailable ? await computeSha256Hex(item.file) : null;
-      nextSnapshot.push({
-        key: item.key,
-        size: item.size,
-        mtime: item.mtime,
-        sha256: curHash || (prev && prev.sha256) || null
-      });
-
-      if (prev) {
-        if (curHash && prev.sha256) {
-          if (curHash === prev.sha256) {
-            if (!fastMatch) mtimeOnly.push({ key: item.key });
-          } else {
-            modified.push({ key: item.key, size: item.size, mtime: item.mtime });
-          }
-        } else if (!fastMatch) {
-          modifiedNoBaselineHash.push({ key: item.key, size: item.size, mtime: item.mtime });
-        }
-      } else {
-        if (curHash && knownByHash.has(curHash)) {
-          renamedOnly.push({ key: item.key, oldKey: knownByHash.get(curHash)[0] });
-        } else {
-          added.push({ key: item.key, size: item.size, mtime: item.mtime });
-        }
-      }
+      const sha256 = canFastSkip
+        ? prev.sha256
+        : (cryptoAvailable ? await computeSha256Hex(item.file) : null);
+      currentSnapshot.push({ key: item.key, size: item.size, mtime: item.mtime, sha256 });
     }
 
-    lastSnapshot = nextSnapshot;
+    lastSnapshot = currentSnapshot;
     saveBaselineBtn.hidden = false;
 
-    const realChangesCount = added.length + modified.length + modifiedNoBaselineHash.length;
-    const metaOnlyCount = renamedOnly.length + mtimeOnly.length;
+    const res = classifyFileChanges(activeBaseline.files, currentSnapshot);
+    const contentDeltaCount = res.added.length + res.modified.length;
 
-    diffStatus.textContent = `נסרקו ${eligible.length} קבצים תקינים (${skippedExcluded} מוחרגים דולגו) · ${realChangesCount} שינויי תוכן ממשיים · ${metaOnlyCount} שינוי שם/זמן בלבד (ללא צורך בחידוש שיעור).`;
+    diffStatus.textContent =
+      `נסרקו ${eligible.length} קבצים מתאימים (${skippedExcluded} מוחרגים דולגו) · ` +
+      `עריכת תוכן: ${res.modified.length} · חדש: ${res.added.length} · כפול: ${res.duplicate.length} · ` +
+      `שינוי שם אמיתי: ${res.renamed.length} · חותמת זמן בלבד: ${res.mtimeOnly.length} · הוסרו: ${res.removed.length}.`;
 
     const deltaList = [
-      ...added.map((x) => `[חדש] ${x.key}`),
-      ...modified.map((x) => `[תוכן שונה — SHA-256] ${x.key}`),
-      ...modifiedNoBaselineHash.map((x) => `[גודל/זמן שונה — נדרש אימות SHA-256 במניפסט] ${x.key}`)
+      ...res.added.map((x) => `[קובץ חדש] ${x.key}`),
+      ...res.modified.map((x) => `[עריכת תוכן — SHA-256] ${x.key}`)
     ];
 
     let html = '';
-    if (realChangesCount === 0) {
-      html += '<p style="margin:0 0 0.5rem;color:var(--ok-ink);font-weight:600;">✓ לא זוהו שינויי תוכן ממשיים הדורשים חידוש שיעור מול קו הבסיס.</p>';
-    } else {
+    if (useFastPrefilter) {
+      html += '<p style="margin:0 0 0.5rem;font-size:0.83rem;color:var(--amber-ink);">⚠ בוצעה בדיקה ראשונית מהירה (עלולה להחמיץ עריכת תוכן כשהגודל וחותמת הזמן נשארים זהים). לאימות מלא בטלו את הסימון והריצו שוב.</p>';
+    }
+
+    if (contentDeltaCount === 0 && res.removed.length === 0) {
+      html += '<p style="margin:0 0 0.5rem;color:var(--ok-ink);font-weight:600;">✓ לא זוהו עריכות תוכן, קבצים חדשים או הסרות מול קו הבסיס.</p>';
+    } else if (contentDeltaCount > 0) {
       html += `
         <div style="margin-block-end:0.65rem;">
-          <p style="margin:0 0 0.35rem;font-weight:700;font-size:0.88rem;">שינויי תוכן ממשיים (דורשים עדכון שיעור, בנייה ופרסום):</p>
-          <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.85rem;max-block-size:10rem;overflow:auto;">
+          <p style="margin:0 0 0.35rem;font-weight:700;font-size:0.88rem;">שינויי תוכן ממשיים (מועמדים לבדיקה, עריכה, בדיקות מוכנות ובנייה/פרסום):</p>
+          <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.85rem;max-block-size:9rem;overflow:auto;">
             ${deltaList.slice(0, 60).map((d) => `<li>${formatRtlSafeHtml(d)}</li>`).join('')}
             ${deltaList.length > 60 ? `<li>…ועוד ${deltaList.length - 60} קבצים</li>` : ''}
           </ul>
@@ -366,21 +402,34 @@ export async function renderSyncDialogBody(container, fetchJson) {
       `;
     }
 
-    if (metaOnlyCount > 0) {
+    if (res.removed.length > 0) {
       html += `
-        <div style="padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);font-size:0.84rem;color:var(--ink-secondary);margin-block-end:0.5rem;">
-          <strong>שינוי שם או זמן שינוי בלבד (SHA-256 זהה — אין צורך לחדש שיעור):</strong>
+        <div style="padding:0.6rem 0.75rem;border:1px solid var(--amber);border-radius:var(--radius-sm);background:var(--bg-warn-soft);font-size:0.84rem;color:var(--amber-ink);margin-block-end:0.55rem;">
+          <strong>קבצים שהוסרו מקו הבסיס (${res.removed.length}) — מדווח בנפרד ואינו מוחק שיעורים אוטומטית:</strong>
           <ul style="margin:0.35rem 0 0;padding-inline-start:1.2rem;max-block-size:7rem;overflow:auto;">
-            ${renamedOnly.slice(0, 20).map((r) => `<li>[שם שונה בלבד] ${formatRtlSafeHtml(r.oldKey)} ← ${formatRtlSafeHtml(r.key)}</li>`).join('')}
-            ${mtimeOnly.slice(0, 20).map((m) => `<li>[זמן שינוי בלבד] ${formatRtlSafeHtml(m.key)}</li>`).join('')}
+            ${res.removed.slice(0, 30).map((r) => `<li>[הוסר] ${formatRtlSafeHtml(r.key)}</li>`).join('')}
+            ${res.removed.length > 30 ? `<li>…ועוד ${res.removed.length - 30} קבצים</li>` : ''}
           </ul>
         </div>
       `;
     }
 
-    html += '<p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">הערה: בדיקה זו פועלת מקומית בדפדפן בלבד ואינה מפרסמת מחדש את האתר. רק בנייה ופרסום של קובצי האתר מחליפים את נתוני ברירת המחדל לכולם.</p>';
-    diffResults.innerHTML = html;
+    const nonContentCount = res.duplicate.length + res.renamed.length + res.mtimeOnly.length;
+    if (nonContentCount > 0) {
+      html += `
+        <div style="padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-elevated);font-size:0.84rem;color:var(--ink-secondary);margin-block-end:0.5rem;">
+          <strong>שינויי מטא-דאטה / כפילויות (SHA-256 זהה — אין צורך לחדש שיעור):</strong>
+          <ul style="margin:0.35rem 0 0;padding-inline-start:1.2rem;max-block-size:7rem;overflow:auto;">
+            ${res.renamed.slice(0, 20).map((r) => `<li>[שינוי שם אמיתי — הנתיב הישן הוסר] ${formatRtlSafeHtml(r.oldKey)} ← ${formatRtlSafeHtml(r.key)}</li>`).join('')}
+            ${res.duplicate.slice(0, 20).map((d) => `<li>[עותק כפול — תוכן זהה לנתיב קיים] ${formatRtlSafeHtml(d.key)}</li>`).join('')}
+            ${res.mtimeOnly.slice(0, 20).map((m) => `<li>[חותמת זמן בלבד] ${formatRtlSafeHtml(m.key)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
 
+    html += '<p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">הערה: סריקה זו מקומית לדפדפן בלבד, אינה מעדכנת את קו הבסיס אוטומטית, אינה משנה/מוחקת שיעורים ואינה מפרסמת את האתר.</p>';
+    diffResults.innerHTML = html;
     promptTa.value = buildIncrementalPrompt(activeBaseline, deltaList);
   });
 
@@ -401,12 +450,11 @@ export async function renderSyncDialogBody(container, fetchJson) {
 function buildIncrementalPrompt(activeBaseline, deltaList) {
   const ts = (activeBaseline && activeBaseline.timestamp) || 'טרם נקבע קו בסיס';
   const lines = [
-    `בצע בדיקת סנכרון אינקרמנטלית מול המניפסט הפרטי המקומי (מצב קו בסיס: ${ts}).`,
-    `השתמש ב-sync_scan_template.py (או בסקריפט המקומי שלך) עם סינון ראשוני לפי שם/גודל/זמן שינוי ואימות תכולה ב-SHA-256:`,
-    `1. אם אין מניפסט קודם — קבע קו בסיס בלבד ("טרם נקבע קו בסיס") בלי לדווח שכל הקבצים חדשים.`,
-    `2. קובץ ששינה שם או זמן שינוי בלבד (SHA-256 זהה) אינו דורש חידוש שיעור.`,
-    `3. עדכן רק שיעורים שתוכנם השתנה בפועל, שמור את המניפסט הפרטי מקומית בלבד (לעולם לא להעלות את data/sync-state.json לענף הציבורי), והצג diff לפני בנייה ופרסום.`,
-    `4. הקפד לא לפתוח קובצי ת״ז, מסמכים אישיים, פתרונות מטלות או סריקות ספרים מלאות.`
+    `בצע בדיקת סנכרון עם SHA-256 מלא כברירת מחדל מול המניפסט הפרטי המקומי (קו בסיס: ${ts}).`,
+    `השתמש ב-sync_scan_template.py (ללא --fast-prefilter לאימות תכולה מלא):`,
+    `1. אם אין קו בסיס קודם — הצג "טרם נקבע קו בסיס" ושמור קו בסיס רק בהפעלה מפורשת (--update).`,
+    `2. הבדל בין עריכת תוכן, חותמת זמן בלבד, קובץ חדש, עותק כפול, שינוי שם אמיתי (רק כשהנתיב הישן הוסר) והסרה.`,
+    `3. אל תמחק ואל תשנה שיעורים אוטומטית; העבר חומר חדש לבדיקת מוכנות לפני סימון כמוכן, ולעולם אל תעלה את data/sync-state.json לענף הציבורי.`
   ];
   if (deltaList && deltaList.length > 0) {
     lines.push('', 'שינויי תוכן שזוהו בבדיקה המקומית בדפדפן:');
@@ -490,19 +538,19 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
     </section>
 
     <section style="margin-block-end:1.1rem;">
-      <h3 style="margin:0 0 0.45rem;font-size:1rem;">ייבוא וייצוא שיעורים וקורסים (JSON) — מקומי לדפדפן זה בלבד</h3>
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">ייבוא וייצוא שיעורים וקורסים (JSON) — הכנה לבדיקה מקומית בלבד</h3>
       <div style="margin:0 0 0.65rem;padding:0.7rem 0.85rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-subtle);font-size:0.84rem;color:var(--ink-secondary);">
         <ul style="margin:0;padding-inline-start:1.2rem;">
-          <li><strong>מקומי לדפדפן בלבד:</strong> ייבוא JSON נשמר ב־<code class="ltr-inline">localStorage</code> של דפדפן זה בלבד ואינו מפרסם שינויים לאתר. <strong>רק בנייה ופרסום מחליפים את נתוני ברירת המחדל לכולם.</strong></li>
-          <li><strong>עדיפות על שיעור ברירת מחדל:</strong> ייבוא שיעור עם מזהה (<code class="ltr-inline">lessonId</code>) קיים <strong>יגבור (Override)</strong> על שיעור ברירת המחדל בדפדפן זה.</li>
-          <li><strong>השוואה בטוחה ללא איפוס התקדמות:</strong> להשוואה מול גרסת ברירת המחדל הנקייה פתחו את האתר ב<strong>חלון פרטי נקי (Incognito)</strong> — אל תאפסו את נתוני הלימוד שלכם. הסרת ייבוא למטה מחזירה את ברירת המחדל תוך שמירה מלאה על ההתקדמות.</li>
+          <li><strong>ייבוא מקומי = ממתין לבדיקה בלבד:</strong> ייבוא JSON מכין את החומר לבדיקה מקומית בדפדפן (<code class="ltr-inline">localStorage</code>) — הוא <strong>אינו מסמן אותו כמוכן ואינו מפרסם את האתר</strong>. רק בנייה, מעבר כל בדיקות המוכנות ופרסום מחליפים את נתוני ברירת המחדל לכולם.</li>
+          <li><strong>שער בדיקת מוכנות אוטומטי:</strong> כל שיעור מיובא נבדק אוטומטית מול סכמה, פרטיות, תצוגה מתמטית/RTL, פרטי מקור וכיסוי שאלות ליבה וחיזוק בכל יחידה.</li>
+          <li><strong>השוואה בטוחה ללא איפוס התקדמות:</strong> ייבוא עם מזהה קיים גובר בדפדפן זה בלבד; השוו מול חלון פרטי נקי (Incognito) בלי לאפס נתוני לימוד. הסרת הטיוטה מחזירה את ברירת המחדל ושומרת על ההתקדמות.</li>
         </ul>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
         <button type="button" id="btn-dl-template" class="btn btn-secondary btn-sm">⬇ הורדת תבנית שיעור ריקה (JSON)</button>
         ${currentLessonContext ? '<button type="button" id="btn-dl-current-lesson" class="btn btn-secondary btn-sm">⬇ ייצוא השיעור הפעיל (JSON)</button>' : ''}
         <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-          ⬆ ייבוא קובץ שיעור או קורס (JSON)
+          ⬆ ייבוא שיעור או קורס לבדיקה מקומית (JSON)
           <input type="file" id="import-json-input" accept=".json,application/json" hidden />
         </label>
       </div>
@@ -522,24 +570,31 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
     </section>
 
     <section>
-      <h3 style="margin:0 0 0.45rem;font-size:1rem;">חומרים מותאמים שמיובאים בדפדפן זה</h3>
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">טיוטות וחומרים שמיובאים לבדיקה בדפדפן זה</h3>
       ${customCourseEntries.length === 0 && customLessonEntries.length === 0
-        ? '<p style="margin:0;font-size:0.86rem;color:var(--ink-muted);">אין כרגע שיעורים או קורסים מותאמים שמיובאים בדפדפן זה.</p>'
+        ? '<p style="margin:0;font-size:0.86rem;color:var(--ink-muted);">אין כרגע טיוטות שיעורים או קורסים מיובאים בדפדפן זה.</p>'
         : `
           <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.88rem;">
             ${customCourseEntries.map(([cid, c]) => `
               <li style="margin-block-end:0.35rem;">
-                קורס: <strong>${escapeHtml(c.name)} (${escapeHtml(cid)})</strong>${activeCourseIds.has(cid) ? ' <span class="badge badge-warn">גובר על ברירת המחדל</span>' : ''}
-                <button type="button" class="btn btn-ghost btn-sm" data-del-course="${escapeHtml(cid)}">הסר ייבוא (שמור התקדמות)</button>
+                קורס (ממתין לבדיקה): <strong>${escapeHtml(c.name)} (${escapeHtml(cid)})</strong>${activeCourseIds.has(cid) ? ' <span class="badge badge-warn">גובר מקומית</span>' : ''}
+                <button type="button" class="btn btn-ghost btn-sm" data-del-course="${escapeHtml(cid)}">הסר טיוטה (שמור התקדמות)</button>
               </li>
             `).join('')}
-            ${customLessonEntries.map(([k, l]) => `
-              <li style="margin-block-end:0.35rem;">
-                שיעור: <strong>${escapeHtml(l.title)}</strong> (קורס <span class="ltr-inline">${escapeHtml(l.courseId)}</span>, מזהה <span class="ltr-inline">${escapeHtml(l.lessonId)}</span>)${activeCourseIds.has(l.courseId) ? ' <span class="badge badge-warn">ייבוא מקומי (עשוי לגבור על ברירת המחדל)</span>' : ''}
-                <a href="#/course/${encodeURIComponent(l.courseId)}/lesson/${encodeURIComponent(l.lessonId)}" class="btn btn-secondary btn-sm">פתח</a>
-                <button type="button" class="btn btn-ghost btn-sm" data-del-lesson="${escapeHtml(k)}">הסר ייבוא (שמור התקדמות)</button>
-              </li>
-            `).join('')}
+            ${customLessonEntries.map(([k, l]) => {
+              const rep = l.__readiness || evaluateLessonReadiness(l);
+              const badgeTxt = rep.passed
+                ? 'ממתין לבדיקה (עבר שער בדיקות טיוטה — טרם פורסם)'
+                : `ממתין לבדיקה (${rep.checks.filter((c) => !c.passed).length} בדיקות ממתינות להשלמה)`;
+              return `
+                <li style="margin-block-end:0.45rem;">
+                  טיוטת שיעור: <strong>${escapeHtml(l.title)}</strong> (קורס <span class="ltr-inline">${escapeHtml(l.courseId)}</span>, מזהה <span class="ltr-inline">${escapeHtml(l.lessonId)}</span>)
+                  <span class="badge badge-warn">${escapeHtml(badgeTxt)}</span>
+                  <a href="#/course/${encodeURIComponent(l.courseId)}/lesson/${encodeURIComponent(l.lessonId)}" class="btn btn-secondary btn-sm">פתח לבדיקה</a>
+                  <button type="button" class="btn btn-ghost btn-sm" data-del-lesson="${escapeHtml(k)}">הסר טיוטה (שמור התקדמות)</button>
+                </li>
+              `;
+            }).join('')}
           </ul>
         `}
     </section>
@@ -595,12 +650,32 @@ export async function renderManageDialogBody(container, catalog, currentLessonCo
         return;
       }
       if (obj.lessonId && obj.courseId && Array.isArray(obj.units)) {
+        const report = evaluateLessonReadiness(obj);
+        if (report.checks.find((c) => c.id === 'privacy' && !c.passed)) {
+          impStatus.innerHTML = `<span style="color:var(--err-ink);">✗ הקובץ נדחה בשער הפרטיות: ${escapeHtml(report.checks.find((c) => c.id === 'privacy').details.join(' · '))}</span>`;
+          return;
+        }
+        obj.__reviewStatus = 'pending_review';
+        obj.__readiness = report;
         upsertCustomLesson(obj);
-        impStatus.innerHTML = `<span style="color:var(--ok-ink);">✓ השיעור "${escapeHtml(obj.title || obj.lessonId)}" יובא מקומית לדפדפן זה בלבד לקורס ${escapeHtml(obj.courseId)} (אם קיים שיעור ברירת מחדל באותו מזהה — הייבוא גובר עליו בדפדפן זה; נתוני הלימוד לא אופסו).</span>`;
+        const checksHtml = report.checks.map((c) =>
+          `<li>${c.passed ? '✓' : '✗'} <strong>${escapeHtml(c.label)}</strong>${c.details.length ? `: ${escapeHtml(c.details.slice(0, 3).join(' · '))}` : ''}</li>`
+        ).join('');
+        impStatus.innerHTML = `
+          <div style="padding:0.65rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-subtle);">
+            <p style="margin:0 0 0.4rem;color:${report.passed ? 'var(--ok-ink)' : 'var(--amber-ink)'};font-weight:700;">
+              ${report.passed
+                ? `✓ הטיוטה "${escapeHtml(obj.title || obj.lessonId)}" נטענה לבדיקה מקומית (סטטוס: ממתין לבדיקה — לא מסומנת כמוכנה ולא מפורסמת; נתוני הלימוד נשמרו).`
+                : `⚠ הטיוטה "${escapeHtml(obj.title || obj.lessonId)}" נטענה בהמתנה עם פערים בשער המוכנות (לא תסומן כמוכנה עד להשלמתם; נתוני הלימוד נשמרו).`}
+            </p>
+            <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.83rem;">${checksHtml}</ul>
+          </div>
+        `;
         if (onDataChanged) onDataChanged();
       } else if (obj.courseId && Array.isArray(obj.lessons)) {
+        obj.__reviewStatus = 'pending_review';
         upsertCustomCourse(obj);
-        impStatus.innerHTML = `<span style="color:var(--ok-ink);">✓ אינדקס הקורס "${escapeHtml(obj.name || obj.courseId)}" יובא מקומית לדפדפן זה בלבד (נתוני הלימוד לא אופסו).</span>`;
+        impStatus.innerHTML = `<span style="color:var(--ok-ink);">✓ טיוטת אינדקס הקורס "${escapeHtml(obj.name || obj.courseId)}" נטענה לבדיקה מקומית בלבד (ממתין לבדיקה — אינה מפורסמת ונתוני הלימוד לא אופסו).</span>`;
         if (onDataChanged) onDataChanged();
       } else {
         impStatus.innerHTML = '<span style="color:var(--err-ink);">✗ מבנה JSON לא מזוהה. יש לייבא קובץ שיעור (עם courseId, lessonId, units) או קובץ אינדקס קורס.</span>';

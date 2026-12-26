@@ -87,7 +87,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "Lecture01.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -100,7 +100,9 @@
       ],
       "gaps": [
         "שקופיות 75–84 במצגת Lecture01.pdf מסומנות כהרחבה בשלב שיעור 1, והמושגים המרכזיים בהן (השמה מרובה ו-math.pow) שולבו כאן עם הסבר ברור."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -110,7 +112,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Lecture02.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt, מתודות נוספות של מחרוזות plit join.txt",
@@ -121,7 +123,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -131,7 +135,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "Lecture04.pdf",
       "practiceFile": null,
       "auxiliaryFile": "Common Mistake_ if and.txt",
@@ -144,7 +148,9 @@
       ],
       "gaps": [
         "הקובץ Lecture04.pdf נושא כותרת פנימית 'שיעור ב – מחרוזות, ערכים בוליאניים והתניות' ומכיל את מלוא נושא ההתניות והלוגיקה הבוליאנית."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -154,7 +160,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Lecture0376631ListRangeFor.pdf",
       "practiceFile": null,
       "auxiliaryFile": "sort vs sorted.txt",
@@ -165,7 +171,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -175,7 +183,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "Lecture0576631While.pdf",
       "practiceFile": null,
       "auxiliaryFile": "moreOnLoops.pdf",
@@ -186,7 +194,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-06",
@@ -196,7 +206,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "Lecture0676631Tuple.pdf",
       "practiceFile": null,
       "auxiliaryFile": "moreOnLoops.pdf, nested for examples.txt",
@@ -207,7 +217,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -217,7 +229,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "Lecture07Sets.pdf",
       "practiceFile": null,
       "auxiliaryFile": "wordle_sets.txt",
@@ -228,7 +240,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -238,7 +252,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Lecture08Dictionaries.pdf",
       "practiceFile": null,
       "auxiliaryFile": "דוגמה ליצירת מילון שכיחויות(מונים).txt",
@@ -249,7 +263,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-09",
@@ -259,7 +275,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Lecture0910Functions.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -270,7 +286,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-10",
@@ -280,7 +298,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "Lecture0910Functions.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סיכום שיעור 10 - עוד על פונקציות - מעודכן2.txt",
@@ -291,7 +309,9 @@
         "Python6141_2025_MoedA___V6.pdf",
         "Python6141_2025_MoedB_V6.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-11",
@@ -301,7 +321,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-11.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "סיכום שיעור 12 - תחביר רשימות מקוצר -אסף.txt",
       "practiceFile": null,
       "auxiliaryFile": "טבלאות מעקב.pdf, סיכום שיעור 13 - טבלאות מעקב - אסף.txt, debugging_presentation_images..pdf",
@@ -314,7 +334,9 @@
       ],
       "gaps": [
         "המצגת debugging_presentation_images..pdf מורכבת מתמונות שקפים ללא שכבת טקסט; תכניה נבדקו חזותית במלואם ושולבו ביחידה 4."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-12",
@@ -324,7 +346,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-12.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Lecture11TXTFiles.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
@@ -337,7 +359,9 @@
       ],
       "gaps": [
         "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים) שולב לאחר אישור מפורש מהמשתמש ולאחר אימות פרטיות; כל שמות הקבצים, הדוגמאות והתרגילים כאן מקוריים לחלוטין."
-      ]
+      ],
+      "sourceVerificationStatus": "approved_student_summary",
+      "reinforcementCount": 12
     }
   ]
 }

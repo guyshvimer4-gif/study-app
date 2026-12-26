@@ -521,7 +521,7 @@ function mountScalesExplorer(box) {
       <div class="scales-card-item"><strong>דוגמאות</strong><span>${s.examples}</span></div>
       <div class="scales-card-item"><strong>מדדי מרכז</strong><span>${s.center}</span></div>
       <div class="scales-card-item"><strong>מדדי פיזור</strong><span>${s.dispersion}</span></div>
-      <div class="scales-card-item"><strong>מדדי קשר</strong><span>${s.association}</span></div>
+      <div class="scales-card-item"><strong>מדדי קשר</strong><span>${formatRtlSafeHtml(s.association, { courseId: '51102' })}</span></div>
       <div class="scales-card-item"><strong>גרפים מתאימים</strong><span>${s.charts}</span></div>
     `;
     toggle.querySelectorAll('button').forEach((b) => {
@@ -866,8 +866,8 @@ function mountCorrelationExplorer(box) {
     `;
 
     metrics.innerHTML = `
-      <div class="metric-card"><div class="metric-label">מתאם פירסון (<bdi dir="ltr">r</bdi>)</div><div class="metric-val ltr-inline">${rP.toFixed(2)}</div><div class="metric-before">קשר לינארי בלבד</div></div>
-      <div class="metric-card"><div class="metric-label">מתאם ספירמן (<bdi dir="ltr">r_s</bdi>)</div><div class="metric-val ltr-inline">${rS.toFixed(2)}</div><div class="metric-before">פירסון על דירוגים</div></div>
+      <div class="metric-card"><div class="metric-label">${formatRtlSafeHtml('מתאם פירסון (r)', { courseId: '51102' })}</div><div class="metric-val ltr-inline">${rP.toFixed(2)}</div><div class="metric-before">קשר לינארי בלבד</div></div>
+      <div class="metric-card"><div class="metric-label">${formatRtlSafeHtml('מתאם ספירמן (r_s)', { courseId: '51102' })}</div><div class="metric-val ltr-inline">${rS.toFixed(2)}</div><div class="metric-before">פירסון על דירוגים</div></div>
     `;
 
     btns.querySelectorAll('button').forEach((b) => {
@@ -957,7 +957,7 @@ function mountRegressionVarianceSim(box) {
     `;
 
     metrics.innerHTML = `
-      <div class="metric-card"><div class="metric-label">שיפוע בציוני תקן (<bdi dir="ltr">ẑ_y = r·z_x</bdi>)</div><div class="metric-val ltr-inline">${rStr}</div><div class="metric-before">עובר תמיד ב־<bdi dir="ltr">(x̄, ȳ)</bdi></div></div>
+      <div class="metric-card"><div class="metric-label">${formatRtlSafeHtml('שיפוע בציוני תקן (ẑ_y = r·z_x)', { courseId: '51102' })}</div><div class="metric-val ltr-inline">${rStr}</div><div class="metric-before">עובר תמיד ב־<bdi dir="ltr">(x̄, ȳ)</bdi></div></div>
       <div class="metric-card"><div class="metric-label">אחוז שונות מוסברת (<bdi dir="ltr">r²</bdi>)</div><div class="metric-val ltr-inline">${expPct}%</div><div class="metric-before">תמיד חיובי או 0</div></div>
       <div class="metric-card"><div class="metric-label">אחוז שונות לא מוסברת (<bdi dir="ltr">1 − r²</bdi>)</div><div class="metric-val ltr-inline">${resPct}%</div><div class="metric-before">גורמים אחרים ורעש</div></div>
     `;

@@ -207,25 +207,29 @@ function replaceSummations(str, stash, opts) {
 function replaceFractions(str, stash, opts) {
   let s = str;
   // (num/den) with small integer numerator/denominator (never 4-digit years or 0/1 prose)
-  s = s.replace(/\(([+\-−]?\d{1,3})\s*\/\s*(\d{1,3})\)/g, (full, num, den) => {
+  // Preserve outer parentheses when followed by exponent '^' so (3/4)^2 keeps grouping!
+  s = s.replace(/\(([+\-−]?\d{1,3})\s*\/\s*(\d{1,3})\)(\^)?/g, (full, num, den, caret) => {
     const nVal = Number(num.replace('−', '-'));
     const dVal = Number(den);
     if (dVal === 0 || (nVal === 0 && dVal === 1)) return full;
     const neg = num.startsWith('-') || num.startsWith('−');
     const cleanNum = num.replace(/^[+\-−]/, '');
     const sign = neg ? '−' : '';
-    const html = `${sign}<span class="mfrac"><span class="mnum">${cleanNum}</span><span class="mden">${den}</span></span>`;
-    return stash(html);
+    const fracHtml = `${sign}<span class="mfrac"><span class="mnum">${cleanNum}</span><span class="sr-only">/</span><span class="mden">${den}</span></span>`;
+    if (caret) {
+      return `${stash(`(${fracHtml})`)}^`;
+    }
+    return stash(fracHtml);
   });
 
-  // Inside matrix cells or pure algebraic fractions: bare small numeric fraction like 1/2 or -3/4
+  // Inside matrix cells: bare small numeric fraction like 1/2 or -3/4
   if (opts.inCell) {
     s = s.replace(/(?<![A-Za-z0-9.])([\-−]?\d{1,3})\s*\/\s*(\d{1,3})(?![A-Za-z0-9.])/g, (full, num, den) => {
       if (den === '0') return full;
       const neg = num.startsWith('-') || num.startsWith('−');
       const cleanNum = num.replace(/^[+\-−]/, '');
       const sign = neg ? '−' : '';
-      return stash(`${sign}<span class="mfrac"><span class="mnum">${cleanNum}</span><span class="mden">${den}</span></span>`);
+      return stash(`${sign}<span class="mfrac"><span class="mnum">${cleanNum}</span><span class="sr-only">/</span><span class="mden">${den}</span></span>`);
     });
   }
 
@@ -270,10 +274,10 @@ export function typesetMathCore(rawExpr, opts = {}) {
     s = replaceFractions(s, stash, opts);
   }
 
-  // 5. Combined superscript + subscript on same base: P^B_C, [A]_B^k, x_1^2, ||v_i||^2
+  // 5. Combined superscript + subscript on same base: P^B_C, [A]_B^k, x_1^2, ||v_i||^2, σ_x^2, ŷ_i^2
   if (mode !== 'code') {
     // Base^Sup_Sub (e.g. P^B_C, P^E_B)
-    s = s.replace(/([A-Za-z\u0370-\u03ff\uE000-\uE001\)\]])\^(?:\{([^}]+)\}|([A-Za-z0-9+\-−⊥]+))_(?:\{([^}]+)\}|([A-Za-z0-9,]+))/g,
+    s = s.replace(/([A-Za-z][\u0302\u0304\u0303]?|[ŷẑŵ\u0370-\u03ff\uE001\)\]])\^(?:\{([^}]+)\}|([A-Za-z0-9+\-−⊥]+))_(?:\{([^}]+)\}|([A-Za-z0-9,]+))/g,
       (_, base, supB, supS, subB, subS) => {
         const supTxt = supB !== undefined ? supB : supS;
         const subTxt = subB !== undefined ? subB : subS;
@@ -283,8 +287,8 @@ export function typesetMathCore(rawExpr, opts = {}) {
       }
     );
 
-    // Base_Sub^Sup (e.g. x_1^2, [A]_B^k, a_i^2)
-    s = s.replace(/([A-Za-z\u0370-\u03ff\uE000-\uE001\)\]])_(?:\{([^}]+)\}|([A-Za-z0-9,]+))\^(?:\{([^}]+)\}|([A-Za-z0-9+\-−⊥]+))/g,
+    // Base_Sub^Sup (e.g. x_1^2, [A]_B^k, a_i^2, σ_x^2, ŷ_i^2)
+    s = s.replace(/([A-Za-z][\u0302\u0304\u0303]?|[ŷẑŵ\u0370-\u03ff\uE001\)\]])_(?:\{([^}]+)\}|([A-Za-z0-9,]+))\^(?:\{([^}]+)\}|([A-Za-z0-9+\-−⊥]+))/g,
       (_, base, subB, subS, supB, supS) => {
         const subTxt = subB !== undefined ? subB : subS;
         const supTxt = supB !== undefined ? supB : supS;
@@ -319,19 +323,23 @@ export function typesetMathCore(rawExpr, opts = {}) {
     s = s.replace(/\^\{([^}]+)\}/g, (_, body) => stash(`<sup>${formatScriptBody(body, opts)}</sup>`));
     // ^perp -> ⊥ superscript
     s = s.replace(/\^perp\b/g, () => stash('<sup>⊥</sup>'));
-    // ^T, ^2, ^n, ^k, ^-1, etc.
-    s = s.replace(/(?<=[A-Za-z0-9\)\]\|\u0370-\u03ff\uE001])\^([\-−+]?[A-Za-z0-9]+)/g, (_, body) =>
+    // ^T, ^2, ^n, ^k, ^-1, etc. (including Greek/hat/bar bases)
+    s = s.replace(/(?<=[A-Za-z0-9\)\]\|\u0302\u0304\u0303ŷẑŵ\u0370-\u03ff\uE001])\^([\-−+]?[A-Za-z0-9]+)/g, (_, body) =>
       stash(`<sup>${formatScriptBody(body, opts)}</sup>`)
     );
   }
 
-  // 8. Standalone braced & simple subscripts
+  // 8. Standalone braced & simple subscripts (including Greek word subscripts like V_lambda and hat/bar/Greek bases)
   if (mode !== 'code') {
     // _{...}
     s = s.replace(/_\{([^}]+)\}/g, (_, body) => stash(`<sub>${formatScriptBody(body, opts)}</sub>`));
-    // Simple subscripts: x_1, a_i, S_x, r_s, I_n, R_1, w_ij, V_t, X_max, N_new, V_CMD, x̄_Z, [v]_C
+    // Greek-word subscripts: V_lambda, c_alpha, etc.
+    s = s.replace(/([A-Za-z][\u0302\u0304\u0303]?|[ŷẑŵ\u0370-\u03ff\]\|])_(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|sigma|tau|eta|omega|phi|psi|rho)(?![A-Za-z0-9_])/g,
+      (_, base, gword) => `${base}${stash(`<sub>${GREEK_MAP[gword] || gword}</sub>`)}`
+    );
+    // Simple subscripts: x_1, a_i, S_x, r_s, I_n, R_1, w_ij, V_t, X_max, N_new, V_CMD, V_m, E_ion, x̄_Z, ẑ_y, ŷ_i, λ_1, [v]_C
     // In linguistics mode, skip vowel_vowel phonology environments like a_a, o_u, e_o
-    s = s.replace(/([A-Za-z\u0370-\u03ff\]\|]\u0304?)_([A-Za-z0-9]{1,4})\b/g, (full, base, sub) => {
+    s = s.replace(/([A-Za-z][\u0302\u0304\u0303]?|[ŷẑŵ\u0370-\u03ff\]\|])_([A-Za-z0-9]{1,4})\b/g, (full, base, sub) => {
       if (mode === 'linguistics' && /^[aeiou]$/.test(base) && /^[aeiou]$/.test(sub)) {
         return full;
       }
@@ -373,7 +381,9 @@ export function typesetMathCore(rawExpr, opts = {}) {
   s = s.replace(/<->/g, '↔');
   s = s.replace(/->/g, '→');
   if (mode !== 'code') {
-    s = s.replace(/\|-/g, '⊢');
+    s = s.replace(/(^|\s)<-(?=\s|$)/g, '$1←');
+    // Logical turnstile ONLY when standalone (surrounded by start/end or whitespace), NEVER inside |-3| or ||-3v||!
+    s = s.replace(/(^|\s)\|-(?=\s|$)/g, '$1⊢');
     s = s.replace(/!=/g, '≠');
     s = s.replace(/<=/g, '≤');
     s = s.replace(/>=/g, '≥');
@@ -385,22 +395,22 @@ export function typesetMathCore(rawExpr, opts = {}) {
     s = s.replace(/\s*\*\s*/g, () => stash('<span class="mdot">·</span>'));
     // Equivalence ~ between uppercase matrices (A ~ I_n)
     s = s.replace(/(?<=[A-Z\uE001])\s+~\s+(?=[A-Z\uE000])/g, ' ∼ ');
-    // Typographic minus: unary or binary '-' (not inside words like Low-SES)
-    s = s.replace(/(^|[\s(\[{=,+≤≥≠<>·×→↔⇒⇔∈∉⊂∩∪|;:])-(?=\s*[A-Za-z0-9(\[\u0370-\u03ff\uE000√‖])/g, '$1−');
-    s = s.replace(/(?<=[A-Za-z0-9\)\]\|\u0370-\u03ff\uE001²³⁰¹])\s+-\s+(?=[A-Za-z0-9(\[\u0370-\u03ff\uE000√‖])/g, ' − ');
+    // Typographic minus: unary or binary '-' (including inside |−3| and ‖−3v‖, never inside English hyphenated words)
+    s = s.replace(/(^|[\s(\[{=,+≤≥≠<>·×→←↔⇒⇔∈∉⊂∩∪|‖;:])-(?=\s*[A-Za-z0-9(\[\u0370-\u03ffŷẑŵ\uE000√‖])/g, '$1−');
+    s = s.replace(/(?<=[A-Za-z0-9\)\]\|\|‖\u0302\u0304\u0303ŷẑŵ\u0370-\u03ff\uE001²³⁰¹])\s+-\s+(?=[A-Za-z0-9(\[\u0370-\u03ffŷẑŵ\uE000√‖])/g, ' − ');
     // Tight binary minus inside scripts (e.g. n-1, p-1)
     if (opts.inScript) {
       s = s.replace(/-/g, '−');
     }
   }
 
-  // 12. Italicize single-letter math variables (keep combining macron x̄/ȳ intact, keep upright functions/digits/sets)
+  // 12. Italicize single-letter math variables (keep combining macron/hat x̄/ȳ/x̂/ŷ/ẑ intact, keep upright functions/digits/sets)
   if (mode !== 'code' && !opts.inScript) {
-    s = s.replace(/(?<![A-Za-z0-9_])([A-Za-z]+\u0304?)(?![A-Za-z0-9_])/g, (word, _, offset) => {
+    s = s.replace(/(?<![A-Za-z0-9_])([A-Za-z]+[\u0302\u0304\u0303]?|[ŷẑŵ])(?![A-Za-z0-9_])/g, (word, _, offset) => {
       if (UPRIGHT_FUNCS.has(word)) {
         return stash(`<span class="mfn">${word}</span>`);
       }
-      const isSingleVar = word.length === 1 || (word.length === 2 && word.charCodeAt(1) === 0x0304);
+      const isSingleVar = word.length === 1 || (word.length === 2 && word.charCodeAt(1) >= 0x0300 && word.charCodeAt(1) <= 0x036f);
       if (isSingleVar) {
         const after = s.slice(offset + word.length);
         const before = s.slice(0, offset);
@@ -428,7 +438,7 @@ export function typesetMathCore(rawExpr, opts = {}) {
 }
 
 // Detect whether a non-Hebrew segment actually contains math notation worth typesetting
-const MATH_SIG_RE = /(?:[=≠≤≥<>±≈∼∑√∈∉⊂⊆∩∪∅⊥‖⊢⇒⇔→↔]|!=|<=|>=|=>|<=>|<->|->|\|-|\^|\bsqrt\(|\bsum(?:_|\s)|\[\s*\[|\b(?:det|dim|rank|Null|Col|Row|Span|cov|Var|cos|sin|ln|log)\s*\(|\b(?:not\s+in|subset|cap|cup|empty|perp|alpha|beta|gamma|delta|lambda|theta|tau|pi)\b|[A-Za-z\]]_[A-Za-z0-9\{]|\(\d{1,3}\/\d{1,3}\)|[A-Za-z0-9\)]\s*\*\s*[A-Za-z0-9\(]|\|[A-Za-z0-9_]+\||\{[^}]*[:,][^}]*\}|\b[0-9mnk]\s+x\s+(?:[0-9mnk]|\()|[x̄ȳ]|(?<![A-Za-z])[\-−]\d+(?:\.\d+)?)/;
+const MATH_SIG_RE = /(?:[=≠≤≥<>±≈∼∑√∈∉⊂⊆∩∪∅⊥‖⊢⇒⇔→←↔]|!=|<=|>=|=>|<=>|<->|->|(?:^|\s)\|-(?=\s|$)|\^|\bsqrt\(|\bsum(?:_|\s)|\[\s*\[|\b(?:det|dim|rank|Null|Col|Row|Span|cov|Var|cos|sin|ln|log)\s*\(|\b(?:not\s+in|subset|cap|cup|empty|perp|alpha|beta|gamma|delta|lambda|theta|tau|pi)\b|(?<![A-Za-z])[a-z0-9\)\]]\s+in\s+[A-Zℝℕℤℚ\{](?![a-z])|[A-Za-zŷẑŵ\u0370-\u03ff\]]_[A-Za-z0-9\{]|\(\d{1,3}\/\d{1,3}\)|[A-Za-z0-9\)]\s*\*\s*[A-Za-z0-9\(]|\|[A-Za-z0-9_\-−\.]+\||\{[^}]*[:,][^}]*\}|\b[0-9mnk]\s+x\s+(?:[0-9mnk]|\()|[x̄ȳŷẑŵ]|(?<![A-Za-z])[\-−]\d+(?:\.\d+)?)/;
 
 function hasHebrew(str) {
   return /[\u0590-\u05ff]/.test(str);
@@ -470,12 +480,10 @@ function formatLine(line, opts) {
   }
 
   // Mixed Hebrew + math line:
-  // Tokenize into alternating Hebrew prose runs (including Hebrew prefix hyphens like ב-, ל-, מ-, ה-, ו-, ש-, כ-)
-  // and non-Hebrew runs (potential math expressions or English terms).
+  // Tokenize into alternating Hebrew prose runs (including Hebrew prefix hyphens like ב-, ל-, מ-, ה-, ו-, ש-, כ-, כש-
+  // before Latin/digits/Greek/math symbols OR spaces like "ו-   Av") and non-Hebrew runs.
   const pieces = [];
-  // Match Hebrew words/clauses (Hebrew letters, geresh/gershayim, Hebrew punctuation, and attached prefix hyphens)
-  // Carefully keep non-Hebrew runs together (including commas/spaces between x_1, x_2, x_3!)
-  const re = /([\u0590-\u05ff][\u0590-\u05ff"'״׳־]*(?:[\s,.:;!?()""״׳–—]*[\u0590-\u05ff][\u0590-\u05ff"'״׳־]*)*(?:[-־](?=[A-Za-z0-9(\[{√]))?)/g;
+  const re = /([\u0590-\u05ff][\u0590-\u05ff"'״׳־]*(?:(?:[\s,.:;!?()""״׳–—]+|[-־](?=[\u0590-\u05ff]))[\u0590-\u05ff][\u0590-\u05ff"'״׳־]*)*(?:[-־](?=[A-Za-z0-9(\[{√‖\u0370-\u03ff\u2200-\u22ffŷẑŵ]|\s+[A-Za-z\u0370-\u03ff(\[√]))?)/g;
   let lastIdx = 0;
   let m;
   while ((m = re.exec(line)) !== null) {
@@ -498,23 +506,26 @@ function formatLine(line, opts) {
     }
 
     // Separate leading/trailing whitespace & outer sentence punctuation from the core LTR chunk
-    const raw = p.text;
+    let raw = p.text;
+    const prevHe = idx > 0 && pieces[idx - 1].kind === 'he' ? pieces[idx - 1].text : '';
+    // Guard: if a Hebrew word ended right before a bare '-' (no space), keep that hyphen as Hebrew prefix punctuation!
+    if (prevHe && /[\u0590-\u05ff]$/.test(prevHe) && raw.startsWith('-')) {
+      out += '-';
+      raw = raw.slice(1);
+      if (!raw) continue;
+    }
     const leadM = raw.match(/^([\s"״׳'«»]+)/);
     const trailM = raw.match(/([\s.,;:!?…—–"״׳'«»]+)$/);
     let lead = leadM ? leadM[1] : '';
     let trail = trailM ? trailM[1] : '';
     let core = raw.slice(lead.length, raw.length - trail.length);
 
-    // Unwrap outer parentheses ONLY if the whole segment is "(...)" and sits inside Hebrew prose,
-    // keeping balanced outer parens around English prose or keeping parens inside math if part of (x_1, x_2)^T
-    // Note: if trail captured ')' we didn't include ')' in trailM so balanced math parens like (u, v) stay intact!
     if (!core) {
       out += escapeHtml(raw);
       continue;
     }
 
     // Check if core is a single-letter set symbol R/N/Z/Q in 6116 preceded by Hebrew context (מעל R, ב-N, מ-R, ל-R, הממשיים R)
-    const prevHe = idx > 0 && pieces[idx - 1].kind === 'he' ? pieces[idx - 1].text : '';
     if (SET_REAL_COURSES.has(courseId) && /^[RNZQ]$/.test(core)) {
       const isSetCtx = /(?:מעל|ממשיים|טבעיים|שלמים|רציונליים|קבוצת|ב-|ל-|מ-|ו-|ש-)\s*$/.test(prevHe);
       if (isSetCtx) {
@@ -713,21 +724,26 @@ export function renderPlainMathText(rawText, opts = {}) {
   s = s.replace(/\bperp\b/g, '⊥');
   s = s.replace(/\|\|/g, '‖');
   s = s.replace(/<=>/g, '⇔').replace(/=>/g, '⇒').replace(/<->/g, '↔').replace(/->/g, '→');
+  s = s.replace(/(^|\s)<-(?=\s|$)/g, '$1←');
+  s = s.replace(/(^|\s)\|-(?=\s|$)/g, '$1⊢');
   s = s.replace(/!=/g, '≠').replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/\+-/g, '±');
+  s = s.replace(/([A-Za-z\u0370-\u03ff\]])_(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|sigma|tau|eta|omega|phi|psi|rho)(?![A-Za-z0-9_])/g,
+    (_, base, gword) => `${base}_${GREEK_MAP[gword] || gword}`
+  );
   s = s.replace(/\b(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|sigma|tau|eta|omega)\b/g, (m) => GREEK_MAP[m] || m);
   s = s.replace(/\s*\*\s*/g, '·');
 
   // Unicode superscripts/subscripts where available
   s = s.replace(/\^\{([^}]+)\}/g, (full, body) => toUnicodeScript(body, SUP_UNICODE) || full);
-  s = s.replace(/(?<=[A-Za-z0-9\)\]ℝ‖])\^([\-−+]?[A-Za-z0-9]+)/g, (full, body) => toUnicodeScript(body, SUP_UNICODE) || full);
+  s = s.replace(/(?<=[A-Za-z0-9\)\]ℝ‖\u0370-\u03ffŷẑŵ])\^([\-−+]?[A-Za-z0-9]+)/g, (full, body) => toUnicodeScript(body, SUP_UNICODE) || full);
   s = s.replace(/_\{([^}]+)\}/g, (full, body) => toUnicodeScript(body, SUB_UNICODE) || full);
-  s = s.replace(/([A-Za-z\u0370-\u03ff\]])_([A-Za-z0-9]{1,3})\b/g, (full, base, sub) => {
+  s = s.replace(/([A-Za-z\u0370-\u03ffŷẑŵ\]])_([A-Za-z0-9]{1,3})\b/g, (full, base, sub) => {
     const u = toUnicodeScript(sub, SUB_UNICODE);
     return u ? `${base}${u}` : full;
   });
 
   if (!hasHebrew(s)) {
-    s = s.replace(/(^|[\s(\[{=,+≤≥≠<>·])-(\d|[A-Za-z])/g, '$1−$2');
+    s = s.replace(/(^|[\s(\[{=,+≤≥≠<>·|‖])-(\d|[A-Za-z\u0370-\u03ff])/g, '$1−$2');
     s = s.replace(/\s-\s/g, ' − ');
     return `\u2066${s}\u2069`;
   }

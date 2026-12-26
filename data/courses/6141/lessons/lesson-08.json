@@ -160,6 +160,174 @@
             "explanation": "כשממירים רשימת זוגות למילון, כל זוג מוכנס לפי הסדר. ההכנסה השנייה של 'a' מעדכנת את ערכו מ-1 ל-9 ואינה מגדילה את len(d).",
             "example": "dict([('x', 10), ('x', 20)]) שווה {'x': 20} ואורכו 1."
           }
+        },
+        {
+          "id": "c6141_l08_u1_add_c1",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו כל דרך יצירת מילון למילון המדויק שנוצר ממנה:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "{}",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "dict([('x', 1), ('y', 2)])",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "dict(a=3, b=4)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "{'k': 1, 'k': 5}",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "מילון ריק באורך 0"
+            },
+            {
+              "id": "t2",
+              "label": "{'x': 1, 'y': 2}"
+            },
+            {
+              "id": "t3",
+              "label": "{'a': 3, 'b': 4}"
+            },
+            {
+              "id": "t4",
+              "label": "{'k': 5} (מפתח כפול נדרס ע\"י הערך המאוחר)"
+            }
+          ],
+          "correctFeedback": "מצוין! שלטתם בכל דרכי יצירת מילון ובעקרון ייחודיות המפתחות.",
+          "wrongFeedback": "זכרו ש-{} הוא מילון ריק, ש-dict(a=3) הופך את a למחרוזת 'a', ושמפתח כפול שומר רק את הערך האחרון.",
+          "remediation": {
+            "explanation": "מילון ניתן ליצור מילולית ({k: v}), מרשימת זוגות (dict([(k, v)])) או עם ארגומנטים בשם (dict(a=3)), ובכל המקרים כל מפתח מופיע פעם אחת בלבד.",
+            "example": "dict([('p', 1), ('p', 9)]) == {'p': 9}."
+          }
+        },
+        {
+          "id": "c6141_l08_u1_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "נתון x = 100. מה ההבדל בין המילון d1 = {x: 5} לבין המילון d2 = dict(x=5)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "d1 הוא {100: 5} ו-d2 הוא {'x': 5}"
+            },
+            {
+              "id": "b",
+              "label": "שניהם שווים ל-{100: 5}"
+            },
+            {
+              "id": "c",
+              "label": "שניהם שווים ל-{'x': 5}"
+            },
+            {
+              "id": "d",
+              "label": "d1 הוא {'x': 5} ו-d2 הוא {100: 5}"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! בתוך {x: 5} פייתון מחשבת את ערך המשתנה x (כלומר 100), ואילו ב-dict(x=5) השם x הוא תמיד מפתח מחרוזת 'x'.",
+          "wrongFeedback": "השוו איך פייתון מתייחסת ל-x בסוגריים מסולסלים {x: 5} לעומת ארגומנט בשם dict(x=5).",
+          "remediation": {
+            "explanation": "כדי להשתמש בערך של משתנה כמפתח במילון יש להשתמש בתחביר {var: val} (או השמה d[var] = val), לא ב-dict(var=val).",
+            "example": "עבור key = 'age': {key: 20} יוצר {'age': 20}, בעוד dict(key=20) יוצר {'key': 20}."
+          }
+        },
+        {
+          "id": "c6141_l08_u1_add_c3",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את האורך ואת הערכים במילון לאחר דריסת המפתחות הכפולים:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(d) = "
+            },
+            {
+              "type": "input",
+              "id": "d1",
+              "placeholder": "אורך",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(d)"
+            },
+            {
+              "type": "text",
+              "value": " , d['a'] = "
+            },
+            {
+              "type": "input",
+              "id": "d2",
+              "placeholder": "ערך a",
+              "expected": "7",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "d['a']"
+            },
+            {
+              "type": "text",
+              "value": " , d['b'] = "
+            },
+            {
+              "type": "input",
+              "id": "d3",
+              "placeholder": "ערך b",
+              "expected": "9",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "d['b']"
+            }
+          ],
+          "correctFeedback": "מצוין! ישנם רק 2 מפתחות ייחודיים ('a' ו-'b'), והערכים המאוחרים יותר (7 ו-9) דורסים את המוקדמים (1 ו-2).",
+          "wrongFeedback": "ספרו כמה מפתחות ייחודיים מופיעים, ובדקו מהו הערך האחרון שניתן לכל מפתח.",
+          "remediation": {
+            "explanation": "מפתח אינו יכול להופיע פעמיים במילון; בהגדרה עם מפתח חוזר נשמר תמיד הערך האחרון משמאל לימין.",
+            "example": "{'x': 10, 'x': 20, 'x': 30} שקול ל-{'x': 30} ואורכו 1."
+          },
+          "codeBlock": "d = {'a': 1, 'b': 2, 'a': 7, 'b': 9}\nprint(len(d), d['a'], d['b'])"
+        },
+        {
+          "id": "c6141_l08_u1_add_c4",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה pairs_to_dict(keys, values) המקבלת שתי רשימות שוות אורך keys ו-values, ומחזירה מילון שבו כל keys[i] ממופה אל values[i] (אם מפתח חוזר על עצמו, הערך המאוחר יותר דורס את הקודם).",
+          "starterCode": "def pairs_to_dict(keys, values):\n    # בנו מילון ריק ומלאו אותו בלולאה על range(len(keys))\n    pass\n",
+          "testCases": [
+            {
+              "label": "מפתחות ייחודיים",
+              "expr": "pairs_to_dict(['a', 'b', 'c'], [10, 20, 30])",
+              "expected": "{'a': 10, 'b': 20, 'c': 30}"
+            },
+            {
+              "label": "מפתח חוזר נדרס ע\"י הערך האחרון",
+              "expr": "pairs_to_dict(['a', 'b', 'a'], [1, 2, 9])",
+              "expected": "{'a': 9, 'b': 2}"
+            },
+            {
+              "label": "רשימות ריקות",
+              "expr": "pairs_to_dict([], [])",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "אתחלו d = {}, רוצו for i in range(len(keys)): d[keys[i]] = values[i] והחזירו d.",
+          "correctFeedback": "מצוין! הלולאה משלבת מעבר מקביל באינדקס משותף עם הוספה ועדכון במילון.",
+          "wrongFeedback": "ודאו שהתחלתם מ-d = {} ושהצבתם d[keys[i]] = values[i] (כך מפתח חוזר יידרס בערך האחרון).",
+          "remediation": {
+            "explanation": "השמה d[k] = v יוצרת מפתח חדש אם k לא קיים, ומעדכנת (דורסת) את ערכו אם k כבר קיים.",
+            "example": "עבור ['x', 'x'] ו-[4, 8] מתקבל {'x': 8}."
+          }
         }
       ]
     },
@@ -287,6 +455,191 @@
             "explanation": "עדכון מפתח קיים אינו משנה את אורך המילון. מחיקת שני מפתחות ('pad' ו-'ink') והוספת אחד חדש ('clip') מביאה מ-3 ל-2 מפתחות.",
             "example": "אילו הוספנו גם stock['tape'] = 1, האורך היה עולה ל-3."
           }
+        },
+        {
+          "id": "c6141_l08_u2_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה ידפיס קטע הקוד הבא (שימו לב מה בודק האופרטור in במילון)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "True True"
+            },
+            {
+              "id": "b",
+              "label": "False True"
+            },
+            {
+              "id": "c",
+              "label": "True False"
+            },
+            {
+              "id": "d",
+              "label": "False False"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! האופרטור in במילון בודק מפתחות (keys) בלבד — 123 הוא ערך ולא מפתח (False), ואילו 'Dana' היא מפתח (True).",
+          "wrongFeedback": "היזכרו ב-pitfallBox של יחידה 2: האם in במילון מחפש במפתחות או בערכים?",
+          "remediation": {
+            "explanation": "הבדיקה x in d מחפשת אך ורק בין המפתחות של d, ולכן 123 in phones מחזיר False.",
+            "example": "במילון {'pen': 10}, הביטוי 'pen' in d הוא True אך 10 in d הוא False."
+          },
+          "codeBlock": "phones = {'Dana': 123, 'Noam': 456}\nprint(123 in phones, 'Dana' in phones)"
+        },
+        {
+          "id": "c6141_l08_u2_add_c2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה safe_lookup_sum(prices, items) המקבלת מילון מחירים prices ורשימת שמות מוצרים items, ומחזירה את הסכום הכולל של הפריטים. אם פריט מ-items אינו מופיע ב-prices, תרומתו לסכום תהיה 0 (השתמשו ב-get ללא קריסת KeyError).",
+          "starterCode": "def safe_lookup_sum(prices, items):\n    # השתמשו ב-prices.get(item, 0) בלולאה על items\n    pass\n",
+          "testCases": [
+            {
+              "label": "פריטים קיימים וחסרים יחד",
+              "expr": "safe_lookup_sum({'pen': 5, 'book': 40}, ['pen', 'ruler', 'pen'])",
+              "expected": "10"
+            },
+            {
+              "label": "כל הפריטים חסרים",
+              "expr": "safe_lookup_sum({'pen': 5}, ['a', 'b'])",
+              "expected": "0"
+            },
+            {
+              "label": "רשימת פריטים ריקה",
+              "expr": "safe_lookup_sum({'pen': 5}, [])",
+              "expected": "0"
+            },
+            {
+              "label": "פריט חוזר מספר פעמים",
+              "expr": "safe_lookup_sum({'cup': 12}, ['cup', 'cup', 'cup'])",
+              "expected": "36"
+            }
+          ],
+          "solutionHint": "אתחלו total = 0; בלולאה for item in items: total += prices.get(item, 0); החזירו total.",
+          "correctFeedback": "מעולה! השימוש ב-prices.get(item, 0) מונע KeyError והופך את הקוד לקצר ובטוח.",
+          "wrongFeedback": "ודאו שהעברתם 0 כערך ברירת מחדל ל-get(), אחרת פריט חסר יחזיר None והחיבור ייכשל ב-TypeError!",
+          "remediation": {
+            "explanation": "d.get(k, 0) שולפת את ערך המפתח אם קיים, ומחזירה 0 אם אינו קיים — אידיאלי לסכימה בטוחה.",
+            "example": "עבור {'a': 3} ו-['a', 'z']: 3 + 0 = 3."
+          }
+        },
+        {
+          "id": "c6141_l08_u2_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על שליפה, עדכון ומחיקה ממילון. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "שליפה עם d[k] כאשר k אינו במילון גורמת לשגיאת KeyError, בעוד d.get(k) מחזירה None בבטחה."
+            },
+            {
+              "id": "s2",
+              "text": "האופרטור in בודק האם ערך מסוים קיים כמפתח במילון (ולא כערך)."
+            },
+            {
+              "id": "s3",
+              "text": "המתודה d.pop(k) מוחקת את הזוג ממילון d ומחזירה תמיד None, בדיוק כמו del d[k]."
+            },
+            {
+              "id": "s4",
+              "text": "המתודה d1.update(d2) מוסיפה מפתחות חדשים מ-d2 ומעדכנת מפתחות קיימים ב-d1."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: d.pop(k) גם מוחקת את הזוג וגם מחזירה את הערך שהיה משויך למפתח k (לא None!)."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 1 שגוי: d.get(k) זורקת KeyError כשהמפתח חסר."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 2 שגוי: האופרטור in בודק ערכים (values) במילון."
+            }
+          ],
+          "correctFeedback": "בול! זהו בדיוק ההבדל השימושי בין pop(k) לבין del d[k]: pop(k) מחזירה את הערך שנמחק.",
+          "wrongFeedback": "בדקו את משפט 3: מה מחזירה המתודה d.pop(k) כשמציבים val = d.pop(k)?",
+          "remediation": {
+            "explanation": "כאשר רוצים גם להוציא זוג מהמילון וגם להשתמש בערך שלו, קוראים val = d.pop(k). לעומתה del d[k] היא פקודה שלא מחזירה ערך.",
+            "example": "d = {'a': 10}; x = d.pop('a') -> x שווה 10 ו-d הופך ל-{}."
+          },
+          "errorSegmentId": "s3",
+          "correctFixId": "f1"
+        },
+        {
+          "id": "c6141_l08_u2_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב מילון",
+          "prompt": "עקבו אחר get(), pop() ו-update() והשלימו את ארבעת הערכים שידפיס הקוד:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "x = "
+            },
+            {
+              "type": "select",
+              "id": "f1",
+              "options": [
+                "בחרו...",
+                "None",
+                "0",
+                "KeyError"
+              ],
+              "expected": "None",
+              "ariaLabel": "ערך x"
+            },
+            {
+              "type": "text",
+              "value": " , y = "
+            },
+            {
+              "type": "input",
+              "id": "f2",
+              "placeholder": "ערך y",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "ערך y"
+            },
+            {
+              "type": "text",
+              "value": " , d['b'] = "
+            },
+            {
+              "type": "input",
+              "id": "f3",
+              "placeholder": "ערך d['b']",
+              "expected": "8",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "d['b']"
+            },
+            {
+              "type": "text",
+              "value": " , len(d) = "
+            },
+            {
+              "type": "input",
+              "id": "f4",
+              "placeholder": "אורך d",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(d)"
+            }
+          ],
+          "correctFeedback": "מצוין! get('c') ללא ברירת מחדל מחזיר None; pop('a') מוחק ומחזיר 2 (נותר {'b': 5}); update מעדכן 'b' ל-8 ומוסיף 'd': 1 -> אורך 2.",
+          "wrongFeedback": "עקבו אחרי המפתחות ב-d בכל שורה: {'a':2,'b':5} -> pop('a') -> {'b':5} -> update -> {'b':8,'d':1}.",
+          "remediation": {
+            "explanation": "d.get('c') בלי ארגומנט שני מחזירה None ולא משנה את המילון; pop('a') מסירה ומחזירה 2; update מעדכנת ומוסיפה.",
+            "example": "בסיום d == {'b': 8, 'd': 1}, כך שאורכו 2."
+          },
+          "codeBlock": "d = {'a': 2, 'b': 5}\nx = d.get('c')\ny = d.pop('a')\nd.update({'b': 8, 'd': 1})\nprint(x, y, d['b'], len(d))"
         }
       ]
     },
@@ -395,6 +748,183 @@
           "remediation": {
             "explanation": "sentence.lower().split() הופך את 'Cat dog cat' ל-['cat', 'dog', 'cat'] ואת '' ל-[]. לאחר מכן לולאה אחת בונה את מילון המונים בעזרת if w not in freq או freq.get(w, 0) + 1.",
             "example": "עבור 'Red blue red': המילון המוחזר הוא {'red': 2, 'blue': 1}."
+          }
+        },
+        {
+          "id": "c6141_l08_u3_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "הקוד הבא בונה מילון שכיחויות בשיטת set(s) + count() שנלמדה בקורס. השלימו את הפלט:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(freq) = "
+            },
+            {
+              "type": "input",
+              "id": "c1",
+              "placeholder": "מספר מפתחות",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(freq)"
+            },
+            {
+              "type": "text",
+              "value": " , freq['s'] = "
+            },
+            {
+              "type": "input",
+              "id": "c2",
+              "placeholder": "שכיחות s",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "freq['s']"
+            },
+            {
+              "type": "text",
+              "value": " , freq['p'] = "
+            },
+            {
+              "type": "input",
+              "id": "c3",
+              "placeholder": "שכיחות p",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "freq['p']"
+            }
+          ],
+          "correctFeedback": "מדויק! האותיות הייחודיות ב-'mississippi' הן {'m', 'i', 's', 'p'} (4 מפתחות), האות 's' מופיעה 4 פעמים ו-'p' פעמיים.",
+          "wrongFeedback": "ספרו ב-'m-i-s-s-i-s-s-i-p-p-i': כמה אותיות שונות יש, כמה 's' וכמה 'p'?",
+          "remediation": {
+            "explanation": "שיטת set(s) + s.count(ch) עוברת פעם אחת על כל תו ייחודי ושומרת את ספירתו במילון.",
+            "example": "במילון השכיחויות: {'m': 1, 'i': 4, 's': 4, 'p': 2}."
+          },
+          "codeBlock": "s = 'mississippi'\nfreq = {}\nfor ch in set(s):\n    freq[ch] = s.count(ch)\nprint(len(freq), freq['s'], freq['p'])"
+        },
+        {
+          "id": "c6141_l08_u3_add_c2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה char_frequencies_no_spaces(text) המקבלת מחרוזת text ומחזירה מילון שכיחויות של כל התווים בה פרט לתו הרווח (' ') שעליו יש לדלג.",
+          "starterCode": "def char_frequencies_no_spaces(text):\n    # דלגו על ' ' ובנו מילון מונים במעבר יחיד\n    pass\n",
+          "testCases": [
+            {
+              "label": "טקסט עם רווחים",
+              "expr": "char_frequencies_no_spaces('a b a c a')",
+              "expected": "{'a': 3, 'b': 1, 'c': 1}"
+            },
+            {
+              "label": "ללא רווחים",
+              "expr": "char_frequencies_no_spaces('noon')",
+              "expected": "{'n': 2, 'o': 2}"
+            },
+            {
+              "label": "רק רווחים",
+              "expr": "char_frequencies_no_spaces('   ')",
+              "expected": "{}"
+            },
+            {
+              "label": "מחרוזת ריקה",
+              "expr": "char_frequencies_no_spaces('')",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "אתחלו freq = {}. לכל ch ב-text: אם ch != ' ', עדכנו freq[ch] = freq.get(ch, 0) + 1.",
+          "correctFeedback": "מצוין! סיננתם את הרווחים ובניתם מילון מונים נקי במעבר יחיד.",
+          "wrongFeedback": "ודאו שהתנאי if ch != ' ': מדלג על הרווחים ושהשתמשתם בבדיקת not in או ב-get(ch, 0) + 1.",
+          "remediation": {
+            "explanation": "שילוב סינון if עם תבנית מילון שכיחויות מאפשר לספור רק את התווים הרלוונטיים.",
+            "example": "עבור 'hi hi': המילון המוחזר הוא {'h': 2, 'i': 2}."
+          }
+        },
+        {
+          "id": "c6141_l08_u3_add_c3",
+          "type": "ordering",
+          "difficultyTag": "הבנה",
+          "prompt": "סדרו את 4 שלבי בניית מילון שכיחויות במעבר יחיד (שיטת if item not in freq):",
+          "items": [
+            {
+              "id": "s3",
+              "label": "בודקים אם האיבר הנוכחי עדיין אינו מפתח במילון (if item not in freq:)"
+            },
+            {
+              "id": "s1",
+              "label": "מאתחלים מילון ריק: freq = {}"
+            },
+            {
+              "id": "s4",
+              "label": "בהופעה ראשונה מציבים freq[item] = 1, ואחרת (else) מגדילים freq[item] += 1"
+            },
+            {
+              "id": "s2",
+              "label": "עוברים בלולאת for על כל איבר ברצף (מחרוזת או רשימה)"
+            }
+          ],
+          "correctOrder": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "correctFeedback": "מדויק! אתחול מילון ריק -> לולאת מעבר -> בדיקת not in -> אתחול ל-1 או הגדלה ב-1.",
+          "wrongFeedback": "מה חייב לקרות לפני הלולאה, ומה נבדק בתוך הלולאה לפני freq[item] += 1?",
+          "remediation": {
+            "explanation": "סדר זה מונע שגיאת KeyError בהופעה הראשונה של כל מפתח ומעדכן מונה בכל הופעה חוזרת.",
+            "example": "ניתן לקצר שלבים 3–4 לשורה אחת: freq[item] = freq.get(item, 0) + 1."
+          }
+        },
+        {
+          "id": "c6141_l08_u3_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "בשיעור 8 נלמדו שתי גישות לבניית מילון שכיחויות למחרוזת s: (א) מעבר על set(s) והפעלת s.count(ch), ו-(ב) מעבר יחיד על s עם if ch not in d (או get). השוו בין שתי הגישות והסבירו איזו גישה יעילה יותר עבור טקסט ארוך ומדוע.",
+          "placeholder": "תארו איך עובדת כל גישה, השוו את מספר הסריקות של המחרוזת, וקבעו איזו עדיפה לטקסט ארוך...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "תיאור גישה א (set + count)",
+              "hintKeywords": [
+                "set",
+                "count",
+                "ייחודי",
+                "סורקת מחדש",
+                "לכל תו"
+              ],
+              "modelPoint": "בגישה א ממירים ל-set(s) ועבור כל תו ייחודי קוראים ל-s.count(ch), שסורקת את כל המחרוזת s מחדש בכל פעם."
+            },
+            {
+              "id": "r2",
+              "label": "תיאור גישה ב (מעבר יחיד עם not in / get)",
+              "hintKeywords": [
+                "מעבר יחיד",
+                "פעם אחת",
+                "not in",
+                "get",
+                "מונה"
+              ],
+              "modelPoint": "בגישה ב עוברים על s פעם אחת בלבד, מאתחלים מונה ל-1 בהופעה ראשונה ומגדילים ב-1 בהופעות חוזרות."
+            },
+            {
+              "id": "r3",
+              "label": "מסקנת יעילות לטקסט ארוך",
+              "hintKeywords": [
+                "יעיל",
+                "מעבר יחיד",
+                "גישה ב",
+                "מהיר",
+                "פחות"
+              ],
+              "modelPoint": "עבור טקסט ארוך גישה ב (המעבר היחיד) יעילה יותר משום שהיא סורקת את הטקסט פעם אחת בלבד במקום סריקה מלאה לכל מפתח ייחודי."
+            }
+          ],
+          "correctFeedback": "השוואה מקצועית ומדויקת! הבנתם הן את ההבדל המימושי והן את ההבדל ביעילות.",
+          "wrongFeedback": "ודאו שהסברתם מדוע s.count(ch) בתוך לולאה מבצעת סריקות חוזרות של הטקסט לעומת המעבר היחיד.",
+          "remediation": {
+            "explanation": "שתי הגישות מפיקות מילון שכיחויות זהה לחלוטין, אך המעבר היחיד חוסך סריקות חוזרות רבות בטקסטים ארוכים.",
+            "example": "בטקסט עם 1,000 מילים שונות, count() הייתה סורקת את כל הטקסט 1,000 פעמים, בעוד מעבר יחיד סורק פעם אחת."
           }
         }
       ]
@@ -645,6 +1175,180 @@
             "explanation": "מילון מבוסס על טבלת גיבוב, ולכן המפתח חייב להיות בלתי-משתנה/hashable (כמו str, int, tuple של immutables).",
             "example": "counts = {'a': 1}; counts.get('b', 0) מחזיר 0 בלי לקרוס, בעוד counts['b'] זורק KeyError."
           }
+        },
+        {
+          "id": "c6141_l08_u4_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "האם מותר לשמור רשימה (list) כערך (value) במילון, למשל d = {'grades': [90, 95]}?",
+          "options": [
+            {
+              "id": "a",
+              "label": "כן! דרישת ה-hashable (בלתי ניתן לשינוי) חלה רק על מפתחות (keys), לא על ערכים (values)"
+            },
+            {
+              "id": "b",
+              "label": "לא, תיזרק TypeError כי רשימה היא mutable"
+            },
+            {
+              "id": "c",
+              "label": "כן, אבל רק אם הרשימה ריקה"
+            },
+            {
+              "id": "d",
+              "label": "לא, מותר לשמור רק מספרים או מחרוזות כערכים במילון"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! מילון מפעיל hash() רק על המפתחות; הערכים יכולים להיות מכל טיפוס, כולל רשימות, קבוצות ומילונים אחרים!",
+          "wrongFeedback": "על איזה חלק בזוג {key: value} פייתון מפעילה את hash()?",
+          "remediation": {
+            "explanation": "מפתחות המילון חייבים להיות hashable כדי לאפשר איתור מהיר לפי כתובת. הערכים אינם עוברים hash ולכן יכולים להיות גם אובייקטים mutable.",
+            "example": "d = {'grades': [90, 95]}; d['grades'].append(100) חוקי ונפוץ מאוד."
+          }
+        },
+        {
+          "id": "c6141_l08_u4_add_c2",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר שתי קריאות update() עוקבות על המילון a והשלימו את הפלט:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "a['x'] = "
+            },
+            {
+              "type": "input",
+              "id": "u1",
+              "placeholder": "x",
+              "expected": "9",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "a['x']"
+            },
+            {
+              "type": "text",
+              "value": " , a['y'] = "
+            },
+            {
+              "type": "input",
+              "id": "u2",
+              "placeholder": "y",
+              "expected": "10",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "a['y']"
+            },
+            {
+              "type": "text",
+              "value": " , a['z'] = "
+            },
+            {
+              "type": "input",
+              "id": "u3",
+              "placeholder": "z",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "a['z']"
+            },
+            {
+              "type": "text",
+              "value": " , len(a) = "
+            },
+            {
+              "type": "input",
+              "id": "u4",
+              "placeholder": "אורך",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(a)"
+            }
+          ],
+          "correctFeedback": "מצוין! אחרי a.update(b) המילון הוא {'x': 1, 'y': 10, 'z': 3}, ואחרי a.update(c) המפתח 'x' נדרס ל-9 -> 3 מפתחות בסך הכול.",
+          "wrongFeedback": "עקבו שלב אחר שלב: כל update() מעדכנת מפתחות קיימים ומוסיפה רק מפתחות חדשים.",
+          "remediation": {
+            "explanation": "d1.update(d2) משנה את d1 במקום; מפתח משותף אינו משוכפל אלא מתעדכן לערך החדש.",
+            "example": "בסיום a == {'x': 9, 'y': 10, 'z': 3}."
+          },
+          "codeBlock": "a = {'x': 1, 'y': 2}\nb = {'y': 10, 'z': 3}\nc = {'x': 9}\na.update(b)\na.update(c)\nprint(a['x'], a['y'], a['z'], len(a))"
+        },
+        {
+          "id": "c6141_l08_u4_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות (בדיקת עירנות)",
+          "prompt": "קראו את הפסקה על hash(), מפתחות חוקיים ו-update(). האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "מאחורי הקלעים מילון מחשב hash(key) כדי לקבוע מיקום לשמירה ולשליפה מהירה של הזוג."
+            },
+            {
+              "id": "s2",
+              "text": "לכן כל מפתח במילון חייב להיות hashable (בלתי ניתן לשינוי לחלוטין), כולל איברים המקוננים בתוכו."
+            },
+            {
+              "id": "s3",
+              "text": "רשומה שמכילה רשימה, כגון (3, [7]), אינה חוקית כמפתח במילון וזורקת TypeError."
+            },
+            {
+              "id": "s4",
+              "text": "לעומת זאת, ערכי המילון (values) יכולים להיות מכל טיפוס, כולל רשימות, ו-d1.update(d2) דורסת מפתחות חופפים בערכים מ-d2."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: (3, [7]) חוקי כמפתח כי המעטפת היא tuple."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 4 שגוי: גם ערכים (values) במילון חייבים להיות immutable."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 1 שגוי: hash() פועל על הערכים ולא על המפתחות."
+            }
+          ],
+          "correctFeedback": "מעולה! כל ארבעת המשפטים נכונים ומדויקים — לא נפלתם במלכודת.",
+          "wrongFeedback": "קראו שוב: כל ארבע הטענות נכונות במדויק לפי שיעור 8!",
+          "remediation": {
+            "explanation": "מילון מגבב מפתחות בלבד (לכן מפתח חייב להיות immutable מלא, כמו (3, 7) ולא (3, [7])), בעוד ערכים יכולים להיות מכל טיפוס.",
+            "example": "d = {(3, 7): [10, 20]} תקין לחלוטין."
+          }
+        },
+        {
+          "id": "c6141_l08_u4_add_c4",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה invert_unique_dict(d) המקבלת מילון d שבו כל הערכים ייחודיים ו-hashable (למשל {'IL': 'Israel', 'FR': 'France'}), ומחזירה מילון חדש הפוך שבו כל ערך הופך למפתח וכל מפתח הופך לערך.",
+          "starterCode": "def invert_unique_dict(d):\n    # בנו מילון חדש inv = {} והציבו inv[d[k]] = k לכל מפתח k ב-d\n    pass\n",
+          "testCases": [
+            {
+              "label": "מילון קודי מדינות",
+              "expr": "invert_unique_dict({'IL': 'Israel', 'FR': 'France'})",
+              "expected": "{'Israel': 'IL', 'France': 'FR'}"
+            },
+            {
+              "label": "מפתחות מספריים וערכי מחרוזת",
+              "expr": "invert_unique_dict({1: 'one', 2: 'two'})",
+              "expected": "{'one': 1, 'two': 2}"
+            },
+            {
+              "label": "מילון ריק",
+              "expr": "invert_unique_dict({})",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "אתחלו inv = {}; בלולאה for k in d: inv[d[k]] = k; החזירו inv.",
+          "correctFeedback": "מצוין! הפכתם את המיפוי למילון חדש בלי לשנות את d המקורי.",
+          "wrongFeedback": "זכרו שלולאת for k in d: סורקת את מפתחות המילון, והערך המתאים הוא d[k].",
+          "remediation": {
+            "explanation": "היפוך מילון אפשרי כשהערכים המקוריים הם hashable (אחרת לא יוכלו לשמש מפתחות) וייחודיים (כדי שלא תתרחש דריסה).",
+            "example": "עבור {'a': 1, 'b': 2} מתקבל {1: 'a', 2: 'b'}."
+          }
         }
       ]
     }
@@ -751,6 +1455,191 @@
         "explanation": "רשומה יכולה לשמש מפתח במילון אך ורק אם כל האיברים שבתוכה (ישירות ובעקיפין) הם בלתי ניתנים לשינוי.",
         "example": "{('x', (1, 2)): 5} חוקי לחלוטין כי גם האיבר הפנימי הוא tuple."
       }
+    },
+    {
+      "id": "c6141_l08_u1_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "למילון (dict) בפייתון אין אינדקסים מספריים לפי מיקום כמו ברשימה; הגישה לערך מתבצעת לפי המפתח שלו.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! במילון פונים לפי המפתח d[key] (שיכול להיות מחרוזת, מספר, tuple ועוד), לא לפי אינדקס מיקום.",
+      "wrongFeedback": "חשבו: מה קורה במילון d = {'a': 10, 'b': 20} אם מנסים לגשת ל-d[0]?",
+      "remediation": {
+        "explanation": "במילון d = {'a': 10}, פנייה ל-d[0] תחפש מפתח בשם 0 ותזרוק KeyError, כי אין אינדקסים לפי מיקום.",
+        "example": "רק אם המספר 0 הוכנס במפורש כמפתח ({0: 'zero'}), d[0] ימצא אותו."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l08_u1_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה מחזיר הביטוי len(dict([('a', 1), ('b', 2), ('a', 3), ('b', 4)]))?",
+      "options": [
+        {
+          "id": "a",
+          "label": "4"
+        },
+        {
+          "id": "b",
+          "label": "2"
+        },
+        {
+          "id": "c",
+          "label": "8"
+        },
+        {
+          "id": "d",
+          "label": "שגיאת KeyError בגלל מפתחות כפולים"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! ישנם רק שני מפתחות ייחודיים ('a' ו-'b'); ההכנסות המאוחרות דורסות את הקודמות ומתקבל {'a': 3, 'b': 4} באורך 2.",
+      "wrongFeedback": "ספרו כמה מפתחות שונים יש ברשימת הזוגות.",
+      "remediation": {
+        "explanation": "המרת רשימת זוגות ל-dict מעבדת את הזוגות לפי הסדר ושומרת את הערך האחרון לכל מפתח.",
+        "example": "len({'a': 3, 'b': 4}) == 2."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l08_u2_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הביטוי 'val' in {'k': 'val'} מחזיר True.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! האופרטור in במילון בודק רק מפתחות; 'val' הוא ערך ולא מפתח, ולכן התוצאה היא False.",
+      "wrongFeedback": "בדקו האם 'val' הוא מפתח (משמאל לנקודתיים) או ערך (מימין לנקודתיים).",
+      "remediation": {
+        "explanation": "רק 'k' in {'k': 'val'} מחזיר True.",
+        "example": "כדי לבדוק ערך (ולא מפתח), יש לבדוק במפורש בין הערכים, לא ישירות עם in d."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l08_u2_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה ההבדל העיקרי בין del d[k] לבין val = d.pop(k) במילון?",
+      "options": [
+        {
+          "id": "a",
+          "label": "pop(k) גם מוחקת את הזוג וגם מחזירה את הערך שלו, ואילו del d[k] רק מוחקת ואינה מחזירה ערך"
+        },
+        {
+          "id": "b",
+          "label": "del d[k] מוחקת את המילון כולו ו-pop(k) מוחקת מפתח אחד"
+        },
+        {
+          "id": "c",
+          "label": "pop(k) מוחקת רק מהסוף ואינה מקבלת מפתח"
+        },
+        {
+          "id": "d",
+          "label": "אין שום הבדל — אפשר לכתוב גם val = del d[k]"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! d.pop(k) מסירה את המפתח ומחזירה את ערכו לשימוש בהמשך; del d[k] היא הצהרת מחיקה בלבד.",
+      "wrongFeedback": "היזכרו ב-formulaReference של שיעור 8: מה ההבדל בין del ל-pop?",
+      "remediation": {
+        "explanation": "שתי הפעולות מסירות את הזוג של המפתח k (וזורקות KeyError אם k חסר כשאין ברירת מחדל), אך רק pop(k) מחזירה את הערך.",
+        "example": "d = {'a': 5}; v = d.pop('a') -> v == 5 ו-d == {}."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l08_u3_add_r1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "איזו שורת קוד בתוך לולאה for w in words: שקולה בדיוק לבלוק if w not in d: d[w] = 1 else: d[w] += 1?",
+      "options": [
+        {
+          "id": "a",
+          "label": "d[w] = d.get(w, 0) + 1"
+        },
+        {
+          "id": "b",
+          "label": "d[w] += d.get(w, 1)"
+        },
+        {
+          "id": "c",
+          "label": "d[w] = d[w] + 1"
+        },
+        {
+          "id": "d",
+          "label": "d.get(w, 0) += 1"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! בהופעה ראשונה d.get(w, 0) מחזיר 0 ולכן d[w] מקבל 0 + 1 = 1; בהופעות חוזרות הוא מחזיר את המונה הקיים ומוסיף 1.",
+      "wrongFeedback": "בדקו מה קורה בהופעה הראשונה של w בכל אפשרות (כאשר w עדיין לא ב-d).",
+      "remediation": {
+        "explanation": "d[w] = d.get(w, 0) + 1 הוא קיצור נפוץ ונקי לבניית מילון שכיחויות ללא שגיאת KeyError.",
+        "example": "אפשרויות b ו-c זורקות KeyError בהופעה הראשונה, ו-d היא שגיאת תחביר."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l08_u3_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "מספר המפתחות במילון השכיחויות של מחרוזת s שווה תמיד ל-len(set(s)).",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! כל תו ייחודי במחרוזת הופך בדיוק למפתח אחד במילון השכיחויות.",
+      "wrongFeedback": "בדקו על 'radar': כמה תווים ייחודיים יש ב-set('radar') וכמה מפתחות ב-{'r':2, 'a':2, 'd':1}?",
+      "remediation": {
+        "explanation": "מכיוון שכל תו מופיע במילון השכיחויות כמפתח אחד בלבד, אורך המילון תמיד שווה למספר התווים הייחודיים.",
+        "example": "עבור 'hello': len(set('hello')) == 4 וגם len({'h':1, 'e':1, 'l':2, 'o':1}) == 4."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l08_u4_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "מילון בפייתון אינו מאפשר לשמור רשימה (list) כערך (value) המשויך למפתח.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! רשימה אסורה כמפתח (key), אך מותרת לחלוטין כערך (value) במילון.",
+      "wrongFeedback": "הבחינו בין הגבלות על מפתחות (חייבים להיות hashable) לבין ערכים (ללא הגבלת טיפוס).",
+      "remediation": {
+        "explanation": "אפשר לשמור רשימות, קבוצות ומילונים כערכים במילון, למשל {'math': [90, 85, 100]}.",
+        "example": "רק ניסיון להשתמש ב-[90, 85] כמפתח יזרוק TypeError."
+      },
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l08_u4_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "איזו מבין הפעולות הבאות תזרוק שגיאת TypeError: unhashable type?",
+      "options": [
+        {
+          "id": "a",
+          "label": "d = {}; d[(1, 2)] = [1, 2]"
+        },
+        {
+          "id": "b",
+          "label": "d = {}; d['a'] = {1, 2}"
+        },
+        {
+          "id": "c",
+          "label": "d = {}; d[{1, 2}] = 'a'"
+        },
+        {
+          "id": "d",
+          "label": "d = {}; d[3.14] = []"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! {1, 2} היא קבוצה (set) שהיא mutable ואינה hashable, ולכן אינה יכולה לשמש כמפתח במילון!",
+      "wrongFeedback": "בדקו בכל אפשרות מה נמצא בתוך הסוגריים המרובעים d[...] — המפתח, לא הערך!",
+      "remediation": {
+        "explanation": "באפשרויות a, b, d המפתחות הם (1, 2), 'a' ו-3.14 (כולם hashable), והמבנים ה-mutable הם ערכים בלבד. ב-c הקבוצה {1, 2} היא המפתח ולכן נכשלת.",
+        "example": "אילו החלפנו את {1, 2} ברשומה (1, 2), המפתח היה חוקי."
+      },
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "verified_exact"
 }

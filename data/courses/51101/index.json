@@ -177,7 +177,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-01.json",
       "unitCount": 3,
-      "questionCount": 7,
+      "questionCount": 19,
       "officialFile": "מצגות/שיעור 1-אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -188,7 +188,9 @@
       ],
       "gaps": [
         "שקופיות 12, 28 ו-31 ויזואליות ללא טקסט; שקופיות 25, 29 ו-30 הן הפעלות חיצוניות."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-02",
@@ -198,7 +200,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "מצגות/שיעור 2 - אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -208,7 +210,9 @@
       ],
       "gaps": [
         "שקופיות 2, 38 ו-52 מכילות איורים/שקופיות מעבר ללא טקסט."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -218,7 +222,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור 3 -אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -228,7 +232,9 @@
       ],
       "gaps": [
         "שקופיות 22, 44, 49 ו-61 ויזואליות ללא טקסט; שקופית 60 מכילה קישור לסרטון."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -238,7 +244,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור 4 -אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -248,7 +254,9 @@
       ],
       "gaps": [
         "שקופיות 16, 42 ו-53 ויזואליות; שקופיות 10, 40, 41, 47 ו-52 מפנות לסרטונים חיצוניים."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -258,7 +266,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור חמש אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -268,7 +276,9 @@
       ],
       "gaps": [
         "שקופיות תרשימים/אשליות חזותיות (18, 21, 32, 38, 42–43, 54, 58, 63, 70–71, 76) ללא טקסט מלא; שקופיות 15, 29 ו-35 מפנות לסרטונים."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-06",
@@ -278,7 +288,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור 6 - אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -288,7 +298,9 @@
       ],
       "gaps": [
         "שקופיות 21, 23, 38, 45, 47 ו-60–61 ויזואליות; שקופיות 48–51 קישורי וידאו; שקופיות 64–80 הדגמת סטרופ צבעונית."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -298,7 +310,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "מצגות/שיעור 7 -אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -308,7 +320,9 @@
       ],
       "gaps": [
         "שקופיות גרפים/איורים (9–11, 18, 31, 33, 40–41, 62, 64–66, 70, 89, 94–96, 100, 109) ללא טבלאות נתונים גולמיות; שקופיות 14 ו-28 מפנות לסרטונים."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -318,7 +332,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור8 -אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": "שיעור8 - לפני השיעור.pptx (לצורך השוואה בלבד — לא כמצגת אחרי השיעור)",
@@ -329,7 +343,9 @@
       "gaps": [
         "שקופיות 26 (טבלת 4 מנגנוני ההגנה + הערת מגבלת אבחון), 64 (סוללת מבחני פרקאש), 65–66 (הפרדת אובייקטים סטטית מול תנועה) ו-68 (שיפור לאורך 10–18 חודשים) אומתו חזותית מתוך התמונות המוטמעות.",
         "שקופיות 2, 30 (עטיפת ספר פרויד), 47, 50 ו-70 הן תמונות אילוסטרציה בלבד; שקופית 67 מפנה לסרטון חיצוני."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-09",
@@ -339,7 +355,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51101/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגות/שיעור9 - אחרי השיעור",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -350,7 +366,9 @@
       "gaps": [
         "תרשים הסקירה בשקופיות 73 ו-77 מציין את שמות וטווחי הגיל של 4 שלבי פיאז'ה (סנסורי-מוטורי 0–2, פרה-אופרציונלי 2–7, אופרציות קונקרטיות 7–12, אופרציות פורמליות 12+), אך רק שלבים 1–2 ותאוריית המיינד מפורטים בשקופיות 78–95; שיעורים 10–13 בסילבוס חסרים בדרייב.",
         "שקופיות התרשימים והגרפים (25–27, 38, 46, 73, 77, 84, 87–94) נבדקו חזותית בעיניים; שקופיות 80, 85 ו-96 (וכן קישורים בשקופיות 79, 81, 87) מכילות וידאו מוטמע/חיצוני שאינו מומלל."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     }
   ]
 }

@@ -311,6 +311,166 @@
             "explanation": "חשוב לא לבלבל בין שלב ההתקנה החד-פעמי (install.packages) לשלב הטעינה בכל פתיחה של RStudio (library), ובין כתיבה בקובץ (Script) להרצה בפועל (Console).",
             "example": "בפתיחת פרויקט חדש: כותבים בחלון Script את library(dplyr) ו-x <- 10, לוחצים Ctrl+Enter לשליחה ל-Console, ורואים את x מופיע ב-Environment."
           }
+        },
+        {
+          "id": "c51033_l01_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "זכירה והבנה — סדר התקנה של R ו-RStudio",
+          "prompt": "סטודנטית קנתה מחשב חדש ורוצה להתחיל לתרגל בקורס. מהו סדר ההתקנה הנכון ומדוע?",
+          "options": [
+            {
+              "id": "a",
+              "label": "מתקינים קודם את R (השפה והמנוע המחשב) ורק לאחר מכן את RStudio (סביבת העבודה המתחברת למנוע)."
+            },
+            {
+              "id": "b",
+              "label": "מתקינים רק את RStudio, כי היא כוללת בתוכה אוטומטית את מנוע R ללא צורך בהתקנה נפרדת."
+            },
+            {
+              "id": "c",
+              "label": "מתקינים קודם את RStudio ורק אם יש שגיאה מתקינים את R בתור תוסף אופציונלי."
+            },
+            {
+              "id": "d",
+              "label": "מתקינים קודם את חבילת dplyr בטרמינל ורק אחר כך את R."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! R היא השפה והמנוע שמריץ את הפקודות, ו-RStudio היא סביבת העבודה (IDE) שנשענת על מנוע R הקיים במחשב.",
+          "wrongFeedback": "רמז: חשבו מהו המנוע שמבצע את החישובים בפועל ומהי רק מעטפת העבודה הנוחה שמתחברת אליו.",
+          "remediation": {
+            "explanation": "R הוא המנוע החישובי, ואילו RStudio היא סביבת פיתוח (IDE) שאינה מתפקדת בלי מנוע R מותקן.",
+            "example": "בדיוק כמו מנוע רכב מול לוח המחוונים: קודם מתקינים את המנוע (R) ואז את סביבת העבודה (RStudio)."
+          }
+        },
+        {
+          "id": "c51033_l01_u1_add_c2",
+          "type": "multi_choice",
+          "difficultyTag": "יישום — הערות (#), קונסול וחבילות",
+          "prompt": "סמנו את כל ההיגדים הנכונים לגבי הערות, פלט בקונסול ועבודה עם חבילות ב-RStudio:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "כל טקסט שמופיע אחרי הסימן # באותה שורה הוא הערה לבני אדם, ומנוע R מתעלם ממנו.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "הסימון [1] בתחילת שורת פלט בקונסול מציין שזהו האיבר הראשון בתוצאה המודפסת.",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "כדי לקרוא לפונקציה בודדת מחבילה מותקנת בלי לטעון את כל החבילה, אפשר לכתוב pkg::fn().",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "אחרי שסוגרים ופותחים מחדש את RStudio, יש להריץ שוב install.packages() בכל פעם מחדש.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! # פותח הערה, [1] מסמן את האיבר הראשון בפלט, ו-pkg::fn() מאפשר גישה מפורשת לחבילה שכבר הותקנה. את install.packages() מריצים פעם אחת בלבד.",
+          "wrongFeedback": "רמז: בדקו היטב את ההבדל בין התקנה חד-פעמית (install.packages) לבין טעינה בכל סשן (library או ::).",
+          "remediation": {
+            "explanation": "install.packages(\"pkg\") מתקינה את החבילה על הדיסק פעם אחת; בכל סשן חדש מריצים רק library(pkg) או משתמשים בתחביר pkg::fn().",
+            "example": "אם readr כבר הותקנה אתמול, היום מספיק לכתוב library(readr) או readr::read_csv(\"data.csv\")."
+          }
+        },
+        {
+          "id": "c51033_l01_u1_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "ביקורת — זיהוי שגיאות בהפעלת סקריפט וחבילות",
+          "prompt": "קראו את הפסקה הבאה על עבודה ב-RStudio. האם הפסקה נכונה כולה, או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "ב-RStudio כותבים קוד לשימוש חוזר בחלון ה-Script, ושומרים אותו בקובץ כדי שניתן יהיה לחזור אליו בהמשך."
+            },
+            {
+              "id": "s2",
+              "text": "כאשר לוחצים על Ctrl+Enter (או Cmd+Return), השורה נשלחת להרצה ב-Console והמשתנים שנוצרו מופיעים ב-Environment."
+            },
+            {
+              "id": "s3",
+              "text": "אם שומרים את קובץ הסקריפט (Save), כל השורות שבתוכו רצות אוטומטית ומעדכנות את המשתנים ב-Environment בלי צורך ב-Run."
+            },
+            {
+              "id": "s4",
+              "text": "בחלון התחתון-ימני ניתן לצפות בגרפים (Plots), בקבצים (Files) ובעזרה של פונקציות (Help)."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "שמירת הקובץ (Save) שומרת רק את הטקסט בדיסק ואינה מריצה את הקוד — חייבים להריץ (Run) כדי שהמשתנים ייווצרו ב-Environment."
+            },
+            {
+              "id": "f2",
+              "label": "הרצה ב-Script משנה קבצים בדיסק אך לעולם אינה שולחת פקודות ל-Console."
+            },
+            {
+              "id": "f3",
+              "label": "אין אפשרות לראות גרפים בחלונות של RStudio אלא רק בקובץ PDF חיצוני."
+            }
+          ],
+          "correctFixId": "f1",
+          "correctFeedback": "כל הכבוד! זיהיתם בדיוק את הטעות הקלאסית: שמירת הקובץ (Save) אינה מריצה את השורות שבו.",
+          "wrongFeedback": "רמז: חפשו משפט שטוען שפעולת Save לבדה מפעילה את הקוד ומייצרת אובייקטים בזיכרון.",
+          "remediation": {
+            "explanation": "שמירת סקריפט שומרת רק את הטקסט של הקוד בקובץ .R. כדי שהמנוע יבצע את הפקודות, חובה לשלוח אותן לקונסול באמצעות Run.",
+            "example": "כתיבת x <- 5 ולחיצה על Save לא תוסיף את x ל-Environment עד שתלחצו Ctrl+Enter / Cmd+Return."
+          }
+        },
+        {
+          "id": "c51033_l01_u1_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "העברה — הסבר שגיאת סשן חדש",
+          "prompt": "סטודנט כתב אתמול סקריפט מוצלח שבו התקין את readr עם install.packages(\"readr\"), טען אותה עם library(readr) והשתמש ב-read_csv(). היום הוא פתח מחדש את RStudio, מחק את שתי השורות הראשונות והריץ רק את read_csv(), וקיבל שגיאה שהפונקציה לא נמצאה. הסבירו במילים שלכם מדוע זה קרה ומה בדיוק עליו להחזיר לסקריפט (ומה לא צריך להריץ שוב).",
+          "placeholder": "הסבירו את ההבדל בין התקנה חד-פעמית לטעינה בכל סשן חדש...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "החבילה כבר מותקנת במחשב ולכן אין צורך להריץ שוב install.packages(\"readr\").",
+              "hintKeywords": [
+                "מותקנת",
+                "install.packages",
+                "פעם אחת",
+                "אין צורך"
+              ],
+              "modelPoint": "התקנת החבילה נשמרת על המחשב ואין צורך לחזור על install.packages(\"readr\")."
+            },
+            {
+              "id": "r2",
+              "label": "בפתיחה מחדש של RStudio הסשן מתחיל נקי, ולכן חבילות אינן טעונות אוטומטית.",
+              "hintKeywords": [
+                "סשן",
+                "חדש",
+                "נטענות",
+                "נפתח",
+                "זיכרון"
+              ],
+              "modelPoint": "בכל הפעלה מחדש של RStudio החבילות אינן טעונות אוטומטית לסשן."
+            },
+            {
+              "id": "r3",
+              "label": "הפתרון הוא להחזיר לראש הסקריפט library(readr) (או לקרוא readr::read_csv()).",
+              "hintKeywords": [
+                "library",
+                "readr::",
+                "לטעון"
+              ],
+              "modelPoint": "יש להריץ library(readr) בראש הסקריפט או להשתמש בקריאה מפורשת readr::read_csv()."
+            }
+          ],
+          "correctFeedback": "הסבר מדויק וברור! הפרדתם היטב בין התקנה חד-פעמית לבין טעינת חבילה בכל סשן.",
+          "wrongFeedback": "רמז: התייחסו לשלושה חלקים — למה לא צריך להתקין שוב, מה קורה בסשן חדש, ואיזו פקודה חסרה.",
+          "remediation": {
+            "explanation": "התקנה (install.packages) היא פעולה חד-פעמית למחשב, בעוד טעינה (library) נדרשת בכל הפעלה מחדש של RStudio.",
+            "example": "דימוי שימושי: install.packages() קונה את הספר למדף; library() מורידה אותו מהמדף לשולחן העבודה בכל בוקר."
+          }
         }
       ]
     },
@@ -484,6 +644,151 @@
             "explanation": "מבנה שורת חישוב ושמירה ב-R הוא תמיד: שם_משתנה <- ביטוי_חישובי. להצגה מפורשת בקונסול קוראים ל-print(שם_משתנה).",
             "example": "כדי לחשב עלות לכוס קפה: cost_per_cup <- 72 / 6 ואז print(cost_per_cup) ידפיס 12."
           }
+        },
+        {
+          "id": "c51033_l01_u2_add_c1",
+          "type": "calculation",
+          "difficultyTag": "מעקב קוד — סדר פעולות חשבון עם חזקה",
+          "prompt": "עקבו אחר קוד ה-R הבא, המחשב עלות שימוש בחדר חזרות בשקלים. מהו המספר שידפיס print(total)?",
+          "codeBlock": "base_fee <- 20\nextra <- 3\nhours <- 4\ntotal <- base_fee + extra * hours^2\nprint(total)",
+          "fields": [
+            {
+              "id": "total",
+              "label": "ערך total המודפס",
+              "expected": 68,
+              "tolerance": 0.01,
+              "unit": "שקלים",
+              "trapChecks": [
+                {
+                  "value": 164,
+                  "tolerance": 0.01,
+                  "message": "חישבתם (extra * hours)^2 = 12^2 = 144 + 20 = 164. ב-R חזקה (^) קודמת לכפל (*) — לכן קודם מחשבים 4^2 = 16 ורק אז כופלים ב-3."
+                },
+                {
+                  "value": 368,
+                  "tolerance": 0.01,
+                  "message": "זכרו שחיבור מתבצע אחרון: קודם 4^2 = 16, אחר כך 3 * 16 = 48, ולבסוף 20 + 48 = 68."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! 4^2 = 16, לאחר מכן 3 * 16 = 48, ולבסוף 20 + 48 = 68.",
+          "wrongFeedback": "רמז: ב-R סדר הפעולות הוא סוגריים -> חזקה (^) -> כפל/חילוק -> חיבור/חיסור. חשבו קודם את hours^2.",
+          "remediation": {
+            "explanation": "האופרטור ^ בעל קדימות גבוהה מ-*, ו-* בעל קדימות גבוהה מ-+.",
+            "example": "בביטוי 5 + 2 * 3^2 מחשבים 3^2 = 9, ואז 2 * 9 = 18, ואז 5 + 18 = 23."
+          }
+        },
+        {
+          "id": "c51033_l01_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מעקב קוד — רגישות לאותיות (Case-sensitivity)",
+          "prompt": "סטודנטית הריצה את שלוש שורות הקוד שלהלן. מה יקרה בשורה השלישית?",
+          "codeBlock": "tempo <- 120\nTempo <- 90\nprint(tempo + 10)",
+          "options": [
+            {
+              "id": "a",
+              "label": "יודפס [1] 130, כי tempo ו-Tempo הם שני משתנים נפרדים ב-R."
+            },
+            {
+              "id": "b",
+              "label": "יודפס [1] 100, כי השורה השנייה דרסה את המשתנה tempo."
+            },
+            {
+              "id": "c",
+              "label": "תתקבל שגיאה, כי אסור להגדיר שמות משתנים עם אות גדולה ב-R."
+            },
+            {
+              "id": "d",
+              "label": "יודפס [1] 210, כי R מסכמת אוטומטית משתנים בעלי שם דומה."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון מאוד! R רגישה לאותיות גדולות וקטנות (Case-sensitive), ולכן Tempo לא שינה את tempo, והפלט הוא 120 + 10 = 130.",
+          "wrongFeedback": "רמז: האם R מתייחסת לאות קטנה t ולאות גדולה T כאל אותו שם משתנה?",
+          "remediation": {
+            "explanation": "ב-R שמות משתנים הם Case-sensitive: המשתנה score שונה לחלוטין מהמשתנה Score.",
+            "example": "אם הגדרתם rate <- 4 ואחר כך כתבתם print(Rate), תקבלו שגיאה ש-Rate אינו קיים."
+          }
+        },
+        {
+          "id": "c51033_l01_u2_add_c3",
+          "type": "true_false",
+          "difficultyTag": "הבחנה מושגית — השמה יוצרת עותק (לא נוסחה חיה)",
+          "prompt": "בקוד הבא: x <- 10; y <- x; x <- 50. בסיום ההרצה, הערך השמור במשתנה y התעדכן אוטומטית ל-50.",
+          "correctAnswer": "false",
+          "correctFeedback": "מדויק — הטענה שגויה! המשתנה y קיבל עותק של הערך 10 ברגע ההשמה, ולכן נשאר 10 גם אחרי ש-x שונה ל-50.",
+          "wrongFeedback": "רמז: ב-R השמה אינה קישור חי כמו תא בנוסחת אקסל — y שומר את הערך שהיה ב-x בזמן ביצוע השורה.",
+          "remediation": {
+            "explanation": "השמה y <- x מעתיקה את הערך הנוכחי של x אל y. שינוי מאוחר של x אינו משנה את y.",
+            "example": "אם רוצים ש-y יתעדכן אחרי שינוי של x, חייבים להריץ מחדש השמה ל-y."
+          }
+        },
+        {
+          "id": "c51033_l01_u2_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "כתיבת קוד — השמה, עדכון משתנה וחזקה",
+          "prompt": "השלימו את קטע הקוד כך שיגדיר side בערך 6, יחשב את שטח הריבוע (side בחזקת 2) במשתנה area, וידפיס את area:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "side "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "<-",
+                "==",
+                "!="
+              ],
+              "expected": "<-",
+              "ariaLabel": "אופרטור השמה"
+            },
+            {
+              "type": "text",
+              "value": " 6\narea <- side "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "^",
+                "*",
+                "/"
+              ],
+              "expected": "^",
+              "ariaLabel": "אופרטור חזקה"
+            },
+            {
+              "type": "text",
+              "value": " 2\n"
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "print",
+                "library",
+                "install.packages"
+              ],
+              "expected": "print",
+              "ariaLabel": "פונקציית הדפסה"
+            },
+            {
+              "type": "text",
+              "value": "(area)"
+            }
+          ],
+          "correctFeedback": "מצוין! השתמשתם בהשמה <-, באופרטור החזקה ^ ובפונקציית print() להצגת התוצאה 36.",
+          "wrongFeedback": "רמז: להשמה משתמשים ב-<- (ולא ==), לחזקה ב-^, ולהדפסה ב-print().",
+          "remediation": {
+            "explanation": "ב-R החץ <- מבצע השמה, ^ מחשב חזקה, ו-print() מדפיסה את ערך המשתנה לקונסול.",
+            "example": "למשל: r <- 3; cube <- r ^ 3; print(cube) ידפיס [1] 27."
+          }
         }
       ]
     },
@@ -647,6 +952,169 @@
             "explanation": "השמה עם = משנה את המשתנה בזיכרון ואינה מחזירה TRUE/FALSE. כדי לבדוק תנאי שוויון משתמשים תמיד ב-==. שלילה עם ! תמיד מתבצעת על התוצאה הלוגית שבסוגריים.",
             "example": "עבור temp <- 18: השורה temp == 20 מחזירה FALSE ומשאירה את temp שווה ל-18, ואילו !(temp > 25) הופכת !(FALSE) ל-TRUE."
           }
+        },
+        {
+          "id": "c51033_l01_u3_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "מעקב קוד — שילוב !, & ו-|",
+          "prompt": "נתונים המשתנים hours <- 7 ו-is_weekend <- FALSE. מה מחזיר הביטוי בשורה השלישית?",
+          "codeBlock": "hours <- 7\nis_weekend <- FALSE\n(hours >= 8) | (!is_weekend & hours != 5)",
+          "options": [
+            {
+              "id": "a",
+              "label": "TRUE"
+            },
+            {
+              "id": "b",
+              "label": "FALSE"
+            },
+            {
+              "id": "c",
+              "label": "7"
+            },
+            {
+              "id": "d",
+              "label": "שגיאת תחביר כי אסור להשתמש ב-! לפני משתנה לוגי."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! (hours >= 8) הוא FALSE, אבל !is_weekend הוא TRUE ו-hours != 5 הוא TRUE, לכן החלק הימני הוא TRUE, ו-FALSE | TRUE מחזיר TRUE.",
+          "wrongFeedback": "רמז: בדקו כל חלק בנפרד: מה ערכו של !FALSE? מה ערכו של 7 != 5? ומה מחזיר אופרטור | כשאחד הצדדים TRUE?",
+          "remediation": {
+            "explanation": "השלילה ! הופכת FALSE ל-TRUE; באופרטור & נדרש ששני הצדדים יהיו TRUE; ובאופרטור | מספיק שצד אחד יהיה TRUE.",
+            "example": "FALSE | (TRUE & TRUE) מתפשט ל-FALSE | TRUE ומחזיר TRUE."
+          }
+        },
+        {
+          "id": "c51033_l01_u3_add_c2",
+          "type": "fill_blank",
+          "difficultyTag": "תיקון קוד — בדיקת טווח ערכים ב-R",
+          "prompt": "ב-R אי אפשר לכתוב 10 < x < 20 בביטוי אחד. השלימו את הביטוי התקין הבודק ש-x גדול ממש מ-10 וגם קטן או שווה ל-20:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "in_range <- (x "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                ">",
+                ">=",
+                "=="
+              ],
+              "expected": ">",
+              "ariaLabel": "גדול ממש"
+            },
+            {
+              "type": "text",
+              "value": " 10) "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "&",
+                "|",
+                "!"
+              ],
+              "expected": "&",
+              "ariaLabel": "קשר וגם"
+            },
+            {
+              "type": "text",
+              "value": " (x "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "<=",
+                "<",
+                "!="
+              ],
+              "expected": "<=",
+              "ariaLabel": "קטן או שווה"
+            },
+            {
+              "type": "text",
+              "value": " 20)"
+            }
+          ],
+          "correctFeedback": "מצוין! פירקתם את הטווח לשני תנאים נפרדים (x > 10) ו-(x <= 20) המחוברים ב-&.",
+          "wrongFeedback": "רמז: 'גדול ממש' הוא >, 'וגם' הוא &, ו'קטן או שווה' הוא <=.",
+          "remediation": {
+            "explanation": "כדי לבדוק שערך נמצא בטווח ב-R, תמיד כותבים שני תנאים יחסיים נפרדים ומחברים ביניהם עם &.",
+            "example": "לבדיקת ציון בין 60 ל-100 כולל: (grade >= 60) & (grade <= 100)."
+          }
+        },
+        {
+          "id": "c51033_l01_u3_add_c3",
+          "type": "matching",
+          "difficultyTag": "זכירה — אופרטורים יחסיים ולוגיים",
+          "prompt": "התאימו בין כל אופרטור ב-R לבין המשמעות המדויקת שלו:",
+          "leftItems": [
+            {
+              "id": "i1",
+              "label": "==",
+              "correctTargetId": "eq"
+            },
+            {
+              "id": "i2",
+              "label": "!=",
+              "correctTargetId": "neq"
+            },
+            {
+              "id": "i3",
+              "label": "=",
+              "correctTargetId": "assign"
+            },
+            {
+              "id": "i4",
+              "label": "!",
+              "correctTargetId": "not"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "eq",
+              "label": "השוואת שוויון המחזירה TRUE או FALSE"
+            },
+            {
+              "id": "neq",
+              "label": "בדיקת אי-שוויון (שונה מ-)"
+            },
+            {
+              "id": "assign",
+              "label": "השמת ערך למשתנה (או ארגומנט בפונקציה)"
+            },
+            {
+              "id": "not",
+              "label": "שלילה לוגית ההופכת TRUE ל-FALSE ולהפך"
+            }
+          ],
+          "correctFeedback": "מושלם! הפרדתם במדויק בין השמה (=) לבין השוואה (==), אי-שוויון (!=) ושלילה (!).",
+          "wrongFeedback": "רמז: סימן שווה בודד שומר ערך, וסימן שווה כפול שואל האם שני ערכים שווים.",
+          "remediation": {
+            "explanation": "הבלבול בין = ל-== הוא מהגורמים הנפוצים ביותר לשגיאות תנאי ב-R.",
+            "example": "x = 5 שומר 5 ב-x; x == 5 בודק האם ערכו של x הוא 5 ומחזיר TRUE/FALSE."
+          }
+        },
+        {
+          "id": "c51033_l01_u3_add_c4",
+          "type": "tf_unknown",
+          "difficultyTag": "חשיבה לוגית — הערכת ביטוי עם ערך לא ידוע",
+          "prompt": "נתון ש-score <- 40, ואילו הערך הלוגי של extra_credit (TRUE או FALSE) אינו ידוע. טענה: הביטוי (score >= 60) & extra_credit מחזיר בוודאות FALSE.",
+          "correctAnswer": "true",
+          "correctFeedback": "מדויק! כיוון ש-(score >= 60) הוא FALSE (40 < 60), באופרטור & ('וגם') התוצאה היא FALSE ללא תלות בערך של extra_credit.",
+          "wrongFeedback": "רמז: מה מחזיר FALSE & TRUE, ומה מחזיר FALSE & FALSE?",
+          "remediation": {
+            "explanation": "באופרטור & נדרש ששני הצדדים יהיו TRUE. ברגע שאחד הצדדים FALSE, כל הביטוי הוא FALSE בוודאות.",
+            "example": "לעומת זאת, ב-(score >= 60) | extra_credit התוצאה כן תלויה ב-extra_credit, ולכן שם התשובה הייתה 'אי אפשר לדעת'."
+          }
         }
       ]
     }
@@ -738,6 +1206,187 @@
         "explanation": "באופרטור & (וגם), אם אחד הצדדים הוא FALSE התוצאה מובטחת להיות FALSE; אך אם צד אחד הוא TRUE, חובה לדעת את הצד השני.",
         "example": "לעומת זאת, בביטוי (score >= 75) | has_bonus (עם או |), מאחר ש-78 >= 75 הוא TRUE, התוצאה הייתה מובטחת להיות TRUE גם בלי לדעת את has_bonus."
       }
+    },
+    {
+      "id": "c51033_l01_u1_add_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — זיהוי פקודה עם ::",
+      "prompt": "איזה מהביטויים הבאים קורא לפונקציה filter מתוך חבילת dplyr המותקנת, גם אם לא הרצנו library(dplyr) בסשן הנוכחי?",
+      "options": [
+        {
+          "id": "a",
+          "label": "dplyr::filter(...)"
+        },
+        {
+          "id": "b",
+          "label": "dplyr#filter(...)"
+        },
+        {
+          "id": "c",
+          "label": "install.packages(dplyr, filter)"
+        },
+        {
+          "id": "d",
+          "label": "library::dplyr(filter)"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! התחביר pkg::fn() קורא ישירות לפונקציה מחבילה מותקנת בלי לטעון אותה במלואה.",
+      "wrongFeedback": "רמז: נזכרים בתחביר הקריאה המפורשת שמופיע בדף הנוסחאות של שיעור 1.",
+      "remediation": {
+        "explanation": "נקודתיים כפולות (::) מאפשרות לציין במפורש מאיזו חבילה לקחת פונקציה.",
+        "example": "דוגמה: readr::read_csv(\"file.csv\") או dplyr::select(df, col1)."
+      }
+    },
+    {
+      "id": "c51033_l01_u1_add_r2",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — השפעת הערות על הרצה",
+      "prompt": "אם נכתוב בשורת קוד ב-R את הטקסט: # x <- 100 ונריץ את השורה, המשתנה x יקבל את הערך 100 ב-Environment.",
+      "correctAnswer": "false",
+      "correctFeedback": "מדויק — שגוי! הסימן # בתחילת השורה הופך את כל השורה להערה, כך ש-R מתעלמת ממנה לחלוטין ו-x אינו נוצר.",
+      "wrongFeedback": "רמז: מה עושה מנוע R לכל מה שמופיע מימין לסימן # בשורה?",
+      "remediation": {
+        "explanation": "כל טקסט אחרי # הוא הערה בלבד ואינו מתבצע.",
+        "example": "למשל: y <- 5 # שומר 5 ב-y — כאן רק y <- 5 מתבצע, והטקסט שאחרי # מתעלמים ממנו."
+      }
+    },
+    {
+      "id": "c51033_l01_u2_add_r1",
+      "unitId": "u2",
+      "type": "calculation",
+      "difficultyTag": "חיזוק — מעקב עדכון משתנים וחזקה",
+      "prompt": "עקבו אחר הקוד הבא וחשבו איזה מספר יודפס על ידי print(res):",
+      "codeBlock": "a <- 10\nb <- a + 5\na <- 2\nres <- b * 2 - a^3\nprint(res)",
+      "fields": [
+        {
+          "id": "res",
+          "label": "ערך res",
+          "expected": 22,
+          "tolerance": 0.01,
+          "unit": "יחידות",
+          "trapChecks": [
+            {
+              "value": 6,
+              "tolerance": 0.01,
+              "message": "חשבתם ש-b התעדכן ל-2 + 5 = 7 כש-a השתנה ל-2. זכרו ש-b שומר את הערך 15 מרגע ההשמה!"
+            },
+            {
+              "value": 24,
+              "tolerance": 0.01,
+              "message": "בדקו את החזקה: 2^3 = 8 (ולא 2*3 = 6), לכן 30 - 8 = 22."
+            }
+          ]
+        }
+      ],
+      "correctFeedback": "מעולה! b נשאר 15 גם אחרי ש-a הפך ל-2, ולכן res = 15 * 2 - 2^3 = 30 - 8 = 22.",
+      "wrongFeedback": "רמז: עקבו שורה-שורה: b מחושב כש-a שווה 10, ואינו משתנה לאחר מכן כש-a הופך ל-2.",
+      "remediation": {
+        "explanation": "כל שורת השמה מחושבת מיד לפי הערכים הקיימים באותו רגע, וחזקה (^) קודמת לכפל וחיסור.",
+        "example": "שורה 2: b = 15. שורה 3: a = 2. שורה 4: 15*2 - 2^3 = 30 - 8 = 22."
+      }
+    },
+    {
+      "id": "c51033_l01_u2_add_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — חשיבות סוגריים בסדר פעולות",
+      "prompt": "חוקרת רוצה לחשב את הממוצע של שתי מדידות m1 <- 10 ו-m2 <- 20. איזה מהביטויים הבאים יחזיר את הממוצע הנכון (15)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "(m1 + m2) / 2"
+        },
+        {
+          "id": "b",
+          "label": "m1 + m2 / 2"
+        },
+        {
+          "id": "c",
+          "label": "m1 + (m2 / 2)"
+        },
+        {
+          "id": "d",
+          "label": "m1 / 2 + m2"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! ללא סוגריים החילוק קודם לחיבור (10 + 20/2 = 20), ולכן חובה לכתוב (m1 + m2) / 2 כדי לקבל 15.",
+      "wrongFeedback": "רמז: חילוק (/) קודם לחיבור (+) — בדקו איזה ביטוי באמת מחלק את הסכום כולו ב-2.",
+      "remediation": {
+        "explanation": "כדי שחיבור יתבצע לפני חילוק או כפל, חייבים לעטוף את הסכום בסוגריים.",
+        "example": "10 + 20 / 2 מחזיר 20, ואילו (10 + 20) / 2 מחזיר 15."
+      }
+    },
+    {
+      "id": "c51033_l01_u3_add_r1",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — זיהוי טעות = מול ==",
+      "prompt": "איזו שורת R בודקת האם המשתנה status שווה בדיוק למחרוזת \"pass\" בלי לשנות את ערכו של status?",
+      "options": [
+        {
+          "id": "a",
+          "label": "status == \"pass\""
+        },
+        {
+          "id": "b",
+          "label": "status = \"pass\""
+        },
+        {
+          "id": "c",
+          "label": "status <- \"pass\""
+        },
+        {
+          "id": "d",
+          "label": "status ! \"pass\""
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "בדיוק! == מבצע השוואה ומחזיר TRUE או FALSE בלי לשנות את status.",
+      "wrongFeedback": "רמז: = ו-<- מבצעים השמה (דורסים את המשתנה), בעוד השוואה דורשת סימן שווה כפול.",
+      "remediation": {
+        "explanation": "בבדיקת תנאי תמיד משתמשים ב-== ולא ב-= או <-.",
+        "example": "status == \"pass\" שואל שאלה; status <- \"pass\" משנה את המשתנה."
+      }
+    },
+    {
+      "id": "c51033_l01_u3_add_r2",
+      "unitId": "u3",
+      "type": "multi_choice",
+      "difficultyTag": "חיזוק — הערכת תנאים מורכבים",
+      "prompt": "נתונים n <- 15 ו-passed <- TRUE. סמנו את כל הביטויים שמחזירים FALSE:",
+      "options": [
+        {
+          "id": "o1",
+          "label": "!passed",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "label": "(n > 20) & passed",
+          "correct": true
+        },
+        {
+          "id": "o3",
+          "label": "(n == 15) | (!passed)",
+          "correct": false
+        },
+        {
+          "id": "o4",
+          "label": "n != 15",
+          "correct": true
+        }
+      ],
+      "correctFeedback": "מעולה! !passed הוא FALSE, (15 > 20) & TRUE הוא FALSE, ו-15 != 15 הוא FALSE. רק הביטוי השלישי הוא TRUE.",
+      "wrongFeedback": "רמז: שימו לב שהשאלה מבקשת את הביטויים שמחזירים FALSE (ולא TRUE!).",
+      "remediation": {
+        "explanation": "בדקו כל ביטוי שלב-אחר-שלב והשוו מול הדרישה (TRUE או FALSE).",
+        "example": "n == 15 הוא TRUE, ולכן TRUE | FALSE מחזיר TRUE — ואילו שלושת האחרים מחזירים FALSE."
+      }
     }
-  ]
+  ],
+  "sourceVerificationStatus": "local_or_synthetic"
 }

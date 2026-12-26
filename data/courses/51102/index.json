@@ -196,14 +196,16 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "lecture 01 Introduction_PDF.pdf",
       "practiceFile": "תרגול 1 תשפז.pptx",
       "excludedFiles": [
         "lecture_01_Introduction.pptx (כפילות פורמט — לא אונדקס)",
         "תרגיל 1-פתרון.pdf (תשובת מקור למטלה — הוחרג)"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -213,7 +215,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "מצגת שיעור 2 18.10.26.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 2 מדדי מרכז.pptx",
@@ -222,7 +224,9 @@
       ],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -232,7 +236,7 @@
       "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
       "dataPath": "data/courses/51102/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "lecture_03_Dispersion.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 3 תשפז - .pptx",
@@ -244,7 +248,9 @@
       "gaps": [
         "השוואה ישירה מול הקובץ ב-Moodle טרם בוצעה.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "content_verified_unmatched_moodle",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -254,13 +260,15 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "lecture_04_Visualization.pdf",
       "practiceFile": "תרגול 4 הצגת נתונים.pptx",
       "excludedFiles": [
         "lecture_04_Visualization.pptx (כפילות פורמט — לא אונדקס)"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -270,7 +278,7 @@
       "statusLabel": "מוכן ללמידה (פיילוט מאושר)",
       "dataPath": "data/courses/51102/lessons/lesson-05.json",
       "unitCount": 5,
-      "questionCount": 15,
+      "questionCount": 35,
       "officialFile": "Lecture_05_Standard_score.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 5 טרנספורמציה לינארית ומדדי מיקום יחסי.pptx",
@@ -280,7 +288,9 @@
       ],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 15
     },
     {
       "id": "lesson-06",
@@ -290,7 +300,7 @@
       "statusLabel": "מוכן ללמידה (אומת תוכן — ללא התאמה ודאית למודל)",
       "dataPath": "data/courses/51102/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "מצגת שיעור 6.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 6 מדדי קשר תשפז.pptx",
@@ -302,7 +312,9 @@
       "gaps": [
         "השוואה ישירה מול הקובץ ב-Moodle טרם בוצעה.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "content_verified_unmatched_moodle",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -312,7 +324,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "מצגת שיעור 7.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 7 רגרסיה לינארית תשפז.pptx",
@@ -321,7 +333,9 @@
       ],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -331,7 +345,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "lecture_08_ChiSquare_Cramer.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 8 קרמר.pptx",
@@ -341,7 +355,9 @@
       ],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-09",
@@ -351,7 +367,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "lecture_09_Probability_Basics.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 9 יסודות ההסתברות.pptx",
@@ -360,7 +376,9 @@
       ],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-10",
@@ -370,7 +388,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "lecture_10_Conditional_Probability _1.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 10 הסתברות מותנית ותלות.pptx",
@@ -381,7 +399,9 @@
         "שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן הנושא אינו מכוסה באתר.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה כזהה לגרסת ה-PPTX (35 שקופיות) ונקבעה כמקור הראשי האחיד; התאמה סופית לקובץ ב-Moodle מומלצת לאימות ישיר. שקופית 35 מפנה לשיעור הבא (חוק בייס) שטרם אומת ולכן אינו מכוסה."
+      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה כזהה לגרסת ה-PPTX (35 שקופיות) ונקבעה כמקור הראשי האחיד; התאמה סופית לקובץ ב-Moodle מומלצת לאימות ישיר. שקופית 35 מפנה לשיעור הבא (חוק בייס) שטרם אומת ולכן אינו מכוסה.",
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     }
   ]
 }

@@ -229,7 +229,7 @@ function mountEigenTransformSim(box) {
         <line x1="${cx}" y1="${cy}" x2="${cx + b * sc}" y2="${cy - d * sc}" stroke="var(--amber)" stroke-width="2.6" />
         <circle cx="${cx + a * sc}" cy="${cy - c * sc}" r="4" fill="var(--ok)" />
         <circle cx="${cx + b * sc}" cy="${cy - d * sc}" r="4" fill="var(--amber)" />
-        <text x="18" y="24" fill="var(--ink-secondary)" font-size="11.5" direction="ltr">A = [[${a}, ${b}], [${c}, ${d}]]</text>
+        <text x="18" y="24" fill="var(--ink-secondary)" font-size="11.5" direction="ltr">A = [${a}, ${b} ; ${c}, ${d}]</text>
         <text x="18" y="42" fill="var(--ok-ink)" font-size="11" direction="ltr">A·e₁ = (${a}, ${c})</text>
         <text x="18" y="58" fill="var(--amber-ink)" font-size="11" direction="ltr">A·e₂ = (${b}, ${d})</text>
       </svg>
@@ -790,15 +790,15 @@ function mountNernstOhmCalc(box) {
   ctrl.className = 'sim-controls';
   ctrl.innerHTML = `
     <div class="slider-field">
-      <label for="no-vm"><span>מתח ממברנה (<bdi dir="ltr">V_m</bdi>)</span><span id="no-vm-v" class="formula-pill">−70 mV</span></label>
+      <label for="no-vm"><span>${formatRtlSafeHtml('מתח ממברנה (V_m)', { courseId: '6164' })}</span><span id="no-vm-v" class="formula-pill">−70 mV</span></label>
       <input id="no-vm" type="range" min="-95" max="60" step="5" value="-70" />
     </div>
     <div class="slider-field">
-      <label for="no-e"><span>מתח שיווי משקל (<bdi dir="ltr">E_ion</bdi>)</span><span id="no-e-v" class="formula-pill">−90 mV</span></label>
+      <label for="no-e"><span>${formatRtlSafeHtml('מתח שיווי משקל (E_ion)', { courseId: '6164' })}</span><span id="no-e-v" class="formula-pill">−90 mV</span></label>
       <input id="no-e" type="range" min="-95" max="65" step="5" value="-90" />
     </div>
     <div class="slider-field">
-      <label for="no-g"><span>מוליכות (<bdi dir="ltr">g</bdi> ב-nS)</span><span id="no-g-v" class="formula-pill">2 nS</span></label>
+      <label for="no-g"><span>${formatRtlSafeHtml('מוליכות (g ב-nS)', { courseId: '6164' })}</span><span id="no-g-v" class="formula-pill">2 nS</span></label>
       <input id="no-g" type="range" min="1" max="5" step="1" value="2" />
     </div>
   `;
@@ -807,9 +807,9 @@ function mountNernstOhmCalc(box) {
   const presets = document.createElement('div');
   presets.className = 'sim-presets';
   presets.innerHTML = `
-    <button type="button" class="btn btn-secondary btn-sm" data-e="-90">אשלגן (<bdi dir="ltr">E_K ≈ −90 mV</bdi>)</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-e="60">נתרן (<bdi dir="ltr">E_Na ≈ +60 mV</bdi>)</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-e="-70">כלור (<bdi dir="ltr">E_Cl ≈ −70 mV</bdi>)</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-e="-90">${formatRtlSafeHtml('אשלגן (E_K ≈ −90 mV)', { courseId: '6164' })}</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-e="60">${formatRtlSafeHtml('נתרן (E_Na ≈ +60 mV)', { courseId: '6164' })}</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-e="-70">${formatRtlSafeHtml('כלור (E_Cl ≈ −70 mV)', { courseId: '6164' })}</button>
   `;
   box.appendChild(presets);
 
@@ -817,11 +817,13 @@ function mountNernstOhmCalc(box) {
   metrics.className = 'sim-metrics';
   box.appendChild(metrics);
 
+  const fmtSigned = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
+
   function update() {
     const df = vm - eIon; // mV
     const current = g * df; // pA (nS * mV = pA)
-    ctrl.querySelector('#no-vm-v').textContent = `${vm > 0 ? '+' : ''}${vm} mV`;
-    ctrl.querySelector('#no-e-v').textContent = `${eIon > 0 ? '+' : ''}${eIon} mV`;
+    ctrl.querySelector('#no-vm-v').textContent = `${fmtSigned(vm)} mV`;
+    ctrl.querySelector('#no-e-v').textContent = `${fmtSigned(eIon)} mV`;
     ctrl.querySelector('#no-g-v').textContent = `${g} nS`;
 
     const dirText = df === 0
@@ -831,9 +833,9 @@ function mountNernstOhmCalc(box) {
         : 'זרם שלילי (פנימה עבור קטיון כמו Na⁺/K⁺)';
 
     metrics.innerHTML = `
-      <div class="metric-card"><div class="metric-label">כוח מניע (<bdi dir="ltr">V_m − E_ion</bdi>)</div><div class="metric-val ltr-inline">${df > 0 ? '+' : ''}${df} mV</div></div>
-      <div class="metric-card"><div class="metric-label">זרם (<bdi dir="ltr">I = g · (V_m − E_ion)</bdi>)</div><div class="metric-val ltr-inline">${current > 0 ? '+' : ''}${current} pA</div></div>
-      <div class="metric-card"><div class="metric-label">כיוון תנועה (לקטיון)</div><div style="font-weight:700;font-size:0.88rem;">${formatRtlSafeHtml(dirText)}</div></div>
+      <div class="metric-card"><div class="metric-label">${formatRtlSafeHtml('כוח מניע (V_m − E_ion)', { courseId: '6164' })}</div><div class="metric-val ltr-inline">${fmtSigned(df)} mV</div></div>
+      <div class="metric-card"><div class="metric-label">${formatRtlSafeHtml('זרם (I = g · (V_m − E_ion))', { courseId: '6164' })}</div><div class="metric-val ltr-inline">${fmtSigned(current)} pA</div></div>
+      <div class="metric-card"><div class="metric-label">כיוון תנועה (לקטיון)</div><div style="font-weight:700;font-size:0.88rem;">${formatRtlSafeHtml(dirText, { courseId: '6164' })}</div></div>
     `;
   }
 

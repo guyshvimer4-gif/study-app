@@ -204,6 +204,133 @@
             "explanation": "כדי לשמור את השינוי יש לבצע השמה (מומלץ לשם חדש כמו bike_small <- bike_trips %>% select(...) כדי לשמור גיבוי של הנתונים הגולמיים).",
             "example": "הרצת df %>% filter(x > 0) רק מדפיסה את השורות המסוננות; רק df_pos <- df %>% filter(x > 0) שומרת אותן."
           }
+        },
+        {
+          "id": "c51033_l04_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "איתור מלכודת — length() על select() לעומת pull()",
+          "prompt": "בטבלת bike_trips יש 150 שורות ו-4 עמודות. מה תחזיר הפקודה length(bike_trips %>% select(trip_id)) לעומת length(bike_trips %>% pull(trip_id))?",
+          "options": [
+            {
+              "id": "a",
+              "label": "select() תחזיר 1 (טבלה עם עמודה אחת), ואילו pull() תחזיר 150 (וקטור של 150 ערכים)."
+            },
+            {
+              "id": "b",
+              "label": "שתיהן יחזירו 150."
+            },
+            {
+              "id": "c",
+              "label": "select() תחזיר 150, ואילו pull() תחזיר 1."
+            },
+            {
+              "id": "d",
+              "label": "select() תחזיר 4, ואילו pull() תחזיר 150."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! select() תמיד מחזירה טבלה (ובטבלה length() סופרת עמודות — כאן 1), ואילו pull() שולפת וקטור רגיל באורך 150.",
+          "wrongFeedback": "רמז: מה סוג האובייקט שמחזירה select() לעומת pull()?",
+          "remediation": {
+            "explanation": "select(col) מחזירה טבלה (data.frame/tibble) עם עמודה אחת; pull(col) שולפת את העמודה כווקטור אמיתי.",
+            "example": "כדי להעביר רשימת מזהים ל-%in% או לחשב length() של ערכים, משתמשים תמיד ב-pull()."
+          }
+        },
+        {
+          "id": "c51033_l04_u1_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "דיוק תחבירי — כיוון שמות ב-rename()",
+          "prompt": "רוצים לשנות בטבלת bike_trips את שם העמודה הקיימת dur לשם החדש duration_min. איזו פקודה כתובה בכיוון הנכון?",
+          "options": [
+            {
+              "id": "a",
+              "label": "bike_trips %>% rename(duration_min = dur)"
+            },
+            {
+              "id": "b",
+              "label": "bike_trips %>% rename(dur = duration_min)"
+            },
+            {
+              "id": "c",
+              "label": "bike_trips %>% select(dur == duration_min)"
+            },
+            {
+              "id": "d",
+              "label": "bike_trips %>% pull(duration_min = dur)"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון מאוד! ב-rename() הכלל הוא תמיד חדש = ישן (new_name = old_name).",
+          "wrongFeedback": "רמז: זכרו את הכלל של rename(): השם החדש משמאל לסימן =, והשם הישן מימין.",
+          "remediation": {
+            "explanation": "rename(new_name = old_name) משנה את שם העמודה הקיימת old_name לשם החדש new_name.",
+            "example": "למשל: df %>% rename(rt_ms = RT) מחליפה את RT ב-rt_ms."
+          }
+        },
+        {
+          "id": "c51033_l04_u1_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "הבנה — תפקיד פקד ההעברה %>%",
+          "prompt": "איזו פקודה שקולה לחלוטין לביטוי bike_trips %>% select(station, distance_km) %>% distinct()?",
+          "options": [
+            {
+              "id": "a",
+              "label": "distinct(select(bike_trips, station, distance_km))"
+            },
+            {
+              "id": "b",
+              "label": "select(distinct(station, distance_km), bike_trips)"
+            },
+            {
+              "id": "c",
+              "label": "bike_trips <- distinct(station, distance_km)"
+            },
+            {
+              "id": "d",
+              "label": "c(bike_trips, select(station), distinct(distance_km))"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! הפקד %>% מעביר את התוצאה שמשמאלו כארגומנט הראשון של הפונקציה שמימינו, שלב אחר שלב.",
+          "wrongFeedback": "רמז: קראו את הצינור משמאל לימין כ'ואז' — קודם select על bike_trips, ואז distinct על התוצאה.",
+          "remediation": {
+            "explanation": "x %>% f(y) שקול בדיוק ל-f(x, y). כך נמנעים מקינון סוגריים מסורבל וקוראים את הקוד לפי סדר הביצוע.",
+            "example": "df %>% filter(x > 0) %>% select(id) שקול ל-select(filter(df, x > 0), id)."
+          }
+        },
+        {
+          "id": "c51033_l04_u1_add_c4",
+          "type": "multi_choice",
+          "difficultyTag": "יישום — distinct(), select() והשמה",
+          "prompt": "סמנו את כל ההיגדים הנכונים לגבי צינורות dplyr בסיסיים:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "distinct() מסירה שורות כפולות זהות בטבלה.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "כדי לשמור את התוצאה של צינור %>% לשימוש בהמשך, חובה לשמור אותה במשתנה בעזרת <-.",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "select(df, -notes) משמיטה את עמודת notes ומשאירה את שאר העמודות.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "pull() מחזירה תמיד data.frame עם כל העמודות המקוריות.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! distinct() מסירה כפילויות, השמה <- שומרת את התוצאה, select(-col) משמיטה עמודה, ו-pull() מחזירה וקטור (לא טבלה).",
+          "wrongFeedback": "רמז: בדקו במיוחד את ההבדל בין select() ל-pull().",
+          "remediation": {
+            "explanation": "פעולות dplyr אינן משנות את הטבלה המקורית בלי השמה (<-), ו-pull() מפיקה וקטור חד-ממדי.",
+            "example": "unique_stations <- bike_trips %>% select(station) %>% distinct()"
+          }
         }
       ]
     },
@@ -437,6 +564,183 @@
           "remediation": {
             "explanation": "סדר הפעולות בצינור קריטי: קודם מצמצמים לאוכלוסייה המבוקשת (filter), אחר כך מדרגים אותה (arrange), ורק לבסוף חותכים את הראש (head).",
             "example": "כדי למצוא את 2 העציצים הגבוהים ביותר מסוג Basil: plants %>% filter(species == \"Basil\") %>% arrange(desc(height_cm)) %>% head(2)."
+          }
+        },
+        {
+          "id": "c51033_l04_u2_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "איתור מלכודת — %in% לעומת == מול וקטור",
+          "prompt": "חוקרת רוצה לשמור מטבלת bike_trips רק נסיעות שהתחילו בתחנה \"North\" או \"Port\". איזו שורה נכונה ובטוחה?",
+          "options": [
+            {
+              "id": "a",
+              "label": "bike_trips %>% filter(station %in% c(\"North\", \"Port\"))"
+            },
+            {
+              "id": "b",
+              "label": "bike_trips %>% filter(station == c(\"North\", \"Port\"))"
+            },
+            {
+              "id": "c",
+              "label": "bike_trips %>% filter(station = c(\"North\", \"Port\"))"
+            },
+            {
+              "id": "d",
+              "label": "bike_trips %>% arrange(station %in% c(\"North\", \"Port\"))"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! מול וקטור של כמה ערכים משתמשים תמיד ב-%in%, ולא ב-== שגורם למיחזור מסוכן ולתוצאות שגויות.",
+          "wrongFeedback": "רמז: איזה אופרטור בודק שייכות לרשימת ערכים בלי להפעיל מיחזור (recycling) של ==?",
+          "remediation": {
+            "explanation": "col == c(\"A\", \"B\") משווה שורה אי-זוגית ל-\"A\" ושורה זוגית ל-\"B\" ומפספס חצי מהתצפיות! הפתרון התקין הוא תמיד col %in% c(\"A\", \"B\").",
+            "example": "לפסילת רשימה משתמשים בשלילה עוטפת: !(station %in% c(\"North\", \"Port\"))."
+          }
+        },
+        {
+          "id": "c51033_l04_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מעקב קוד — filter() עם NA ו-arrange(desc())",
+          "prompt": "התבוננו בטבלה rides שלהלן ובקטע הקוד שמתחתיה. אילו מזהי נסיעות (trip_id) יופיעו בטבלת הפלט ובאיזה סדר?",
+          "dataTable": {
+            "caption": "טבלת rides (5 שורות)",
+            "headers": [
+              "trip_id",
+              "user_type",
+              "distance_km"
+            ],
+            "rows": [
+              [
+                "T1",
+                "member",
+                "2.5"
+              ],
+              [
+                "T2",
+                "guest",
+                "4.0"
+              ],
+              [
+                "T3",
+                "member",
+                "6.0"
+              ],
+              [
+                "T4",
+                "member",
+                "NA"
+              ],
+              [
+                "T5",
+                "member",
+                "3.2"
+              ]
+            ]
+          },
+          "codeBlock": "rides %>%\n  filter(user_type == \"member\", distance_km >= 3) %>%\n  arrange(desc(distance_km))",
+          "options": [
+            {
+              "id": "a",
+              "label": "T3 ואז T5 (שתי שורות בלבד — T4 מוסרת כי distance_km הוא NA)."
+            },
+            {
+              "id": "b",
+              "label": "T5 ואז T3 (בסדר עולה)."
+            },
+            {
+              "id": "c",
+              "label": "T3, T5 ואז T4 (כי filter() משאירה שורות עם NA)."
+            },
+            {
+              "id": "d",
+              "label": "T3, T2 ואז T5."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מעולה! פסיק ב-filter() פועל כמו &, T4 מושמטת כי התנאי מחזיר NA, ו-arrange(desc(distance_km)) ממיינת מהגדול לקטן: T3 (6.0) ואז T5 (3.2).",
+          "wrongFeedback": "רמז: בדקו שלושה דברים — מה קורה ל-T4 שיש לה NA ב-distance_km, מה תפקיד הפסיק ב-filter(), ומהו כיוון desc().",
+          "remediation": {
+            "explanation": "filter() שומרת רק שורות שהתנאי עבורן TRUE (ומשמיטה FALSE ו-NA); arrange(desc(col)) ממיינת בסדר יורד.",
+            "example": "T1 נופלת (2.5 < 3), T2 נופלת (guest), T4 נופלת (NA), ונשארות T3 (6.0) ו-T5 (3.2)."
+          }
+        },
+        {
+          "id": "c51033_l04_u2_add_c3",
+          "type": "fill_blank",
+          "difficultyTag": "כתיבת קוד — סינון תנאי 'או' ומיון עולה",
+          "prompt": "השלימו את הקוד לשמירת נסיעות שהן או של \"guest\" או שאורכן מעל 5 ק״מ, ולמיון בסדר עולה לפי duration_min:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "res <- bike_trips %>%\n  "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "filter",
+                "select",
+                "mutate"
+              ],
+              "expected": "filter",
+              "ariaLabel": "סינון שורות"
+            },
+            {
+              "type": "text",
+              "value": "(user_type == \"guest\" "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "|",
+                "&",
+                "%in%"
+              ],
+              "expected": "|",
+              "ariaLabel": "אופרטור או"
+            },
+            {
+              "type": "text",
+              "value": " distance_km > 5) %>%\n  "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "arrange",
+                "sort",
+                "distinct"
+              ],
+              "expected": "arrange",
+              "ariaLabel": "מיון שורות טבלה"
+            },
+            {
+              "type": "text",
+              "value": "(duration_min)"
+            }
+          ],
+          "correctFeedback": "מצוין! filter() עם | מבצעת 'או', ו-arrange(duration_min) ממיינת טבלה בסדר עולה (בשונה מ-sort() שמיועדת לוקטור).",
+          "wrongFeedback": "רמז: לסינון שורות משתמשים ב-filter(), ל'או' ב-|, ולמיון טבלה ב-dplyr משתמשים ב-arrange().",
+          "remediation": {
+            "explanation": "פסיק בתוך filter(c1, c2) שקול ל-& ('וגם'). כדי לקבל 'או' חובה לכתוב במפורש |.",
+            "example": "arrange(col) ממיינת בסדר עולה; arrange(desc(col)) ממיינת בסדר יורד."
+          }
+        },
+        {
+          "id": "c51033_l04_u2_add_c4",
+          "type": "true_false",
+          "difficultyTag": "הבחנה — פסיק ב-filter() מול |",
+          "prompt": "הפקודה df %>% filter(age >= 20, city == \"Haifa\") שומרת את כל השורות שבהן מתקיים לפחות אחד משני התנאים (או גיל >= 20 או חיפה).",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון — הטענה שגויה! פסיק בתוך filter() פועל כמו & ('וגם'), כלומר שני התנאים חייבים להתקיים יחד.",
+          "wrongFeedback": "רמז: למה שקול פסיק בין שני תנאים בתוך filter() — ל-& או ל-|?",
+          "remediation": {
+            "explanation": "filter(cond1, cond2) שקול ל-filter(cond1 & cond2). ל'או' כותבים filter(cond1 | cond2).",
+            "example": "לכן שורה עם age = 25 ו-city = \"Tel Aviv\" תוסר ב-filter(age >= 20, city == \"Haifa\")."
           }
         }
       ]
@@ -707,6 +1011,222 @@
             "explanation": "חלק חשוב ממיומנות קריאת קוד וסיכומים ב-R הוא לדעת לזהות גם הסבר תקין ומדויק ולא ליפול למסיחים מפתים.",
             "example": "בטבלת bike_trips: bike_trips %>% filter(station %in% c(\"Center\", \"Park\")) מדפיסה תוצאה מסוננת אך אינה משנה את bike_trips כל עוד לא כתבנו filtered <- ..."
           }
+        },
+        {
+          "id": "c51033_l04_u3_add_c1",
+          "type": "calculation",
+          "difficultyTag": "מעקב קוד — עמודה נגזרת ב-mutate()",
+          "prompt": "הטבלה trips כוללת שתי נסיעות: T1 (מרחק 3 ק״מ, משך 12 דקות) ו-T2 (מרחק 4 ק״מ, משך 20 דקות). הריצו mutate(pace = duration_min / distance_km). חשבו את הערך של pace לכל נסיעה:",
+          "fields": [
+            {
+              "id": "p1",
+              "label": "pace עבור T1",
+              "expected": 4,
+              "tolerance": 0.01,
+              "unit": "דקות לק״מ"
+            },
+            {
+              "id": "p2",
+              "label": "pace עבור T2",
+              "expected": 5,
+              "tolerance": 0.01,
+              "unit": "דקות לק״מ"
+            }
+          ],
+          "correctFeedback": "מדויק! עבור T1: 12 / 3 = 4 דקות לק״מ; עבור T2: 20 / 4 = 5 דקות לק״מ. mutate() שומרת על כל השורות והעמודות הקיימות ומוסיפה את pace.",
+          "wrongFeedback": "רמז: חישבו duration_min חלקי distance_km לכל שורה בנפרד.",
+          "remediation": {
+            "explanation": "mutate() מחשבת נוסחה שורה-אחר-שורה על עמודות הטבלה ומוסיפה עמודה חדשה.",
+            "example": "ב-T1: 12 / 3 = 4; ב-T2: 20 / 4 = 5."
+          }
+        },
+        {
+          "id": "c51033_l04_u3_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "איתור באג — סדר תנאים ב-case_when()",
+          "prompt": "סטודנט כתב את הקוד שלהלן כדי לסווג ציונים: 90 ומעלה -> \"A\", מ-70 עד 89 -> \"B\", ומתחת ל-70 -> \"C\". איזו תווית יקבל ציון 95 בגלל הבאג שבקוד?",
+          "codeBlock": "df %>% mutate(grade = case_when(\n  score >= 70 ~ \"B\",\n  score >= 90 ~ \"A\",\n  TRUE ~ \"C\"\n))",
+          "options": [
+            {
+              "id": "a",
+              "label": "\"B\", כי התנאי score >= 70 מופיע ראשון ומתקיים גם עבור 95."
+            },
+            {
+              "id": "b",
+              "label": "\"A\", כי case_when() תמיד מחפש את המספר הגבוה ביותר בכל הרשימה."
+            },
+            {
+              "id": "c",
+              "label": "\"C\", כי TRUE ~ \"C\" דורס את כל התנאים שלפניו."
+            },
+            {
+              "id": "d",
+              "label": "NA, כי שני תנאים מתקיימים במקביל."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! case_when() בודקת תנאים מלמעלה למטה ועוצרת בהתאמה הראשונה — וכיוון ש-95 >= 70, הציון ייתפס מיד כ-\"B\"!",
+          "wrongFeedback": "רמז: באיזה סדר נבדקים התנאים בתוך case_when() — והאם 95 מקיים את השורה הראשונה?",
+          "remediation": {
+            "explanation": "ב-case_when() חייבים לכתוב את התנאי המחמיר/הספציפי ביותר ראשון (score >= 90 לפני score >= 70).",
+            "example": "השורה TRUE ~ \"C\" בסוף משמשת ברירת מחדל לכל מי שלא התאים לאף תנאי קודם."
+          }
+        },
+        {
+          "id": "c51033_l04_u3_add_c3",
+          "type": "fill_blank",
+          "difficultyTag": "כתיבת קוד — קידוד בינארי ומרובה עם ifelse ו-case_when",
+          "prompt": "השלימו את הפונקציות ליצירת עמודת סיווג דו-ערכית (long_ride) ועמודת סיווג תלת-ערכית (tier) בתוך mutate():",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "df2 <- df %>% "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "mutate",
+                "filter",
+                "rename"
+              ],
+              "expected": "mutate",
+              "ariaLabel": "יצירת עמודות"
+            },
+            {
+              "type": "text",
+              "value": "(\n  long_ride = "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "ifelse",
+                "select",
+                "arrange"
+              ],
+              "expected": "ifelse",
+              "ariaLabel": "תנאי בינארי"
+            },
+            {
+              "type": "text",
+              "value": "(distance_km > 5, \"yes\", \"no\"),\n  tier = "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "case_when",
+                "distinct",
+                "pull"
+              ],
+              "expected": "case_when",
+              "ariaLabel": "סיווג מרובה תנאים"
+            },
+            {
+              "type": "text",
+              "value": "(distance_km > 8 ~ \"high\", distance_km > 3 ~ \"mid\", TRUE ~ \"low\")\n)"
+            }
+          ],
+          "correctFeedback": "מצוין! mutate() מוסיפה עמודות, ifelse() מתאימה לשתי קטגוריות, ו-case_when() ל-3 קטגוריות ומעלה עם ~.",
+          "wrongFeedback": "רמז: מוסיפים עמודות עם mutate(), תנאי של שתי אפשרויות עם ifelse(), ושלוש ומעלה עם case_when().",
+          "remediation": {
+            "explanation": "ifelse(cond, val_true, val_false) פשוטה לשני ערכים; case_when(c1 ~ v1, ..., TRUE ~ default) נקייה ל-3 קטגוריות ומעלה.",
+            "example": "זכרו את סימן הטילדה ~ בין התנאי לערך ב-case_when()."
+          }
+        },
+        {
+          "id": "c51033_l04_u3_add_c4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה — פעלי dplyr מרכזיים",
+          "prompt": "השלימו את הפעלים המתאימים בפסקה המסכמת את שיעור 4:",
+          "wordBank": [
+            "mutate",
+            "filter",
+            "arrange",
+            "case_when",
+            "pull",
+            "rename"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "ב-dplyr, כדי לשמור רק תצפיות העומדות בתנאי לוגי משתמשים ב-"
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "filter",
+                "select",
+                "mutate"
+              ],
+              "expected": "filter",
+              "ariaLabel": "סינון שורות"
+            },
+            {
+              "type": "text",
+              "value": "(), וכדי למיין את הטבלה לפי ערכי עמודה משתמשים ב-"
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "arrange",
+                "rename",
+                "distinct"
+              ],
+              "expected": "arrange",
+              "ariaLabel": "מיון טבלה"
+            },
+            {
+              "type": "text",
+              "value": "(). להוספת עמודה מחושבת תוך שמירת כל השורות המקוריות משתמשים ב-"
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "mutate",
+                "pull",
+                "filter"
+              ],
+              "expected": "mutate",
+              "ariaLabel": "הוספת עמודה"
+            },
+            {
+              "type": "text",
+              "value": "(), וכאשר מסווגים ל-3 קטגוריות או יותר עדיף להשתמש בתוכה ב-"
+            },
+            {
+              "type": "select",
+              "id": "b4",
+              "options": [
+                "בחרו...",
+                "case_when",
+                "ifelse",
+                "desc"
+              ],
+              "expected": "case_when",
+              "ariaLabel": "סיווג מרובה"
+            },
+            {
+              "type": "text",
+              "value": "() עם תנאים מהמחמיר לכללי."
+            }
+          ],
+          "correctFeedback": "מושלם! חיברתם במדויק כל משימה ב-dplyr אל הפועל המתאים לה.",
+          "wrongFeedback": "רמז: filter מסננת שורות, arrange ממיינת, mutate מוסיפה עמודות ו-case_when מסווגת ל-3+ קטגוריות.",
+          "remediation": {
+            "explanation": "הפרדה ברורה בין פעלי שורות (filter, arrange, distinct) לפעלי עמודות (select, rename, mutate, pull) היא המפתח לשליטה ב-dplyr.",
+            "example": "בצינור טיפוסי: df %>% filter(...) %>% mutate(...) %>% arrange(desc(...))."
+          }
         }
       ]
     }
@@ -897,6 +1417,163 @@
         "explanation": "ל-2 אפשרויות מספיק ifelse(cond, a, b); ל-3 אפשרויות ומעלה בוחרים תמיד ב-mutate() עם case_when() בסדר מהמחמיר לכללי.",
         "example": "בדיקת ערך 6 באפשרות א׳: 6 > 5 מחזיר TRUE ולכן \"long\"; בדיקת 4: לא > 5 אבל >= 3 ולכן \"medium\"; בדיקת 2: מגיע ל-TRUE ולכן \"short\"."
       }
+    },
+    {
+      "id": "c51033_l04_u1_add_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — שמירת תוצאת צינור dplyr",
+      "prompt": "הרצנו bike_trips %>% rename(mins = duration_min) ללא השמה. מה יקרה אם בשורה הבאה ננסה לבחור את mins מתוך bike_trips?",
+      "options": [
+        {
+          "id": "a",
+          "label": "תתקבל שגיאה שהעמודה mins לא קיימת, כי השינוי לא נשמר חזרה ב-bike_trips."
+        },
+        {
+          "id": "b",
+          "label": "העמודה mins תיבחר בהצלחה כי rename() משנה את הטבלה אוטומטית."
+        },
+        {
+          "id": "c",
+          "label": "R תיצור עמודה ריקה בשם mins מלאה באפסים."
+        },
+        {
+          "id": "d",
+          "label": "העמודה duration_min תימחק והטבלה תתרוקן."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! בלי השמה (bike_trips <- bike_trips %>% rename(...)), הטבלה המקורית אינה משתנה והעמודה עדיין נקראת duration_min.",
+      "wrongFeedback": "רמז: האם פעולות dplyr משנות את הטבלה המקורית ללא <-?",
+      "remediation": {
+        "explanation": "כל פועל ב-dplyr מחזיר טבלה חדשה; כדי לשמור את השינוי חובה לבצע השמה במשתנה.",
+        "example": "trips_clean <- bike_trips %>% rename(mins = duration_min)"
+      }
+    },
+    {
+      "id": "c51033_l04_u1_add_r2",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — pull() כווקטור",
+      "prompt": "הפקודה bike_trips %>% pull(trip_id) מחזירה וקטור רגיל שאפשר להעביר ישירות לפונקציות וקטוריות כמו unique() או %in%.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! pull() מחלצת עמודה בודדת כווקטור, בשונה מ-select() שמחזירה טבלה.",
+      "wrongFeedback": "רמז: איזו פונקציה ב-dplyr שולפת עמודה כווקטור ולא כטבלה?",
+      "remediation": {
+        "explanation": "כאשר צריכים וקטור (למשל רשימת מזהי נבדקים פסולים), משתמשים ב-pull(col) ולא ב-select(col).",
+        "example": "bad_ids <- summary_df %>% filter(acc < 60) %>% pull(pid)"
+      }
+    },
+    {
+      "id": "c51033_l04_u2_add_r1",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — פסילת רשימת ערכים עם ! ו-%in%",
+      "prompt": "נתון וקטור פסולים: bad <- c(\"P2\", \"P5\"). מהי הדרך הנכונה להסיר את הנבדקים הללו מטבלת trials?",
+      "options": [
+        {
+          "id": "a",
+          "label": "trials %>% filter(!(pid %in% bad))"
+        },
+        {
+          "id": "b",
+          "label": "trials %>% filter(pid != bad)"
+        },
+        {
+          "id": "c",
+          "label": "trials %>% filter(pid %in% !bad)"
+        },
+        {
+          "id": "d",
+          "label": "trials %>% select(-bad)"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מעולה! !(pid %in% bad) בודקת שייכות לרשימה bad ואז הופכת את התוצאה בשלילה — כך שרק נבדקים שאינם ברשימה נשמרים.",
+      "wrongFeedback": "רמז: pid != bad מסוכן בגלל מיחזור וקטורים! עוטפים את ביטוי ה-%in% בשלילה !.",
+      "remediation": {
+        "explanation": "לפסילת רשימת ערכים ב-filter() כותבים תמיד !(col %in% vec).",
+        "example": "בנוסף, select(-bad) מתייחסת לשמות עמודות ולא לערכים בשורות."
+      }
+    },
+    {
+      "id": "c51033_l04_u2_add_r2",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — מיון לפי שתי עמודות ב-arrange()",
+      "prompt": "מה עושה הפקודה loans %>% arrange(branch, desc(days_kept))?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ממיינת קודם לפי branch בסדר עולה (אלפביתי), ובתוך כל סניף ממיינת לפי days_kept מהגדול לקטן."
+        },
+        {
+          "id": "b",
+          "label": "ממיינת את שתי העמודות בסדר יורד."
+        },
+        {
+          "id": "c",
+          "label": "מסננת רק שורות שבהן days_kept חיובי."
+        },
+        {
+          "id": "d",
+          "label": "מוחקת את שאר העמודות ומשאירה רק את branch ו-days_kept."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! arrange() מקבלת עמודת מיון ראשית ומשנית, ו-desc() משפיעה רק על העמודה העטופה בה.",
+      "wrongFeedback": "רמז: איזו עמודה עטופה ב-desc() ואיזו לא?",
+      "remediation": {
+        "explanation": "ב-arrange(c1, desc(c2)) המיון הראשי לפי c1 הוא עולה, ורק שוברי השוויון לפי c2 ממוינים ביורד.",
+        "example": "arrange() לעולם אינה מסירה שורות או עמודות — היא משנה רק את סדר השורות."
+      }
+    },
+    {
+      "id": "c51033_l04_u3_add_r1",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — תפקיד TRUE ~ default ב-case_when()",
+      "prompt": "מה קורה לשורה שלא התאימה לאף אחד מהתנאים ב-case_when() אם שכחנו לכתוב שורת ברירת מחדל (TRUE ~ ...)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "השורה תקבל ערך NA בעמודה החדשה."
+        },
+        {
+          "id": "b",
+          "label": "השורה תימחק אוטומטית מהטבלה."
+        },
+        {
+          "id": "c",
+          "label": "השורה תקבל את הערך של התנאי הראשון."
+        },
+        {
+          "id": "d",
+          "label": "השורה תקבל את הערך 0 אוטומטית."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! ב-case_when(), כל תצפית שלא התאימה לאף תנאי מקבלת NA — ולכן מומלץ לסיים ב-TRUE ~ \"other\" כשרוצים ברירת מחדל.",
+      "wrongFeedback": "רמז: mutate() לעולם לא מוחקת שורות; איזה ערך R נותנת כשאין התאמה?",
+      "remediation": {
+        "explanation": "ללא שורת ברירת מחדל (TRUE ~ ...), מקרים שאינם מכוסים ב-case_when() מקבלים NA.",
+        "example": "שימו לב: לפעמים NA מכוון (למשל לאיתור מקרי קצה), אבל בדרך כלל סוגרים את המקרים עם TRUE ~ \"default\"."
+      }
+    },
+    {
+      "id": "c51033_l04_u3_add_r2",
+      "unitId": "u3",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — השפעת mutate() על מספר השורות",
+      "prompt": "הפונקציה mutate() יכולה להוסיף עמודות חדשות או לעדכן עמודות קיימות, אך היא תמיד שומרת על מספר השורות המקורי של הטבלה.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון מאוד! mutate() משנה רק עמודות ואינה מכווצת או מסירה שורות (בשונה מ-filter() ומ-summarise()).",
+      "wrongFeedback": "רמז: האם mutate() מסירה שורות או משאירה כל תצפית במקומה?",
+      "remediation": {
+        "explanation": "mutate() שומרת על nrow(df) ללא שינוי; אם נותנים לעמודה שם קיים היא מעדכנת אותה, ואם שם חדש היא מוסיפה אותה.",
+        "example": "לכיווץ שורות לפי קבוצות משתמשים ב-group_by() + summarise()."
+      }
     }
-  ]
+  ],
+  "sourceVerificationStatus": "local_or_synthetic"
 }

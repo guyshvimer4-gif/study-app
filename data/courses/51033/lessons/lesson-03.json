@@ -235,6 +235,210 @@
             "explanation": "כלל אצבע פשוט: קודם יורדים שורות (משמאל לפסיק) ואז זזים עמודות (מימין לפסיק).",
             "example": "בטבלה עם 10 שורות ו-4 עמודות: df[3, ] תחזיר 1 שורה ו-4 עמודות; df[, 3] תחזיר וקטור באורך 10 ערכים."
           }
+        },
+        {
+          "id": "c51033_l03_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "יישום — חיתוך דו-ממדי [row, col]",
+          "prompt": "התבוננו בטבלה cafe_orders שלהלן. מה תחזיר הפקודה cafe_orders[4, \"drink\"]?",
+          "dataTable": {
+            "caption": "טבלת cafe_orders (5 הזמנות)",
+            "headers": [
+              "order_id",
+              "branch",
+              "drink",
+              "price_nis"
+            ],
+            "rows": [
+              [
+                "1",
+                "North",
+                "Espresso",
+                "12"
+              ],
+              [
+                "2",
+                "Center",
+                "Latte",
+                "18"
+              ],
+              [
+                "3",
+                "North",
+                "Americano",
+                "15"
+              ],
+              [
+                "4",
+                "South",
+                "Matcha",
+                "22"
+              ],
+              [
+                "5",
+                "Center",
+                "Cappuccino",
+                "16"
+              ]
+            ]
+          },
+          "options": [
+            {
+              "id": "a",
+              "label": "\"Matcha\""
+            },
+            {
+              "id": "b",
+              "label": "22"
+            },
+            {
+              "id": "c",
+              "label": "\"South\""
+            },
+            {
+              "id": "d",
+              "label": "כל עמודת drink (5 ערכים)"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! משמאל לפסיק נמצאת שורה 4 (הזמנה 4 בסניף South) ומימין לפסיק עמודת \"drink\" — ולכן התא הוא \"Matcha\".",
+          "wrongFeedback": "רמז: זכרו [שורה, עמודה] — גשו לשורה 4 ובחרו את הערך שבעמודת drink.",
+          "remediation": {
+            "explanation": "ב-data.frame החיתוך הוא תמיד df[rows, cols], כאשר אפשר לציין עמודות לפי מספר או לפי שם במירכאות.",
+            "example": "cafe_orders[2, \"price_nis\"] מחזיר 18."
+          }
+        },
+        {
+          "id": "c51033_l03_u1_add_c2",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה — תכונות של data.frame",
+          "prompt": "סמנו את כל ההיגדים הנכונים לגבי בניית data.frame וחיתוך ממנו ב-Base R:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "עמודות שונות באותו data.frame יכולות להיות מסוגים שונים (למשל מספרים, טקסט וערכים לוגיים).",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "כל העמודות בטבלה חייבות להיות באותו אורך (אותו מספר תצפיות).",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "הפקודה df[, 2] (מקום ריק משמאל לפסיק) שולפת את העמודה השנייה על פני כל השורות.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "הפקודה df[2] (ללא פסיק) שולפת תמיד את השורה השנייה של הטבלה.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! data.frame מאפשר עמודות מטיפוסים שונים אך באותו אורך, ו-df[, 2] שולפת את העמודה השנייה. שכחת פסיק (df[2]) בוחרת עמודה ולא שורה!",
+          "wrongFeedback": "רמז: בדקו היטב מה עושה שכחת פסיק df[2] לעומת df[2, ] או df[, 2].",
+          "remediation": {
+            "explanation": "בטבלה דו-ממדית מקפידים תמיד לכתוב פסיק בתוך הסוגריים המרובעים: df[row, col].",
+            "example": "df[1:3, ] שולפת את 3 השורות הראשונות; df[, \"price_nis\"] שולפת את עמודת המחיר."
+          }
+        },
+        {
+          "id": "c51033_l03_u1_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה — אי-התאמה באורך עמודות",
+          "prompt": "סטודנט ניסה ליצור טבלה באמצעות הקוד שלהלן וקיבל שגיאה. מהי הסיבה לשגיאה?",
+          "codeBlock": "plants <- data.frame(\n  id = 1:4,\n  height_cm = c(12, 15, 18)\n)",
+          "options": [
+            {
+              "id": "a",
+              "label": "עמודת id היא באורך 4 ואילו height_cm היא באורך 3 — העמודות אינן באותו אורך."
+            },
+            {
+              "id": "b",
+              "label": "אי אפשר להשתמש בתחביר 1:4 בתוך data.frame()."
+            },
+            {
+              "id": "c",
+              "label": "חובה להשתמש ב-<- במקום = כשמגדירים שמות עמודות בתוך data.frame()."
+            },
+            {
+              "id": "d",
+              "label": "אסור להשתמש בקו תחתון בשם עמודה ב-R."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! לכל שורה בטבלה חייב להיות ערך בכל עמודה, ולכן עמודה באורך 4 ועמודה באורך 3 אינן יכולות ליצור data.frame.",
+          "wrongFeedback": "רמז: ספרו כמה איברים יש בכל עמודה שמועברת ל-data.frame().",
+          "remediation": {
+            "explanation": "ב-data.frame() כל העמודות חייבות להיות באותו אורך (אלא אם אורך אחת מחלק במדויק את אורך השנייה).",
+            "example": "הוספת ערך רביעי (או NA) ל-height_cm פותרת את השגיאה."
+          }
+        },
+        {
+          "id": "c51033_l03_u1_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "כתיבת קוד — חיתוך טווח שורות ושתי עמודות",
+          "prompt": "השלימו את הקוד ליצירת טבלה עם 5 נבדקים (מזהה 1 עד 5) ושליפת שורות 1 עד 3 עבור העמודות id ו-score:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "df <- "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "data.frame",
+                "c",
+                "factor"
+              ],
+              "expected": "data.frame",
+              "ariaLabel": "יצירת טבלה"
+            },
+            {
+              "type": "text",
+              "value": "(id = 1:5, score = c(80, 92, 75, 88, 90))\nsub_df <- df["
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "1:3",
+                ", 1:3",
+                "c(\"id\", \"score\")"
+              ],
+              "expected": "1:3",
+              "ariaLabel": "שורות 1 עד 3"
+            },
+            {
+              "type": "text",
+              "value": ", "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "c(\"id\", \"score\")",
+                "1:3",
+                "id + score"
+              ],
+              "expected": "c(\"id\", \"score\")",
+              "ariaLabel": "עמודות id ו-score"
+            },
+            {
+              "type": "text",
+              "value": "]"
+            }
+          ],
+          "correctFeedback": "מצוין! df[1:3, c(\"id\", \"score\")] שולפת בדיוק את שלוש השורות הראשונות ואת שתי העמודות המבוקשות.",
+          "wrongFeedback": "רמז: משמאל לפסיק כותבים את טווח השורות (1:3), ומימין לפסיק וקטור של שמות העמודות.",
+          "remediation": {
+            "explanation": "בחיתוך Base R ניתן לציין טווח שורות משמאל לפסיק ווקטור שמות עמודות במירכאות מימין לפסיק.",
+            "example": "df[2:4, c(\"branch\", \"price_nis\")] שולפת שורות 2–4 משתי העמודות."
+          }
         }
       ]
     },
@@ -467,6 +671,126 @@
           "remediation": {
             "explanation": "שמירה על רצף ייבוא מסודר מונעת את שתי תקלות הפתיחה הנפוצות ביותר: נתיב קובץ לא תקין או קריאה ל-read_csv() לפני library(readr).",
             "example": "getwd(); library(readr); cafes <- read_csv(\"data/cafes.csv\"); summary(cafes)."
+          }
+        },
+        {
+          "id": "c51033_l03_u2_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה — שכחת השמה בייבוא CSV",
+          "prompt": "סטודנט הריץ library(readr) ואחר כך הריץ את השורה read_csv(\"cafe_orders.csv\") בלבד (בלי <-). הטבלה הודפסה בקונסול, אך כשניסה להריץ dim(cafe_orders) קיבל שגיאה שהאובייקט לא נמצא. מדוע?",
+          "options": [
+            {
+              "id": "a",
+              "label": "כי תוצאת read_csv() לא נשמרה במשתנה באמצעות השמה (cafe_orders <- read_csv(...))."
+            },
+            {
+              "id": "b",
+              "label": "כי read_csv() מוחקת את הקובץ מהמחשב מיד אחרי הקריאה."
+            },
+            {
+              "id": "c",
+              "label": "כי dim() עובדת רק על קבצים שיובאו עם read.csv() בנקודה."
+            },
+            {
+              "id": "d",
+              "label": "כי חובה להריץ write.csv() לפני שמשתמשים בטבלה."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! קריאה ל-read_csv() בלי השמה רק מדפיסה את תוכן הקובץ לקונסול ולא יוצרת אובייקט ב-Environment.",
+          "wrongFeedback": "רמז: האם נוצר אובייקט בשם cafe_orders בזיכרון אם לא כתבנו cafe_orders <- ...?",
+          "remediation": {
+            "explanation": "תמיד שומרים את תוצאת הייבוא באובייקט: df <- read_csv(\"file.csv\").",
+            "example": "בלי השמה, R קוראת את הקובץ, מציגה תצוגה מקדימה בקונסול, ומיד שוכחת אותו."
+          }
+        },
+        {
+          "id": "c51033_l03_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבחנה — read_csv() לעומת read.csv()",
+          "prompt": "מה ההבדל העיקרי בין read.csv(\"data.csv\") לבין read_csv(\"data.csv\")?",
+          "options": [
+            {
+              "id": "a",
+              "label": "read.csv() שייכת ל-Base R ועובדת מיד, ואילו read_csv() שייכת לחבילת readr ודורשת library(readr) (או readr::)."
+            },
+            {
+              "id": "b",
+              "label": "read.csv() קוראת רק קבצי אקסל, ו-read_csv() קוראת רק קבצי טקסט."
+            },
+            {
+              "id": "c",
+              "label": "read_csv() מייצאת קובץ למחשב, ו-read.csv() מייבאת אותו."
+            },
+            {
+              "id": "d",
+              "label": "אין שום הבדל — נקודה וקו תחתון זהים ב-R."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! תו אחד מבדיל בין פונקציית Base R (read.csv) לבין פונקציית חבילת readr (read_csv).",
+          "wrongFeedback": "רמז: איזו משתי הפונקציות תזרוק could not find function אם שכחתם להריץ library(readr)?",
+          "remediation": {
+            "explanation": "read.csv() זמינה תמיד ב-Base R; read_csv() מחבילת readr מהירה ומומלצת אך מחייבת טעינת החבילה.",
+            "example": "ב-R נקודה וקו תחתון הם תווים שונים לחלוטין בשמות פונקציות."
+          }
+        },
+        {
+          "id": "c51033_l03_u2_add_c3",
+          "type": "true_false",
+          "difficultyTag": "זכירה — לוכסן קדמי בנתיבי תיקיות ב-R",
+          "prompt": "בעת קביעת תיקיית עבודה עם setwd() ב-R, משתמשים בלוכסן קדמי (/) בין שמות התיקיות גם במחשבי Windows.",
+          "correctAnswer": "true",
+          "correctFeedback": "מדויק! ב-R משתמשים בלוכסן קדמי (\"C:/data/course\") גם ב-Windows, כי לוכסן אחורי יחיד (\\) משמש תו בריחה במחרוזות.",
+          "wrongFeedback": "רמז: בדקו את ההערה בדף הנוסחאות של שיעור 3 תחת getwd() / setwd().",
+          "remediation": {
+            "explanation": "ב-R כותבים נתיבים עם לוכסן קדמי / בכל מערכות ההפעלה (Mac, Linux ו-Windows).",
+            "example": "לדוגמה: setwd(\"projects/r_course\") או getwd() לבדיקת התיקייה הנוכחית."
+          }
+        },
+        {
+          "id": "c51033_l03_u2_add_c4",
+          "type": "spot_error",
+          "difficultyTag": "ביקורת — תיקיית עבודה וייבוא CSV",
+          "prompt": "קראו את הפסקה הבאה על ניהול תיקיית עבודה וייבוא/ייצוא CSV. האם יש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "הפונקציה getwd() מדפיסה את הנתיב של תיקיית העבודה הנוכחית שבה R מחפשת קבצים כברירת מחדל."
+            },
+            {
+              "id": "s2",
+              "text": "אם הקובץ נמצא בתיקייה אחרת, ניתן לעבור אליה באמצעות setwd() או לציין נתיב יחסי/מלא עם לוכסן קדמי (/)."
+            },
+            {
+              "id": "s3",
+              "text": "הפונקציה write.csv(df, \"out.csv\") משמשת לשמירת טבלה קיימת מתוך R אל קובץ CSV חדש בתיקיית העבודה."
+            },
+            {
+              "id": "s4",
+              "text": "בניגוד ל-read_csv(), הפונקציה read.csv() מובנית ב-Base R ואינה דורשת טעינת חבילת readr."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "צריך להחליף את getwd() ב-setwd() כדי להדפיס את תיקיית העבודה."
+            },
+            {
+              "id": "f2",
+              "label": "write.csv() מייבאת קובץ מהמחשב אל R ולא מייצאת."
+            },
+            {
+              "id": "f3",
+              "label": "read.csv() מחייבת התקנה וטעינה של חבילת readr."
+            }
+          ],
+          "correctFeedback": "כל הכבוד! כל ארבעת המשפטים בפסקה מדויקים לחלוטין — לא הייתה כאן שום טעות.",
+          "wrongFeedback": "רמז: בדקו כל משפט בזהירות מול דף הנוסחאות של שיעור 3 — האם באמת יש שגיאה או שהכול נכון?",
+          "remediation": {
+            "explanation": "חלק חשוב מביקורת קוד ותיאוריה הוא לדעת לאשר טקסט תקין ולא להמציא שגיאות שאינן קיימות.",
+            "example": "getwd() בודקת, setwd() משנה, write.csv() מייצאת, ו-read.csv() היא חלק מ-Base R."
           }
         }
       ]
@@ -704,6 +1028,155 @@
             "explanation": "נתונים אמיתיים מכילים לעיתים קרובות תאים ריקים, טעויות הקלדה (כמו 999 שעות שינה) או עמודה מספרית שנקראה כ-character. בדיקה מיידית מונעת שגיאות שקטות.",
             "example": "אם summary(df) מציגה בעמודת age ערך Max של 240 ו-12 ערכי NA's, נדע מיד לטפל בחריג ובערכים החסרים לפני חישוב ממוצע הגיל."
           }
+        },
+        {
+          "id": "c51033_l03_u3_add_c1",
+          "type": "calculation",
+          "difficultyTag": "יישום — מעקב אחרי dim(), nrow() ו-ncol()",
+          "prompt": "הטבלה survey_df התחילה עם dim(survey_df) של [1] 80 7. במהלך ניקוי הנתונים הסרנו 15 שורות פגומות והוספנו 3 עמודות מחושבות. מה יחזירו כעת nrow(survey_df) ו-ncol(survey_df)?",
+          "fields": [
+            {
+              "id": "nr",
+              "label": "nrow(survey_df)",
+              "expected": 65,
+              "tolerance": 0,
+              "unit": "שורות",
+              "trapChecks": [
+                {
+                  "value": 10,
+                  "tolerance": 0,
+                  "message": "התבלבלתם בין שורות לעמודות! ב-dim() המספר הראשון (80) הוא מספר השורות."
+                }
+              ]
+            },
+            {
+              "id": "nc",
+              "label": "ncol(survey_df)",
+              "expected": 10,
+              "tolerance": 0,
+              "unit": "עמודות"
+            }
+          ],
+          "correctFeedback": "מדויק! 80 − 15 = 65 שורות, ו-7 + 3 = 10 עמודות.",
+          "wrongFeedback": "רמז: dim() מחזירה [1] שורות עמודות. 80 הן השורות ו-7 הן העמודות.",
+          "remediation": {
+            "explanation": "המספר הראשון בפלט dim(df) הוא תמיד nrow(df) (תצפיות) והשני הוא ncol(df) (משתנים).",
+            "example": "הסרת שורות מקטינה את nrow(); הוספת עמודות מגדילה את ncol()."
+          }
+        },
+        {
+          "id": "c51033_l03_u3_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "העברה — זיהוי ערכים חריגים ו-NA בעזרת summary()",
+          "prompt": "חוקרת ייבאה טבלת מדידות גובה צמחים (height_cm) ורוצה לגלות בשורה אחת האם יש ערכים חסרים (NA) והאם מופיעים בטעות ערכים שליליים בלתי אפשריים. איזו פקודה מתאימה ביותר?",
+          "options": [
+            {
+              "id": "a",
+              "label": "summary(plants_df)"
+            },
+            {
+              "id": "b",
+              "label": "names(plants_df)"
+            },
+            {
+              "id": "c",
+              "label": "nrow(plants_df)"
+            },
+            {
+              "id": "d",
+              "label": "getwd()"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון מאוד! summary() מציגה מינימום, רבעונים, חציון, ממוצע, מקסימום ומספר ערכי NA לכל עמודה — כך מיד רואים מינימום שלילי או NA.",
+          "wrongFeedback": "רמז: איזו פקודה מציגה מינימום, מקסימום וספירת NA עבור כל העמודות בטבלה?",
+          "remediation": {
+            "explanation": "summary(df) היא הכלי המהיר ביותר לבקרת איכות: היא חושפת חריגים קיצוניים (Min/Max), טיפוסי עמודות וספירת NA's.",
+            "example": "אם Min. בעמודת height_cm הוא -12, סימן שיש שגיאת הקלדה שצריך לבדוק."
+          }
+        },
+        {
+          "id": "c51033_l03_u3_add_c3",
+          "type": "matching",
+          "difficultyTag": "זכירה — 4 פקודות חקירת טבלה",
+          "prompt": "התאימו בין כל פקודת חקירה ראשונית לבין הפלט שהיא מחזירה:",
+          "leftItems": [
+            {
+              "id": "i1",
+              "label": "head(df)",
+              "correctTargetId": "h"
+            },
+            {
+              "id": "i2",
+              "label": "tail(df)",
+              "correctTargetId": "t"
+            },
+            {
+              "id": "i3",
+              "label": "names(df)",
+              "correctTargetId": "n"
+            },
+            {
+              "id": "i4",
+              "label": "dim(df)",
+              "correctTargetId": "d"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "h",
+              "label": "השורות הראשונות של הטבלה (כברירת מחדל 6)"
+            },
+            {
+              "id": "t",
+              "label": "השורות האחרונות של הטבלה (כברירת מחדל 6)"
+            },
+            {
+              "id": "n",
+              "label": "וקטור של שמות כל העמודות בטבלה"
+            },
+            {
+              "id": "d",
+              "label": "וקטור בן שני מספרים: מספר שורות ומספר עמודות"
+            }
+          ],
+          "correctFeedback": "מושלם! אלו ארבע פקודות בסיס שבודקים מיד אחרי כל ייבוא CSV.",
+          "wrongFeedback": "רמז: head היא ההתחלה, tail הסוף, names שמות העמודות, ו-dim הממדים.",
+          "remediation": {
+            "explanation": "הרצת dim(), names(), head(), tail() ו-summary() מיד לאחר ייבוא מונעת הפתעות בהמשך הניתוח.",
+            "example": "אם הקובץ נחתך באמצע או יש בו שורות ריקות בסוף, tail(df) תחשוף זאת מיד."
+          }
+        },
+        {
+          "id": "c51033_l03_u3_add_c4",
+          "type": "single_choice",
+          "difficultyTag": "ביקורת — זיהוי בעיית טיפוס ב-summary()",
+          "prompt": "הרצתם summary(orders) וראיתם שעמודת price_nis מופיעה עם Length / Class: character במקום Min / Mean / Max. מה ניתן להסיק מיד?",
+          "options": [
+            {
+              "id": "a",
+              "label": "עמודת המחירים יובאה כטקסט (למשל בגלל תו לא מספרי באחת השורות), ולכן לא ניתן לחשב עליה ממוצע לפני ניקוי/המרה."
+            },
+            {
+              "id": "b",
+              "label": "הטבלה ריקה לגמרי ואין בה שום שורות."
+            },
+            {
+              "id": "c",
+              "label": "כל המחירים בטבלה שווים לאפס."
+            },
+            {
+              "id": "d",
+              "label": "הפונקציה summary() אינה יודעת לחשב ממוצע לעמודות מספריות."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! כשעמודה שאמורה להיות מספרית מוצגת ב-summary() כ-character, סימן שערכים בטקסט (כמו \"15₪\" או \"missing\") גרמו לייבוא כמחרוזת.",
+          "wrongFeedback": "רמז: למה R מציגה Class: character במקום מדדים מספריים (Min/Mean/Max)?",
+          "remediation": {
+            "explanation": "בדיקת summary() אחרי ייבוא מזהה מיד עמודות מספריות שהפכו בטעות לטקסט בגלל תו זר או טקסט במקום NA.",
+            "example": "לאחר ניקוי התו הזר, ממירים בעזרת as.numeric() ובודקים שוב ב-summary()."
+          }
         }
       ]
     }
@@ -852,6 +1325,178 @@
         "explanation": "טבלה בגודל 48 על 6 יכולה להיות מלאה לגמרי או להכיל עשרות תאי NA — dim() תציג 48 6 בשני המקרים.",
         "example": "כדי לגלות NA נריץ summary(survey_df) או sum(is.na(survey_df))."
       }
+    },
+    {
+      "id": "c51033_l03_u1_add_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — שליפת שורה לעומת עמודה",
+      "prompt": "בטבלה df בת 10 שורות ו-4 עמודות, מה מחזירה הפקודה df[, 3]?",
+      "options": [
+        {
+          "id": "a",
+          "label": "את כל 10 הערכים שבעמודה השלישית."
+        },
+        {
+          "id": "b",
+          "label": "את כל 4 הערכים שבשורה השלישית."
+        },
+        {
+          "id": "c",
+          "label": "תא אחד בלבד — שורה 3 עמודה 3."
+        },
+        {
+          "id": "d",
+          "label": "טבלה ללא עמודה 3."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! מקום ריק משמאל לפסיק משמעו 'כל השורות', והמספר 3 מימין לפסיק משמעו 'עמודה 3'.",
+      "wrongFeedback": "רמז: משמאל לפסיק = שורות; מימין לפסיק = עמודות.",
+      "remediation": {
+        "explanation": "df[, j] שולפת עמודה j (כל השורות), ואילו df[i, ] שולפת שורה i (כל העמודות).",
+        "example": "זכרו את הסיסמה: Rows then Columns (שורות ואז עמודות)."
+      }
+    },
+    {
+      "id": "c51033_l03_u1_add_r2",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — סוגי עמודות בטבלה",
+      "prompt": "ב-data.frame כל העמודות חייבות להיות מאותו סוג נתונים בדיוק (כלומר אי אפשר שעמודה אחת תהיה טקסט ואחרת מספר).",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון — הטענה שגויה! וקטור בודד חייב להיות אחיד, אבל data.frame מאפשר לכל עמודה להיות מסוג אחר (טקסט, מספר, לוגי, פקטור).",
+      "wrongFeedback": "רמז: חשבו על טבלת cafe_orders — יש בה עמודת drink (טקסט) ועמודת price_nis (מספר) יחד!",
+      "remediation": {
+        "explanation": "בתוך עמודה אחת כל הערכים מאותו סוג (כי עמודה היא וקטור), אבל עמודות שונות באותה טבלה יכולות להיות מסוגים שונים.",
+        "example": "data.frame(name = c(\"Dan\", \"Noa\"), score = c(90, 95)) תקין לחלוטין."
+      }
+    },
+    {
+      "id": "c51033_l03_u2_add_r1",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — אבחון שגיאת File does not exist",
+      "prompt": "הרצתם library(readr) ואז df <- read_csv(\"study.csv\"), וקיבלתם שגיאה שהקובץ study.csv אינו קיים (does not exist). מהי הבדיקה הראשונה שעליכם לבצע?",
+      "options": [
+        {
+          "id": "a",
+          "label": "להריץ getwd() ולוודא שהקובץ study.csv אכן נמצא בתיקיית העבודה הנוכחית (וגם לבדוק איות מדויק)."
+        },
+        {
+          "id": "b",
+          "label": "להתקין מחדש את RStudio."
+        },
+        {
+          "id": "c",
+          "label": "להחליף את <- ב-==."
+        },
+        {
+          "id": "d",
+          "label": "להריץ write.csv(df, \"study.csv\") כדי לייבא את הקובץ."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! שגיאת קובץ לא נמצא נגרמת כמעט תמיד מתיקיית עבודה שונה ממיקום הקובץ או משגיאת כתיב בשם הקובץ.",
+      "wrongFeedback": "רמז: איפה R מחפשת קובץ כאשר נותנים לה רק שם קובץ בלי נתיב מלא?",
+      "remediation": {
+        "explanation": "R מחפשת קבצים בתיקיית העבודה המוצגת ב-getwd(). אם הקובץ במקום אחר, עדכנו עם setwd() או ציינו נתיב מלא/יחסי.",
+        "example": "שימו לב גם לאותיות גדולות/קטנות ולסיומת .csv."
+      }
+    },
+    {
+      "id": "c51033_l03_u2_add_r2",
+      "unitId": "u2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק — פקודות בדיקת תיקייה וייצוא",
+      "prompt": "השלימו את שתי הפקודות: הראשונה מדפיסה את תיקיית העבודה הנוכחית, והשנייה שומרת את הטבלה clean_df לקובץ \"clean.csv\":",
+      "templateParts": [
+        {
+          "type": "select",
+          "id": "b1",
+          "options": [
+            "בחרו...",
+            "getwd",
+            "setwd",
+            "head"
+          ],
+          "expected": "getwd",
+          "ariaLabel": "בדיקת תיקיית עבודה"
+        },
+        {
+          "type": "text",
+          "value": "()\n"
+        },
+        {
+          "type": "select",
+          "id": "b2",
+          "options": [
+            "בחרו...",
+            "write.csv",
+            "read.csv",
+            "read_csv"
+          ],
+          "expected": "write.csv",
+          "ariaLabel": "ייצוא לקובץ CSV"
+        },
+        {
+          "type": "text",
+          "value": "(clean_df, \"clean.csv\")"
+        }
+      ],
+      "correctFeedback": "נכון! getwd() מציגה את תיקיית העבודה ו-write.csv() מייצאת טבלה לקובץ CSV.",
+      "wrongFeedback": "רמז: get = קבל (בדיקה), write = כתוב (ייצוא).",
+      "remediation": {
+        "explanation": "getwd() אינה מקבלת ארגומנטים ומחזירה את הנתיב הנוכחי; write.csv(df, \"name.csv\") שומרת את df לקובץ.",
+        "example": "לשינוי התיקייה משתמשים ב-setwd(\"path/to/dir\")."
+      }
+    },
+    {
+      "id": "c51033_l03_u3_add_r1",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — פירוש פלט dim()",
+      "prompt": "הפקודה dim(greenhouse_df) הדפיסה [1] 45 8. מה משמעות המספרים?",
+      "options": [
+        {
+          "id": "a",
+          "label": "45 שורות (תצפיות) ו-8 עמודות (משתנים)."
+        },
+        {
+          "id": "b",
+          "label": "8 שורות ו-45 עמודות."
+        },
+        {
+          "id": "c",
+          "label": "45 ערכי NA ו-8 ערכים תקינים."
+        },
+        {
+          "id": "d",
+          "label": "שורות 8 עד 45 בלבד נטענו."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! המספר הראשון הוא תמיד מספר השורות (45) והשני הוא מספר העמודות (8).",
+      "wrongFeedback": "רמז: בדיוק כמו ב-[rows, cols], גם dim() מדווחת שורות ואז עמודות.",
+      "remediation": {
+        "explanation": "dim(df) מחזירה c(nrow(df), ncol(df)).",
+        "example": "כלומר dim(df)[1] == nrow(df) ו-dim(df)[2] == ncol(df)."
+      }
+    },
+    {
+      "id": "c51033_l03_u3_add_r2",
+      "unitId": "u3",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — תפקיד names() מול head()",
+      "prompt": "הפקודה names(df) מחזירה את שמות כל העמודות בטבלה כווקטור מחרוזות, בלי להדפיס את השורות עצמן.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! names(df) מחזירה רק את וקטור שמות העמודות — שימושי במיוחד כדי להימנע משגיאות כתיב בשמות עמודות.",
+      "wrongFeedback": "רמז: מה בדיוק מחזירה names(df) לעומת head(df)?",
+      "remediation": {
+        "explanation": "names(df) מציגה את שמות המשתנים בלבד, בעוד head(df) מציגה גם את הנתונים של השורות הראשונות.",
+        "example": "בדיקת names(df) עוזרת לוודא אם שם העמודה הוא price_nis או Price."
+      }
     }
-  ]
+  ],
+  "sourceVerificationStatus": "local_or_synthetic"
 }

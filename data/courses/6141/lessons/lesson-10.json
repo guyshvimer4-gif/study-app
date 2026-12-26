@@ -173,6 +173,167 @@
             "explanation": "ייבוא מלא עם import module שומר על הפרדה ומונע התנגשות שמות (קוראים module.func()), ואילו from module import * מאפשר קריאה ישירה func().",
             "example": "אם בקובץ geo.py מוגדרת dist(), אז לאחר import geo כותבים geo.dist(0, 3), ולאחר from geo import * כותבים dist(0, 3)."
           }
+        },
+        {
+          "id": "c6141_l10_u1_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שלוש התוצאות של הזימונים לפונקציה עם פרמטרים אופציונליים והעברת ארגומנט בשם:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "calc(5) = "
+            },
+            {
+              "type": "input",
+              "id": "p1",
+              "placeholder": "ערך 1",
+              "expected": "20",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "calc(5)"
+            },
+            {
+              "type": "text",
+              "value": " , calc(5, c=1) = "
+            },
+            {
+              "type": "input",
+              "id": "p2",
+              "placeholder": "ערך 2",
+              "expected": "11",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "calc(5, c=1)"
+            },
+            {
+              "type": "text",
+              "value": " , calc(3, 4) = "
+            },
+            {
+              "type": "input",
+              "id": "p3",
+              "placeholder": "ערך 3",
+              "expected": "22",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "calc(3, 4)"
+            }
+          ],
+          "correctFeedback": "מצוין! calc(5)=5*2+10=20, calc(5, c=1)=5*2+1=11 (b נותר 2!), ו-calc(3, 4)=3*4+10=22 (c נותר 10!).",
+          "wrongFeedback": "בדקו איזה פרמטר קיבל את הערך החדש ואיזה נשאר בברירת המחדל בכל אחד משלושת הזימונים.",
+          "remediation": {
+            "explanation": "העברת ארגומנט לפי שם (c=1) מאפשרת לדלג על פרמטר אופציונלי אמצעי (b) ולהשאירו על ברירת המחדל שלו.",
+            "example": "calc(2, b=5) יחזיר 2*5 + 10 = 20."
+          },
+          "codeBlock": "def calc(a, b=2, c=10):\n    return a * b + c\n\nprint(calc(5), calc(5, c=1), calc(3, 4))"
+        },
+        {
+          "id": "c6141_l10_u1_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה ידפיס קטע הקוד הבא שמשנה את משתנה לולאת ה-for בתוך הגוף?",
+          "options": [
+            {
+              "id": "a",
+              "label": "[1, 100, 100, 100]"
+            },
+            {
+              "id": "b",
+              "label": "[1, 2, 3, 4]"
+            },
+            {
+              "id": "c",
+              "label": "[1]"
+            },
+            {
+              "id": "d",
+              "label": "[100, 100, 100, 100]"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! השמה x = 100 בתוך גוף ה-for אינה משנה את הטווח range(1, 5); בתחילת כל סיבוב x מקבל מחדש את האיבר הבא (1, 2, 3, 4).",
+          "wrongFeedback": "היזכרו ב-pitfallBox של יחידה 1: האם שינוי משתנה לולאת for משפיע על הערך שיישלף מה-range בסיבוב הבא?",
+          "remediation": {
+            "explanation": "בלולאת for, בתחילת כל איטרציה פייתון מושכת את האיבר הבא מהרצף ומציבה אותו מחדש במשתנה הלולאה x, תוך דריסת כל השמה קודמת ל-x.",
+            "example": "לעומת זאת בלולאת while, שינוי משתנה הלולאה כן משפיע מיד על הבדיקה הבאה."
+          },
+          "codeBlock": "out = []\nfor x in range(1, 5):\n    out.append(x)\n    x = 100\nprint(out)"
+        },
+        {
+          "id": "c6141_l10_u1_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה format_price(amount, currency='ILS', discount=0) המקבלת מחיר amount ושני פרמטרים אופציונליים: currency (ברירת מחדל 'ILS') ו-discount (ברירת מחדל 0), ומחזירה מחרוזת הכוללת את המחיר הסופי (amount - discount), רווח אחד, ואת currency (למשל '100 ILS').",
+          "starterCode": "def format_price(amount, currency='ILS', discount=0):\n    # חשבו final_price = amount - discount והחזירו מחרוזת עם רווח ו-currency\n    pass\n",
+          "testCases": [
+            {
+              "label": "שימוש בשתי ברירות המחדל",
+              "expr": "format_price(100)",
+              "expected": "'100 ILS'"
+            },
+            {
+              "label": "שינוי מטבע בלבד",
+              "expr": "format_price(50, 'USD')",
+              "expected": "'50 USD'"
+            },
+            {
+              "label": "שינוי הנחה בלבד לפי שם",
+              "expr": "format_price(120, discount=20)",
+              "expected": "'100 ILS'"
+            },
+            {
+              "label": "מסירת כל שלושת הארגומנטים",
+              "expr": "format_price(80, 'EUR', 15)",
+              "expected": "'65 EUR'"
+            }
+          ],
+          "solutionHint": "חשבו final_price = amount - discount והחזירו str(final_price) + ' ' + currency.",
+          "correctFeedback": "מעולה! הפונקציה תומכת בכל שילוב של ברירות מחדל, ארגומנטים מיקומיים וארגומנטים בשם.",
+          "wrongFeedback": "ודאו ששמות הפרמטרים בפרוטוטיפ זהים במדויק (amount, currency='ILS', discount=0) כדי שגם זימון לפי שם (discount=20) יעבוד!",
+          "remediation": {
+            "explanation": "פרמטרים אופציונליים מאפשרים קריאות קצרות במצב הנפוץ וגמישות מלאה כשצריך לעקוף ברירת מחדל אחת או יותר.",
+            "example": "format_price(200, discount=50) -> '150 ILS'."
+          }
+        },
+        {
+          "id": "c6141_l10_u1_add_c4",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "סמנו את כל המשפטים הנכונים על פרמטרים אופציונליים וייבוא מודולים משלנו:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "כל הפרמטרים האופציונליים בפרוטוטיפ חייבים להופיע אחרי כל פרמטרי החובה",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "לאחר import tools קוראים לפונקציה בקובץ tools.py באמצעות tools.my_func(...)",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "לאחר from tools import my_func קוראים ישירות my_func(...) ללא קידומת המודול",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "מותר להגדיר def f(a=1, b): עם פרמטר חובה אחרי אופציונלי",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "ניתן לייבא רק מודולים מובנים כמו math, ולא קבצי .py שכתבנו בעצמנו",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מעולה! שלטתם בכל כללי הפרמטרים האופציונליים ובדרכי הייבוא של מודולים מותאמים אישית.",
+          "wrongFeedback": "זכרו: פרמטר חובה לא יכול לבוא אחרי אופציונלי, וכל קובץ .py שכתבנו יכול לשמש כמודול לייבוא.",
+          "remediation": {
+            "explanation": "ארגון פונקציות עזר בקובץ מודול נפרד וייבואו באמצעות import או from ... import מאפשר שימוש חוזר נקי בין תוכניות.",
+            "example": "import helpers -> helpers.clean(); from helpers import clean -> clean()."
+          }
         }
       ]
     },
@@ -331,6 +492,188 @@
             "explanation": "פייתון קובעת מראש לכל פונקציה אילו שמות הם מקומיים: כל שם שיש אליו השמה בגוף הפונקציה (כולל +=) נחשב מקומי אלא אם הוכרז global. לכן בשורה score += 5 פייתון מנסה לקרוא score מקומי שאינו קיים עדיין.",
             "example": "פתרון נקי ללא global: להגדיר def add_five(s): return s + 5 ולכתוב score = add_five(score)."
           }
+        },
+        {
+          "id": "c6141_l10_u2_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב משתנים",
+          "prompt": "עקבו אחר קריאת המשתנה הגלובלי ב-show() ואחר ההצללה (shadowing) ב-shadow(), והשלימו מה יודפס:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "show() = "
+            },
+            {
+              "type": "input",
+              "id": "v1",
+              "placeholder": "show()",
+              "expected": "10",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "show()"
+            },
+            {
+              "type": "text",
+              "value": " , shadow() = "
+            },
+            {
+              "type": "input",
+              "id": "v2",
+              "placeholder": "shadow()",
+              "expected": "20",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "shadow()"
+            },
+            {
+              "type": "text",
+              "value": " , val = "
+            },
+            {
+              "type": "input",
+              "id": "v3",
+              "placeholder": "val הגלובלי",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "val"
+            }
+          ],
+          "correctFeedback": "מצוין! show() קוראת את val הגלובלי (5*2=10); shadow() יוצרת val מקומי חדש (20) שמחזיר 20 בלי לגעת ב-val הגלובלי שנותר 5!",
+          "wrongFeedback": "שימו לב שב-shadow() אין global val, ולכן ההשמה val = 20 יוצרת משתנה מקומי בלבד!",
+          "remediation": {
+            "explanation": "קריאת משתנה גלובלי ללא השמה מותרת (show). השמה לשם זהה בתוך פונקציה ללא global יוצרת הצללה מקומית ואינה משנה את הגלובלי.",
+            "example": "רק אילו הוספנו global val בראש shadow(), המשתנה הגלובלי היה משתנה ל-20."
+          },
+          "codeBlock": "val = 5\ndef show():\n    return val * 2\n\ndef shadow():\n    val = 20\n    return val\n\nprint(show(), shadow(), val)"
+        },
+        {
+          "id": "c6141_l10_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מדוע שימוש נרחב במילה השמורה global בתוך פונקציות נחשב להרגל תכנות לא רצוי, ומהי החלופה הנקייה המומלצת?",
+          "options": [
+            {
+              "id": "a",
+              "label": "שינוי משתנים גלובליים מקשה על מעקב ויוצר תופעות לוואי נסתרות; עדיף להעביר ערך כפרמטר ולהחזיר תוצאה ב-return"
+            },
+            {
+              "id": "b",
+              "label": "המילה global אסורה תחבירית בפייתון 3 וזורקת SyntaxError"
+            },
+            {
+              "id": "c",
+              "label": "global מאפשרת לשנות רק מחרוזות ולא מספרים"
+            },
+            {
+              "id": "d",
+              "label": "global מוחקת את כל שאר המשתנים בתוכנית"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! העברת פרמטרים והחזרת ערך ב-return הופכות פונקציה לעצמאית, צפויה וקלה לבדיקה ולתחזוקה.",
+          "wrongFeedback": "חשבו מה קורה בתוכנית גדולה כאשר פונקציות רבות משנות מאחורי הקלעים את אותו משתנה גלובלי.",
+          "remediation": {
+            "explanation": "פונקציות נקיות מקבלות את כל הנתונים שלהן דרך פרמטרים ומחזירות תוצאה דרך return, וכך קל לבדוק ולתחזק אותן.",
+            "example": "במקום global score; score += 5 כותבים def add_points(score, pts): return score + pts."
+          }
+        },
+        {
+          "id": "c6141_l10_u2_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על נראות משתנים (Scope) ו-global. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "משתנה שמוגדר מחוץ לפונקציות הוא גלובלי (global), ומשתנה שמושם בתוך פונקציה הוא כברירת מחדל מקומי (local)."
+            },
+            {
+              "id": "s2",
+              "text": "פונקציה אינה יכולה אפילו לקרוא ערך של משתנה גלובלי בלי להכריז עליו קודם עם המילה global."
+            },
+            {
+              "id": "s3",
+              "text": "ניסיון לבצע עדכון כמו score += 5 על משתנה גלובלי ללא הצהרת global גורם לשגיאת UnboundLocalError."
+            },
+            {
+              "id": "s4",
+              "text": "בקריאה print(k, f2(), k), פייתון מחשבת את הארגומנטים משמאל לימין."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 2 שגוי: פונקציה יכולה לקרוא משתנה גלובלי בחופשיות ללא global (כל עוד אין בה השמה אליו)."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 3 שגוי: score += 5 עובד ללא global ומעדכן את המשתנה הגלובלי."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: פייתון מחשבת ארגומנטים ל-print מימין לשמאל."
+            }
+          ],
+          "correctFeedback": "בול! קריאה בלבד של משתנה גלובלי מותרת תמיד ללא global; רק השמה/עדכון דורשים global.",
+          "wrongFeedback": "השוו את משפט 2 מול הדוגמה rate = 2; def scale(x): return x * rate.",
+          "remediation": {
+            "explanation": "כאשר אין השמה למשתנה בגוף הפונקציה, פייתון מחפשת אותו בהיקף הגלובלי וקוראת את ערכו בלי בעיה.",
+            "example": "רק כשיש השמה (כמו x = ... או x += 1) פייתון מסווגת את השם כמקומי אלא אם הוכרז global."
+          },
+          "errorSegmentId": "s2",
+          "correctFixId": "f1"
+        },
+        {
+          "id": "c6141_l10_u2_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הקוד הבא זורק UnboundLocalError בהרצה. הסבירו מדוע פייתון מתייחסת ל-x כמקומי למרות ש-x = 10 הוגדר בחוץ, והציעו גרסה נקייה ותקינה של הפונקציה ללא שימוש ב-global:",
+          "placeholder": "הסבירו את כלל סיווג המשתנים בפייתון עבור x += 1, וכתבו פתרון עם פרמטר ו-return...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "זיהוי ש-x += 1 כולל גם השמה וגם קריאה",
+              "hintKeywords": [
+                "השמה",
+                "קריאה",
+                "x = x + 1",
+                "+="
+              ],
+              "modelPoint": "ההוראה x += 1 היא גם פעולת השמה ל-x וגם קריאה של ערכו הקודם."
+            },
+            {
+              "id": "r2",
+              "label": "סיבת ה-UnboundLocalError",
+              "hintKeywords": [
+                "מקומי",
+                "local",
+                "global",
+                "טרם אותחל",
+                "UnboundLocalError"
+              ],
+              "modelPoint": "בגלל ההשמה בתוך הפונקציה ללא global, פייתון מסווגת מראש את x כמקומי, וכשמנסים לקרוא אותו לפני השמה מקומית נזרקת UnboundLocalError."
+            },
+            {
+              "id": "r3",
+              "label": "פתרון נקי ללא global",
+              "hintKeywords": [
+                "פרמטר",
+                "return",
+                "def inc(x)",
+                "x = inc(x)"
+              ],
+              "modelPoint": "פתרון נקי הוא להעביר את x כפרמטר ולהחזיר את הערך המעודכן: def inc(x): return x + 1 ואז x = inc(x)."
+            }
+          ],
+          "correctFeedback": "הסבר מדויק ונקי! הבנתם את מנגנון ה-Scope של פייתון ואת הגישה ההנדסית הנכונה.",
+          "wrongFeedback": "בדקו שהסברתם מדוע += גורם לסיווג כמקומי, למה נזרקת UnboundLocalError, והצעתם פתרון עם פרמטר ו-return.",
+          "remediation": {
+            "explanation": "פייתון קובעת את רשימת השמות המקומיים של פונקציה בעת ההגדרה לפי כל השמות שמופיעים בצד שמאל של השמה.",
+            "example": "def inc(val): return val + 1; x = inc(x) עובד נקי ללא שום תלות גלובלית."
+          },
+          "codeBlock": "x = 10\ndef inc():\n    x += 1\n    return x\n\nprint(inc())"
         }
       ]
     },
@@ -532,6 +875,167 @@
             "explanation": "b = a מעתיק כתובת בלבד. b = a[:] יוצר אובייקט רשימה חדש עם אותם איברים ברמה העליונה (shallow copy).",
             "example": "a = [1, 2]; b = a[:]; b.append(3) -> a עדיין [1, 2] ואילו b הוא [1, 2, 3]."
           }
+        },
+        {
+          "id": "c6141_l10_u3_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "השוו בין L.append(4) לבין L = L + [4] בתוך פונקציה, והשלימו מה יודפס:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(a) = "
+            },
+            {
+              "type": "input",
+              "id": "la",
+              "placeholder": "אורך a",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(a)"
+            },
+            {
+              "type": "text",
+              "value": " , len(b) = "
+            },
+            {
+              "type": "input",
+              "id": "lb",
+              "placeholder": "אורך b",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(b)"
+            }
+          ],
+          "correctFeedback": "מדויק! f1 שינתה את a במקום באמצעות append(4) (len(a)=3), ואילו f2 יצרה רשימה חדשה L + [4] ושינתה רק את ההפניה המקומית של L (len(b)=2)!",
+          "wrongFeedback": "הבחינו בין שינוי במקום (append) לבין יצירת רשימה חדשה והשמה מחדש לפרמטר המקומי (L = L + [4]).",
+          "remediation": {
+            "explanation": "בדיוק כמו L = [...], גם L = L + [4] בונה אובייקט רשימה חדש ומפנה אליו רק את הפרמטר המקומי L — בלי לגעת ברשימה b שבחוץ.",
+            "example": "אחרי ההרצה: a == [1, 2, 4] ו-b == [1, 2]."
+          },
+          "codeBlock": "def f1(L):\n    L.append(4)\n\ndef f2(L):\n    L = L + [4]\n\na = [1, 2]\nb = [1, 2]\nf1(a)\nf2(b)\nprint(len(a), len(b))"
+        },
+        {
+          "id": "c6141_l10_u3_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "האם תופעת השינוי במקום בתוך פונקציה קיימת גם בקבוצות (set) ובמילונים (dict)? מה ידפיס הקוד הבא?",
+          "options": [
+            {
+              "id": "a",
+              "label": "1 — כי קבוצה אינה משתנה דרך פרמטר"
+            },
+            {
+              "id": "b",
+              "label": "2 — כי set היא אובייקט mutable ו-s.add('new') משנה אותה במקום"
+            },
+            {
+              "id": "c",
+              "label": "שגיאת UnboundLocalError כי חסרה הצהרת global tags"
+            },
+            {
+              "id": "d",
+              "label": "שגיאת TypeError"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! כל מבנה נתונים mutable (list, dict, set) שמשתנה במקום דרך פרמטר משקף את השינוי גם מחוץ לפונקציה.",
+          "wrongFeedback": "האם set היא מבנה mutable, והאם s.add('new') היא שינוי במקום או השמה מחדש?",
+          "remediation": {
+            "explanation": "s ו-tags מצביעים לאותה קבוצה בזיכרון. הפעולה s.add('new') מוסיפה לאותו אובייקט, ולכן tags הופכת ל-{'old', 'new'} באורך 2.",
+            "example": "כדי למנוע שינוי כזה יוצרים עותק חדש: copy_s = set(s)."
+          },
+          "codeBlock": "def add_tag(s):\n    s.add('new')\n\ntags = {'old'}\nadd_tag(tags)\nprint(len(tags))"
+        },
+        {
+          "id": "c6141_l10_u3_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה add_bonus_copy(scores, bonus) המקבלת אוסף ציונים scores (רשימה או רשומה) ומספר bonus, ומחזירה רשימה חדשה שבה לכל ציון נוסף bonus — מבלי לשנות את הקלט המקורי.",
+          "starterCode": "def add_bonus_copy(scores, bonus):\n    # בנו והחזירו רשימה חדשה בלי לשנות את scores במקום\n    pass\n",
+          "testCases": [
+            {
+              "label": "הוספת בונוס 5 לציונים",
+              "expr": "add_bonus_copy([70, 80, 90], 5)",
+              "expected": "[75, 85, 95]"
+            },
+            {
+              "label": "בונוס 0",
+              "expr": "add_bonus_copy([60, 75], 0)",
+              "expected": "[60, 75]"
+            },
+            {
+              "label": "רשימה ריקה",
+              "expr": "add_bonus_copy([], 10)",
+              "expected": "[]"
+            },
+            {
+              "label": "קלט מסוג tuple (מוודא בניית רשימה חדשה ללא שינוי במקום)",
+              "expr": "add_bonus_copy((10, 20), 5)",
+              "expected": "[15, 25]"
+            }
+          ],
+          "solutionHint": "אתחלו res = [] והוסיפו res.append(x + bonus) לכל x ב-scores, או החזירו [x + bonus for x in scores].",
+          "correctFeedback": "מעולה! בניתם רשימה חדשה בלי לשנות את הקלט המקורי, ולכן הפונקציה עובדת גם על list וגם על tuple!",
+          "wrongFeedback": "אם עדכנתם את scores[i] += bonus במקום לבנות רשימה חדשה, הבדיקה עם tuple זרקה TypeError!",
+          "remediation": {
+            "explanation": "בניית רשימה חדשה (res = [] או העתקה scores[:]) היא הדרך הנקייה להימנע מתופעות לוואי על הקלט של הקורא.",
+            "example": "עבור L = [10, 20]: add_bonus_copy(L, 5) מחזיר [15, 25] ו-L נשאר [10, 20]."
+          }
+        },
+        {
+          "id": "c6141_l10_u3_add_c4",
+          "type": "matching",
+          "difficultyTag": "הבנה",
+          "prompt": "נתונה פונקציה def f(L, d): המקבלת רשימה L ומילון d. התאימו כל פעולה בגוף הפונקציה להשפעתה על האובייקטים אצל הקורא:",
+          "leftItems": [
+            {
+              "id": "m1",
+              "label": "L = [0, 0]",
+              "correctTargetId": "t_no"
+            },
+            {
+              "id": "m2",
+              "label": "L.append(9)",
+              "correctTargetId": "t_yes_l"
+            },
+            {
+              "id": "m3",
+              "label": "d['k'] = 1",
+              "correctTargetId": "t_yes_d"
+            },
+            {
+              "id": "m4",
+              "label": "L = L[:]; L.append(9)",
+              "correctTargetId": "t_copy"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t_no",
+              "label": "השמה מחדש לפרמטר המקומי — אינה משנה את הרשימה בחוץ"
+            },
+            {
+              "id": "t_yes_l",
+              "label": "שינוי במקום — מוסיפה 9 לרשימה המקורית אצל הקורא"
+            },
+            {
+              "id": "t_yes_d",
+              "label": "שינוי במקום — מוסיפה/מעדכנת את 'k' במילון המקורי בחוץ"
+            },
+            {
+              "id": "t_copy",
+              "label": "יוצרת עותק רדוד חדש ומשנה רק אותו — אינה משנה בחוץ"
+            }
+          ],
+          "correctFeedback": "מושלם! הבדלתם בבירור בין השמה מחדש, עותק רדוד ([:]) ושינוי במקום ב-list וב-dict.",
+          "wrongFeedback": "בדקו כל פעולה: האם היא משנה את אותו אובייקט שהועבר, או מפנה את הפרמטר לאובייקט חדש?",
+          "remediation": {
+            "explanation": "רק פעולות mutation ישירות על האובייקט שהתקבל (append, L[0]=..., d[k]=...) משתקפות אצל הקורא.",
+            "example": "העתקת רשימה ב-L[:] או העתקת מילון ב-dict(d) מנתקת את הקשר לאובייקט של הקורא."
+          }
         }
       ]
     },
@@ -686,6 +1190,217 @@
             "explanation": "zip(seq1, seq2) מפיקה זוגות (a, b) ונעצרת אוטומטית באורך הקצר יותר. enumerate(..., 1) עוטפת כל זוג במספר סידורי מ-1, כך שניתן לפרק ישירות: for idx, (a, b) in enumerate(zip(seq1, seq2), 1):.",
             "example": "עבור [10, 20] ו-[1, 5], האיטרציות הן (1, (10, 1)) ו-(2, (20, 5)), מה שמניב [(1, 9), (2, 15)]."
           }
+        },
+        {
+          "id": "c6141_l10_u4_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר האיטרטור reversed(), שימוש ב-next() והתרוקנות האיטרטור, והשלימו מה יודפס:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "a = "
+            },
+            {
+              "type": "input",
+              "id": "r1",
+              "placeholder": "האיבר הראשון מ-next",
+              "expected": "30",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "a"
+            },
+            {
+              "type": "text",
+              "value": " , len(b) = "
+            },
+            {
+              "type": "input",
+              "id": "r2",
+              "placeholder": "אורך b",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(b)"
+            },
+            {
+              "type": "text",
+              "value": " , len(c) = "
+            },
+            {
+              "type": "input",
+              "id": "r3",
+              "placeholder": "אורך c",
+              "expected": "0",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(c)"
+            }
+          ],
+          "correctFeedback": "מצוין! reversed([10, 20, 30]) מפיק 30 -> 20 -> 10: next(r) צורכת 30, list(r) הראשונה מקבלת [20, 10] (אורך 2), ו-list(r) השנייה מוצאת איטרטור ריק [] (אורך 0)!",
+          "wrongFeedback": "עקבו אחר מה שנותר באיטרטור r אחרי כל פעולה: next(r) מוציאה 30, b לוקחת את 20 ו-10, ומה נשאר ל-c?",
+          "remediation": {
+            "explanation": "איטרטור (zip, enumerate, reversed) הוא חד-פעמי: כל next() צורכת איבר אחד, ו-list() צורכת את כל השאר ומרוקנת אותו.",
+            "example": "הרשימה המקורית [10, 20, 30] עצמה לא השתנתה כלל."
+          },
+          "codeBlock": "r = reversed([10, 20, 30])\na = next(r)\nb = list(r)\nc = list(r)\nprint(a, len(b), len(c))"
+        },
+        {
+          "id": "c6141_l10_u4_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יודפס לאחר השמת תוצאת המתודה L.reverse() חזרה למשתנה L?",
+          "options": [
+            {
+              "id": "a",
+              "label": "[3, 2, 1]"
+            },
+            {
+              "id": "b",
+              "label": "None"
+            },
+            {
+              "id": "c",
+              "label": "[1, 2, 3]"
+            },
+            {
+              "id": "d",
+              "label": "שגיאת TypeError"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! L.reverse() הופכת את הרשימה במקום ומחזירה None; הצבת L = L.reverse() דורסת את L ב-None!",
+          "wrongFeedback": "היזכרו בהקבלה בין sort()/sorted() לבין reverse()/reversed(): מה מחזירה L.reverse()?",
+          "remediation": {
+            "explanation": "מתודות רשימה שמשנות במקום (reverse, sort, append) מחזירות תמיד None. כדי להפוך במקום כותבים פשוט L.reverse() (בלי השמה), או לקבלת רשימה חדשה: L = list(reversed(L)).",
+            "example": "L = [1, 2, 3]; L.reverse(); print(L) ידפיס [3, 2, 1]."
+          },
+          "codeBlock": "L = [1, 2, 3]\nL = L.reverse()\nprint(L)"
+        },
+        {
+          "id": "c6141_l10_u4_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה zip_to_dict(keys, values) המקבלת שני אוספים (ייתכן באורכים שונים) ומחזירה מילון המצמד איברים מקבילים עד אורך האוסף הקצר יותר, באמצעות zip().",
+          "starterCode": "def zip_to_dict(keys, values):\n    # השתמשו ב-dict(zip(keys, values))\n    pass\n",
+          "testCases": [
+            {
+              "label": "אורכים שווים",
+              "expr": "zip_to_dict(['a', 'b'], [1, 2])",
+              "expected": "{'a': 1, 'b': 2}"
+            },
+            {
+              "label": "keys ארוכה מ-values (עוצר בקצר)",
+              "expr": "zip_to_dict(['x', 'y', 'z'], [10, 20])",
+              "expected": "{'x': 10, 'y': 20}"
+            },
+            {
+              "label": "values ארוכה מ-keys",
+              "expr": "zip_to_dict(('k',), [5, 6, 7])",
+              "expected": "{'k': 5}"
+            },
+            {
+              "label": "אוסף ריק",
+              "expr": "zip_to_dict([], [1, 2])",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "החזירו dict(zip(keys, values)).",
+          "correctFeedback": "מצוין! השילוב dict(zip(keys, values)) בונה מילון מזוגות מקבילים ונעצר אוטומטית באורך הקצר יותר.",
+          "wrongFeedback": "זכרו ש-zip(keys, values) מפיק איטרטור של זוגות (k, v) שניתן להעביר ישירות ל-dict(...).",
+          "remediation": {
+            "explanation": "הפונקציה dict() מקבלת כל iterable של זוגות (מפתח, ערך), ולכן dict(zip(keys, values)) היא תבנית פייתונית קלאסית.",
+            "example": "dict(zip('ab', [10, 20, 30])) == {'a': 10, 'b': 20}."
+          }
+        },
+        {
+          "id": "c6141_l10_u4_add_c4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה",
+          "prompt": "השלימו את המונחים החסרים בנוגע לפונקציות האיטרטור enumerate, zip ו-reversed:",
+          "wordBank": [
+            "enumerate",
+            "הקצר ביותר",
+            "מתרוקן",
+            "[]",
+            "None"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "הפונקציה "
+            },
+            {
+              "type": "select",
+              "id": "c1",
+              "options": [
+                "בחרו...",
+                "enumerate",
+                "zip",
+                "reversed"
+              ],
+              "expected": "enumerate",
+              "ariaLabel": "פונקציית מספור"
+            },
+            {
+              "type": "text",
+              "value": " מפיקה זוגות (אינדקס, איבר) החל מ-start. הפונקציה zip מצמדת איברים מקבילים ועוצרת באורך האוסף "
+            },
+            {
+              "type": "select",
+              "id": "c2",
+              "options": [
+                "בחרו...",
+                "הקצר ביותר",
+                "הארוך ביותר",
+                "הראשון בלבד"
+              ],
+              "expected": "הקצר ביותר",
+              "ariaLabel": "נקודת עצירת zip"
+            },
+            {
+              "type": "text",
+              "value": ". כיוון שאובייקט איטרטור "
+            },
+            {
+              "type": "select",
+              "id": "c3",
+              "options": [
+                "בחרו...",
+                "מתרוקן",
+                "משתכפל",
+                "מתאפס"
+              ],
+              "expected": "מתרוקן",
+              "ariaLabel": "תכונת איטרטור"
+            },
+            {
+              "type": "text",
+              "value": " לאחר מעבר מלא עליו, קריאה שנייה ל-list() על אותו איטרטור תחזיר "
+            },
+            {
+              "type": "select",
+              "id": "c4",
+              "options": [
+                "בחרו...",
+                "[]",
+                "None",
+                "Error"
+              ],
+              "expected": "[]",
+              "ariaLabel": "תוצאת המרה שנייה"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מעולה! שלטתם בכל המאפיינים החשובים של איטרטורים בשיעור 10.",
+          "wrongFeedback": "זכרו ש-zip עוצר בקצר יותר ואיטרטור מתכלה אחרי מעבר אחד ולכן list() שנייה מחזירה [].",
+          "remediation": {
+            "explanation": "אם נדרש לעבור על התוצאה יותר מפעם אחת, ממירים פעם אחת ל-list ושומרים במשתנה.",
+            "example": "z = zip([1, 2], ['a']); res = list(z) -> res ניתן לשימוש חוזר, בעוד z כעת ריק."
+          }
         }
       ]
     }
@@ -807,6 +1522,275 @@
         "explanation": "באיטרטור, כל קריאה ל-next() צורכת איבר אחד. כיוון ש-start=1, האיבר הראשון שנצרך הוא (1, 'sun'), והנותרים הם (2, 'moon') ו-(3, 'star').",
         "example": "אם נקרא next(e) שוב אחרי list(e), תיזרק שגיאת StopIteration כי האיטרטור ריק."
       }
+    },
+    {
+      "id": "c6141_l10_u1_add_r1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר קריאת פונקציית העזר double() מתוך compute() עם פרמטר אופציונלי והשלימו מה יודפס:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "compute(4) = "
+        },
+        {
+          "type": "input",
+          "id": "r1",
+          "placeholder": "ערך 1",
+          "expected": "8",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "compute(4)"
+        },
+        {
+          "type": "text",
+          "value": " , compute(4, 3) = "
+        },
+        {
+          "type": "input",
+          "id": "r2",
+          "placeholder": "ערך 2",
+          "expected": "24",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "compute(4, 3)"
+        }
+      ],
+      "correctFeedback": "מצוין! compute(4) משתמשת ב-factor=1 (8*1=8), ו-compute(4, 3) משתמשת ב-factor=3 (8*3=24).",
+      "wrongFeedback": "חשבו קודם double(4) = 8, ואז הכפילו ב-factor (ברירת מחדל 1, או 3 בזימון השני).",
+      "remediation": {
+        "explanation": "שילוב פונקציות עזר ופרמטרים אופציונליים מאפשר לבנות פונקציות גמישות ומודולריות.",
+        "example": "compute(5, factor=2) == 10 * 2 == 20."
+      },
+      "codeBlock": "def double(x):\n    return x * 2\n\ndef compute(n, factor=1):\n    return double(n) * factor\n\nprint(compute(4), compute(4, 3))",
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l10_u1_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "אם בתוך לולאת for x in range(1, 4): מציבים x = 99 בסוף הגוף, הלולאה תיעצר מיד אחרי הסיבוב הראשון.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! לולאת for מתקדמת על פני range(1, 4) ומציבה ב-x את הערכים 1, 2 ו-3 מחדש בתחילת כל סיבוב.",
+      "wrongFeedback": "האם השמה למשתנה הלולאה x משפיעה על איברי ה-range שנותרו?",
+      "remediation": {
+        "explanation": "בלולאת for האיטרציה נשלטת ע\"י האוסף (range), לא ע\"י השמות מקומיות ל-x בתוך הגוף.",
+        "example": "הלולאה עדיין תרוץ בדיוק 3 פעמים (עבור 1, 2 ו-3)."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l10_u2_add_r1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר סדר חישוב הארגומנטים משמאל לימין ב-print(n, bump(), n) והשלימו מה יודפס:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "ראשון: "
+        },
+        {
+          "type": "input",
+          "id": "g1",
+          "placeholder": "לפני",
+          "expected": "4",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "n לפני"
+        },
+        {
+          "type": "text",
+          "value": " , שני: "
+        },
+        {
+          "type": "input",
+          "id": "g2",
+          "placeholder": "bump()",
+          "expected": "7",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "תוצאת bump"
+        },
+        {
+          "type": "text",
+          "value": " , שלישי: "
+        },
+        {
+          "type": "input",
+          "id": "g3",
+          "placeholder": "אחרי",
+          "expected": "7",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "n אחרי"
+        }
+      ],
+      "correctFeedback": "מדויק! הארגומנט הראשון קורא n=4 לפני הקריאה; bump() מעדכנת את n הגלובלי ל-7 ומחזירה 7; הארגומנט השלישי כבר קורא 7!",
+      "wrongFeedback": "זכרו שפייתון מחשבת ארגומנטים משמאל לימין: ה-n הראשון נמדד לפני bump() והאחרון אחריה.",
+      "remediation": {
+        "explanation": "דוגמה מובהקת מדוע שינוי משתנים גלובליים (global) בתוך פונקציות יכול להפתיע בקריאה מרובת ארגומנטים.",
+        "example": "אילו כתבנו print(bump(), n, n), היה מודפס 7 7 7."
+      },
+      "codeBlock": "n = 4\ndef bump():\n    global n\n    n += 3\n    return n\n\nprint(n, bump(), n)",
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l10_u2_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "מותר לפונקציה לקרוא ערך של משתנה גלובלי ללא המילה השמורה global, כל עוד אין בתוכה השמה לאותו שם משתנה.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! קריאת משתנה גלובלי מותרת תמיד ללא global; רק שינוי/השמה למשתנה גלובלי מצריכים global.",
+      "wrongFeedback": "בדקו את הדוגמה scale(x): return x * rate משיעור 10.",
+      "remediation": {
+        "explanation": "כאשר שם משתנה מופיע בפונקציה לקריאה בלבד, פייתון מאתרת אותו במרחב הגלובלי בלי צורך בהצהרה מיוחדת.",
+        "example": "TAX = 0.17; def with_tax(p): return p * (1 + TAX) עובד תקין ללא global."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l10_u3_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הפקודה L = L + [5] בתוך פונקציה משנה את הרשימה המקורית אצל הקורא, בדיוק כמו L.append(5).",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! L = L + [5] יוצרת רשימה חדשה ומפנה אליה רק את הפרמטר המקומי L, בעוד L.append(5) משנה את הרשימה המקורית במקום.",
+      "wrongFeedback": "הבחינו בין יצירת רשימה חדשה עם + והשמה מחדש לבין שינוי במקום עם append().",
+      "remediation": {
+        "explanation": "אופרטור + על רשימות תמיד בונה רשימה חדשה, ולכן השמה L = L + [5] היא rebinding מקומי בלבד.",
+        "example": "def f(L): L = L + [5]; a = [1]; f(a) -> a עדיין [1]."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l10_u3_add_r2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר העתקת המילון באמצעות dict(d1) והשלימו מה יודפס:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "d1['a'] = "
+        },
+        {
+          "type": "input",
+          "id": "d1",
+          "placeholder": "d1['a']",
+          "expected": "1",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "d1['a']"
+        },
+        {
+          "type": "text",
+          "value": " , d2['a'] = "
+        },
+        {
+          "type": "input",
+          "id": "d2",
+          "placeholder": "d2['a']",
+          "expected": "9",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "d2['a']"
+        }
+      ],
+      "correctFeedback": "מצוין! dict(d1) יצרה עותק מילון חדש ונפרד, ולכן עדכון d2['a'] = 9 אינו משפיע על d1['a'] שנותר 1.",
+      "wrongFeedback": "השוו בין d2 = d1 (aliasing לאותו מילון) לבין d2 = dict(d1) (עותק חדש).",
+      "remediation": {
+        "explanation": "כדי לעדכן מילון מבלי להרוס את המקור, יוצרים עותק חדש בעזרת dict(d1) (בדומה ל-lst[:] ברשימות).",
+        "example": "אילו כתבנו d2 = d1 בלי dict(), גם d1['a'] היה הופך ל-9!"
+      },
+      "codeBlock": "d1 = {'a': 1}\nd2 = dict(d1)\nd2['a'] = 9\nprint(d1['a'], d2['a'])",
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l10_u4_add_r1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר enumerate('CAT', 1) והשלימו את הפלט (תו ללא מירכאות):",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "pairs[0][0] = "
+        },
+        {
+          "type": "input",
+          "id": "e1",
+          "placeholder": "מספר סידורי",
+          "expected": "1",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "pairs[0][0]"
+        },
+        {
+          "type": "text",
+          "value": " , pairs[1][1] = "
+        },
+        {
+          "type": "input",
+          "id": "e2",
+          "placeholder": "תו",
+          "expected": "A",
+          "numeric": false,
+          "caseInsensitive": false,
+          "ariaLabel": "pairs[1][1]"
+        },
+        {
+          "type": "text",
+          "value": " , len(pairs) = "
+        },
+        {
+          "type": "input",
+          "id": "e3",
+          "placeholder": "אורך",
+          "expected": "3",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "len(pairs)"
+        }
+      ],
+      "correctFeedback": "מעולה! pairs היא [(1, 'C'), (2, 'A'), (3, 'T')]: pairs[0][0]=1, pairs[1][1]='A', ואורכה 3.",
+      "wrongFeedback": "זכרו ש-start=1 קובע את המספור הסידורי (1, 2, 3), אך האינדוקס ברשימה pairs עדיין מתחיל ב-0!",
+      "remediation": {
+        "explanation": "ב-pairs = [(1, 'C'), (2, 'A'), (3, 'T')]: האיבר באינדקס 1 הוא (2, 'A'), והרכיב השני בו ([1]) הוא 'A'.",
+        "example": "enumerate('HI', 10) יוצר [(10, 'H'), (11, 'I')]."
+      },
+      "codeBlock": "pairs = list(enumerate('CAT', 1))\nprint(pairs[0][0], pairs[1][1], len(pairs))",
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l10_u4_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יקרה אם נקרא ל-next(it) על איטרטור שכבר התרוקן (אחרי שכל איבריו נשלפו)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "יוחזר None"
+        },
+        {
+          "id": "b",
+          "label": "האיטרטור יחזור אוטומטית לאיבר הראשון"
+        },
+        {
+          "id": "c",
+          "label": "תיזרק שגיאת StopIteration"
+        },
+        {
+          "id": "d",
+          "label": "תוחזר רשימה ריקה []"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! קריאה ל-next() על איטרטור מרוקן זורקת StopIteration (וכך לולאת for מזהה שהאיטרציה הסתיימה).",
+      "wrongFeedback": "היזכרו בהסבר מ-p6141_l10_r4 על next() לאחר התרוקנות איטרטור.",
+      "remediation": {
+        "explanation": "כל איטרטור בפייתון מודיע שנגמרו האיברים על ידי זריקת StopIteration בעת קריאה נוספת ל-next().",
+        "example": "it = reversed([5]); next(it) -> 5; next(it) -> StopIteration."
+      },
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "verified_exact"
 }

@@ -106,7 +106,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51184/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "Of 2 Minds_ How Fast and Slow Thinking Shape Perception and Choice [Excerpt] _ Scientific American.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -117,7 +117,9 @@
       "gaps": [
         "מצגות שלוש הרצאות הפתיחה של המרצה אינן נמצאות בתיקיית הקורס."
       ],
-      "displayLabel": "קריאת מבוא — חשיבה מהירה ומושכלת"
+      "displayLabel": "קריאת מבוא — חשיבה מהירה ומושכלת",
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -127,7 +129,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51184/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Seth_for_Perception_The Neuroscience of Reality _ Scientific American.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -136,7 +138,9 @@
       "gaps": [
         "מצגת ההרצאה בכיתה על תפיסה אינה נמצאת בתיקיית הקורס."
       ],
-      "displayLabel": "קריאת מבוא — תפיסה ומוח מנבא"
+      "displayLabel": "קריאת מבוא — תפיסה ומוח מנבא",
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -146,7 +150,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51184/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "Davidai_Gilovich_2016_Headwinds_tailwinds_asymmetry.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -157,7 +161,9 @@
       "gaps": [
         "מאמר הבסיס של Ross & Sicoly (1979) אינו נמצא כקובץ נפרד בתיקייה ומכוסה רק בהקשרו אצל דודאי וגילוביץ׳."
       ],
-      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (א)"
+      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (א)",
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -167,7 +173,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51184/lessons/lesson-04.json",
       "unitCount": 3,
-      "questionCount": 9,
+      "questionCount": 21,
       "officialFile": "מאמר 17.11.26.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -176,7 +182,9 @@
         "תפיסת נסיבות.pdf (מצגת קבוצתית של תלמידים — הוחרגה במכוון)"
       ],
       "gaps": [],
-      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (מאמר המשך)"
+      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (מאמר המשך)",
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-05",
@@ -186,7 +194,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51184/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "Cheek_Shafir_2024_The_thick_skin_bias.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -198,7 +206,9 @@
         "מאמר הרקע הפופולרי של Cheek (2024, Psyche) אינו כקובץ נפרד (המאמר המחקרי המלא Cheek_Shafir_2024_The_thick_skin_bias.pdf מכוסה כאן במלואו).",
         "חסר מקור פתוח בקורס: נושא 1 (Bias Blind Spot), נושא 4 (Minority Salience / Blindness to Minority Absence) ומצגות ההרצאה."
       ],
-      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (ב)"
+      "displayLabel": "נושא 3 בסילבוס — תפיסת נסיבות (ב)",
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-06",
@@ -209,7 +219,7 @@
       "statusLabel": "מוכן ללמידה (מאמר רשמי — חסרות מצגות/רקע)",
       "dataPath": "data/courses/51184/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Atir_Wald_Epley_2022_Talking_with_strangers.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -217,7 +227,9 @@
       "excludedFiles": [],
       "gaps": [
         "קריאת הרקע Ross & Sicoly (1979) ומצגות ההרצאה חסרות בדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -228,7 +240,7 @@
       "statusLabel": "מוכן ללמידה (מאמר רשמי — חסרות מצגות/רקע)",
       "dataPath": "data/courses/51184/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Allidina_Cunningham_2021_Avoidance_begets_avoidance.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -236,7 +248,9 @@
       "excludedFiles": [],
       "gaps": [
         "קריאת הרקע Lehrman (2006) ומצגות ההרצאה חסרות בדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -247,7 +261,7 @@
       "statusLabel": "מוכן ללמידה (מאמר רשמי — חסרות מצגות/רקע)",
       "dataPath": "data/courses/51184/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Mastroianni_Dana_2022_Misperceptions_of_attitude_change.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_cognition to society 2026.docx",
@@ -255,7 +269,9 @@
       "excludedFiles": [],
       "gaps": [
         "קריאת הרקע Robertson et al. (2024), מצגות ההרצאה וכן נושאים 1 ו-4 בסילבוס חסרים בדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     }
   ]
 }

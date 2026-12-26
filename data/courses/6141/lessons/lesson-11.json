@@ -265,6 +265,180 @@
             "explanation": "לסינון בלבד (ללא else), התנאי מופיע בסוף. רק בביטוי תנאי expr1 if cond else expr2 התנאי מופיע לפני ה-for.",
             "example": "[x*2 for x in [1, 2, 3, 4] if x > 2] מחזיר [6, 8]."
           }
+        },
+        {
+          "id": "c6141_l11_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "שימו לב לביטוי המותנה (if ... else) שמופיע לפני ה-for. מה תוחזר מהביטוי הבא?",
+          "options": [
+            {
+              "id": "a",
+              "label": "[5, 3]"
+            },
+            {
+              "id": "b",
+              "label": "[0, 5, 0, 3]"
+            },
+            {
+              "id": "c",
+              "label": "[-2, 0, -1, 0]"
+            },
+            {
+              "id": "d",
+              "label": "שגיאת SyntaxError כי if חייב להיות בסוף"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! ביטוי מותנה if...else לפני ה-for משנה כל איבר (משאיר חיוביים ומאפס שליליים) ושומר על אורך הרשימה: [0, 5, 0, 3].",
+          "wrongFeedback": "הבחינו בין סינון (if בסוף — משמיט איברים) לבין ביטוי מותנה (if...else בהתחלה — מפיק ערך לכל איבר).",
+          "remediation": {
+            "explanation": "כאשר רוצים לסנן איברים כותבים if בסוף ([x for x in L if x > 0]); כאשר רוצים להחליף ערכים לכל איבר כותבים A if cond else B לפני ה-for.",
+            "example": "['even' if x % 2 == 0 else 'odd' for x in [1, 2, 3]] -> ['odd', 'even', 'odd']."
+          },
+          "codeBlock": "res = [x if x > 0 else 0 for x in [-2, 5, -1, 3]]\nprint(res)"
+        },
+        {
+          "id": "c6141_l11_u1_add_c2",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו כל ביטוי comprehension לתוצאה המדויקת (שימו לב לסוגריים [] מול {} ולנקודתיים):",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "[x * 2 for x in [1, 2, 1]]",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "{x * 2 for x in [1, 2, 1]}",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "{x: x * 2 for x in [1, 2]}",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "[x for x in [1, 2, 3, 4] if x % 2 == 0]",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "[2, 4, 2] (list עם כפילויות)"
+            },
+            {
+              "id": "t2",
+              "label": "{2, 4} (set ללא כפילויות)"
+            },
+            {
+              "id": "t3",
+              "label": "{1: 2, 2: 4} (dict)"
+            },
+            {
+              "id": "t4",
+              "label": "[2, 4] (list מסוננת)"
+            }
+          ],
+          "correctFeedback": "מצוין! הבדלתם בדיוק בין list, set ו-dict comprehension ובין סינון לשימור כפילויות.",
+          "wrongFeedback": "בדקו את סוג הסוגריים: [] יוצרים list, {} ללא נקודתיים יוצרים set (בלי כפילויות), ו-{} עם k: v יוצרים dict.",
+          "remediation": {
+            "explanation": "החלפת הסוגריים משנה את המבנה שנוצר: רשימה שומרת סדר וכפילויות, קבוצה מסירה כפילויות ומילון ממפה מפתח לערך.",
+            "example": "{x for x in 'aba'} == {'a', 'b'}, בעוד [x for x in 'aba'] == ['a', 'b', 'a']."
+          }
+        },
+        {
+          "id": "c6141_l11_u1_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה even_squares_list(nums) המקבלת רשימת מספרים שלמים nums ומחזירה רשימה חדשה המכילה את הריבועים של המספרים הזוגיים בלבד (לפי סדרם המקורי), באמצעות list comprehension.",
+          "starterCode": "def even_squares_list(nums):\n    # השתמשו ב-list comprehension עם סינון if x % 2 == 0\n    pass\n",
+          "testCases": [
+            {
+              "label": "רשימה מעורבת כולל שלילי ואפס",
+              "expr": "even_squares_list([-4, 3, 0, 5, 2])",
+              "expected": "[16, 0, 4]"
+            },
+            {
+              "label": "ללא מספרים זוגיים",
+              "expr": "even_squares_list([1, 3, 7])",
+              "expected": "[]"
+            },
+            {
+              "label": "רק זוגיים",
+              "expr": "even_squares_list([2, 6])",
+              "expected": "[4, 36]"
+            },
+            {
+              "label": "רשימה ריקה",
+              "expr": "even_squares_list([])",
+              "expected": "[]"
+            }
+          ],
+          "solutionHint": "החזירו [x * x for x in nums if x % 2 == 0].",
+          "correctFeedback": "מצוין! תבנית [expr for x in seq if cond] בשורה אחת קריאה ונקייה.",
+          "wrongFeedback": "ודאו שהתנאי x % 2 == 0 נמצא בסוף ה-comprehension ושחישבתם x * x (או x ** 2).",
+          "remediation": {
+            "explanation": "list comprehension מסנן וממפה בשלב אחד: רק איברים שמקיימים x % 2 == 0 עוברים חישוב x * x ונכנסים לרשימה החדשה.",
+            "example": "עבור [1, 2, 3, 4]: המסוננים הם 2 ו-4, וריבועיהם [4, 16]."
+          }
+        },
+        {
+          "id": "c6141_l11_u1_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את תוצאות ה-set comprehension וה-dict comprehension הבאים:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(lens) = "
+            },
+            {
+              "type": "input",
+              "id": "k1",
+              "placeholder": "אורך קבוצה",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(lens)"
+            },
+            {
+              "type": "text",
+              "value": " , len(d) = "
+            },
+            {
+              "type": "input",
+              "id": "k2",
+              "placeholder": "אורך מילון",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(d)"
+            },
+            {
+              "type": "text",
+              "value": " , d['cat'] = "
+            },
+            {
+              "type": "input",
+              "id": "k3",
+              "placeholder": "ערך cat",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "d['cat']"
+            }
+          ],
+          "correctFeedback": "מצוין! האורכים הייחודיים הם {3, 4} (אורך 2), והמילון d מכיל רק מילים באורך 3: {'cat': 3, 'dog': 3, 'sun': 3} (אורך 3, d['cat']=3).",
+          "wrongFeedback": "זכרו ש-lens היא קבוצה (לכן 3 שמופיע שלוש פעמים נספר פעם אחת בלבד: {3, 4}), וש-d מסננת רק len(w) == 3.",
+          "remediation": {
+            "explanation": "set comprehension מתאים לאיסוף ערכים ייחודיים (כמו אורכים שונים), ו-dict comprehension עם if מאפשר מיפוי מסונן.",
+            "example": "עבור ['a', 'bb', 'c']: {len(w) for w in L} == {1, 2}."
+          },
+          "codeBlock": "words = ['cat', 'tree', 'dog', 'sun']\nlens = {len(w) for w in words}\nd = {w: len(w) for w in words if len(w) == 3}\nprint(len(lens), len(d), d['cat'])"
         }
       ]
     },
@@ -415,6 +589,179 @@
             "explanation": "enumerate(readings) מפיק (0,12), (1,18), (2,15), (3,18), (4,9). ה-comprehension שומר רק את האינדקסים i שעבורם v == 18, כלומר [1, 3].",
             "example": "אילו רצינו אינדקסים של המינימום (9), היינו מקבלים [4]."
           }
+        },
+        {
+          "id": "c6141_l11_u2_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר ה-comprehension המקונן עם סינון if i < j והשלימו את שלושת הערכים המודפסים:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(pairs) = "
+            },
+            {
+              "type": "input",
+              "id": "p1",
+              "placeholder": "אורך",
+              "expected": "6",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(pairs)"
+            },
+            {
+              "type": "text",
+              "value": " , pairs[0][1] = "
+            },
+            {
+              "type": "input",
+              "id": "p2",
+              "placeholder": "ערך שני בזוג הראשון",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "pairs[0][1]"
+            },
+            {
+              "type": "text",
+              "value": " , pairs[-1][0] = "
+            },
+            {
+              "type": "input",
+              "id": "p3",
+              "placeholder": "ערך ראשון בזוג האחרון",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "pairs[-1][0]"
+            }
+          ],
+          "correctFeedback": "מדויק! הזוגות עם i < j מ-range(4) הם [(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)] — אורך 6, הראשון (0,1) -> 1, האחרון (2,3) -> 2.",
+          "wrongFeedback": "רשמו את כל הזוגות (i, j) מתוך 0..3 שמקיימים i < j לפי הסדר: i החיצוני, j הפנימי.",
+          "remediation": {
+            "explanation": "ה-for הראשון (i) חיצוני והשני (j) פנימי, והסינון if i < j משאיר את 6 הזוגות הייחודיים בסדר עולה.",
+            "example": "pairs[0] == (0, 1) ו-pairs[-1] == (2, 3)."
+          },
+          "codeBlock": "pairs = [(i, j) for i in range(4) for j in range(4) if i < j]\nprint(len(pairs), pairs[0][1], pairs[-1][0])"
+        },
+        {
+          "id": "c6141_l11_u2_add_c2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה indices_of_target(seq, target) המקבלת רשימה seq וערך target, ומחזירה רשימה של כל האינדקסים (החל מ-0) שבהם target מופיע ב-seq, באמצעות list comprehension ו-enumerate.",
+          "starterCode": "def indices_of_target(seq, target):\n    # השתמשו ב-[i for i, v in enumerate(seq) if v == target]\n    pass\n",
+          "testCases": [
+            {
+              "label": "מספר מופעים",
+              "expr": "indices_of_target([5, 2, 5, 8, 5], 5)",
+              "expected": "[0, 2, 4]"
+            },
+            {
+              "label": "מופע יחיד",
+              "expr": "indices_of_target(['a', 'b', 'c'], 'b')",
+              "expected": "[1]"
+            },
+            {
+              "label": "ללא מופעים",
+              "expr": "indices_of_target([1, 2, 3], 9)",
+              "expected": "[]"
+            },
+            {
+              "label": "רשימה ריקה",
+              "expr": "indices_of_target([], 0)",
+              "expected": "[]"
+            }
+          ],
+          "solutionHint": "החזירו [i for i, v in enumerate(seq) if v == target].",
+          "correctFeedback": "מעולה! שילוב enumerate() בתוך list comprehension שולף את כל האינדקסים המתאימים בשורה אחת.",
+          "wrongFeedback": "בדקו שפירוק הזוג מ-enumerate הוא (i, v) ושהערך שנאסף לרשימה הוא i (האינדקס) ולא v.",
+          "remediation": {
+            "explanation": "enumerate(seq) מספקת גם אינדקס וגם ערך בכל סיבוב, כך שאין צורך בגישה דרך range(len(seq)).",
+            "example": "עבור [10, 20, 10] ו-target=10 מתקבל [0, 2]."
+          }
+        },
+        {
+          "id": "c6141_l11_u2_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה approx_equal(a, b, eps=0.001) המקבלת שני מספרים ממשיים a, b וסף דיוק אופציונלי eps (ברירת מחדל 0.001), ומחזירה True אם המרחק המוחלט ביניהם קטן ממש מ-eps (abs(a - b) < eps) ו-False אחרת.",
+          "starterCode": "def approx_equal(a, b, eps=0.001):\n    # בדקו abs(a - b) < eps\n    pass\n",
+          "testCases": [
+            {
+              "label": "מקרה קלאסי 0.1 + 0.2 מול 0.3",
+              "expr": "approx_equal(0.1 + 0.2, 0.3)",
+              "expected": "True"
+            },
+            {
+              "label": "חלק שבר 4.39 - 4 מול 0.39",
+              "expr": "approx_equal(4.39 - 4, 0.39)",
+              "expected": "True"
+            },
+            {
+              "label": "פער גדול מ-0.001",
+              "expr": "approx_equal(1.0, 1.01)",
+              "expected": "False"
+            },
+            {
+              "label": "סף מותאם אישית eps=0.05",
+              "expr": "approx_equal(1.0, 1.02, 0.05)",
+              "expected": "True"
+            }
+          ],
+          "solutionHint": "החזירו abs(a - b) < eps.",
+          "correctFeedback": "מצוין! הפונקציה פותרת את בעיית השוואת המספרים הממשיים בפייתון עבור כל סף דיוק.",
+          "wrongFeedback": "ודאו שהשתמשתם ב-abs(a - b) < eps ולא ב-a == b (שנכשל על 0.1 + 0.2 == 0.3!).",
+          "remediation": {
+            "explanation": "בגלל ייצוג בינארי בזיכרון, 0.1 + 0.2 שווה לכ-0.30000000000000004 ולכן השוואה ישירה == נכשלת, בעוד abs(a - b) < eps מחזירה True.",
+            "example": "approx_equal(0.1 + 0.2, 0.3) -> True, בעוד (0.1 + 0.2) == 0.3 -> False."
+          }
+        },
+        {
+          "id": "c6141_l11_u2_add_c4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על comprehension מקונן והשוואת מספרים ממשיים. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "ב-comprehension הכולל שני משפטי for, ה-for השני הוא הלולאה החיצונית וה-for הראשון הוא הלולאה הפנימית."
+            },
+            {
+              "id": "s2",
+              "text": "תוצאת comprehension מקונן כגון [(i, j) for i in [1, 2] for j in [3, 4]] היא רשימה שטוחה אחת של זוגות."
+            },
+            {
+              "id": "s3",
+              "text": "בגלל ייצוג בינארי בזיכרון המחשב, הביטוי 0.1 + 0.2 == 0.3 מחזיר False בפייתון."
+            },
+            {
+              "id": "s4",
+              "text": "לכן כשמשווים תוצאות חישוב ממשיות בודקים abs(num1 - num2) < 0.001 במקום ==."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 1 שגוי: בדיוק ההפך! ה-for הראשון הוא הלולאה החיצונית וה-for השני הוא הלולאה הפנימית (משמאל לימין)."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 3 שגוי: 0.1 + 0.2 == 0.3 תמיד מחזיר True."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: אסור להשתמש ב-abs() על מספרים ממשיים."
+            }
+          ],
+          "correctFeedback": "בול! הסדר ב-comprehension מקונן הוא תמיד משמאל לימין = מהחיצונית לפנימית.",
+          "wrongFeedback": "בדקו את משפט 1: איזה for הוא החיצוני ב-[a + str(b) for a in ['X', 'Y'] for b in [1, 2]]?",
+          "remediation": {
+            "explanation": "ב-comprehension מקונן, סדר משפטי ה-for זהה בדיוק לסדר כתיבת לולאות מקוננות רגילות מלמעלה למטה.",
+            "example": "[(i, j) for i in [1, 2] for j in [3, 4]] -> [(1, 3), (1, 4), (2, 3), (2, 4)]."
+          },
+          "errorSegmentId": "s1",
+          "correctFixId": "f1"
         }
       ]
     },
@@ -591,6 +938,283 @@
             "explanation": "ב-i=0: 5>2 ולכן מחליפים -> [2, 5, 4, 1]. ב-i=1: 5>4 ולכן מחליפים -> [2, 4, 5, 1]. ב-i=2: 5>1 ולכן מחליפים -> [2, 4, 1, 5].",
             "example": "במעבר השני על [2, 4, 1, 5], 2<4 (אין החלפה), ואז 4>1 -> [2, 1, 4, 5]."
           }
+        },
+        {
+          "id": "c6141_l11_u3_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "טבלת מעקב",
+          "prompt": "השלימו את הערכים החסרים בטבלת המעקב עבור הקריאה find_drop([10, 14, 18, 15, 20]):",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "בסיבוב i=2: vals[i] = "
+            },
+            {
+              "type": "input",
+              "id": "d1",
+              "placeholder": "vals[2]",
+              "expected": "18",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "vals[2]"
+            },
+            {
+              "type": "text",
+              "value": " , vals[i] < vals[i-1] -> "
+            },
+            {
+              "type": "select",
+              "id": "d2",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "תנאי בסיבוב i=2"
+            },
+            {
+              "type": "text",
+              "value": " | בסיבוב i=3: ערך ההחזרה מהפונקציה = "
+            },
+            {
+              "type": "input",
+              "id": "d3",
+              "placeholder": "ערך return",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "תוצאת find_drop"
+            }
+          ],
+          "correctFeedback": "מצוין! ב-i=2 בודקים 18 < 14 (False), וב-i=3 בודקים 15 < 18 (True) -> מוחזר מיד 3 והאיבר 20 כלל לא נבדק!",
+          "wrongFeedback": "עקבו שורה-אחר-שורה: i=1 (14<10 False), i=2 (18<14 False), i=3 (15<18 True -> return 3!).",
+          "remediation": {
+            "explanation": "בטבלת מעקב לפונקציה עם return בתוך לולאה, ברגע שהתנאי הופך ל-True מתעדים את ערך ה-return ומסיימים מיד את הטבלה.",
+            "example": "אילו הרשימה הייתה עולה לכל אורכה [10, 14, 18, 20], הלולאה הייתה מסתיימת ומחזירה -1."
+          },
+          "codeBlock": "def find_drop(vals):\n    for i in range(1, len(vals)):\n        if vals[i] < vals[i - 1]:\n            return i\n    return -1",
+          "dataTable": {
+            "caption": "טבלת מעקב חלקית עבור find_drop([10, 14, 18, 15, 20])",
+            "headers": [
+              "שלב",
+              "i",
+              "vals[i]",
+              "vals[i-1]",
+              "vals[i] < vals[i-1]",
+              "פעולה"
+            ],
+            "rows": [
+              [
+                "סיבוב 1",
+                "1",
+                "14",
+                "10",
+                "False",
+                "המשך"
+              ],
+              [
+                "סיבוב 2",
+                "2",
+                "?",
+                "14",
+                "?",
+                "המשך"
+              ],
+              [
+                "סיבוב 3",
+                "3",
+                "15",
+                "18",
+                "True",
+                "return ?"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "c6141_l11_u3_add_c2",
+          "type": "fill_blank",
+          "difficultyTag": "טבלת מעקב",
+          "prompt": "השלימו את השורות החסרות בטבלת המעקב של לולאת ה-while הבאה:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "לאחר סיבוב 3: s = "
+            },
+            {
+              "type": "input",
+              "id": "w1",
+              "placeholder": "s בסיבוב 3",
+              "expected": "7",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "s בסיבוב 3"
+            },
+            {
+              "type": "text",
+              "value": " | בסיום הלולאה (אחרי סיבוב 4): s = "
+            },
+            {
+              "type": "input",
+              "id": "w2",
+              "placeholder": "s בסיום",
+              "expected": "15",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "s בסיום"
+            },
+            {
+              "type": "text",
+              "value": " , n = "
+            },
+            {
+              "type": "input",
+              "id": "w3",
+              "placeholder": "n בסיום",
+              "expected": "16",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "n בסיום"
+            }
+          ],
+          "correctFeedback": "מעולה! סיבוב 1: s=1,n=2; סיבוב 2: s=3,n=4; סיבוב 3: s=7,n=8; סיבוב 4: s=15,n=16 (כעת 16 <= 8 הוא False -> סיום).",
+          "wrongFeedback": "אל תשכחו שגם כש-n == 8 התנאי n <= 8 עדיין True, לכן סיבוב 4 מוסיף 8 ומכפיל את n ל-16!",
+          "remediation": {
+            "explanation": "טבלת מעקב מסודרת חושפת מיד גם את סכום החזקות (1+2+4+8=15) וגם את הערך הסופי של n (16) שגרם לעצירה.",
+            "example": "אילו התנאי היה n < 8, הלולאה הייתה נעצרת אחרי סיבוב 3 עם s=7 ו-n=8."
+          },
+          "codeBlock": "n = 1\ns = 0\nwhile n <= 8:\n    s += n\n    n *= 2\nprint(s, n)",
+          "dataTable": {
+            "caption": "טבלת מעקב חלקית עבור לולאת הכפלה",
+            "headers": [
+              "שלב",
+              "בדיקת n <= 8",
+              "s (אחרי += n)",
+              "n (אחרי *= 2)"
+            ],
+            "rows": [
+              [
+                "אתחול",
+                "-",
+                "0",
+                "1"
+              ],
+              [
+                "סיבוב 1",
+                "1 <= 8 (True)",
+                "1",
+                "2"
+              ],
+              [
+                "סיבוב 2",
+                "2 <= 8 (True)",
+                "3",
+                "4"
+              ],
+              [
+                "סיבוב 3",
+                "4 <= 8 (True)",
+                "?",
+                "8"
+              ],
+              [
+                "סיבוב 4",
+                "8 <= 8 (True)",
+                "?",
+                "?"
+              ],
+              [
+                "יציאה",
+                "16 <= 8 (False)",
+                "-",
+                "-"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "c6141_l11_u3_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "אילו עמודות בסיסיות מומלץ לכלול בטבלת מעקב (Trace Table), ומה היתרון המרכזי של עריכתה?",
+          "options": [
+            {
+              "id": "a",
+              "label": "שלב/איטרציה, ערכי כל המשתנים, תוצאות תנאים (if/while) ועמודת פלט/החזרה — מונעת ניחוש בראש וחושפת באגי off-by-one ודריסה"
+            },
+            {
+              "id": "b",
+              "label": "רק את הפלט הסופי ללא ערכי ביניים של המשתנים"
+            },
+            {
+              "id": "c",
+              "label": "רק את שמות הפונקציות בלי ערכי משתנים ותנאים"
+            },
+            {
+              "id": "d",
+              "label": "טבלת מעקב מיועדת רק לתוכניות ללא לולאות"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! תיעוד שיטתי של כל שלב, משתנה, תנאי ופלט חושף שגיאות עדינות שמתפספסות בחישוב בראש.",
+          "wrongFeedback": "היזכרו בהגדרת טבלת המעקב ביחידה 3 וב-formulaReference של שיעור 11.",
+          "remediation": {
+            "explanation": "טבלת מעקב משמשת הן לפיענוח קוד לא מתועד והן לאיתור מדויק של באגי לוגיקה בלולאות ובאלגוריתמים.",
+            "example": "כאשר רשימה משתנה במקום (כמו במיון בועות), מוסיפים גם עמודה למצב הרשימה בכל צעד."
+          }
+        },
+        {
+          "id": "c6141_l11_u3_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו כיצד עריכת טבלת מעקב של 4–5 שורות על לולאה או אלגוריתם (כגון מיון שכנים או צבירה) עוזרת לאתר שני סוגי באגים נפוצים עוד לפני שמריצים את הקוד.",
+          "placeholder": "הסבירו איך הטבלה מתעדת ערכים בכל צעד ואיך היא חושפת off-by-one ודריסת משתנה...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "אופן פעולת טבלת המעקב",
+              "hintKeywords": [
+                "שורה",
+                "שלב",
+                "משתנים",
+                "תנאים",
+                "פלט",
+                "עמודות"
+              ],
+              "modelPoint": "הטבלה מתעדת כל צעד בריצה בעמודות נפרדות לכל משתנה, תנאי ופלט, בלי לדלג על איטרציות בראש."
+            },
+            {
+              "id": "r2",
+              "label": "חשיפת באג off-by-one / סיבוב קצה",
+              "hintKeywords": [
+                "off-by-one",
+                "גבול",
+                "סיבוב אחרון",
+                "אינדקס",
+                "תנאי"
+              ],
+              "modelPoint": "במעקב אחרי עמודת התנאי והמונה מתגלה מיד אם הלולאה נעצרת מוקדם מדי, רצה סיבוב אחד יותר מדי או חורגת מאינדקס."
+            },
+            {
+              "id": "r3",
+              "label": "חשיפת דריסה או איפוס שגוי",
+              "hintKeywords": [
+                "דריסה",
+                "איפוס",
+                "מתאפס",
+                "ערך קודם",
+                "רשימה"
+              ],
+              "modelPoint": "בעמודות המשתנים רואים מיד אם משתנה צובר או רשימה נדרסים במקום להצטבר (או מתאפסים בכל סיבוב)."
+            }
+          ],
+          "correctFeedback": "הסבר ברור ומשכנע! טבלת מעקב היא כלי עבודה יסודי בכל בחינה וניפוי שגיאות.",
+          "wrongFeedback": "ודאו שהתייחסתם לדרך תיעוד הטבלה ולשני סוגי באגים שהיא חושפת (למשל off-by-one ודריסה/איפוס).",
+          "remediation": {
+            "explanation": "מעקב ידני מובנה הופך שגיאות נסתרות לנראות לעין כבר באיטרציה השנייה או השלישית.",
+            "example": "למשל, בטבלת מעקב על total = x רואים מיד שבסיבוב 2 הערך הקודם נעלם."
+          }
         }
       ]
     },
@@ -766,6 +1390,159 @@
             "explanation": "כלל זהב בבדיקות (Testing): תמיד לשלב מקרה רגיל עם ריבוי התאמות, מקרה ריק, מקרה ללא התאמות וערכי גבול (כגון 0 עבור > 0).",
             "example": "סט בדיקות מלא לפונקציה זו: [3], [2, 6, 9], [], [-5, 0, -1]."
           }
+        },
+        {
+          "id": "c6141_l11_u4_add_c1",
+          "type": "code_runner",
+          "difficultyTag": "תיקון באג מינימלי",
+          "prompt": "הפונקציה count_and_collect_even(nums) אמורה להחזיר רשומה (evens_list, even_count) של כל המספרים הזוגיים ב-nums וכמותם. הקוד שלפניכם עובד 'במקרה' על [4], אך מכיל שני באגים (Pattern Misuse ו-Update Mistake). בצעו תיקון מינימלי כך שיעבור את כל מקרי הקצה!",
+          "starterCode": "def count_and_collect_even(nums):\n    evens = []\n    cnt = 0\n    for x in nums:\n        if x % 2 == 0:\n            evens = [x]   # תקנו Pattern Misuse!\n            cnt = 1       # תקנו Update Mistake!\n    return evens, cnt\n",
+          "testCases": [
+            {
+              "label": "זוגי יחיד (עובד במקרה לפני התיקון)",
+              "expr": "count_and_collect_even([4])",
+              "expected": "([4], 1)"
+            },
+            {
+              "label": "ריבוי זוגיים (חושף דריסה)",
+              "expr": "count_and_collect_even([2, 5, 6, 8, 3])",
+              "expected": "([2, 6, 8], 3)"
+            },
+            {
+              "label": "מקרה קצה: רשימה ריקה",
+              "expr": "count_and_collect_even([])",
+              "expected": "([], 0)"
+            },
+            {
+              "label": "מקרה קצה: אפס ושליליים",
+              "expr": "count_and_collect_even([-4, -1, 0, 7])",
+              "expected": "([-4, 0], 2)"
+            }
+          ],
+          "solutionHint": "החליפו את evens = [x] ב-evens.append(x) ואת cnt = 1 ב-cnt += 1.",
+          "correctFeedback": "תיקון מינימלי מושלם! תיקנתם רק את שתי השורות השגויות וכל מקרי הקצה עברו בהצלחה.",
+          "wrongFeedback": "ודאו שהשתמשתם ב-evens.append(x) (לא השמה דורסת) וב-cnt += 1 (לא cnt = 1).",
+          "remediation": {
+            "explanation": "תיקון מינימלי שומר על החתימה והמבנה התקינים של הפונקציה ומתקן רק את נקודות הכשל שסווגו.",
+            "example": "אחרי התיקון, [2, 5, 6, 8, 3] מחזיר ([2, 6, 8], 3) במקום ([8], 1)."
+          }
+        },
+        {
+          "id": "c6141_l11_u4_add_c2",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "לפי עקרון 'הוספת הקשר' (Adding Context) ממצגת ניפוי השגיאות, אילו פרטים חיוניים להכללה כשמנפים באג (עצמאית או מול כלי AI)?",
+          "options": [
+            {
+              "id": "o1",
+              "label": "המטרה המדויקת של הפונקציה והקוד שלה",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "הקלט הספציפי שעליו התגלה הכשל",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "הפלט שהתקבל בפועל לעומת הפלט הצפוי",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "שליחת 'Fix this:' עם הקוד בלבד ללא תיאור המטרה והפלט הצפוי",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "מחיקת כל הפונקציה וכתיבתה מחדש בלי להבין את סיבת השגיאה",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מעולה! הקשר מלא (מטרה, קוד, קלט, פלט בפועל מול צפוי) הוא המפתח להבנה אמיתית ולתיקון מדויק.",
+          "wrongFeedback": "חשבו מה מאפשר לזהות את שורש הטעות הלוגית במקום 'תיקון עיוור'.",
+          "remediation": {
+            "explanation": "במצגת ה-Debugging מודגש עקרון Context is King: הבנת הפער בין הצפוי למצוי לפני שנוגעים בקוד.",
+            "example": "בקשה טובה: 'עבור [4, 7] הפונקציה החזירה ([7], 7) במקום ([4, 7], 11); הסבר את הטעות הלוגית לפני התיקון'."
+          }
+        },
+        {
+          "id": "c6141_l11_u4_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "בפונקציה בת 12 שורות התגלה באג בשורה אחת בלבד (total = x במקום total += x), ושאר הפונקציה (פרוטוטיפ, אתחול, לולאה ו-return) תקינה. מהי הגישה המומלצת לפי עקרון Minimal Fix?",
+          "options": [
+            {
+              "id": "a",
+              "label": "לתקן אך ורק את השורה השגויה (total += x) ולשמור על שאר המבנה התקין, ולאחר מכן לבדוק על מקרי קצה"
+            },
+            {
+              "id": "b",
+              "label": "למחוק את הפונקציה כולה ולשנות גם את שמה ואת הפרמטרים שלה"
+            },
+            {
+              "id": "c",
+              "label": "להשאיר total = x ולבדוק רק על רשימות באורך 1"
+            },
+            {
+              "id": "d",
+              "label": "להוסיף print בכל שורה בלי לתקן את השורה השגויה"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! תיקון מינימלי מצמצם סיכון להכנסת באגים חדשים ושומר על התאמה מלאה למפרט הקיים.",
+          "wrongFeedback": "היזכרו בעקרון Minimal Fix מיחידה 4 של שיעור 11.",
+          "remediation": {
+            "explanation": "שכתוב מלא של פונקציה עובדת ברובה עלול לשבור חתימה, שמות או מקרי קצה שכבר עבדו; תיקון מינימלי מטפל בדיוק בגורם הכשל.",
+            "example": "שינוי total = x ל-total += x פותר את ה-Update Mistake בלי לגעת בשאר הקוד."
+          }
+        },
+        {
+          "id": "c6141_l11_u4_add_c4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על ניפוי שגיאות ומקרי קצה (Edge Cases). האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "סיווג שגיאות לדפוסים חוזרים כמו Pattern Misuse (דריסת רשימה) ו-Update Mistake (= במקום +=) עוזר למנוע הישנותן."
+            },
+            {
+              "id": "s2",
+              "text": "אם פונקציית סינון וצבירה החזירה תשובה נכונה על קלט עם איבר תואם יחיד כמו [-2, 5], זו הוכחה מספקת שאין בה באג דריסה."
+            },
+            {
+              "id": "s3",
+              "text": "בדיקות איכותיות חייבות לכלול מקרי קצה כגון רשימה ריקה [], רשימה ללא התאמות, ערכי גבול וריבוי התאמות."
+            },
+            {
+              "id": "s4",
+              "text": "בעת ניפוי שגיאות כדאי להבין את סיבת הכשל הלוגי לפני ביצוע תיקון מינימלי."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 2 שגוי: קלט עם איבר תואם יחיד עובד 'במקרה' ומסתיר באגי דריסה; נדרש קלט עם 2 התאמות לפחות!"
+            },
+            {
+              "id": "f2",
+              "label": "משפט 3 שגוי: אין צורך לבדוק רשימה ריקה []."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 1 שגוי: אין טעם לסווג שגיאות לוגיות."
+            }
+          ],
+          "correctFeedback": "בול! קלט בעל התאמה יחידה הוא מלכודת קלאסית שמסתירה דריסת רשימה או מצבר.",
+          "wrongFeedback": "בדקו את משפט 2: האם [-2, 5] חושף את הבאג ב-pos = [x] וב-total = x?",
+          "remediation": {
+            "explanation": "כשגוף ה-if מתבצע פעם אחת בלבד, דריסה (=) וצבירה (append / +=) מפיקות במקרה אותה תוצאה. רק שתי התאמות ומעלה חושפות את הדריסה.",
+            "example": "עבור [4, 7]: הגרסה השגויה מחזירה ([7], 7) וחושפת מיד את שני הבאגים."
+          },
+          "errorSegmentId": "s2",
+          "correctFixId": "f1"
         }
       ]
     }
@@ -905,6 +1682,238 @@
         "explanation": "מתן הקשר מלא (מטרה, קלט, פלט בפועל מול פלט צפוי) ובקשת הסבר לפני תיקון מעמיקים את ההבנה האנושית ומאפשרים לזהות תיקון מינימלי ומדויק.",
         "example": "במקום 'תקן לי', שואלים: 'המטרה היא X; עבור הקלט Y קיבלתי Z במקום W – הסבר לי מהי הטעות הלוגית לפני התיקון'."
       }
+    },
+    {
+      "id": "c6141_l11_u1_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "תחביר רשימות מקוצר (List Comprehension) מאפשר לבצע פעולות שלא ניתן לממש כלל באמצעות לולאת for רגילה.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! כל comprehension שקול ללולאת for רגילה; יתרונו הוא בתמציתיות ובקריאות בלבד.",
+      "wrongFeedback": "היזכרו בהגדרת comprehension בתחילת יחידה 1 של שיעור 11.",
+      "remediation": {
+        "explanation": "אין ב-comprehension יכולת חישובית חדשה מעבר ל-for + append + if, אך הוא קצר וברור יותר לכתיבה ולקריאה.",
+        "example": "[x*2 for x in L if x > 0] שקול ללולאת for רגילה עם if ו-append."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l11_u1_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "היכן נכתב ביטוי מותנה הכולל גם if וגם else (למשל להחליף שליליים ב-0) בתוך list comprehension?",
+      "options": [
+        {
+          "id": "a",
+          "label": "לפני ה-for: [x if x > 0 else 0 for x in L]"
+        },
+        {
+          "id": "b",
+          "label": "אחרי ה-for: [x for x in L if x > 0 else 0]"
+        },
+        {
+          "id": "c",
+          "label": "מחוץ לסוגריים המרובעים"
+        },
+        {
+          "id": "d",
+          "label": "אי אפשר לשלב if...else ב-list comprehension"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! ביטוי תנאי (ternary: if...else) הוא הערך שמחושב לכל איבר ולכן נכתב בתחילה לפני ה-for.",
+      "wrongFeedback": "השוו בין סינון (if בלבד -> בסוף) לבין בחירת ערך (if...else -> בהתחלה לפני ה-for).",
+      "remediation": {
+        "explanation": "ב-list comprehension, מה שלפני ה-for הוא הביטוי המחושב לכל איבר, ומה שאחרי ה-for הוא תנאי הסינון.",
+        "example": "[1 if x > 0 else -1 for x in [5, -3]] -> [1, -1]."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l11_u2_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "בפייתון, הביטוי (0.1 + 0.2) == 0.3 מחזיר False בגלל שגיאת ייצוג בינארי של מספרים ממשיים.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! זו בדיוק הסיבה שמשווים מספרים ממשיים באמצעות abs(a - b) < eps (למשל 0.001) ולא באמצעות ==.",
+      "wrongFeedback": "היזכרו בדוגמת הדיוק של float ביחידה 2 של שיעור 11.",
+      "remediation": {
+        "explanation": "השברים העשרוניים 0.1 ו-0.2 אינם סופיים בבסיס בינארי, ולכן סכומם בפייתון הוא 0.30000000000000004 != 0.3.",
+        "example": "abs((0.1 + 0.2) - 0.3) < 0.001 מחזיר True."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l11_u2_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה התוצאה של ה-comprehension המקונן [i * j for i in [2, 3] for j in [10, 100]]?",
+      "options": [
+        {
+          "id": "a",
+          "label": "[20, 30, 200, 300]"
+        },
+        {
+          "id": "b",
+          "label": "[20, 200, 30, 300]"
+        },
+        {
+          "id": "c",
+          "label": "[[20, 200], [30, 300]]"
+        },
+        {
+          "id": "d",
+          "label": "[20, 300]"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! i החיצוני הוא 2 (מפיק 2*10=20, 2*100=200) ורק אז i עובר ל-3 (מפיק 3*10=30, 3*100=300).",
+      "wrongFeedback": "זכרו שה-for הראשון (i) הוא הלולאה החיצונית והשני (j) הוא הפנימית, ונוצרת רשימה שטוחה אחת.",
+      "remediation": {
+        "explanation": "סדר הפקת האיברים: (2,10)->20, (2,100)->200, (3,10)->30, (3,100)->300.",
+        "example": "אילו החלפנו את סדר שני ה-for, היינו מקבלים [20, 30, 200, 300]."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l11_u3_add_r1",
+      "type": "ordering",
+      "difficultyTag": "חיזוק",
+      "prompt": "ערכו טבלת מעקב קטנה ללולאת ה-while הבאה וסדרו את ארבעת המספרים שיודפסו בסדר הדפסתם:",
+      "items": [
+        {
+          "id": "o3",
+          "label": "3"
+        },
+        {
+          "id": "o12",
+          "label": "12"
+        },
+        {
+          "id": "o1",
+          "label": "1"
+        },
+        {
+          "id": "o6",
+          "label": "6"
+        }
+      ],
+      "correctOrder": [
+        "o12",
+        "o6",
+        "o3",
+        "o1"
+      ],
+      "correctFeedback": "מצוין! 25//2=12 -> 12//2=6 -> 6//2=3 -> 3//2=1, וכעת 1 > 1 הוא False והלולאה נעצרת.",
+      "wrongFeedback": "חשבו בכל סיבוב את החילוק השלם n // 2 (מעוגל מטה) עד ש-n מגיע ל-1.",
+      "remediation": {
+        "explanation": "טבלת מעקב: 25->12 (מדפיס 12), 12->6 (מדפיס 6), 6->3 (מדפיס 3), 3->1 (מדפיס 1), 1 > 1 False -> עצירה.",
+        "example": "עבור n = 10 היינו מקבלים 5, 2, 1."
+      },
+      "codeBlock": "n = 25\nwhile n > 1:\n    n = n // 2\n    print(n)",
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l11_u3_add_r2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר עדכון הרשימה במקום בלולאת for והשלימו את שלושת הערכים הסופיים:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "arr[0] = "
+        },
+        {
+          "type": "input",
+          "id": "a0",
+          "placeholder": "arr[0]",
+          "expected": "2",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "arr[0]"
+        },
+        {
+          "type": "text",
+          "value": " , arr[1] = "
+        },
+        {
+          "type": "input",
+          "id": "a1",
+          "placeholder": "arr[1]",
+          "expected": "6",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "arr[1]"
+        },
+        {
+          "type": "text",
+          "value": " , arr[2] = "
+        },
+        {
+          "type": "input",
+          "id": "a2",
+          "placeholder": "arr[2]",
+          "expected": "3",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "arr[2]"
+        }
+      ],
+      "correctFeedback": "מדויק! i=0: 2+0=2; i=1: 5+1=6; i=2: 1+2=3 -> [2, 6, 3].",
+      "wrongFeedback": "עקבו בטבלת מעקב עבור i=0, 1, 2 וזכרו ש-arr[i] += i מוסיף את האינדקס i לערך הקיים.",
+      "remediation": {
+        "explanation": "במעקב אחר רשימה המשתנה במקום מתעדים את התא שמתעדכן בכל איטרציה: [2,5,1] -> [2,5,1] -> [2,6,1] -> [2,6,3].",
+        "example": "כדי לעדכן איברי רשימה במקום בלולאה, עוברים על האינדקסים range(len(arr))."
+      },
+      "codeBlock": "arr = [2, 5, 1]\nfor i in range(len(arr)):\n    arr[i] += i\nprint(arr[0], arr[1], arr[2])",
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l11_u4_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "בעת בדיקת פונקציה שמסננת מספרים חיוביים ממש (x > 0), הכללת הקלטים [], [0] ו-[-3, -1] נחשבת בדיקת מקרי קצה (Edge Cases).",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! מקרי קצה כוללים קלט ריק, ערכי גבול (0 עבור > 0) וקלט ללא שום התאמות.",
+      "wrongFeedback": "היזכרו ברשימת מקרי הקצה המומלצים ביחידה 4 של שיעור 11.",
+      "remediation": {
+        "explanation": "בדיקת מקרי קצה מוכיחה שהפונקציה מטפלת בבטחה בגבולות ולא קורסת או מחזירה תוצאה שגויה.",
+        "example": "לצד מקרי הקצה יש לכלול גם מקרה עם ריבוי התאמות (כגון [4, 7]) כדי לחשוף באגי דריסה."
+      },
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l11_u4_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מתכנת כתב בתוך לולאה res = [item] במקום res.append(item). כיצד מסווגת שגיאה זו במצגת ה-Debugging?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Pattern Misuse — דריסת רשימה במקום בנייה איטרטיבית"
+        },
+        {
+          "id": "b",
+          "label": "SyntaxError — שגיאת תחביר"
+        },
+        {
+          "id": "c",
+          "label": "NameError — משתנה לא מוגדר"
+        },
+        {
+          "id": "d",
+          "label": "ZeroDivisionError — חלוקה באפס"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! החלפת append בהשמה דורסת res = [item] מסווגת כ-Pattern Misuse (ואילו total = x במקום total += x מסווגת כ-Update Mistake).",
+      "wrongFeedback": "היזכרו בשני הסיווגים המרכזיים ממצגת Debugging ביחידה 4.",
+      "remediation": {
+        "explanation": "זיהוי מוקדם של Pattern Misuse (דריסת רשימה) ו-Update Mistake (דריסת מצבר) מזרז ניפוי שגיאות ומונע הישנותן.",
+        "example": "התיקון המינימלי הוא החלפת res = [item] ב-res.append(item)."
+      },
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "verified_exact"
 }

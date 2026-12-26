@@ -155,7 +155,7 @@
       "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
       "dataPath": "data/courses/6164/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "מצגת שיעור ראשון 12.10.26.pdf",
       "practiceFile": "תרגול 1 – מבנה התא והדוגמא המרכזית.pdf",
       "auxiliaryFile": null,
@@ -166,7 +166,9 @@
       "gaps": [
         "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "עמ׳ 15 בתרגול 1 הוא שקופית איור ללא טקסט חולץ"
-      ]
+      ],
+      "sourceVerificationStatus": "local_alternative",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -176,7 +178,7 @@
       "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
       "dataPath": "data/courses/6164/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "מצגת שיעור שני .pdf",
       "practiceFile": "תרגול 2- תורשה ודנא (1).pdf",
       "auxiliaryFile": null,
@@ -187,7 +189,9 @@
       "gaps": [
         "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "עמ׳ 13 בתרגול 2 הוא איור ללא טקסט חולץ"
-      ]
+      ],
+      "sourceVerificationStatus": "local_alternative",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -197,7 +201,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 12,
+      "questionCount": 28,
       "officialFile": "Lesson 3 - 6164 - RNA.pdf",
       "practiceFile": "תרגול 3 - ממולקולה לתא עצב.pdf",
       "auxiliaryFile": null,
@@ -207,7 +211,9 @@
       ],
       "gaps": [
         "שקופיות 54 ו-56 במצגת הן תמונות ללא טקסט חולץ (דרוויניזם מול למרקיזם)"
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -217,7 +223,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Lesson 4 - 6164 - PROTEINS.pdf",
       "practiceFile": "תרגול 4 – חלבונים והעברת סיגנלים_7176666fb12ce983c84fb4bd73e2f7ba.pdf",
       "auxiliaryFile": null,
@@ -227,7 +233,9 @@
       ],
       "gaps": [
         "שקופיות תרגול 4 חזותיות עם כותרות תמציתיות בלבד"
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -237,7 +245,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "06164_Lesson 5 - Neurons_2026.pdf",
       "practiceFile": "TA 5_ Nervous System (2026-27) (2).pdf",
       "auxiliaryFile": null,
@@ -247,7 +255,9 @@
       ],
       "gaps": [
         "שקופיות התוכן 16–17 מזכירות הובלה ממברנלית ומשאבות, אך המצגת מסתיימת בשקופית 48 (נושאים אלו מכוסים בשיעורים 6–7)"
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-06",
@@ -257,7 +267,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "שיעור 6.pdf",
       "practiceFile": "TA 6_ Neuronal Cell Biology (2026-27).pdf",
       "auxiliaryFile": "תרגול שיעור 6.pdf (עותק תואם מקומית)",
@@ -268,7 +278,9 @@
       ],
       "gaps": [
         "שקופית 7 (דוקטרינת הנוירון) תמונה בלבד ללא טקסט חולץ"
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -278,7 +290,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "שיעור 7.pdf",
       "practiceFile": "תרגול 7.pdf",
       "auxiliaryFile": "TA7_6164.pdf (עותק תואם)",
@@ -290,7 +302,9 @@
       "gaps": [
         "סימן השורש בנוסחת λ (שקופית 57) והחזקה ב-Cm (שקופית 42) נשמטו בחילוץ PDF והושלמו במדויק",
         "הווידאו הרשמי 02.6_Electical-Properties-Neurons.mov קיים בדרייב כמדיה משלימה, אך אינו תחליף לשקפים שלא נמצאו."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -300,7 +314,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגת שיעור 8.pdf",
       "practiceFile": "תרגול שבוע 8 – פוטנציאל פעולה.pdf",
       "auxiliaryFile": "lesson_08.txt (חילוץ PDFKit)",
@@ -312,7 +326,9 @@
       ],
       "gaps": [
         "שקופיות 43–44 ללא טקסט חולץ; שקופיות 19, 47 ו-64 מפנות לווידאו"
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-09",
@@ -322,7 +338,7 @@
       "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
       "dataPath": "data/courses/6164/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "מצגת 9 .pdf",
       "practiceFile": "תרגול 9 .pdf",
       "auxiliaryFile": null,
@@ -333,7 +349,9 @@
       "gaps": [
         "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "שמות וכתובות דוא״ל מהשקופיות הושמטו מטעמי פרטיות"
-      ]
+      ],
+      "sourceVerificationStatus": "local_alternative",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-10",
@@ -343,7 +361,7 @@
       "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
       "dataPath": "data/courses/6164/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "מצגת שיעור 10.pdf",
       "practiceFile": "TA 10_ Synaptic Transmission (2) (2026-27).pdf",
       "auxiliaryFile": null,
@@ -355,7 +373,9 @@
         "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "נושא 'סינפסות חשמליות' מופיע בראשי הפרקים (שקופיות 4–5) אך ללא שקופיות ייעודיות בסוף המצגת",
         "שקופית 11 תמונה בלבד ללא טקסט חולץ"
-      ]
+      ],
+      "sourceVerificationStatus": "local_alternative",
+      "reinforcementCount": 12
     }
   ]
 }

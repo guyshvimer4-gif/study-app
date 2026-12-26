@@ -100,7 +100,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 1.pdf",
       "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
@@ -110,7 +110,9 @@
         "פתרון תרגיל 2.pdf",
         "פתרון תרגיל דירוג.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -120,7 +122,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-02.json",
       "unitCount": 3,
-      "questionCount": 7,
+      "questionCount": 19,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 2.pdf",
       "auxiliaryFile": "תרגול 3.pdf",
@@ -128,7 +130,9 @@
       "excludedFiles": [
         "פתרון תרגיל 2.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-03",
@@ -138,7 +142,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-03.json",
       "unitCount": 3,
-      "questionCount": 9,
+      "questionCount": 21,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 3.pdf",
       "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
@@ -146,7 +150,9 @@
       "excludedFiles": [
         "ex3.sol.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-04",
@@ -156,7 +162,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 4.pdf",
       "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
@@ -166,7 +172,9 @@
       ],
       "gaps": [
         "בקובץ תרגול 4.pdf (ו-TA4.pdf) הכותרת הפנימית ממוספרת בטעות 'תרגול 5 (2 בנובמבר 2026)'."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -176,7 +184,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-05.json",
       "unitCount": 3,
-      "questionCount": 8,
+      "questionCount": 20,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 5.pdf",
       "auxiliaryFile": "ריכוז משפטים וטענות — שיטות אלגבריות עד עמוד 86.pdf",
@@ -185,7 +193,9 @@
       "gaps": [
         "סעיף 2.1.4 (מרחב הפונקציות מ-R ל-R) הוא חומר רשות.",
         "תקלת קידוד גופן עברי ב-תרגול 5.pdf (התוכן אומת מול ספר הקורס)."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-06",
@@ -195,7 +205,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 6.pdf",
       "auxiliaryFile": "תרגול 7.pdf, תרגול 8.pdf",
@@ -203,7 +213,9 @@
       "excludedFiles": [
         "ex6_solution.pdf"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -213,7 +225,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 8,
+      "questionCount": 24,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": "תרגול 9.pdf",
       "auxiliaryFile": "שיטות אלגבריות - תרגול 10 (2).pdf",
@@ -221,7 +233,9 @@
       "excludedFiles": [],
       "gaps": [
         "טקסט עברי בסדר ויזואלי הפוך בקובצי PDF של תרגול 9 ותרגול 10 — נקרא במלואו ואומת מול ספר הקורס."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -231,7 +245,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-08.json",
       "unitCount": 3,
-      "questionCount": 8,
+      "questionCount": 20,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -239,7 +253,9 @@
       "excludedFiles": [],
       "gaps": [
         "אין תרגול רשמי (תרגול 11 ומעלה) לפרק 3.1 בתיקיית הקורס."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-09",
@@ -249,7 +265,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -258,7 +274,9 @@
       "gaps": [
         "אין תרגול רשמי לפרק 3.2 בתיקיית הקורס.",
         "עקבה (הגדרה 120) ודוגמאות רקורסיביות (3.2.3) הם חומר רשות."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-10",
@@ -268,7 +286,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6116/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 9,
+      "questionCount": 25,
       "officialFile": "ספר קורס 11.12.26.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -277,7 +295,9 @@
       "gaps": [
         "אין תרגול רשמי לפרקים 3.3–3.5 בתיקיית הקורס.",
         "סעיף 3.3.3 (נורמות נוספות וסטטיסטיקה) הוא חומר רשות."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     }
   ]
 }

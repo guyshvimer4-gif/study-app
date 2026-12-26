@@ -103,12 +103,29 @@
           "prompt": "סדרו את ארבע שורות הפלט של הלולאה המקוננת לפי סדר הדפסתן המדויק:",
           "codeBlock": "for row in [1, 2]:\n    for col in ['A', 'B']:\n        print(str(row) + col)",
           "items": [
-            { "id": "o2a", "label": "2A" },
-            { "id": "o1b", "label": "1B" },
-            { "id": "o1a", "label": "1A" },
-            { "id": "o2b", "label": "2B" }
+            {
+              "id": "o2a",
+              "label": "2A"
+            },
+            {
+              "id": "o1b",
+              "label": "1B"
+            },
+            {
+              "id": "o1a",
+              "label": "1A"
+            },
+            {
+              "id": "o2b",
+              "label": "2B"
+            }
           ],
-          "correctOrder": ["o1a", "o1b", "o2a", "o2b"],
+          "correctOrder": [
+            "o1a",
+            "o1b",
+            "o2a",
+            "o2b"
+          ],
           "correctFeedback": "מעולה! כאשר row=1, הלולאה הפנימית מסיימת את 'A' ו-'B' (1A, 1B), ורק אז row עובר ל-2 (2A, 2B).",
           "wrongFeedback": "זכרו: הלולאה הפנימית רצה עד הסוף לפני שהלולאה החיצונית מתקדמת לערך הבא.",
           "remediation": {
@@ -123,14 +140,183 @@
           "prompt": "כמה זוגות ייספרו בקוד הבא (שימו לב שהלולאה הפנימית מתחילה מ-i + 1)?",
           "codeBlock": "vals = [3, 5, 7, 1, 9]\npairs = 0\nfor i in range(len(vals)):\n    for j in range(i + 1, len(vals)):\n        if vals[i] + vals[j] == 10:\n            pairs += 1\nprint(pairs)",
           "templateParts": [
-            { "type": "text", "value": "המספר שיודפס הוא: " },
-            { "type": "input", "id": "pr", "placeholder": "מספר זוגות", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "מספר הזוגות" }
+            {
+              "type": "text",
+              "value": "המספר שיודפס הוא: "
+            },
+            {
+              "type": "input",
+              "id": "pr",
+              "placeholder": "מספר זוגות",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "מספר הזוגות"
+            }
           ],
           "correctFeedback": "מדויק! הזוגות הייחודיים שסכומם 10 הם (3, 7) ו-(1, 9) – בסך הכול 2 זוגות. בזכות j החל מ-i+1, האיבר 5 לא חובר לעצמו וכל זוג נספר פעם אחת בלבד.",
           "wrongFeedback": "שימו לב: מכיוון ש-j מתחיל מ-i+1, הזוג (5, 5) אינו נבדק, ו-(7, 3) אינו נספר שוב אחרי (3, 7)!",
           "remediation": {
             "explanation": "התחלת j ב-i + 1 מבטיחה ש-i < j תמיד. לכן בודקים כל זוג אינדקסים שונים פעם אחת בלבד: רק (0,2)->3+7=10 ו-(3,4)->1+9=10 מקיימים את התנאי.",
             "example": "אילו j היה מתחיל מ-0, היינו מקבלים 5 התאמות: (3,7), (5,5), (7,3), (1,9), (9,1)."
+          }
+        },
+        {
+          "id": "c6141_l06_u1_add_c1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה count_pairs_greater(nums, target) המקבלת רשימת מספרים nums ומספר target, ומחזירה כמה זוגות ייחודיים של אינדקסים (i, j) עם i < j מקיימים nums[i] + nums[j] > target.",
+          "starterCode": "def count_pairs_greater(nums, target):\n    # השתמשו בשתי לולאות מקוננות עם j החל מ-i + 1\n    pass\n",
+          "testCases": [
+            {
+              "label": "ספירת זוגות מעל 10",
+              "expr": "count_pairs_greater([2, 6, 5, 8], 10)",
+              "expected": "3"
+            },
+            {
+              "label": "איבר שלבד גדול ממחצית לא ייספר עם עצמו",
+              "expr": "count_pairs_greater([6, 1, 2], 10)",
+              "expected": "0"
+            },
+            {
+              "label": "כל הזוגות עוברים את הסף",
+              "expr": "count_pairs_greater([5, 6, 7], 10)",
+              "expected": "3"
+            },
+            {
+              "label": "רשימה בת איבר יחיד",
+              "expr": "count_pairs_greater([100], 10)",
+              "expected": "0"
+            }
+          ],
+          "solutionHint": "עברו for i in range(len(nums)): ובתוכה for j in range(i + 1, len(nums)):; אם nums[i] + nums[j] > target הגדילו מונה ב-1.",
+          "correctFeedback": "מעולה! ההתחלה של j מ-i + 1 מנעה כפילויות וצימוד איבר לעצמו.",
+          "wrongFeedback": "בדקו את המקרה [6, 1, 2] עם target=10: אם j התחיל מ-0, הזוג (6, 6) היה נספר בטעות!",
+          "remediation": {
+            "explanation": "התבנית for i in range(len(L)): for j in range(i + 1, len(L)): בודקת כל זוג איברים שונים בדיוק פעם אחת.",
+            "example": "עבור [2, 6, 5, 8] עם target=10: הזוגות הם (6,5)=11, (6,8)=14, (5,8)=13 -> 3 זוגות."
+          }
+        },
+        {
+          "id": "c6141_l06_u1_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "נתונות שתי רשימות u ו-v באורך 4 כל אחת. כמה תוצאות יופקו בלולאה יחידה עם אינדקס משותף (for i in range(len(u)):) לעומת שתי לולאות מקוננות (for x in u: for y in v:)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "4 תוצאות במעבר מקביל, לעומת 16 תוצאות בלולאות מקוננות"
+            },
+            {
+              "id": "b",
+              "label": "4 תוצאות בשני המקרים"
+            },
+            {
+              "id": "c",
+              "label": "8 תוצאות במעבר מקביל, לעומת 16 תוצאות בלולאות מקוננות"
+            },
+            {
+              "id": "d",
+              "label": "16 תוצאות במעבר מקביל, לעומת 4 תוצאות בלולאות מקוננות"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! מעבר מקביל באינדקס משותף מפיק M = 4 תוצאות (איבר מול מקבילו), בעוד לולאות מקוננות מפיקות מכפלה קרטזית M × N = 16 תוצאות.",
+          "wrongFeedback": "השוו בין אינדקס משותף (u[0] עם v[0], u[1] עם v[1]...) לבין כל הצירופים האפשריים.",
+          "remediation": {
+            "explanation": "בלולאה מקוננת של M על N מתבצע הגוף הפנימי M × N פעמים. לעומת זאת פעולה איבר-מול-איבר בין שתי רשימות שוות אורך דורשת לולאה אחת בלבד.",
+            "example": "עבור u=[1,2,3,4], v=[10,20,30,40]: מעבר מקביל נותן 4 סכומים; מקוננות נותנות 4 × 4 = 16 סכומים."
+          }
+        },
+        {
+          "id": "c6141_l06_u1_add_c3",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר סריקת הרשימה הדו-ממדית (טבלה עם שורות באורכים שונים) והשלימו מה יודפס:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "total = "
+            },
+            {
+              "type": "input",
+              "id": "m1",
+              "placeholder": "סכום",
+              "expected": "15",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "total"
+            },
+            {
+              "type": "text",
+              "value": " , len(mat) = "
+            },
+            {
+              "type": "input",
+              "id": "m2",
+              "placeholder": "מספר שורות",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(mat)"
+            }
+          ],
+          "correctFeedback": "מצוין! הלולאה הפנימית סוכמת 1+2+3 (בשורה הראשונה) ועוד 4+5 (בשורה השנייה) = 15, ו-len(mat) הוא מספר השורות = 2.",
+          "wrongFeedback": "זכרו ש-for x in row: מתאימה אוטומטית לאורך כל שורה (3 בשורה 0, 2 בשורה 1), וש-len(mat) סופר את השורות בלבד.",
+          "remediation": {
+            "explanation": "לולאות מקוננות for row in mat: for x in row: סורקות בקלות רשימות דו-ממדיות גם כאשר לא כל השורות באותו אורך.",
+            "example": "עבור [[2], [3, 4], [1]]: total == 10 ו-len == 3."
+          },
+          "codeBlock": "mat = [[1, 2, 3], [4, 5]]\ntotal = 0\nfor row in mat:\n    for x in row:\n        total += x\nprint(total, len(mat))"
+        },
+        {
+          "id": "c6141_l06_u1_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "בסריקת זוגות ברשימה אחת L כותבים: for i in range(len(L)): for j in range(i + 1, len(L)):. הסבירו מדוע מתחילים את j מ-i + 1 ולא מ-0, ואילו שתי טעויות נמנעות בזכות זאת.",
+          "placeholder": "הסבירו מה קורה כשמתחילים j מ-0 לעומת j מ-i + 1...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "מניעת צימוד איבר עם עצמו (i == j)",
+              "hintKeywords": [
+                "עצמו",
+                "i == j",
+                "אותו איבר",
+                "אותו אינדקס"
+              ],
+              "modelPoint": "התחלה מ-i + 1 מבטיחה ש-j > i תמיד, וכך נמנע מצב שבו איבר מושווה או מחובר לעצמו (i == j)."
+            },
+            {
+              "id": "r2",
+              "label": "מניעת ספירה כפולה של אותו זוג בסדר הפוך",
+              "hintKeywords": [
+                "כפול",
+                "פעמיים",
+                "(i, j)",
+                "(j, i)",
+                "סדר הפוך"
+              ],
+              "modelPoint": "התחלה מ-i + 1 מבטיחה שכל זוג איברים ייבדק פעם אחת בלבד ולא פעמיים כ-(L[i], L[j]) וגם כ-(L[j], L[i])."
+            },
+            {
+              "id": "r3",
+              "label": "קיצור זמן ריצה / הפחתת בדיקות מיותרות",
+              "hintKeywords": [
+                "פחות",
+                "יעיל",
+                "חצי",
+                "איטרציות",
+                "זוגות ייחודיים"
+              ],
+              "modelPoint": "במקום N*N בדיקות נבדקים רק הזוגות הייחודיים (i < j), מה שגם מפחית ביותר מחצי את מספר הבדיקות."
+            }
+          ],
+          "correctFeedback": "הסבר מדויק ומלא! זו אחת התבניות השימושיות ביותר בלולאות מקוננות.",
+          "wrongFeedback": "ודאו שהתייחסתם הן למניעת צימוד איבר לעצמו (i==j) והן למניעת ספירה כפולה של (i,j) ו-(j,i).",
+          "remediation": {
+            "explanation": "התנאי i < j המושג ע\"י range(i + 1, len(L)) הוא הדרך התקנית לסרוק כל זוג ייחודי של איברים ברשימה.",
+            "example": "ברשימה באורך 5 יש 10 זוגות ייחודיים בלבד במקום 25."
           }
         }
       ]
@@ -174,10 +360,22 @@
           "prompt": "מה יודפס בעקבות הרצת הקוד הבא?",
           "codeBlock": "a = (12)\nb = (12,)\nprint(type(a), type(b))",
           "options": [
-            { "id": "a", "label": "<class 'tuple'> <class 'tuple'>" },
-            { "id": "b", "label": "<class 'int'> <class 'tuple'>" },
-            { "id": "c", "label": "<class 'int'> <class 'int'>" },
-            { "id": "d", "label": "שגיאת SyntaxError בגלל הפסיק" }
+            {
+              "id": "a",
+              "label": "<class 'tuple'> <class 'tuple'>"
+            },
+            {
+              "id": "b",
+              "label": "<class 'int'> <class 'tuple'>"
+            },
+            {
+              "id": "c",
+              "label": "<class 'int'> <class 'int'>"
+            },
+            {
+              "id": "d",
+              "label": "שגיאת SyntaxError בגלל הפסיק"
+            }
           ],
           "correctOptionId": "b",
           "correctFeedback": "מדויק! בלי פסיק, (12) מתפרש כמספר 12 בסוגריים (int); הפסיק ב-(12,) הוא שהופך אותו ל-tuple באורך 1.",
@@ -193,18 +391,241 @@
           "difficultyTag": "הבנה",
           "prompt": "נתונה הרשומה t = (10, 20, 30). סמנו את כל הפעולות החוקיות שאינן זורקות שגיאה:",
           "options": [
-            { "id": "c1", "label": "len(t)", "correct": true },
-            { "id": "c2", "label": "t[1] = 99", "correct": false },
-            { "id": "c3", "label": "t[1:]", "correct": true },
-            { "id": "c4", "label": "del t[0]", "correct": false },
-            { "id": "c5", "label": "t + (40,)", "correct": true },
-            { "id": "c6", "label": "del t", "correct": true }
+            {
+              "id": "c1",
+              "label": "len(t)",
+              "correct": true
+            },
+            {
+              "id": "c2",
+              "label": "t[1] = 99",
+              "correct": false
+            },
+            {
+              "id": "c3",
+              "label": "t[1:]",
+              "correct": true
+            },
+            {
+              "id": "c4",
+              "label": "del t[0]",
+              "correct": false
+            },
+            {
+              "id": "c5",
+              "label": "t + (40,)",
+              "correct": true
+            },
+            {
+              "id": "c6",
+              "label": "del t",
+              "correct": true
+            }
           ],
           "correctFeedback": "מעולה! כל פעולה שקוראת, יוצרת tuple חדש (חיתוך או שרשור) או מוחקת את המשתנה כולו (del t) היא חוקית, ואילו שינוי או מחיקת איבר פנימי אסורים.",
           "wrongFeedback": "שימו לב להבדל בין del t[0] (מנסה לשנות את הרשומה – אסור!) לבין del t (מוחק את המשתנה כולו – מותר!).",
           "remediation": {
             "explanation": "אי-שינוי (immutability) מונע שינוי תוכן פנימי (t[1]=99, del t[0]), אך מאפשר קריאה (len), יצירת רשומה חדשה (t[1:], t + (40,)) ומחיקת המשתנה כולו (del t).",
             "example": "עבור t = (1, 2): t2 = t + (3,) תקין ומייצר רשומה חדשה (1, 2, 3), בעוד t.append(3) יזרוק AttributeError."
+          }
+        },
+        {
+          "id": "c6141_l06_u2_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את ארבע התוצאות של יצירת הרשומות וההמרות בקוד הבא:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(t1) = "
+            },
+            {
+              "type": "input",
+              "id": "t1",
+              "placeholder": "אורך",
+              "expected": "0",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(t1)"
+            },
+            {
+              "type": "text",
+              "value": " , len(t2) = "
+            },
+            {
+              "type": "input",
+              "id": "t2",
+              "placeholder": "אורך",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(t2)"
+            },
+            {
+              "type": "text",
+              "value": " , type(t2) == tuple -> "
+            },
+            {
+              "type": "select",
+              "id": "t3",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "בדיקת טיפוס t2"
+            },
+            {
+              "type": "text",
+              "value": " , list(t3)[1] = "
+            },
+            {
+              "type": "input",
+              "id": "t4",
+              "placeholder": "איבר",
+              "expected": "20",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "list(t3)[1]"
+            }
+          ],
+          "correctFeedback": "מצוין! () באורך 0, ('ok',) היא tuple באורך 1 בזכות הפסיק, ו-list(tuple([10,20,30]))[1] הוא 20.",
+          "wrongFeedback": "שימו לב לפסיק ב-('ok',) שהופך אותו ל-tuple באורך 1!",
+          "remediation": {
+            "explanation": "רשומה ריקה היא (), רשומה בת איבר אחד דורשת פסיק נגרר (x,), וניתן להמיר בחופשיות בין list ל-tuple באמצעות list() ו-tuple().",
+            "example": "list((5, 8)) == [5, 8] ו-tuple([5, 8]) == (5, 8)."
+          },
+          "codeBlock": "t1 = ()\nt2 = ('ok',)\nt3 = tuple([10, 20, 30])\nprint(len(t1), len(t2), type(t2) == tuple, list(t3)[1])"
+        },
+        {
+          "id": "c6141_l06_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה ההבדל בין a = ('hi') לבין b = 'hi', בפייתון?",
+          "options": [
+            {
+              "id": "a",
+              "label": "a היא str ו-b היא tuple באורך 1"
+            },
+            {
+              "id": "b",
+              "label": "a היא tuple באורך 1 ו-b היא שגיאת תחביר"
+            },
+            {
+              "id": "c",
+              "label": "שתיהן tuples באורך 1"
+            },
+            {
+              "id": "d",
+              "label": "שתיהן מחרוזות (str)"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! הפסיק (ולא הסוגריים העגולים) הוא שיוצר tuple בעל איבר יחיד — לכן 'hi', היא tuple ואילו ('hi') היא str.",
+          "wrongFeedback": "התבוננו היכן מופיע הפסיק: ב-formulaReference ראינו ש-t = 45, יוצר tuple גם בלי סוגריים!",
+          "remediation": {
+            "explanation": "הפסיק הנגרר מגדיר רשומה בת איבר יחיד בפייתון, עם סוגריים (x,) או בלעדיהם x,.",
+            "example": "type((7)) == int, אך type(7,) == tuple ו-type((7,)) == tuple."
+          }
+        },
+        {
+          "id": "c6141_l06_u2_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על רשומות (tuples) ופקודת del. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "רשומה (tuple) היא אוסף סדור ובלתי ניתן לשינוי (immutable), המתאים להגנה על נתונים כגון קואורדינטות."
+            },
+            {
+              "id": "s2",
+              "text": "ניתן להמיר מחרוזת לרשומה באמצעות tuple('abc') ולקבל ('a', 'b', 'c')."
+            },
+            {
+              "id": "s3",
+              "text": "ניתן למחוק את האיבר הראשון מרשומה בעזרת del t[0], אך אסור למחוק את משתנה הרשומה כולו ב-del t."
+            },
+            {
+              "id": "s4",
+              "text": "כדי ליצור רשומה בעלת איבר יחיד חובה להוסיף פסיק, למשל (45,)."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: בדיוק ההפך! del t[0] זורק TypeError (רשומה היא immutable), ואילו del t חוקי ומוחק את המשתנה כולו."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 2 שגוי: tuple('abc') מחזיר ('abc',)."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: (45) ללא פסיק כבר יוצר tuple."
+            }
+          ],
+          "correctFeedback": "בול! אי אפשר למחוק איבר פנימי מ-tuple (del t[0]), אך מותר למחוק את המשתנה כולו (del t).",
+          "wrongFeedback": "השוו בין מחיקת איבר פנימי של אובייקט immutable לבין מחיקת שם המשתנה כולו במשפט 3.",
+          "remediation": {
+            "explanation": "אי-שינוי מגן על מבנה האובייקט (לכן del t[0] ו-t[0] = v אסורים), אך אינו מונע מחיקת שם המשתנה עצמו באמצעות del t.",
+            "example": "לאחר del t, ניסיון להדפיס את t יגרום ל-NameError."
+          },
+          "errorSegmentId": "s3",
+          "correctFixId": "f1"
+        },
+        {
+          "id": "c6141_l06_u2_add_c4",
+          "type": "matching",
+          "difficultyTag": "יישום",
+          "prompt": "התאימו כל ביטוי לטיפוס ולאורך המדויקים שנוצרים ממנו:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "()",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "(7)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "(7,)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "tuple('ab')",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "tuple באורך 0"
+            },
+            {
+              "id": "t2",
+              "label": "int (המספר 7, לא tuple)"
+            },
+            {
+              "id": "t3",
+              "label": "tuple באורך 1"
+            },
+            {
+              "id": "t4",
+              "label": "tuple באורך 2: ('a', 'b')"
+            }
+          ],
+          "correctFeedback": "מעולה! הבדלתם בדיוק בין (), (7), (7,) ו-tuple('ab').",
+          "wrongFeedback": "זכרו את הפסיק ב-(7,) ואת העובדה ש-tuple('ab') מפרקת מחרוזת לתוויה.",
+          "remediation": {
+            "explanation": "סוגריים עגולים ריקים () הם tuple ריק; ערך יחיד בסוגריים בלי פסיק אינו tuple; הוספת פסיק יוצרת tuple באורך 1.",
+            "example": "len(()) == 0, len((7,)) == 1, len(tuple('ab')) == 2."
           }
         }
       ]
@@ -246,12 +667,47 @@
           "prompt": "חזו את שלוש התוצאות שידפיס קטע הקוד הבא:",
           "codeBlock": "rec = ('Haifa', 30, 'Tel-Aviv', 30)\nprint(rec.count(30))\nprint(rec.index(30))\nprint('haifa' in rec)",
           "templateParts": [
-            { "type": "text", "value": "rec.count(30) = " },
-            { "type": "input", "id": "rc", "placeholder": "מספר", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "count" },
-            { "type": "text", "value": " , rec.index(30) = " },
-            { "type": "input", "id": "ri", "placeholder": "אינדקס", "expected": "1", "numeric": true, "tolerance": 0, "ariaLabel": "index" },
-            { "type": "text", "value": " , 'haifa' in rec = " },
-            { "type": "select", "id": "rin", "options": ["בחרו...", "True", "False"], "expected": "False", "ariaLabel": "בדיקת שייכות" }
+            {
+              "type": "text",
+              "value": "rec.count(30) = "
+            },
+            {
+              "type": "input",
+              "id": "rc",
+              "placeholder": "מספר",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "count"
+            },
+            {
+              "type": "text",
+              "value": " , rec.index(30) = "
+            },
+            {
+              "type": "input",
+              "id": "ri",
+              "placeholder": "אינדקס",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "index"
+            },
+            {
+              "type": "text",
+              "value": " , 'haifa' in rec = "
+            },
+            {
+              "type": "select",
+              "id": "rin",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "בדיקת שייכות"
+            }
           ],
           "correctFeedback": "מעולה! 30 מופיע פעמיים, האינדקס הראשון שלו הוא 1, ו-'haifa' באות קטנה אינה שווה ל-'Haifa'.",
           "wrongFeedback": "בדקו: index() מחזיר את המופע הראשון (אינדקס 1), ו-in בודק התאמה מדויקת כולל אות גדולה/קטנה.",
@@ -267,10 +723,26 @@
           "prompt": "כתבו את הפונקציה split_by_type(items) המקבלת רשימה items המכילה ערכים מטיפוס int ו-str מעורבבים, ומחזירה רשומה של שתי רשומות: (nums_tuple, strs_tuple) – הראשונה מכילה את כל השלמים לפי סדר הופעתם והשנייה את כל המחרוזות לפי סדר הופעתן.",
           "starterCode": "def split_by_type(items):\n    # השתמשו ב-isinstance(x, int) ו-isinstance(x, str)\n    pass\n",
           "testCases": [
-            { "label": "רשימה מעורבת", "expr": "split_by_type([4, 'hi', 9, 'ok'])", "expected": "((4, 9), ('hi', 'ok'))" },
-            { "label": "רק מחרוזות", "expr": "split_by_type(['a', 'b'])", "expected": "((), ('a', 'b'))" },
-            { "label": "איבר יחיד", "expr": "split_by_type([7])", "expected": "((7,), ())" },
-            { "label": "רשימה ריקה", "expr": "split_by_type([])", "expected": "((), ())" }
+            {
+              "label": "רשימה מעורבת",
+              "expr": "split_by_type([4, 'hi', 9, 'ok'])",
+              "expected": "((4, 9), ('hi', 'ok'))"
+            },
+            {
+              "label": "רק מחרוזות",
+              "expr": "split_by_type(['a', 'b'])",
+              "expected": "((), ('a', 'b'))"
+            },
+            {
+              "label": "איבר יחיד",
+              "expr": "split_by_type([7])",
+              "expected": "((7,), ())"
+            },
+            {
+              "label": "רשימה ריקה",
+              "expr": "split_by_type([])",
+              "expected": "((), ())"
+            }
           ],
           "solutionHint": "אפשר לצבור לתוך שתי רשימות (או שתי רשומות עם += (x,)) לפי isinstance(x, int) ו-isinstance(x, str), ולהחזיר (tuple(nums), tuple(strs)).",
           "correctFeedback": "עבודה נהדרת! בדקתם נכון את הטיפוסים והחזרתם רשומה של שתי רשומות (כולל מקרי קצה של רשומה ריקה ורשומה בת איבר יחיד).",
@@ -278,6 +750,172 @@
           "remediation": {
             "explanation": "פתרון נקי ויעיל הוא ליצור nums = [] ו-strs = [], להוסיף ב-append לפי isinstance, ולהחזיר (tuple(nums), tuple(strs)).",
             "example": "עבור [1, 'x']: nums=[1], strs=['x'], והתוצאה ((1,), ('x',))."
+          }
+        },
+        {
+          "id": "c6141_l06_u3_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יקרה בעת הרצת קטע הקוד הבא (שימו לב לחסרון הפסיק)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "t תהפוך ל-(1, 2, 3)"
+            },
+            {
+              "id": "b",
+              "label": "תתקבל שגיאת TypeError כי (3) הוא int ולא tuple"
+            },
+            {
+              "id": "c",
+              "label": "t תהפוך ל-(4, 5)"
+            },
+            {
+              "id": "d",
+              "label": "תתקבל שגיאת SyntaxError"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! ניתן לשרשר ל-tuple רק tuple אחר. כיוון ש-(3) הוא int, יש לכתוב t += (3,) עם פסיק!",
+          "wrongFeedback": "היזכרו במלכודת יחידה 3: מה הטיפוס של (3) בלי פסיק?",
+          "remediation": {
+            "explanation": "אופרטור השרשור + / += על רשומה דורש רשומה בשני הצדדים. (3) הוא int ולכן t += (3) זורק TypeError; התיקון הוא t += (3,).",
+            "example": "t = (1, 2); t += (3,) -> (1, 2, 3)."
+          },
+          "codeBlock": "t = (1, 2)\nt += (3)\nprint(t)"
+        },
+        {
+          "id": "c6141_l06_u3_add_c2",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר החיתוך, השרשור, count ו-index על הרשומה t והשלימו את הפלט:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "u[0] = "
+            },
+            {
+              "type": "input",
+              "id": "a1",
+              "placeholder": "ערך",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "u[0]"
+            },
+            {
+              "type": "text",
+              "value": " , len(u) = "
+            },
+            {
+              "type": "input",
+              "id": "a2",
+              "placeholder": "אורך",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(u)"
+            },
+            {
+              "type": "text",
+              "value": " , t.count(2) = "
+            },
+            {
+              "type": "input",
+              "id": "a3",
+              "placeholder": "ספירה",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "count"
+            },
+            {
+              "type": "text",
+              "value": " , u.index(6) = "
+            },
+            {
+              "type": "input",
+              "id": "a4",
+              "placeholder": "אינדקס",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "index"
+            }
+          ],
+          "correctFeedback": "מצוין! t[1:4] היא (4, 2, 6), השרשור עם (9,) נותן u = (4, 2, 6, 9) (u[0]=4, אורך 4, אינדקס 6 הוא 2), ו-2 מופיע 3 פעמים ב-t.",
+          "wrongFeedback": "חשבו תחילה מהי הרשומה u = t[1:4] + (9,), ואז בדקו עליה u[0], len(u) ו-u.index(6)!",
+          "remediation": {
+            "explanation": "חיתוך ושרשור של רשומות מחזירים רשומה חדשה בלי לשנות את t; t.count(x) סופרת מופעים ו-u.index(x) מחזירה את המיקום הראשון.",
+            "example": "ב-u = (4, 2, 6, 9): האינדקסים הם 0->4, 1->2, 2->6, 3->9."
+          },
+          "codeBlock": "t = (2, 4, 2, 6, 2)\nu = t[1:4] + (9,)\nprint(u[0], len(u), t.count(2), u.index(6))"
+        },
+        {
+          "id": "c6141_l06_u3_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה filter_even_tuple(tup) המקבלת רשומה של מספרים שלמים tup ומחזירה רשומה חדשה (tuple) המכילה רק את המספרים הזוגיים לפי סדר הופעתם המקורי.",
+          "starterCode": "def filter_even_tuple(tup):\n    # בנו רשימה והמירו ל-tuple בסוף, או בנו tuple עם += (x,)\n    pass\n",
+          "testCases": [
+            {
+              "label": "רשומה מעורבת",
+              "expr": "filter_even_tuple((1, 4, 7, 2, 8))",
+              "expected": "(4, 2, 8)"
+            },
+            {
+              "label": "איבר זוגי יחיד",
+              "expr": "filter_even_tuple((3, 6, 9))",
+              "expected": "(6,)"
+            },
+            {
+              "label": "ללא מספרים זוגיים",
+              "expr": "filter_even_tuple((1, 3, 5))",
+              "expected": "()"
+            },
+            {
+              "label": "רשומה ריקה",
+              "expr": "filter_even_tuple(())",
+              "expected": "()"
+            }
+          ],
+          "solutionHint": "צברו evens = [] בלולאה עם if x % 2 == 0: evens.append(x) והחזירו tuple(evens) (או בנו res = () ועם res += (x,)).",
+          "correctFeedback": "מצוין! החזרתם tuple תקין בכל המקרים, כולל רשומה בעלת איבר יחיד ורשומה ריקה.",
+          "wrongFeedback": "ודאו שערך ההחזרה הוא tuple (לא list!), ושאם שרשרתם ישירות לרשומה כתבתם (x,) עם פסיק.",
+          "remediation": {
+            "explanation": "צבירה לרשימה עם append והמרה חד-פעמית ל-tuple בסיום היא גם נקייה וגם יעילה יותר מבניית tuple חדש בכל סיבוב.",
+            "example": "עבור (5, 10): evens=[10] -> tuple(evens) == (10,)."
+          }
+        },
+        {
+          "id": "c6141_l06_u3_add_c4",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה",
+          "prompt": "מה יקרה בעת הרצת הביטוי (10, 20, 30).index(99)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "יוחזר -1"
+            },
+            {
+              "id": "b",
+              "label": "יוחזר None"
+            },
+            {
+              "id": "c",
+              "label": "תיזרק שגיאת ValueError כי 99 אינו מופיע ברשומה"
+            },
+            {
+              "id": "d",
+              "label": "תיזרק שגיאת IndexError"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "נכון! כמו במחרוזות וברשימות, מתודת index() של tuple זורקת ValueError אם הערך המבוקש אינו נמצא.",
+          "wrongFeedback": "בדקו את formulaReference של שיעור 6: מה קורה כש-x לא קיים ב-t.index(x)?",
+          "remediation": {
+            "explanation": "לרשומות אין מתודת find(); אם לא בטוחים ש-x קיים, בודקים קודם if x in t: לפני קריאה ל-t.index(x).",
+            "example": "לעומת זאת (10, 20, 30).count(99) אינה זורקת שגיאה ומחזירה 0."
           }
         }
       ]
@@ -320,12 +958,45 @@
           "prompt": "חזו את ערכי המשתנים p, q, r לאחר ביצוע החיתוך, פירוק האריזה וההחלפה:",
           "codeBlock": "p, q, r = (10, 20, 30, 40, 50, 60)[1::2]\np, q = q, p\nprint(p, q, r)",
           "templateParts": [
-            { "type": "text", "value": "p = " },
-            { "type": "input", "id": "up", "placeholder": "p", "expected": "40", "numeric": true, "tolerance": 0, "ariaLabel": "p" },
-            { "type": "text", "value": " , q = " },
-            { "type": "input", "id": "uq", "placeholder": "q", "expected": "20", "numeric": true, "tolerance": 0, "ariaLabel": "q" },
-            { "type": "text", "value": " , r = " },
-            { "type": "input", "id": "ur", "placeholder": "r", "expected": "60", "numeric": true, "tolerance": 0, "ariaLabel": "r" }
+            {
+              "type": "text",
+              "value": "p = "
+            },
+            {
+              "type": "input",
+              "id": "up",
+              "placeholder": "p",
+              "expected": "40",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "p"
+            },
+            {
+              "type": "text",
+              "value": " , q = "
+            },
+            {
+              "type": "input",
+              "id": "uq",
+              "placeholder": "q",
+              "expected": "20",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "q"
+            },
+            {
+              "type": "text",
+              "value": " , r = "
+            },
+            {
+              "type": "input",
+              "id": "ur",
+              "placeholder": "r",
+              "expected": "60",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "r"
+            }
           ],
           "correctFeedback": "מצוין! החיתוך [1::2] שולף את (20, 40, 60), וההשמה p, q = q, p מחליפה את p ו-q ל-40 ו-20 בהתאמה.",
           "wrongFeedback": "בדקו שני שלבים: תחילה אילו אינדקסים נבחרים ב-[1::2] (אינדקסים 1, 3, 5), ואז ש-p ו-q מוחלפים בו-זמנית.",
@@ -345,19 +1016,36 @@
             {
               "id": "r1",
               "label": "אי-שינוי הרשומה החיצונית box",
-              "hintKeywords": ["immutable", "רשומה", "tuple", "הפניה", "להחליף"],
+              "hintKeywords": [
+                "immutable",
+                "רשומה",
+                "tuple",
+                "הפניה",
+                "להחליף"
+              ],
               "modelPoint": "box היא רשומה (tuple) ולכן אי אפשר להחליף את האיברים/ההפניות שבה – לכן box[0] = [5, 6] זורק TypeError."
             },
             {
               "id": "r2",
               "label": "היות box[0] רשימה בת-שינוי (mutable)",
-              "hintKeywords": ["list", "רשימה", "mutable", "ניתנת לשינוי"],
+              "hintKeywords": [
+                "list",
+                "רשימה",
+                "mutable",
+                "ניתנת לשינוי"
+              ],
               "modelPoint": "האיבר box[0] עצמו הוא אובייקט מסוג list, שהוא mutable (ניתן לשינוי במקום)."
             },
             {
               "id": "r3",
               "label": "מהות הפעולה box[0][1] = 99",
-              "hintKeywords": ["תוכן", "פנימי", "במקום", "אותה רשימה", "99"],
+              "hintKeywords": [
+                "תוכן",
+                "פנימי",
+                "במקום",
+                "אותה רשימה",
+                "99"
+              ],
               "modelPoint": "השורה box[0][1] = 99 אינה מחליפה את האובייקט שבמקום 0 ב-box אלא מעדכנת תא פנימי בתוך הרשימה הקיימת, ולכן היא חוקית."
             }
           ],
@@ -375,10 +1063,22 @@
           "prompt": "מה יודפס בעקבות הרצת הקוד הבא (שימו לב שזהו מעבר מקביל, לא לולאה מקוננת)?",
           "codeBlock": "u = [2, 3]\nv = [5, 10]\nres = []\nfor i in range(len(u)):\n    res.append(u[i] + v[i])\nprint(res)",
           "options": [
-            { "id": "a", "label": "[7, 13]" },
-            { "id": "b", "label": "[7, 12, 8, 13]" },
-            { "id": "c", "label": "[10, 30]" },
-            { "id": "d", "label": "[2, 3, 5, 10]" }
+            {
+              "id": "a",
+              "label": "[7, 13]"
+            },
+            {
+              "id": "b",
+              "label": "[7, 12, 8, 13]"
+            },
+            {
+              "id": "c",
+              "label": "[10, 30]"
+            },
+            {
+              "id": "d",
+              "label": "[2, 3, 5, 10]"
+            }
           ],
           "correctOptionId": "a",
           "correctFeedback": "נכון! האינדקס המשותף i מקבל 0 ואז 1, ומחבר זוגות מקבילים בלבד: 2+5=7 ו-3+10=13.",
@@ -386,6 +1086,211 @@
           "remediation": {
             "explanation": "כאשר עוברים עם אינדקס i משותף על שתי רשימות שוות אורך, נוצרים רק len(u) איברים: u[0]+v[0]=7 ו-u[1]+v[1]=13.",
             "example": "אילו היינו כותבים שתי לולאות מקוננות (for x in u: for y in v:), היינו מקבלים 4 תוצאות: [7, 12, 8, 13]."
+          }
+        },
+        {
+          "id": "c6141_l06_u4_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר השינוי בתוך רשימה המקוננת בתוך רשומה והשלימו את שלושת המספרים המודפסים:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(rec) = "
+            },
+            {
+              "type": "input",
+              "id": "n1",
+              "placeholder": "אורך rec",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(rec)"
+            },
+            {
+              "type": "text",
+              "value": " , len(rec[1]) = "
+            },
+            {
+              "type": "input",
+              "id": "n2",
+              "placeholder": "אורך רשימה",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(rec[1])"
+            },
+            {
+              "type": "text",
+              "value": " , rec[1][0] = "
+            },
+            {
+              "type": "input",
+              "id": "n3",
+              "placeholder": "ערך ראשון",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "rec[1][0]"
+            }
+          ],
+          "correctFeedback": "מעולה! הרשומה rec נשארת באורך 2 ('Lab' והרשימה), אך הרשימה הפנימית rec[1] עודכנה במקום ל-[5, 20, 30] (אורך 3, איבר ראשון 5).",
+          "wrongFeedback": "שימו לב ש-rec[1] היא רשימה (mutable) ולכן גם append(30) וגם rec[1][0] = 5 פועלות עליה תקין!",
+          "remediation": {
+            "explanation": "הרשומה החיצונית שומרת על ההפניות הקבועות שלה (len(rec)==2), בעוד תוכן הרשימה הפנימית ניתן לשינוי במקום.",
+            "example": "לאחר השינויים, rec שווה ל-('Lab', [5, 20, 30])."
+          },
+          "codeBlock": "rec = ('Lab', [10, 20])\nrec[1].append(30)\nrec[1][0] = 5\nprint(len(rec), len(rec[1]), rec[1][0])"
+        },
+        {
+          "id": "c6141_l06_u4_add_c2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה rotate_left_three(triple) המקבלת רשומה בת 3 איברים (a, b, c), מפרקת אותה באמצעות tuple unpacking, ומחזירה רשומה חדשה (b, c, a).",
+          "starterCode": "def rotate_left_three(triple):\n    # פרקו a, b, c = triple והחזירו (b, c, a)\n    pass\n",
+          "testCases": [
+            {
+              "label": "שלישיית מספרים",
+              "expr": "rotate_left_three((1, 2, 3))",
+              "expected": "(2, 3, 1)"
+            },
+            {
+              "label": "שלישיית מחרוזות",
+              "expr": "rotate_left_three(('a', 'b', 'c'))",
+              "expected": "('b', 'c', 'a')"
+            },
+            {
+              "label": "טיפוסים מעורבים",
+              "expr": "rotate_left_three((10, 'hi', True))",
+              "expected": "('hi', True, 10)"
+            }
+          ],
+          "solutionHint": "כתבו a, b, c = triple והחזירו return (b, c, a).",
+          "correctFeedback": "מצוין! פירוק האריזה (unpacking) הופך את הסידור מחדש לקריא וברור מאוד.",
+          "wrongFeedback": "ודאו שהחזרתם tuple בסדר (b, c, a) — הזזה אחת שמאלה כך שהאיבר הראשון עובר לסוף.",
+          "remediation": {
+            "explanation": "tuple unpacking מאפשר לשלוף איברים למשתנים בעלי שם בפקודה אחת בלי גישה מפורשת לאינדקסים [0], [1], [2].",
+            "example": "עבור (7, 8, 9): a=7, b=8, c=9 -> (8, 9, 7)."
+          }
+        },
+        {
+          "id": "c6141_l06_u4_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה",
+          "prompt": "מה יקרה בהרצת השורה a, b, c = (10, 20)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "a=10, b=20 ו-c יקבל None"
+            },
+            {
+              "id": "b",
+              "label": "תיזרק שגיאת ValueError כי יש פחות ערכים ממספר המשתנים"
+            },
+            {
+              "id": "c",
+              "label": "a=10, b=20 ו-c יקבל 0"
+            },
+            {
+              "id": "d",
+              "label": "תיזרק שגיאת IndexError"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! בפירוק אריזה מספר המשתנים משמאל (3) חייב להיות שווה למספר האיברים מימין (2); חסר ערך גורם ל-ValueError.",
+          "wrongFeedback": "זכרו את הכלל של tuple unpacking: התאמה מדויקת בין מספר המשתנים למספר האיברים.",
+          "remediation": {
+            "explanation": "גם יותר מדי ערכים וגם פחות מדי ערכים בפירוק אריזה גורמים לשגיאת ValueError.",
+            "example": "כדי לפרק את (10, 20) נדרשים בדיוק שני משתנים: a, b = (10, 20)."
+          }
+        },
+        {
+          "id": "c6141_l06_u4_add_c4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה",
+          "prompt": "השלימו את המונחים החסרים בנוגע לרשומות מקוננות ופירוק אריזה:",
+          "wordBank": [
+            "immutable",
+            "list",
+            "שווה",
+            "ValueError",
+            "a, b = b, a"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "רשומה (tuple) היא מבנה "
+            },
+            {
+              "type": "select",
+              "id": "c1",
+              "options": [
+                "בחרו...",
+                "immutable",
+                "mutable",
+                "ריק"
+              ],
+              "expected": "immutable",
+              "ariaLabel": "תכונת tuple"
+            },
+            {
+              "type": "text",
+              "value": ", אך אם איבר בתוכה הוא אובייקט מסוג "
+            },
+            {
+              "type": "select",
+              "id": "c2",
+              "options": [
+                "בחרו...",
+                "list",
+                "int",
+                "str"
+              ],
+              "expected": "list",
+              "ariaLabel": "טיפוס פנימי ניתן לשינוי"
+            },
+            {
+              "type": "text",
+              "value": " ניתן לעדכן את תוכנו הפנימי במקום. בפירוק אריזה (unpacking), מספר המשתנים משמאל חייב להיות "
+            },
+            {
+              "type": "select",
+              "id": "c3",
+              "options": [
+                "בחרו...",
+                "שווה",
+                "קטן",
+                "גדול"
+              ],
+              "expected": "שווה",
+              "ariaLabel": "יחס מספר משתנים ואיברים"
+            },
+            {
+              "type": "text",
+              "value": " למספר האיברים מימין, אחרת תיזרק שגיאת "
+            },
+            {
+              "type": "select",
+              "id": "c4",
+              "options": [
+                "בחרו...",
+                "ValueError",
+                "NameError",
+                "KeyError"
+              ],
+              "expected": "ValueError",
+              "ariaLabel": "סוג השגיאה"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מעולה! הבחנתם נכון בין אי-שינוי הרשומה ליכולת לשנות רשימה פנימית, ובין כללי ה-unpacking.",
+          "wrongFeedback": "בדקו איזה טיפוס פנימי ניתן לשינוי (list) ואיזו שגיאה נזרקת בחוסר התאמה בפירוק אריזה (ValueError).",
+          "remediation": {
+            "explanation": "זכרו גם שפירוק אריזה מאפשר החלפת ערכי שני משתנים ללא משתנה עזר: a, b = b, a.",
+            "example": "ב-box = ([1, 2], 3) מותר box[0][0] = 9, אך אסור box[0] = [9, 2]."
           }
         }
       ]
@@ -400,8 +1305,19 @@
       "prompt": "כמה פעמים בסך הכול תתבצע השורה count += 1 בלולאה המקוננת הבאה?",
       "codeBlock": "count = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\nprint(count)",
       "templateParts": [
-        { "type": "text", "value": "הפלט הוא: " },
-        { "type": "input", "id": "rn", "placeholder": "מספר", "expected": "12", "numeric": true, "tolerance": 0, "ariaLabel": "ערך count" }
+        {
+          "type": "text",
+          "value": "הפלט הוא: "
+        },
+        {
+          "type": "input",
+          "id": "rn",
+          "placeholder": "מספר",
+          "expected": "12",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "ערך count"
+        }
       ],
       "correctFeedback": "נכון! 3 איטרציות חיצוניות כפול 4 איטרציות פנימיות = 12.",
       "wrongFeedback": "הכפילו את מספר הסיבובים של החיצונית (3) במספר הסיבובים של הפנימית (4) – אל תחברו!",
@@ -417,10 +1333,22 @@
       "difficultyTag": "חיזוק",
       "prompt": "מה מחזירה הקריאה tuple('cat')?",
       "options": [
-        { "id": "a", "label": "('cat',)" },
-        { "id": "b", "label": "('c', 'a', 't')" },
-        { "id": "c", "label": "['c', 'a', 't']" },
-        { "id": "d", "label": "שגיאת TypeError" }
+        {
+          "id": "a",
+          "label": "('cat',)"
+        },
+        {
+          "id": "b",
+          "label": "('c', 'a', 't')"
+        },
+        {
+          "id": "c",
+          "label": "['c', 'a', 't']"
+        },
+        {
+          "id": "d",
+          "label": "שגיאת TypeError"
+        }
       ],
       "correctOptionId": "b",
       "correctFeedback": "מדויק! הפונקציה tuple() מפרקת את ה-iterable שהועבר לה לאיבריו; איברי המחרוזת 'cat' הם התווים 'c', 'a', 't'.",
@@ -437,10 +1365,22 @@
       "difficultyTag": "חיזוק",
       "prompt": "מה ההבדל המהותי מאחורי הקלעים בין בניית רשימה בלולאה עם lst.append(i) לבין בניית רשומה בלולאה עם tup += (i,)?",
       "options": [
-        { "id": "a", "label": "lst.append(i) משנה את אותה רשימה במקום, ואילו tup += (i,) יוצרת אובייקט tuple חדש לגמרי בכל סיבוב" },
-        { "id": "b", "label": "שניהם משנים את האובייקט הקיים במקום בזיכרון" },
-        { "id": "c", "label": "tup += (i,) מהיר יותר כי רשומות הן mutable" },
-        { "id": "d", "label": "lst.append(i) יוצרת רשימה חדשה בכל סיבוב" }
+        {
+          "id": "a",
+          "label": "lst.append(i) משנה את אותה רשימה במקום, ואילו tup += (i,) יוצרת אובייקט tuple חדש לגמרי בכל סיבוב"
+        },
+        {
+          "id": "b",
+          "label": "שניהם משנים את האובייקט הקיים במקום בזיכרון"
+        },
+        {
+          "id": "c",
+          "label": "tup += (i,) מהיר יותר כי רשומות הן mutable"
+        },
+        {
+          "id": "d",
+          "label": "lst.append(i) יוצרת רשימה חדשה בכל סיבוב"
+        }
       ],
       "correctOptionId": "a",
       "correctFeedback": "נכון מאוד! כיוון שרשומה היא immutable, האופרטור += נאלץ ליצור בכל איטרציה רשומה חדשה ולהעתיק אליה את האיברים הקודמים.",
@@ -457,10 +1397,22 @@
       "difficultyTag": "חיזוק",
       "prompt": "מה יקרה בהרצת השורה x, y = (1, 2, 3)?",
       "options": [
-        { "id": "a", "label": "x=1, y=2 והערך 3 מתעלם בשקט" },
-        { "id": "b", "label": "x=1 ו-y=(2, 3)" },
-        { "id": "c", "label": "תתקבל שגיאת ValueError כי מספר הערכים אינו שווה למספר המשתנים" },
-        { "id": "d", "label": "x=(1, 2) ו-y=3" }
+        {
+          "id": "a",
+          "label": "x=1, y=2 והערך 3 מתעלם בשקט"
+        },
+        {
+          "id": "b",
+          "label": "x=1 ו-y=(2, 3)"
+        },
+        {
+          "id": "c",
+          "label": "תתקבל שגיאת ValueError כי מספר הערכים אינו שווה למספר המשתנים"
+        },
+        {
+          "id": "d",
+          "label": "x=(1, 2) ו-y=3"
+        }
       ],
       "correctOptionId": "c",
       "correctFeedback": "מדויק! פירוק אריזה רגיל דורש התאמה מדויקת בין מספר המשתנים למספר האיברים, אחרת מתקבלת ValueError: too many values to unpack.",
@@ -469,6 +1421,221 @@
         "explanation": "בפירוק אריזה a, b = tup, אם האורך של tup שונה מ-2 (יותר מדי או פחות מדי ערכים), פייתון עוצרת עם ValueError.",
         "example": "כדי לפרק את (1, 2, 3) נדרשים שלושה משתנים: x, y, z = (1, 2, 3)."
       }
+    },
+    {
+      "id": "c6141_l06_u1_add_r1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "כמה זוגות ייחודיים ייספרו בלולאה המקוננת הבאה?",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "המספר שיודפס הוא: "
+        },
+        {
+          "type": "input",
+          "id": "rc",
+          "placeholder": "מספר זוגות",
+          "expected": "10",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "ערך c"
+        }
+      ],
+      "correctFeedback": "מדויק! עבור i=0 יש 4 ערכי j, ל-i=1 יש 3, ל-i=2 יש 2, ל-i=3 יש 1, ל-i=4 יש 0 -> 4+3+2+1 = 10.",
+      "wrongFeedback": "סכמו כמה פעמים הלולאה הפנימית רצה עבור i=0, 1, 2, 3, 4.",
+      "remediation": {
+        "explanation": "עבור רשימה באורך N, מספר הזוגות הייחודיים עם i < j הוא N*(N-1)//2; כאן 5*4//2 = 10.",
+        "example": "עבור range(4) היו נספרים 3+2+1 = 6 זוגות."
+      },
+      "codeBlock": "c = 0\nfor i in range(5):\n    for j in range(i + 1, 5):\n        c += 1\nprint(c)",
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l06_u1_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "כדי לחבר כל איבר ברשימה a עם האיבר המקביל לו באותו אינדקס ברשימה b (באותו אורך), יש לכתוב שתי לולאות for מקוננות.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! מספיקה לולאה אחת בלבד עם אינדקס משותף: for i in range(len(a)): ... a[i] + b[i].",
+      "wrongFeedback": "חשבו מה יעשו שתי לולאות מקוננות: הן יחברו כל איבר מ-a עם כל האיברים ב-b!",
+      "remediation": {
+        "explanation": "חיבור מקביל (איבר-מול-איבר) דורש לולאה אחת בלבד (M תוצאות); לולאות מקוננות מיועדות למכפלה קרטזית (M × N תוצאות).",
+        "example": "עבור u=[2,3], v=[5,10]: לולאה אחת נותנת [7, 13]."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l06_u2_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הקוד t = 45,; print(type(t)) יוצר tuple באורך 1 גם ללא סוגריים עגולים.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! הפסיק הנגרר אחרי 45 יוצר tuple באורך 1 גם בלי סוגריים עגולים.",
+      "wrongFeedback": "היזכרו ב-formulaReference של שיעור 6: t = (45,) או t = 45,.",
+      "remediation": {
+        "explanation": "בפייתון הפסיק הוא היוצר של tuple; הסוגריים העגולים הם לרוב לשם קריאות (חוץ מרשומה ריקה ()).",
+        "example": "a = 1, 2 יוצר את הרשומה (1, 2), ו-b = 1, יוצר את (1,)."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l06_u2_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יקרה בהרצת שלוש השורות t = (5, 10); del t; print(t)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "יודפס ()"
+        },
+        {
+          "id": "b",
+          "label": "יודפס None"
+        },
+        {
+          "id": "c",
+          "label": "תתקבל שגיאת NameError כי המשתנה t נמחק"
+        },
+        {
+          "id": "d",
+          "label": "תתקבל שגיאת TypeError כי tuple היא immutable"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! del t חוקי ומוחק את המשתנה t כולו, ולכן הניסיון להדפיס t בשורה הבאה זורק NameError.",
+      "wrongFeedback": "הבחינו בין del t[0] (זורק TypeError) לבין del t (מוחק את המשתנה כולו, ואז print(t) זורק NameError).",
+      "remediation": {
+        "explanation": "מותר למחוק משתנה שמצביע על tuple באמצעות del t; לאחר המחיקה השם t אינו קיים עוד במרחב השמות.",
+        "example": "בדומה לכך, גם x = 5; del x; print(x) יזרוק NameError."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l06_u3_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הקוד t = (1, 2); t = t + (3,) חוקי בפייתון למרות שרשומות הן immutable.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! הפעולה אינה משנה את (1, 2) במקום אלא יוצרת tuple חדש (1, 2, 3) ומציבה אותו במשתנה t.",
+      "wrongFeedback": "חשבו: האם t + (3,) משנה את הרשומה הישנה או יוצר רשומה חדשה?",
+      "remediation": {
+        "explanation": "בדיוק כמו במחרוזות, שרשור של שתי רשומות יוצר אובייקט חדש לחלוטין ואינו מפר immutability.",
+        "example": "גם t += (3,) חוקי ופועל באותה צורה (יוצר tuple חדש)."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l06_u3_add_r2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר בניית הרשומה בלולאה והשלימו מה יודפס:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "len(t) = "
+        },
+        {
+          "type": "input",
+          "id": "rl",
+          "placeholder": "אורך",
+          "expected": "3",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "len(t)"
+        },
+        {
+          "type": "text",
+          "value": " , t[-1] = "
+        },
+        {
+          "type": "input",
+          "id": "re",
+          "placeholder": "איבר אחרון",
+          "expected": "6",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "t[-1]"
+        }
+      ],
+      "correctFeedback": "מצוין! x מקבל 1, 2, 3, כך ש-t נבנית כ-(2,) -> (2, 4) -> (2, 4, 6): אורך 3 ואיבר אחרון 6.",
+      "wrongFeedback": "בדקו את ערכי range(1, 4): אלה 1, 2 ו-3 (4 אינו כלול!), וכל אחד מוכפל ב-2.",
+      "remediation": {
+        "explanation": "בכל סיבוב של הלולאה t += (x * 2,) יוצרת רשומה חדשה שארוכה ב-1 מקודמתה.",
+        "example": "בסיום הלולאה t == (2, 4, 6)."
+      },
+      "codeBlock": "t = ()\nfor x in range(1, 4):\n    t += (x * 2,)\nprint(len(t), t[-1])",
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l06_u4_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "עבור box = ([1, 2], 3), הפקודה box[0].append(9) חוקית ומשנה את box ל-([1, 2, 9], 3).",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! box[0] היא רשימה (mutable) ולכן append(9) מעדכנת את תוכנה הפנימי בלי לשנות את הפניות הרשומה.",
+      "wrongFeedback": "מהו הטיפוס של box[0], והאם append() מחליפה את האיבר של box או משנה את הרשימה הקיימת?",
+      "remediation": {
+        "explanation": "אפשר להפעיל כל מתודה המשנה רשימה (כגון append, sort או השמה לתא) על רשימה שנמצאת בתוך tuple.",
+        "example": "לעומת זאת box[1] = 9 יזרוק TypeError כי הוא מנסה לשנות הפניה ברשומה עצמה."
+      },
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l06_u4_add_r2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "עקבו אחר ההחלפה המשולשת בפירוק אריזה והשלימו את הפלט:",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "x = "
+        },
+        {
+          "type": "input",
+          "id": "rx",
+          "placeholder": "x",
+          "expected": "3",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "x"
+        },
+        {
+          "type": "text",
+          "value": " , y = "
+        },
+        {
+          "type": "input",
+          "id": "ry",
+          "placeholder": "y",
+          "expected": "1",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "y"
+        },
+        {
+          "type": "text",
+          "value": " , z = "
+        },
+        {
+          "type": "input",
+          "id": "rz",
+          "placeholder": "z",
+          "expected": "2",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "z"
+        }
+      ],
+      "correctFeedback": "מעולה! בצד ימין מחושבת הרשומה (3, 1, 2), ואז היא מתפרקת בו-זמנית אל x=3, y=1, z=2.",
+      "wrongFeedback": "אל תעדכנו בהדרגה! צד ימין (z, x, y) מחושב במלואו לפי הערכים המקוריים (3, 1, 2) לפני ההשמה.",
+      "remediation": {
+        "explanation": "השמה מקבילה / פירוק אריזה מחליפה ערכים בין כמה משתנים בבת אחת ללא צורך במשתנה עזר.",
+        "example": "זו הזזה מחזורית ימינה של (1, 2, 3) אל (3, 1, 2)."
+      },
+      "codeBlock": "x, y, z = 1, 2, 3\nx, y, z = z, x, y\nprint(x, y, z)",
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "verified_exact"
 }

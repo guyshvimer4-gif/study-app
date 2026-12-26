@@ -60,7 +60,7 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
     : '<span class="badge badge-pending">טרם נפתר</span>';
 
   meta.innerHTML = `
-    <span class="question-index">${escapeHtml(indexLabel)} · ${escapeHtml(question.difficultyTag || '')}</span>
+    <span class="question-index">${formatRtlSafeHtml(indexLabel)} · ${escapeHtml(question.difficultyTag || '')}</span>
     ${statusBadge}
   `;
   card.appendChild(meta);
@@ -688,7 +688,8 @@ function mountCalculation(body, q, saved, submit) {
     const cSel = document.createElement('select');
     cSel.id = `calc-choice-${q.id}`;
     cSel.className = 'inline-select';
-    cSel.style.minInlineSize = '15rem';
+    cSel.style.minInlineSize = 'min(100%, 15rem)';
+    cSel.style.maxInlineSize = '100%';
 
     const empty = document.createElement('option');
     empty.value = '';

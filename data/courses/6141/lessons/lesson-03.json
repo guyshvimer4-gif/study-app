@@ -96,10 +96,22 @@
           "prompt": "מה ידפיס קטע הקוד הבא?",
           "codeBlock": "x = 12\nflag = (x % 4 == 0)\nprint(type(flag), flag)",
           "options": [
-            { "id": "a", "label": "<class 'int'> 0" },
-            { "id": "b", "label": "<class 'bool'> True" },
-            { "id": "c", "label": "<class 'bool'> False" },
-            { "id": "d", "label": "<class 'str'> True" }
+            {
+              "id": "a",
+              "label": "<class 'int'> 0"
+            },
+            {
+              "id": "b",
+              "label": "<class 'bool'> True"
+            },
+            {
+              "id": "c",
+              "label": "<class 'bool'> False"
+            },
+            {
+              "id": "d",
+              "label": "<class 'str'> True"
+            }
           ],
           "correctOptionId": "b",
           "correctFeedback": "מדויק! השארית של 12 בחלוקה ב-4 היא 0, לכן ההשוואה 0 == 0 מחזירה True מטיפוס bool.",
@@ -121,6 +133,198 @@
             "explanation": "אי-שוויון חד (> או <) אינו מתקיים כשהצדדים שווים. כדי לכלול את ערך הגבול משתמשים ב->= או <=.",
             "example": "עבור age = 18: age > 18 הוא False, אך age >= 18 הוא True."
           }
+        },
+        {
+          "id": "c6141_l03_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יקרה בעת הרצת שלוש השורות הבאות?",
+          "options": [
+            {
+              "id": "a",
+              "label": "יודפס <class 'bool'> <class 'str'>"
+            },
+            {
+              "id": "b",
+              "label": "יודפס <class 'bool'> <class 'bool'>"
+            },
+            {
+              "id": "c",
+              "label": "תתקבל שגיאת SyntaxError בגלל 'True'"
+            },
+            {
+              "id": "d",
+              "label": "יודפס True True"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! True ללא גרשיים היא ערך בוליאני (bool), ואילו 'True' בגרשיים היא מחרוזת (str) באורך 4.",
+          "wrongFeedback": "הבחינו בין המילה השמורה True לבין מחרוזת המוקפת בגרשיים.",
+          "remediation": {
+            "explanation": "בפייתון קיימים רק שני ערכים בוליאניים: True ו-False (ללא גרשיים ועם אות ראשונה גדולה). כל טקסט בגרשיים הוא str.",
+            "example": "True == 'True' מחזיר False כי אלה שני טיפוסים שונים."
+          },
+          "codeBlock": "a = True\nb = 'True'\nprint(type(a), type(b))"
+        },
+        {
+          "id": "c6141_l03_u1_add_c2",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "קבעו מהו הערך הבוליאני שמחזיר כל אחד מארבעת הביטויים הבאים:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "10 != 10 -> "
+            },
+            {
+              "type": "select",
+              "id": "e1",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "10 != 10"
+            },
+            {
+              "type": "text",
+              "value": " , 15 >= 15 -> "
+            },
+            {
+              "type": "select",
+              "id": "e2",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "15 >= 15"
+            },
+            {
+              "type": "text",
+              "value": " , 'a' in 'cat' -> "
+            },
+            {
+              "type": "select",
+              "id": "e3",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "'a' in 'cat'"
+            },
+            {
+              "type": "text",
+              "value": " , 8 <= 7 -> "
+            },
+            {
+              "type": "select",
+              "id": "e4",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "8 <= 7"
+            }
+          ],
+          "correctFeedback": "מצוין! 10 שווה ל-10 (ולכן != הוא False), 15 >= 15 הוא True, 'a' מופיעה ב-'cat' (True), ו-8 אינו קטן או שווה ל-7 (False).",
+          "wrongFeedback": "בדקו את משמעות != (שונה מ-) ואת >= (גדול או שווה, הכולל שוויון).",
+          "remediation": {
+            "explanation": "אופרטורי ההשוואה (==, !=, <, <=, >, >=) ואופרטורי השייכות (in, not in) מחזירים תמיד True או False.",
+            "example": "5 != 4 הוא True, ו-5 <= 5 הוא True."
+          }
+        },
+        {
+          "id": "c6141_l03_u1_add_c3",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "סמנו את כל הביטויים התקינים תחבירית המחזירים True:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "7 != 5",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "4 <= 4",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "3 * 4 == 12",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "9 < 9",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "'True' == True",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מעולה! זיהיתם את כל ההשוואות האמיתיות והבחנתם בין str ל-bool.",
+          "wrongFeedback": "בדקו שוב את 9 < 9 (אי-שוויון חד!) ואת 'True' == True (מחרוזת מול בוליאני).",
+          "remediation": {
+            "explanation": "השוואת == בין מחרוזת לערך בוליאני מחזירה False, ואי-שוויון חד (<) אינו מתקיים עבור שני מספרים שווים.",
+            "example": "12 == 12.0 הוא True, אך 12 == '12' הוא False."
+          }
+        },
+        {
+          "id": "c6141_l03_u1_add_c4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על ערכים בוליאניים ואופרטורי השוואה. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "לטיפוס bool שני ערכים בלבד: True ו-False, הנכתבים באות ראשונה גדולה ללא גרשיים."
+            },
+            {
+              "id": "s2",
+              "text": "האופרטור == בודק שוויון בין שני ערכים, בעוד = מבצע השמה למשתנה."
+            },
+            {
+              "id": "s3",
+              "text": "מותר להכניס רווח בין שני התווים של אופרטור השוואה כמו > = או ! = כדי לשפר קריאות."
+            },
+            {
+              "id": "s4",
+              "text": "תוצאת ביטוי השוואה ניתנת לשמירה ישירות במשתנה, למשל is_even = (n % 2 == 0)."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: אסור להכניס רווח בתוך אופרטור דו-תווי (> = או ! = גורמים ל-SyntaxError)."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 1 שגוי: גם true באות קטנה היא מילה שמורה בוליאנית."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: אי אפשר לשמור ערך בוליאני במשתנה."
+            }
+          ],
+          "correctFeedback": "מדויק! אופרטורים דו-תוויים (==, !=, <=, >=) חייבים להיכתב צמודים ללא רווח ביניהם.",
+          "wrongFeedback": "שימו לב למשפט 3: האם פייתון מאפשרת לכתוב > = עם רווח באמצע?",
+          "remediation": {
+            "explanation": "אופרטור השוואה דו-תווי הוא אסימון תחבירי אחד. הפרדתו ברווח גורמת מיד לשגיאת SyntaxError.",
+            "example": "כותבים x >= 10 ו-x != 0, ולא x > = 10."
+          },
+          "errorSegmentId": "s3",
+          "correctFixId": "f1"
         }
       ]
     },
@@ -165,12 +369,51 @@
           "prompt": "חזו את ערכי האמת (True או False) שידפיס הקוד הבא לפי סדר הקדימויות בפייתון:",
           "codeBlock": "has_card = True\nis_vip = False\npaid = False\nprint(has_card or is_vip and paid)\nprint((has_card or is_vip) and paid)\nprint(not is_vip and has_card)",
           "templateParts": [
-            { "type": "text", "value": "שורה 1: " },
-            { "type": "select", "id": "b1", "options": ["בחרו...", "True", "False"], "expected": "True", "ariaLabel": "שורה 1" },
-            { "type": "text", "value": " , שורה 2: " },
-            { "type": "select", "id": "b2", "options": ["בחרו...", "True", "False"], "expected": "False", "ariaLabel": "שורה 2" },
-            { "type": "text", "value": " , שורה 3: " },
-            { "type": "select", "id": "b3", "options": ["בחרו...", "True", "False"], "expected": "True", "ariaLabel": "שורה 3" }
+            {
+              "type": "text",
+              "value": "שורה 1: "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "שורה 1"
+            },
+            {
+              "type": "text",
+              "value": " , שורה 2: "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "שורה 2"
+            },
+            {
+              "type": "text",
+              "value": " , שורה 3: "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "שורה 3"
+            }
           ],
           "correctFeedback": "מעולה! בשורה 1 ה-and מתבצע לפני ה-or (True or False -> True), בשורה 2 הסוגריים משנים את הסדר (True and False -> False), ובשורה 3 not פועל לפני and.",
           "wrongFeedback": "הקפידו על הקדימות: not קודם ל-and, ו-and קודם ל-or (אלא אם סוגריים משנים זאת).",
@@ -190,19 +433,34 @@
             {
               "id": "r1",
               "label": "פירוק תחבירי של הביטוי ע\"י פייתון",
-              "hintKeywords": ["(day == 6)", "or", "שני ביטויים", "מפרש", "מתפרש"],
+              "hintKeywords": [
+                "(day == 6)",
+                "or",
+                "שני ביטויים",
+                "מפרש",
+                "מתפרש"
+              ],
               "modelPoint": "פייתון מפענחת את התנאי כ-(day == 6) or 7, ולא כהשוואה של day ל-6 או ל-7."
             },
             {
               "id": "r2",
               "label": "ערך האמת של מספר שונה מאפס",
-              "hintKeywords": ["True", "אמת", "שונה מאפס", "bool(7)", "7"],
+              "hintKeywords": [
+                "True",
+                "אמת",
+                "שונה מאפס",
+                "bool(7)",
+                "7"
+              ],
               "modelPoint": "המספר 7 שונה מאפס ולכן ערכו הבוליאני הוא True; התוצאה של False or True היא תמיד True."
             },
             {
               "id": "r3",
               "label": "תיקון נכון של התנאי",
-              "hintKeywords": ["day == 6 or day == 7", "day == 7"],
+              "hintKeywords": [
+                "day == 6 or day == 7",
+                "day == 7"
+              ],
               "modelPoint": "התיקון הנכון הוא לחזור על ההשוואה המלאה: if day == 6 or day == 7:."
             }
           ],
@@ -211,6 +469,193 @@
           "remediation": {
             "explanation": "אופרטור or מקשר בין שני ביטויים שלמים, לא בין ערכים של השוואה אחת. כיוון ש-bool(7) הוא True, הביטוי (day == 6) or 7 תמיד אמיתי.",
             "example": "באופן דומה, כדי לבדוק ש-a גדול מ-b ומ-c יש לכתוב if a > b and a > c: ולא if a > b and c:."
+          }
+        },
+        {
+          "id": "c6141_l03_u2_add_c1",
+          "type": "ordering",
+          "difficultyTag": "הבנה",
+          "prompt": "סדרו את חמש קבוצות האופרטורים הבאות לפי סדר הקדימויות בפייתון — מהגבוה ביותר (מתבצע ראשון) לנמוך ביותר (מתבצע אחרון):",
+          "items": [
+            {
+              "id": "p_and",
+              "label": "האופרטור הלוגי and"
+            },
+            {
+              "id": "p_cmp",
+              "label": "אופרטורי השוואה (==, !=, <, <=, >, >=)"
+            },
+            {
+              "id": "p_or",
+              "label": "האופרטור הלוגי or"
+            },
+            {
+              "id": "p_arith",
+              "label": "פעולות חשבון אריתמטיות (+, -, *, /)"
+            },
+            {
+              "id": "p_not",
+              "label": "האופרטור הלוגי not"
+            }
+          ],
+          "correctOrder": [
+            "p_arith",
+            "p_cmp",
+            "p_not",
+            "p_and",
+            "p_or"
+          ],
+          "correctFeedback": "מושלם! אריתמטיקה -> השוואות -> not -> and -> or.",
+          "wrongFeedback": "זכרו את השרשרת: קודם חישובים והשוואות, ובתוך האופרטורים הלוגיים not חזק מ-and, ו-and חזק מ-or.",
+          "remediation": {
+            "explanation": "סדר הקדימות בפייתון מאפשר לכתוב a + 1 < b and not flag בלי סוגריים מרובים, אך שימוש בסוגריים תמיד מומלץ לבהירות.",
+            "example": "בביטוי not False or False and False: קודם not (True), אז and (False), ולבסוף or (True)."
+          }
+        },
+        {
+          "id": "c6141_l03_u2_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה ידפיס קטע הקוד הבא (שימו לב לכתיבה השגויה של התנאי עם or)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No"
+            },
+            {
+              "id": "b",
+              "label": "Match"
+            },
+            {
+              "id": "c",
+              "label": "שגיאת SyntaxError"
+            },
+            {
+              "id": "d",
+              "label": "לא יודפס דבר"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! פייתון מפענחת זאת כ-(code == 'A') or 'B'; כיוון ש-'B' היא מחרוזת לא-ריקה היא נחשבת True, ולכן יודפס Match!",
+          "wrongFeedback": "איך פייתון מעריכה את החלק הימני של or כשהוא המחרוזת 'B' לבדה?",
+          "remediation": {
+            "explanation": "כל מחרוזת לא-ריקה נחשבת True בהקשר בוליאני. כדי לבדוק שוויון לשני ערכים חייבים לכתוב code == 'A' or code == 'B'.",
+            "example": "עבור status = 'off', גם if status == 'on' or 'active': ייכנס בטעות לענף ה-if!"
+          },
+          "codeBlock": "code = 'C'\nif code == 'A' or 'B':\n    print('Match')\nelse:\n    print('No')"
+        },
+        {
+          "id": "c6141_l03_u2_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה is_valid_pass(score, attended_all, has_bonus) המחזירה True אם הציון score הוא לפחות 60, או ש-score הוא לפחות 55 וגם מתקיים לפחות אחד מהשניים: attended_all הוא True או has_bonus הוא True. בכל מקרה אחר החזירו False.",
+          "starterCode": "def is_valid_pass(score, attended_all, has_bonus):\n    # השתמשו בסוגריים נכונים עם or ו-and\n    pass\n",
+          "testCases": [
+            {
+              "label": "ציון 60 עובר לבד",
+              "expr": "is_valid_pass(60, False, False)",
+              "expected": "True"
+            },
+            {
+              "label": "ציון 56 עם נוכחות מלאה",
+              "expr": "is_valid_pass(56, True, False)",
+              "expected": "True"
+            },
+            {
+              "label": "ציון 55 עם בונוס",
+              "expr": "is_valid_pass(55, False, True)",
+              "expected": "True"
+            },
+            {
+              "label": "ציון 57 בלי נוכחות ובלי בונוס",
+              "expr": "is_valid_pass(57, False, False)",
+              "expected": "False"
+            },
+            {
+              "label": "ציון 50 גם עם נוכחות ובונוס",
+              "expr": "is_valid_pass(50, True, True)",
+              "expected": "False"
+            }
+          ],
+          "solutionHint": "שימו לב לסוגריים: return (score >= 60) or (score >= 55 and (attended_all or has_bonus)).",
+          "correctFeedback": "מעולה! השימוש בסוגריים סביב (attended_all or has_bonus) מבטיח שה-and לא ייקשר לפני ה-or בצורה שגויה!",
+          "wrongFeedback": "בדקו את מקרה score=50 עם has_bonus=True: בלי סוגריים סביב (attended_all or has_bonus), הביטוי score >= 55 and attended_all or has_bonus היה מחזיר True בטעות!",
+          "remediation": {
+            "explanation": "כיוון ש-and קודם ל-or, השמטת סוגריים סביב (attended_all or has_bonus) גורמת ל-has_bonus להעביר גם תלמיד עם ציון 50.",
+            "example": "A and (B or C) שונה מ-(A and B) or C כאשר A=False ו-C=True."
+          }
+        },
+        {
+          "id": "c6141_l03_u2_add_c4",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה",
+          "prompt": "השלימו את המונחים החסרים בנוגע לאופרטורים לוגיים ומלכודות נפוצות:",
+          "wordBank": [
+            "and",
+            "or",
+            "not",
+            "True",
+            "False"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "בסדר הקדימויות הלוגי, האופרטור "
+            },
+            {
+              "type": "select",
+              "id": "c1",
+              "options": [
+                "בחרו...",
+                "not",
+                "and",
+                "or"
+              ],
+              "expected": "not",
+              "ariaLabel": "חזק ביותר בלוגיקה"
+            },
+            {
+              "type": "text",
+              "value": " קודם ל-and, והאופרטור "
+            },
+            {
+              "type": "select",
+              "id": "c2",
+              "options": [
+                "בחרו...",
+                "and",
+                "or",
+                "=="
+              ],
+              "expected": "and",
+              "ariaLabel": "קודם ל-or"
+            },
+            {
+              "type": "text",
+              "value": " קודם ל-or. בכתיבה השגויה day == 6 or 7, המספר 7 נחשב תמיד "
+            },
+            {
+              "type": "select",
+              "id": "c3",
+              "options": [
+                "בחרו...",
+                "True",
+                "False",
+                "0"
+              ],
+              "expected": "True",
+              "ariaLabel": "ערך אמת של 7"
+            },
+            {
+              "type": "text",
+              "value": " משום שכל מספר שונה מ-0 הוא אמת בהקשר בוליאני, ולכן יש לכתוב day == 6 or day == 7."
+            }
+          ],
+          "correctFeedback": "מצוין! not -> and -> or, וכל מספר שונה מ-0 נחשב True.",
+          "wrongFeedback": "זכרו ש-and חזק מ-or ושמספר שונה מאפס מוערך כ-True.",
+          "remediation": {
+            "explanation": "הבנת קדימות not > and > or והימנעות מקיצורים שגויים כמו x == 6 or 7 חיוניות לכתיבת תנאים נכונים.",
+            "example": "כדי לבדוק ש-x גדול מ-y וגם מ-z כותבים x > y and x > z."
           }
         }
       ]
@@ -253,10 +698,22 @@
           "prompt": "מה ידפיס קטע הקוד הבא?",
           "codeBlock": "speed = 115\nif speed > 60:\n    zone = 'Fast'\nelif speed > 100:\n    zone = 'Express'\nelse:\n    zone = 'Slow'\nprint(zone)",
           "options": [
-            { "id": "a", "label": "Express" },
-            { "id": "b", "label": "Fast" },
-            { "id": "c", "label": "Slow" },
-            { "id": "d", "label": "יודפסו גם Fast וגם Express" }
+            {
+              "id": "a",
+              "label": "Express"
+            },
+            {
+              "id": "b",
+              "label": "Fast"
+            },
+            {
+              "id": "c",
+              "label": "Slow"
+            },
+            {
+              "id": "d",
+              "label": "יודפסו גם Fast וגם Express"
+            }
           ],
           "correctOptionId": "b",
           "correctFeedback": "מדויק! התנאי הראשון (115 > 60) הוא True, ולכן zone מקבל 'Fast' וה-elif הבא כלל אינו נבדק.",
@@ -273,8 +730,19 @@
           "prompt": "שימו לב להבדל בין if נוסף לבין elif. מה ידפיס הקוד הבא?",
           "codeBlock": "temp = 35\nalerts = 0\nif temp > 20:\n    alerts += 1\nif temp > 30:\n    alerts += 1\nelif temp > 25:\n    alerts += 10\nprint(alerts)",
           "templateParts": [
-            { "type": "text", "value": "המספר שיודפס הוא: " },
-            { "type": "input", "id": "al", "placeholder": "מספר", "expected": "2", "numeric": true, "tolerance": 0, "ariaLabel": "ערך alerts" }
+            {
+              "type": "text",
+              "value": "המספר שיודפס הוא: "
+            },
+            {
+              "type": "input",
+              "id": "al",
+              "placeholder": "מספר",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "ערך alerts"
+            }
           ],
           "correctFeedback": "מצוין! ה-if הראשון מתקיים (alerts=1), ה-if השני עצמאי וגם מתקיים (alerts=2), וה-elif השייך לשני מדולג.",
           "wrongFeedback": "הפרידו בין שני הבלוקים: ה-if הראשון עומד בפני עצמו, וה-elif שייך רק ל-if השני (temp > 30).",
@@ -282,6 +750,170 @@
             "explanation": "כשכותבים שני משפטי if נפרדים, שניהם נבדקים זה אחר זה. רק elif המחובר ל-if שמעליו מדולג אם אותו if התקיים.",
             "example": "עבור x = 10: אם if x > 0: c += 1 ואחריו if x > 5: c += 2, התוצאה תהיה c += 3."
           }
+        },
+        {
+          "id": "c6141_l03_u3_add_c1",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "עקבו אחר השילוב של שני משפטי if נפרדים ו-elif והשלימו מה יודפס (ללא מירכאות):",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "המחרוזת שתודפס היא: "
+            },
+            {
+              "type": "input",
+              "id": "out",
+              "placeholder": "מחרוזת",
+              "expected": "AB",
+              "numeric": false,
+              "caseInsensitive": false,
+              "ariaLabel": "ערך out"
+            }
+          ],
+          "correctFeedback": "מדויק! 15 מתחלק ב-3 (נוסף 'A'), ה-if השני עצמאי וגם מתקיים (15 מתחלק ב-5, נוסף 'B'), וה-elif שלו מדולג -> 'AB'.",
+          "wrongFeedback": "בדקו איזה תנאי הוא if חדש ועצמאי ואיזה תנאי הוא elif הקשור ל-if שמעליו.",
+          "remediation": {
+            "explanation": "שני משפטי if נפרדים נבדקים שניהם בנפרד. ה-elif שייך רק ל-if שמייד מעליו ומדולג אם אותו if התקיים.",
+            "example": "אילו השורה החמישית הייתה elif n % 5 == 0:, היה מודפס 'A' בלבד."
+          },
+          "codeBlock": "n = 15\nout = ''\nif n % 3 == 0:\n    out += 'A'\nif n % 5 == 0:\n    out += 'B'\nelif n > 10:\n    out += 'C'\nprint(out)"
+        },
+        {
+          "id": "c6141_l03_u3_add_c2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה classify_temp(t) המקבלת טמפרטורה t ומחזירה: 'Hot' אם t >= 30, 'Warm' אם 20 <= t < 30, 'Cool' אם 10 <= t < 20, ו-'Cold' אם t < 10.",
+          "starterCode": "def classify_temp(t):\n    # השתמשו בשרשרת if / elif / else בסדר ספים יורד\n    pass\n",
+          "testCases": [
+            {
+              "label": "חם בדיוק בגבול 30",
+              "expr": "classify_temp(30)",
+              "expected": "'Hot'"
+            },
+            {
+              "label": "נעים בגבול 20",
+              "expr": "classify_temp(20)",
+              "expected": "'Warm'"
+            },
+            {
+              "label": "קריר ב-15",
+              "expr": "classify_temp(15)",
+              "expected": "'Cool'"
+            },
+            {
+              "label": "קר ב-9",
+              "expr": "classify_temp(9)",
+              "expected": "'Cold'"
+            },
+            {
+              "label": "טמפרטורה שלילית",
+              "expr": "classify_temp(-3)",
+              "expected": "'Cold'"
+            }
+          ],
+          "solutionHint": "בדקו קודם t >= 30, אחר כך elif t >= 20, אחר כך elif t >= 10, וב-else החזירו 'Cold'.",
+          "correctFeedback": "מעולה! סדר הספים היורד (30 -> 20 -> 10 -> else) מטפל במדויק בכל הטווחים ומקרי הגבול.",
+          "wrongFeedback": "ודאו שבדקתם את הסף הגבוה ביותר (30) ראשון ושעמדתם במקרי השוויון (>=).",
+          "remediation": {
+            "explanation": "בשרשרת if/elif עם >=, ירידה מהסף הגבוה לנמוך מבטיחה שכל טווח נגיש ומסווג בדיוק פעם אחת.",
+            "example": "עבור t = 25: t >= 30 הוא False, עוברים ל-elif t >= 20 שהוא True ומחזירים 'Warm'."
+          }
+        },
+        {
+          "id": "c6141_l03_u3_add_c3",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות (בדיקת עירנות)",
+          "prompt": "קראו את הפסקה על מבני בקרה if/elif/else. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "הזחה (indentation) אחידה בפייתון מגדירה אילו הוראות שייכות לגוף התנאי."
+            },
+            {
+              "id": "s2",
+              "text": "בשרשרת if...elif...else התנאים נבדקים מלמעלה למטה, ורק הענף הראשון שתנאו מתקיים מתבצע."
+            },
+            {
+              "id": "s3",
+              "text": "לכן כאשר בודקים ספים בעזרת >= יש להציב את הסף המחמיר/הגבוה יותר לפני הסף הנמוך."
+            },
+            {
+              "id": "s4",
+              "text": "לעומת זאת, שני משפטי if עוקבים הם עצמאיים וייתכן ששניהם יתבצעו באותה הרצה."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 2 שגוי: בשרשרת elif מתבצעים כל הענפים שתנאיהם מתקיימים."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 4 שגוי: אם ה-if הראשון התקיים, ה-if השני שמתחתיו מדולג תמיד."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 1 שגוי: הזחה בפייתון היא אסתטית בלבד ואינה משפיעה על ריצת הקוד."
+            }
+          ],
+          "correctFeedback": "מעולה! זיהיתם שכל ארבעת המשפטים נכונים לחלוטין ולא נפלתם במלכודת.",
+          "wrongFeedback": "קראו שוב בעיון: כל ארבע הטענות מדויקות לפי כללי פייתון!",
+          "remediation": {
+            "explanation": "הזחה קובעת בלוקים, שרשרת elif עוצרת בענף הראשון שמתקיים (לכן סדר הספים קריטי), ושני if נפרדים בלתי תלויים.",
+            "example": "עבור x = 100: ב-if x >= 90 / elif x >= 60 מתבצע רק הראשון; בשני if נפרדים יתבצעו שניהם."
+          }
+        },
+        {
+          "id": "c6141_l03_u3_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו מהי הטעות הלוגית בקטע הקוד הבא עבור score = 95, מדוע הענף 'Excellent' לעולם לא יתבצע, וכיצד לתקן:",
+          "placeholder": "הסבירו מה קורה ב-score = 95, למה elif score >= 90 בלתי נגיש, ואיך לתקן את סדר הבדיקות...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "תוצאה בפועל עבור score = 95",
+              "hintKeywords": [
+                "Pass",
+                "ראשון",
+                "60",
+                "נכנס"
+              ],
+              "modelPoint": "עבור score = 95 התנאי הראשון (score >= 60) הוא True, ולכן grade מקבל 'Pass' במקום 'Excellent'."
+            },
+            {
+              "id": "r2",
+              "label": "סיבת אי-הנגישות של elif score >= 90",
+              "hintKeywords": [
+                "elif",
+                "מדולג",
+                "ענף ראשון",
+                "כל מספר מעל 90",
+                "לעולם"
+              ],
+              "modelPoint": "בשרשרת if/elif מתבצע רק הענף הראשון שמתקיים; כל מספר >= 90 הוא גם >= 60 ולכן הענף השני מדולג תמיד."
+            },
+            {
+              "id": "r3",
+              "label": "הצעת תיקון בסדר הספים",
+              "hintKeywords": [
+                "90 לפני 60",
+                "קודם",
+                "score >= 90",
+                "להחליף סדר"
+              ],
+              "modelPoint": "התיקון הוא לבדוק תחילה if score >= 90: grade = 'Excellent' ורק אחר כך elif score >= 60: grade = 'Pass'."
+            }
+          ],
+          "correctFeedback": "ניתוח מדויק! הסברתם היטב את השפעת סדר הבדיקות בשרשרת elif.",
+          "wrongFeedback": "ודאו שהתייחסתם לערך שיתקבל עבור 95 ('Pass'), מדוע הענף השני לא נגיש, ומהו סדר הבדיקות התקין.",
+          "remediation": {
+            "explanation": "בשרשרת elif חובה לבדוק תחילה את המקרה המצומצם/המחמיר יותר (כאן >= 90) ורק אחר כך את הכללי יותר (>= 60).",
+            "example": "כך גם במדרגות הנחה: בודקים קנייה מעל 500 לפני קנייה מעל 200."
+          },
+          "codeBlock": "if score >= 60:\n    grade = 'Pass'\nelif score >= 90:\n    grade = 'Excellent'\nelse:\n    grade = 'Fail'"
         }
       ]
     },
@@ -326,10 +958,30 @@
           "prompt": "חזו את שני הערכים שידפיס הביטוי המותנה עם ההשוואה המשורשרת (כתבו ללא מירכאות):",
           "codeBlock": "for pts in [82, 75]:\n    label = 'Gold' if 80 <= pts <= 100 else 'Standard'\n    print(label)",
           "templateParts": [
-            { "type": "text", "value": "עבור pts = 82 יודפס: " },
-            { "type": "input", "id": "t1", "placeholder": "תווית", "expected": "Gold", "numeric": false, "ariaLabel": "פלט עבור 82" },
-            { "type": "text", "value": " , ועבור pts = 75 יודפס: " },
-            { "type": "input", "id": "t2", "placeholder": "תווית", "expected": "Standard", "numeric": false, "ariaLabel": "פלט עבור 75" }
+            {
+              "type": "text",
+              "value": "עבור pts = 82 יודפס: "
+            },
+            {
+              "type": "input",
+              "id": "t1",
+              "placeholder": "תווית",
+              "expected": "Gold",
+              "numeric": false,
+              "ariaLabel": "פלט עבור 82"
+            },
+            {
+              "type": "text",
+              "value": " , ועבור pts = 75 יודפס: "
+            },
+            {
+              "type": "input",
+              "id": "t2",
+              "placeholder": "תווית",
+              "expected": "Standard",
+              "numeric": false,
+              "ariaLabel": "פלט עבור 75"
+            }
           ],
           "correctFeedback": "מצוין! 82 נמצא בטווח [80, 100] ולכן מתקבל 'Gold', ואילו 75 מחוץ לטווח ולכן מתקבל 'Standard'.",
           "wrongFeedback": "בדקו האם 80 <= pts <= 100 מחזיר True או False לכל אחד מהערכים.",
@@ -345,12 +997,36 @@
           "prompt": "כתבו את הפונקציה ticket_price(age, is_student) המחזירה את מחיר הכרטיס בשקלים לפי הכללים הבאים: מתחת לגיל 6 המחיר 0; מגיל 6 עד 17 כולל המחיר 20; מגיל 65 ומעלה המחיר 25; בגילים 18 עד 64 כולל – אם is_student הוא True המחיר 30, ואחרת 50.",
           "starterCode": "def ticket_price(age, is_student):\n    # החזירו את מחיר הכרטיס לפי הגיל וסטטוס הסטודנט\n    pass\n",
           "testCases": [
-            { "label": "פעוט (גיל 5)", "expr": "ticket_price(5, False)", "expected": "0" },
-            { "label": "גבול תחתון ילד (גיל 6)", "expr": "ticket_price(6, False)", "expected": "20" },
-            { "label": "גבול עליון נוער (גיל 17)", "expr": "ticket_price(17, True)", "expected": "20" },
-            { "label": "סטודנט מבוגר (גיל 22)", "expr": "ticket_price(22, True)", "expected": "30" },
-            { "label": "מבוגר רגיל (גיל 40)", "expr": "ticket_price(40, False)", "expected": "50" },
-            { "label": "אזרח ותיק (גיל 65)", "expr": "ticket_price(65, True)", "expected": "25" }
+            {
+              "label": "פעוט (גיל 5)",
+              "expr": "ticket_price(5, False)",
+              "expected": "0"
+            },
+            {
+              "label": "גבול תחתון ילד (גיל 6)",
+              "expr": "ticket_price(6, False)",
+              "expected": "20"
+            },
+            {
+              "label": "גבול עליון נוער (גיל 17)",
+              "expr": "ticket_price(17, True)",
+              "expected": "20"
+            },
+            {
+              "label": "סטודנט מבוגר (גיל 22)",
+              "expr": "ticket_price(22, True)",
+              "expected": "30"
+            },
+            {
+              "label": "מבוגר רגיל (גיל 40)",
+              "expr": "ticket_price(40, False)",
+              "expected": "50"
+            },
+            {
+              "label": "אזרח ותיק (גיל 65)",
+              "expr": "ticket_price(65, True)",
+              "expected": "25"
+            }
           ],
           "solutionHint": "השתמשו בשרשרת if / elif / else: תחילה age < 6, אחר כך 6 <= age <= 17, אחר כך age >= 65, ובענף ה-else החזירו 30 if is_student else 50.",
           "correctFeedback": "עבודה מעולה! כל מקרי הקצה (6, 17, 65 וסטודנט מול רגיל) עברו בהצלחה.",
@@ -373,6 +1049,146 @@
             "explanation": "בקינון if, אם התנאי החיצוני הוא False – בוודאות לא ייכנסו לתנאי הפנימי (גם אם ערכו לא ידוע). אך כאן החיצוני הוא True, ולכן ביצוע ההדפסה הפנימית תלוי לחלוטין ב-has_coupon הלא-ידוע.",
             "example": "אילו order_total היה 50, התשובה הייתה 'לא נכון' בוודאות גם בלי לדעת את has_coupon, כי התנאי החיצוני נכשל."
           }
+        },
+        {
+          "id": "c6141_l03_u4_add_c1",
+          "type": "tf_unknown",
+          "difficultyTag": "ניתוח לוגי",
+          "prompt": "בקטע הקוד הבא ידוע רק ש-order_total = 50, אך ערכו של has_coupon אינו ידוע. קבעו האם הטענה 'הקוד ידפיס Discount applied' היא נכונה, שגויה, או אי אפשר לדעת:",
+          "correctAnswer": "false",
+          "correctFeedback": "מדויק! התנאי החיצוני (50 >= 100) הוא False, ולכן כל הגוש המוזח תחתיו מדולג במלואו — ההדפסה בוודאות לא תתבצע, בלי קשר ל-has_coupon!",
+          "wrongFeedback": "בדקו קודם את התנאי החיצוני: האם 50 >= 100 מתקיים בכלל?",
+          "remediation": {
+            "explanation": "בקינון if, כאשר התנאי החיצוני הוא False, התוכנית כלל אינה מגיעה לתנאי הפנימי ולכן אפשר לפסול את ביצועו בוודאות גם בלי לדעת את המשתנה הפנימי.",
+            "example": "רק אילו order_total היה 100 ומעלה, ההדפסה הייתה תלויה ב-has_coupon (אי אפשר לדעת)."
+          },
+          "codeBlock": "if order_total >= 100:\n    print('Free shipping')\n    if has_coupon:\n        print('Discount applied')"
+        },
+        {
+          "id": "c6141_l03_u4_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "מעקב קינון",
+          "prompt": "שימו לב היטב לרמת ההזחה של כל else בקטע הקוד הבא. מה יודפס עבור x = 5, y = -2?",
+          "options": [
+            {
+              "id": "a",
+              "label": "P1"
+            },
+            {
+              "id": "b",
+              "label": "P2"
+            },
+            {
+              "id": "c",
+              "label": "P3"
+            },
+            {
+              "id": "d",
+              "label": "לא יודפס דבר"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctFeedback": "מדויק! x > 0 מתקיים (5 > 0) ולכן נכנסים לבלוק החיצוני; y > 0 הוא False (-2 > 0), ולכן מתבצע ה-else הפנימי שמדפיס P2.",
+          "wrongFeedback": "עקבו בקו אנכי: ה-else של P2 נמצא באותה הזחה כמו if y > 0, וה-else של P3 שייך ל-if x > 0.",
+          "remediation": {
+            "explanation": "בפייתון, רמת ההזחה קובעת במדויק לאיזה if משויך כל else. כיוון ש-x > 0 היה True, ה-else החיצוני (P3) מדולג, ובתוך הבלוק הפנימי מתבצע P2.",
+            "example": "עבור x = -1, y = 5: התנאי החיצוני False ולכן מתבצע ה-else החיצוני ומודפס P3."
+          },
+          "codeBlock": "x, y = 5, -2\nif x > 0:\n    if y > 0:\n        print('P1')\n    else:\n        print('P2')\nelse:\n    print('P3')"
+        },
+        {
+          "id": "c6141_l03_u4_add_c3",
+          "type": "fill_blank",
+          "difficultyTag": "חיזוי פלט",
+          "prompt": "חזו את שלוש התוצאות של ההשוואות המשורשרות והביטוי המותנה המקוצר:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "5 <= a <= 10 -> "
+            },
+            {
+              "type": "select",
+              "id": "c1",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "5 <= a <= 10"
+            },
+            {
+              "type": "text",
+              "value": " , 5 < a < 10 -> "
+            },
+            {
+              "type": "select",
+              "id": "c2",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "5 < a < 10"
+            },
+            {
+              "type": "text",
+              "value": " , תוצאת ה-ternary -> "
+            },
+            {
+              "type": "input",
+              "id": "c3",
+              "placeholder": "מילה",
+              "expected": "OUT",
+              "numeric": false,
+              "caseInsensitive": false,
+              "ariaLabel": "תוצאת ternary"
+            }
+          ],
+          "correctFeedback": "מצוין! 10 מקיים 5 <= 10 <= 10 (True), אינו מקיים 5 < 10 < 10 (False), ולכן גם ב-1 <= a < 10 התנאי False ומתקבל 'OUT'.",
+          "wrongFeedback": "בדקו את סימני הגבול <= לעומת < כאשר a = 10!",
+          "remediation": {
+            "explanation": "השוואה משורשרת low <= a <= high כוללת את שני הגבולות, בעוד low <= a < high אינה כוללת את high.",
+            "example": "עבור a = 9: גם 5 < a < 10 וגם 1 <= a < 10 היו True."
+          },
+          "codeBlock": "a = 10\nprint(5 <= a <= 10, 5 < a < 10, 'OK' if 1 <= a < 10 else 'OUT')"
+        },
+        {
+          "id": "c6141_l03_u4_add_c4",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט",
+          "prompt": "ממשו את הפונקציה shipping_label(weight, is_express) המקבלת משקל חיובי weight ומשתנה בוליאני is_express: אם 0 < weight <= 5 החזירו 'Fast-Light' אם is_express הוא True אחרת 'Std-Light'; אם weight > 5 החזירו 'Fast-Heavy' אם is_express הוא True אחרת 'Std-Heavy'.",
+          "starterCode": "def shipping_label(weight, is_express):\n    # השתמשו בהשוואה משורשרת ובביטוי מותנה מקוצר או קינון if\n    pass\n",
+          "testCases": [
+            {
+              "label": "קל ומהיר בגבול 5",
+              "expr": "shipping_label(5, True)",
+              "expected": "'Fast-Light'"
+            },
+            {
+              "label": "קל ורגיל",
+              "expr": "shipping_label(2.5, False)",
+              "expected": "'Std-Light'"
+            },
+            {
+              "label": "כבד ומהיר",
+              "expr": "shipping_label(6, True)",
+              "expected": "'Fast-Heavy'"
+            },
+            {
+              "label": "כבד ורגיל",
+              "expr": "shipping_label(12, False)",
+              "expected": "'Std-Heavy'"
+            }
+          ],
+          "solutionHint": "בדקו if 0 < weight <= 5: return 'Fast-Light' if is_express else 'Std-Light' וב-else החזירו 'Fast-Heavy' if is_express else 'Std-Heavy'.",
+          "correctFeedback": "מעולה! שילבתם השוואה משורשרת, הסתעפות וביטוי מותנה מקוצר בצורה נקייה ומדויקת.",
+          "wrongFeedback": "בדקו את מקרה הגבול weight == 5 (הוא עדיין נחשב Light בזכות <= 5) ואת האיות המדויק של התוויות.",
+          "remediation": {
+            "explanation": "שילוב if/else עם ביטוי מותנה מקוצר (A if cond else B) מפחית קינון עמוק ושומר על קוד קריא מאוד.",
+            "example": "עבור weight=5, is_express=False: 0 < 5 <= 5 הוא True ולכן מוחזר 'Std-Light'."
+          }
         }
       ]
     }
@@ -385,10 +1201,22 @@
       "difficultyTag": "חיזוק",
       "prompt": "מדוע שורת הקוד if count = 5: גורמת לשגיאה בפייתון?",
       "options": [
-        { "id": "a", "label": "כי חסרים סוגריים סביב התנאי" },
-        { "id": "b", "label": "כי = היא פעולת השמה, ובדיקת שוויון בתנאי דורשת ==" },
-        { "id": "c", "label": "כי count היא מילה שמורה בפייתון" },
-        { "id": "d", "label": "כי אי אפשר להשוות משתנה למספר שלם" }
+        {
+          "id": "a",
+          "label": "כי חסרים סוגריים סביב התנאי"
+        },
+        {
+          "id": "b",
+          "label": "כי = היא פעולת השמה, ובדיקת שוויון בתנאי דורשת =="
+        },
+        {
+          "id": "c",
+          "label": "כי count היא מילה שמורה בפייתון"
+        },
+        {
+          "id": "d",
+          "label": "כי אי אפשר להשוות משתנה למספר שלם"
+        }
       ],
       "correctOptionId": "b",
       "correctFeedback": "נכון! בדיקת שוויון נכתבת עם == (if count == 5:), ואילו = בודד מיועד להשמה וגורם ל-SyntaxError בתוך if.",
@@ -406,10 +1234,22 @@
       "prompt": "מה יודפס בעקבות הרצת הקוד הבא (שימו לב לבאג הנפוץ בתנאי)?",
       "codeBlock": "a, b, c = 8, 5, 20\nif a > b and c:\n    print('A wins')\nelse:\n    print('Not A')",
       "options": [
-        { "id": "a", "label": "Not A (כי 8 אינו גדול מ-20)" },
-        { "id": "b", "label": "A wins (כי a > b הוא True וגם bool(20) הוא True)" },
-        { "id": "c", "label": "שגיאת TypeError" },
-        { "id": "d", "label": "לא יודפס דבר" }
+        {
+          "id": "a",
+          "label": "Not A (כי 8 אינו גדול מ-20)"
+        },
+        {
+          "id": "b",
+          "label": "A wins (כי a > b הוא True וגם bool(20) הוא True)"
+        },
+        {
+          "id": "c",
+          "label": "שגיאת TypeError"
+        },
+        {
+          "id": "d",
+          "label": "לא יודפס דבר"
+        }
       ],
       "correctOptionId": "b",
       "correctFeedback": "מדויק! פייתון בודקת (8 > 5) and bool(20), כלומר True and True, ולכן מודפס 'A wins' למרות ש-c גדול מ-a!",
@@ -426,12 +1266,29 @@
       "difficultyTag": "חיזוק",
       "prompt": "סדרו את ענפי ה-if/elif/else הבאים בסדר הנכון מלמעלה למטה כך שכל טווח אחוזי סוללה יהיה נגיש ויסווג כראוי:",
       "items": [
-        { "id": "s_low", "label": "elif battery >= 15: status = 'Low'" },
-        { "id": "s_else", "label": "else: status = 'Critical'" },
-        { "id": "s_full", "label": "if battery >= 80: status = 'High'" },
-        { "id": "s_mid", "label": "elif battery >= 40: status = 'Medium'" }
+        {
+          "id": "s_low",
+          "label": "elif battery >= 15: status = 'Low'"
+        },
+        {
+          "id": "s_else",
+          "label": "else: status = 'Critical'"
+        },
+        {
+          "id": "s_full",
+          "label": "if battery >= 80: status = 'High'"
+        },
+        {
+          "id": "s_mid",
+          "label": "elif battery >= 40: status = 'Medium'"
+        }
       ],
-      "correctOrder": ["s_full", "s_mid", "s_low", "s_else"],
+      "correctOrder": [
+        "s_full",
+        "s_mid",
+        "s_low",
+        "s_else"
+      ],
       "correctFeedback": "מעולה! בבדיקת ספים באמצעות >= חייבים לרדת מהסף הגבוה ביותר (80) לנמוך ביותר (15) ולסיים ב-else.",
       "wrongFeedback": "חשבו מה יקרה עבור battery = 90 אם >= 15 או >= 40 יופיעו לפני >= 80!",
       "remediation": {
@@ -447,10 +1304,32 @@
       "prompt": "חשבו מה ערך המשתנה fee בכל אחד משני המקרים:",
       "codeBlock": "# מקרה 1: weight = 5\nfee1 = 0 if 5 <= 5 else 15\n# מקרה 2: weight = 8\nfee2 = 0 if 8 <= 5 else 15",
       "templateParts": [
-        { "type": "text", "value": "fee1 = " },
-        { "type": "input", "id": "rf1", "placeholder": "מספר", "expected": "0", "numeric": true, "tolerance": 0, "ariaLabel": "fee1" },
-        { "type": "text", "value": " , fee2 = " },
-        { "type": "input", "id": "rf2", "placeholder": "מספר", "expected": "15", "numeric": true, "tolerance": 0, "ariaLabel": "fee2" }
+        {
+          "type": "text",
+          "value": "fee1 = "
+        },
+        {
+          "type": "input",
+          "id": "rf1",
+          "placeholder": "מספר",
+          "expected": "0",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "fee1"
+        },
+        {
+          "type": "text",
+          "value": " , fee2 = "
+        },
+        {
+          "type": "input",
+          "id": "rf2",
+          "placeholder": "מספר",
+          "expected": "15",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "fee2"
+        }
       ],
       "correctFeedback": "נכון! עבור 5 מתקיים 5 <= 5 ולכן מוחזר 0, ועבור 8 התנאי False ולכן מוחזר 15.",
       "wrongFeedback": "בדקו את התנאי באמצע הביטוי (<= 5): אם הוא True נבחר הערך שמשמאל ל-if, אחרת הערך שמימין ל-else.",
@@ -458,6 +1337,247 @@
         "explanation": "בביטוי המקוצר X if cond else Y, ערך הגבול 5 מקיים את <= 5 ולכן בוחר ב-X (כלומר 0), ו-8 אינו מקיים ולכן בוחר ב-Y (כלומר 15).",
         "example": "באותו אופן, discount = 10 if items >= 3 else 0 מחזיר 10 כש-items=3 ו-0 כש-items=2."
       }
+    },
+    {
+      "id": "c6141_l03_u1_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "הערך 'False' (בתוך גרשיים) הוא מטיפוס str ולא מטיפוס bool.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! כל טקסט בגרשיים הוא מחרוזת (str), ורק False ללא גרשיים הוא ערך בוליאני.",
+      "wrongFeedback": "התבוננו בגרשיים סביב 'False' — מהו הטיפוס של כל ערך המוקף בגרשיים?",
+      "remediation": {
+        "explanation": "בפייתון type('False') הוא <class 'str'> (אורך 5), ורק type(False) הוא <class 'bool'>.",
+        "example": "אפילו בתוך if 'False': התנאי מתקיים כי זו מחרוזת לא-ריקה!"
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l03_u1_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "איזו משורות הקוד הבאות תגרום לשגיאת NameError בהרצה בסביבה נקייה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "flag = True"
+        },
+        {
+          "id": "b",
+          "label": "flag = 'true'"
+        },
+        {
+          "id": "c",
+          "label": "flag = true"
+        },
+        {
+          "id": "d",
+          "label": "flag = (5 == 5)"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "מדויק! true באות קטנה אינה מילה שמורה בפייתון, ולכן פייתון מחפשת משתנה בשם true ונכשלת עם NameError.",
+      "wrongFeedback": "זכרו שפייתון רגישה לאותיות גדולות וקטנות — איך נכתבים True ו-False?",
+      "remediation": {
+        "explanation": "הערכים הבוליאניים הם True ו-False באות ראשונה גדולה בלבד; כתיבת true או false באותיות קטנות מתפרשת כשם משתנה.",
+        "example": "flag = False תקין, ואילו flag = false גורם ל-NameError."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l03_u2_add_r1",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק",
+      "prompt": "חזו את שלוש התוצאות הבוליאניות לפי סדר הקדימויות (השוואות -> not -> and -> or):",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "not (5 > 3) -> "
+        },
+        {
+          "type": "select",
+          "id": "b1",
+          "options": [
+            "בחרו...",
+            "True",
+            "False"
+          ],
+          "expected": "False",
+          "ariaLabel": "ביטוי 1"
+        },
+        {
+          "type": "text",
+          "value": " , 2 < 4 and 4 < 1 or 3 == 3 -> "
+        },
+        {
+          "type": "select",
+          "id": "b2",
+          "options": [
+            "בחרו...",
+            "True",
+            "False"
+          ],
+          "expected": "True",
+          "ariaLabel": "ביטוי 2"
+        },
+        {
+          "type": "text",
+          "value": " , not False and False -> "
+        },
+        {
+          "type": "select",
+          "id": "b3",
+          "options": [
+            "בחרו...",
+            "True",
+            "False"
+          ],
+          "expected": "False",
+          "ariaLabel": "ביטוי 3"
+        }
+      ],
+      "correctFeedback": "מצוין! not True = False; (True and False) or True = True; (not False) and False = True and False = False.",
+      "wrongFeedback": "בדקו את הקדימות בביטוי 2: (2<4 and 4<1) הוא False, ואז False or (3==3) הוא True!",
+      "remediation": {
+        "explanation": "פייתון מבצעת קודם את ההשוואות, אחר כך not, אחר כך and, ורק בסוף or.",
+        "example": "not True or True שווה (False) or True -> True."
+      },
+      "codeBlock": "print(not (5 > 3), 2 < 4 and 4 < 1 or 3 == 3, not False and False)",
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l03_u2_add_r2",
+      "type": "multi_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "סמנו את כל התנאים שבודקים באופן נכון ומדויק האם המשתנה grade שווה ל-'A' או ל-'B':",
+      "options": [
+        {
+          "id": "o1",
+          "label": "grade == 'A' or grade == 'B'",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "label": "(grade == 'A') or (grade == 'B')",
+          "correct": true
+        },
+        {
+          "id": "o3",
+          "label": "not (grade != 'A' and grade != 'B')",
+          "correct": true
+        },
+        {
+          "id": "o4",
+          "label": "grade == 'A' or 'B'",
+          "correct": false
+        },
+        {
+          "id": "o5",
+          "label": "grade == 'A' and 'B'",
+          "correct": false
+        }
+      ],
+      "correctFeedback": "מעולה! כל שלושת הניסוחים הנכונים משווים את grade לשני הערכים במפורש, ונמנעתם מהמלכודת של 'B' כביטוי עצמאי.",
+      "wrongFeedback": "בדקו את o4 ו-o5: 'B' לבדה אינה השוואה מול grade אלא מחרוזת לא-ריקה שנחשבת True!",
+      "remediation": {
+        "explanation": "יש לחזור במפורש על שם המשתנה וההשוואה בשני צידי or/and. חוק דה-מורגן גם מאשר ש-not (grade != 'A' and grade != 'B') שקול ל-grade == 'A' or grade == 'B'.",
+        "example": "עבור grade = 'C': grade == 'A' or 'B' מחזיר 'B' (נחשב True!), בעוד grade == 'A' or grade == 'B' מחזיר False."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l03_u3_add_r1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יודפס בהרצת קטע הקוד הבא כאשר num = 0?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Positive"
+        },
+        {
+          "id": "b",
+          "label": "Negative"
+        },
+        {
+          "id": "c",
+          "label": "Zero"
+        },
+        {
+          "id": "d",
+          "label": "לא יודפס דבר"
+        }
+      ],
+      "correctOptionId": "c",
+      "correctFeedback": "נכון! שני התנאים הראשונים (0 > 0 ו-0 < 0) הם False, ולכן מתבצע ענף ה-else ומדפיס Zero.",
+      "wrongFeedback": "בדקו את שני התנאים החדים (> ו-<) עבור num = 0.",
+      "remediation": {
+        "explanation": "ענף else במבנה if...elif...else מתבצע כאשר כל התנאים שמעליו החזירו False.",
+        "example": "עבור num = -4 התנאי השני מתקיים ומודפס Negative."
+      },
+      "codeBlock": "num = 0\nif num > 0:\n    print('Positive')\nelif num < 0:\n    print('Negative')\nelse:\n    print('Zero')",
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l03_u3_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "בשרשרת if ... elif ... else, ייתכן שיתבצעו גם בלוק ה-if וגם בלוק ה-elif באותה הרצה אם שני התנאים אמיתיים.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! בשרשרת if...elif...else מתבצע לכל היותר ענף אחד — הראשון שתנאו מתקיים.",
+      "wrongFeedback": "זכרו את ההבדל בין elif לבין משפט if חדש ועצמאי.",
+      "remediation": {
+        "explanation": "ברגע שתנאי ה-if התקיים, פייתון מדלגת על כל ה-elif וה-else המוצמדים אליו.",
+        "example": "רק אם נכתוב שני משפטי if נפרדים יוכלו שניהם להתבצע."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l03_u4_add_r1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "לאיזה ביטוי לוגי שקולה ההשוואה המשורשרת 10 <= x < 20 בפייתון?",
+      "options": [
+        {
+          "id": "a",
+          "label": "(10 <= x) or (x < 20)"
+        },
+        {
+          "id": "b",
+          "label": "(10 <= x) and (x < 20)"
+        },
+        {
+          "id": "c",
+          "label": "(10 < x) and (x <= 20)"
+        },
+        {
+          "id": "d",
+          "label": "not (x < 10) or not (x >= 20)"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! השוואה משורשרת בודקת ששני התנאים מתקיימים בו-זמנית (and) ושומרת בדיוק על סימני <= ו-<.",
+      "wrongFeedback": "בדקו הן את האופרטור הלוגי (and, לא or) והן אילו גבולות כוללים שוויון (10 כלול, 20 לא).",
+      "remediation": {
+        "explanation": "השוואה משורשרת a <= x < b שקולה תמיד ל-(a <= x) and (x < b).",
+        "example": "עבור x = 20: 10 <= 20 הוא True אך 20 < 20 הוא False -> False."
+      },
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l03_u4_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "בקינון תנאים בפייתון, כל ענף else שייך ל-if שנמצא באותה רמת הזחה בדיוק.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! ההזחה קובעת את השיוך של else ל-if המתאים לו.",
+      "wrongFeedback": "היזכרו בכלל ההזחה ביחידה 4 של שיעור 3.",
+      "remediation": {
+        "explanation": "הזחה שגויה של else מזיזה אותו משיוך ל-if פנימי לשיוך ל-if חיצוני (או להפך) ומשנה את הלוגיקה.",
+        "example": "כדי לוודא למי שייך else, מתבוננים בקו האנכי מעליו עד ל-if שבאותה הזחה."
+      },
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "verified_exact"
 }

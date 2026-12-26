@@ -13,8 +13,9 @@ import { renderWidget } from './widgets.js';
 import { renderQuestionCard } from './questions.js';
 import { renderMasteryView } from './mastery.js';
 import { buildExportPrompt } from './prompt-export.js';
-import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, setRenderCourseContext } from './bidi.js';
+import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, setRenderCourseContext, isolateLtrPlain } from './bidi.js';
 import { renderSyncDialogBody, renderManageDialogBody } from './sync-ui.js';
+import { evaluateLessonReadiness } from './readiness-check.js';
 
 const cache = {
   catalog: null,
@@ -77,24 +78,28 @@ async function getCourseIndex(courseId, indexPath) {
   }
   if (!base) throw new Error(`לא נמצא אינדקס עבור הקורס ${courseId}`);
 
-  // Merge any custom imported lessons for this course
+  // Merge any custom imported lessons for this course (ALWAYS 'pending_review' — never auto-marked 'ready')
   const customLessons = Object.values(bundles.lessons || {}).filter((l) => l.courseId === courseId);
   for (const cl of customLessons) {
     const existingIdx = base.lessons.findIndex((l) => l.id === cl.lessonId);
+    const readiness = cl.__readiness || evaluateLessonReadiness(cl);
     const meta = {
       id: cl.lessonId,
       number: cl.lessonNumber || base.lessons.length + 1,
       displayLabel: cl.displayLabel || (existingIdx >= 0 ? base.lessons[existingIdx].displayLabel : undefined),
       title: (cl.title || cl.lessonId).replace(/^שיעור\s+\d+:\s*/, ''),
-      status: 'ready',
-      statusLabel: existingIdx >= 0 ? 'ייבוא מקומי (גובר על ברירת המחדל)' : 'מותאם אישית (מיובא)',
+      status: 'pending_review',
+      statusLabel: existingIdx >= 0
+        ? 'טיוטה מקומית — ממתין לבדיקה (גובר מקומית)'
+        : 'טיוטה מקומית — ממתין לבדיקה',
       dataPath: null,
       isCustom: true,
       overridesDefault: existingIdx >= 0,
+      readiness,
       unitCount: (cl.units || []).length,
       questionCount: (cl.units || []).reduce((a, u) => a + (u.questions || []).length, 0),
       officialFile: (cl.officialSources && cl.officialSources[0] && cl.officialSources[0].file) || 'קובץ מיובא',
-      gaps: []
+      gaps: readiness.gaps || []
     };
     if (existingIdx >= 0) base.lessons[existingIdx] = meta;
     else base.lessons.push(meta);
@@ -539,7 +544,8 @@ async function renderCourseView(courseId) {
     const lp = lessonProg[l.id] || { done: 0, total: 0 };
     const row = document.createElement('article');
     row.className = 'lesson-row' + (l.status === 'ready' ? (isVerify ? ' is-ready is-verify' : ' is-ready') : '');
-    const badgeCls = (isVerify || l.overridesDefault) ? 'badge-warn' : l.status === 'ready' ? 'badge-active' : 'badge-pending';
+    const isPendingReview = l.status === 'pending_review';
+    const badgeCls = (isVerify || l.overridesDefault || isPendingReview) ? 'badge-warn' : l.status === 'ready' ? 'badge-active' : 'badge-pending';
     const warnHtml = l.verificationNotice
       ? `<p class="lesson-warning">⚠ ${formatRtlSafeHtml(l.verificationNotice)}</p>`
       : '';
@@ -565,7 +571,9 @@ async function renderCourseView(courseId) {
       <div>
         ${l.status === 'ready'
           ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}" class="btn btn-primary btn-sm">${lp.done > 0 ? 'המשך לימוד' : 'התחל לימוד'}</a>`
-          : `<button type="button" class="btn btn-ghost btn-sm" disabled>לא זמין</button>`}
+          : l.status === 'pending_review'
+            ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}" class="btn btn-secondary btn-sm">בדיקת טיוטה מקומית</a>`
+            : `<button type="button" class="btn btn-ghost btn-sm" disabled>לא זמין</button>`}
       </div>
     `;
     list.appendChild(row);
@@ -640,13 +648,19 @@ async function renderLessonView(courseId, lessonId) {
     app.appendChild(vb);
   }
 
-  if (lessonMeta.isCustom) {
+  if (lessonMeta.isCustom || lessonData.__reviewStatus === 'pending_review') {
+    const rep = lessonMeta.readiness || lessonData.__readiness || evaluateLessonReadiness(lessonData);
+    const checksList = rep.checks.map((c) =>
+      `<li>${c.passed ? '✓' : '✗'} <strong>${escapeHtml(c.label)}</strong>${c.details.length ? `: ${escapeHtml(c.details.slice(0, 3).join(' · '))}` : ''}</li>`
+    ).join('');
     const ov = document.createElement('div');
     ov.className = 'verification-banner';
     ov.setAttribute('role', 'note');
-    ov.innerHTML = lessonMeta.overridesDefault
-      ? '<strong>ייבוא מקומי פעיל (גובר על ברירת המחדל):</strong> שיעור זה נטען מייבוא מקומי בדפדפן זה בלבד ואינו משנה את נתוני ברירת המחדל למשתמשים אחרים. להשוואה מול גרסת ברירת המחדל הנקייה פתחו חלון פרטי נקי, או הסירו את הייבוא דרך <strong>📦 ייבוא / ייצוא</strong> בלי לאפס נתוני לימוד.'
-      : '<strong>ייבוא מקומי בדפדפן זה בלבד:</strong> שיעור מותאם זה נשמר בדפדפן זה בלבד ואינו משנה את נתוני ברירת המחדל למשתמשים אחרים.';
+    ov.innerHTML = `
+      <strong>טיוטה מקומית — ממתין לבדיקה (${lessonMeta.overridesDefault ? 'גובר מקומית על ברירת המחדל בדפדפן זה בלבד' : 'מקומי לדפדפן זה בלבד'}):</strong>
+      ייבוא מקומי אינו מסמן חומר כמוכן ואינו מפרסם את האתר. להשוואה מול ברירת המחדל פתחו חלון פרטי נקי, או הסירו את הטיוטה דרך <strong>📦 ייבוא / ייצוא</strong> בלי לאפס נתוני לימוד.
+      <ul style="margin:0.45rem 0 0;padding-inline-start:1.2rem;font-size:0.84rem;">${checksList}</ul>
+    `;
     app.appendChild(ov);
   }
 
@@ -703,7 +717,7 @@ async function renderLessonView(courseId, lessonId) {
   sideResetBtn.style.inlineSize = '100%';
   sideResetBtn.textContent = 'איפוס יחידה נוכחית';
   sideResetBtn.addEventListener('click', () => {
-    askConfirm(`לאפס את כל התשובות ביחידה ${activeUnit.number} (${activeUnit.title})?`, () => {
+    askConfirm(`לאפס את כל התשובות ביחידה ${activeUnit.number} (${isolateLtrPlain(activeUnit.title)})?`, () => {
       resetUnit(courseId, lessonId, activeUnit, lessonData.reinforcementQuestions);
       renderLessonView(courseId, lessonId);
     });
@@ -821,7 +835,7 @@ async function renderLessonView(courseId, lessonId) {
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'btn btn-secondary';
-    prevBtn.textContent = `→ הקודם: ${prevUnit.title}`;
+    prevBtn.innerHTML = `→ הקודם: ${formatRtlSafeHtml(prevUnit.title)}`;
     prevBtn.addEventListener('click', () => {
       setActiveUnit(courseId, lessonId, prevUnit.id);
       renderLessonView(courseId, lessonId);
@@ -837,7 +851,7 @@ async function renderLessonView(courseId, lessonId) {
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'btn btn-primary';
-    nextBtn.textContent = `הבא: ${nextUnit.title} ←`;
+    nextBtn.innerHTML = `הבא: ${formatRtlSafeHtml(nextUnit.title)} ←`;
     nextBtn.addEventListener('click', () => {
       setActiveUnit(courseId, lessonId, nextUnit.id);
       renderLessonView(courseId, lessonId);
@@ -873,8 +887,10 @@ async function renderMasteryPage(courseId, lessonId) {
   setRenderCourseContext(courseId);
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
+  if (!courseMeta) { window.location.hash = '#/'; return; }
   const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
   const lessonMeta = courseIndex.lessons.find((l) => l.id === lessonId);
+  if (!lessonMeta) { window.location.hash = `#/course/${courseId}`; return; }
   const lessonData = await getLessonData(courseId, lessonId, lessonMeta.dataPath);
   currentLessonContext = { courseId, lessonId, lessonData };
   const state = loadLessonState(courseId, lessonId);
@@ -894,13 +910,13 @@ async function renderMasteryPage(courseId, lessonId) {
       window.location.hash = `#/course/${courseId}/lesson/${lessonId}`;
     },
     onResetUnit: (unit) => {
-      askConfirm(`לאפס את ההתקדמות ביחידה ${unit.number}: ${unit.title}?`, () => {
+      askConfirm(`לאפס את ההתקדמות ביחידה ${unit.number}: ${isolateLtrPlain(unit.title)}?`, () => {
         resetUnit(courseId, lessonId, unit, lessonData.reinforcementQuestions);
         renderMasteryPage(courseId, lessonId);
       });
     },
     onResetLesson: () => {
-      askConfirm(`לאפס את כל ההתקדמות ב${lessonData.title} ולהתחיל מחדש?`, () => {
+      askConfirm(`לאפס את כל ההתקדמות ב${isolateLtrPlain(lessonData.title)} ולהתחיל מחדש?`, () => {
         resetLesson(courseId, lessonId);
         renderMasteryPage(courseId, lessonId);
       });
@@ -918,8 +934,10 @@ async function renderPracticePage(courseId, lessonId) {
   setRenderCourseContext(courseId);
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
+  if (!courseMeta) { window.location.hash = '#/'; return; }
   const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
   const lessonMeta = courseIndex.lessons.find((l) => l.id === lessonId);
+  if (!lessonMeta) { window.location.hash = `#/course/${courseId}`; return; }
   const lessonData = await getLessonData(courseId, lessonId, lessonMeta.dataPath);
   currentLessonContext = { courseId, lessonId, lessonData };
   const state = loadLessonState(courseId, lessonId);
@@ -946,7 +964,7 @@ async function renderPracticePage(courseId, lessonId) {
   topbar.innerHTML = `
     <div>
       <h1>תרגול חדש ממוקד (${reinforcementList.length} שאלות חיזוק)</h1>
-      <p>נושאים שנבחרו: ${escapeHtml(selectedUnits.map((u) => u.title).join(' · '))}</p>
+      <p>נושאים שנבחרו: ${selectedUnits.map((u) => formatRtlSafeHtml(u.title)).join(' · ')}</p>
     </div>
     <div class="lesson-topbar-actions">
       <button type="button" class="btn btn-secondary btn-sm" id="btn-export-practice">פרומפט למודל אחר</button>

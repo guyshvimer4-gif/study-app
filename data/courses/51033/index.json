@@ -146,7 +146,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-01.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": "R 14.10.26 תרגול .pdf",
       "auxiliaryFile": "סיכום R 13.10.26 .txt",
@@ -156,7 +156,9 @@
       ],
       "gaps": [
         "סרטוני ההדרכה והלומדה של יחידות 1–2 אינם שמורים בדרייב; התוכן נבנה מתמלול תרגול הפתיחה ורשימת הפונקציות הרשמית."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-02",
@@ -166,7 +168,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-02.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": "פונקציות יחידה 2 ו3.pdf",
       "auxiliaryFile": null,
@@ -174,7 +176,9 @@
       "excludedFiles": [],
       "gaps": [
         "מצגות ולומדת יחידה 3 המלאות חסרות בדרייב; הכיסוי נשען על רשימת הפונקציות הרשמית."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-03",
@@ -184,7 +188,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-03.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "final_exercise_sem_a_template.txt",
@@ -194,7 +198,9 @@
       ],
       "gaps": [
         "מצגות ולומדת יחידה 4 המלאות חסרות בדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-04",
@@ -204,7 +210,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-04.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "final_exercise_sem_a_template.txt",
@@ -214,7 +220,9 @@
       ],
       "gaps": [
         "מצגות ולומדת יחידה 5 חסרות בדרייב; נוספה גם הפונקציה case_when() כהרחבה ל-ifelse()."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-05",
@@ -224,7 +232,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-05.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "final_exercise_sem_a_template.txt",
@@ -234,7 +242,9 @@
       ],
       "gaps": [
         "מצגות ולומדת יחידה 5 חסרות בדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-06",
@@ -244,7 +254,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-06.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "final_exercise_sem_a_template.txt",
@@ -254,7 +264,9 @@
       ],
       "gaps": [
         "מצגות ולומדת יחידה 6 חסרות בדרייב; נוספו הארגומנטים bins/binwidth והשכבה facet_wrap."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-07",
@@ -264,7 +276,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51033/lessons/lesson-07.json",
       "unitCount": 3,
-      "questionCount": 11,
+      "questionCount": 23,
       "officialFile": "רשימת פונקציות לפי יחידה.pdf",
       "practiceFile": "R 14.10.26 תרגול .pdf",
       "auxiliaryFile": "final_exercise_sem_a_template.txt",
@@ -274,7 +286,9 @@
       ],
       "gaps": [
         "יחידה 7 (משאבים נוספים) ולומדת יחידה 8 אינן בתיקיית הדרייב."
-      ]
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
     }
   ]
 }

@@ -231,6 +231,139 @@
             "explanation": "פייתון ומערכת ההפעלה אוגרות כתיבות בחוצץ (buffer) ונועלות משאבי קובץ פתוחים; סגירה מרוקנת את חוצץ הכתיבה לזרם/מערכת ההפעלה ומשחררת משאבים (ואילו להבטחת כתיבה פיזית לדיסק עצמו נדרשת קריאה ל-os.fsync() אחרי flush()). המבנה with open(...) as f: מבטיח סגירה אוטומטית ברגע שיוצאים מרמת ההזחה.",
             "example": "במקום f = open('a.txt'); data = f.read(); f.close() כותבים: with open('a.txt') as f: data = f.read()."
           }
+        },
+        {
+          "id": "c6141_l12_u1_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה נכון לגבי מיקום סמן הקובץ ההתחלתי והתנהגות הכתיבה כאשר פותחים קובץ טקסט קיים במצב 'a' (append)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "הסמן מתחיל בסוף הקובץ הקיים, וכל כתיבה מתווספת לסופו מבלי למחוק את התוכן הקיים"
+            },
+            {
+              "id": "b",
+              "label": "הסמן מתחיל בתחילת הקובץ ודורס את התווים הראשונים"
+            },
+            {
+              "id": "c",
+              "label": "התוכן הקיים נמחק כולו בעת הפתיחה והסמן מתחיל ב-0"
+            },
+            {
+              "id": "d",
+              "label": "אם הקובץ אינו קיים נזרקת FileNotFoundError"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! במצב 'a' הסמן מתחיל בסוף הקובץ (בניגוד ל-'r', 'w' ו-'r+' שבהם הסמן מתחיל בהתחלה), והתוכן הקיים נשמר במלואו.",
+          "wrongFeedback": "השוו בין מיקום הסמן ב-'r'/'w'/'r+' (בתחילת הקובץ) לבין מיקומו במצב 'a' (בסוף הקובץ).",
+          "remediation": {
+            "explanation": "מצב 'a' מיועד להוספת רשומות לסוף קובץ (כגון קובץ לוג): הסמן ממוקם בסוף הקובץ הקיים, ואם הקובץ אינו קיים נוצר קובץ חדש.",
+            "example": "with open('log.txt', 'a') as f: f.write('entry\\n') מצרפת שורה לסוף בלי לפגוע בשורות הקודמות."
+          }
+        },
+        {
+          "id": "c6141_l12_u1_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה",
+          "prompt": "הקובץ missing.txt אינו קיים בתיקייה. מה יקרה בפתיחה עם open('missing.txt', 'r') לעומת open('missing.txt', 'w')?",
+          "options": [
+            {
+              "id": "a",
+              "label": "במצב 'r' תיזרק FileNotFoundError, ואילו במצב 'w' ייווצר קובץ ריק חדש ללא שגיאה"
+            },
+            {
+              "id": "b",
+              "label": "בשני המצבים תיזרק FileNotFoundError"
+            },
+            {
+              "id": "c",
+              "label": "בשני המצבים ייווצר קובץ חדש"
+            },
+            {
+              "id": "d",
+              "label": "במצב 'w' תיזרק FileNotFoundError, ואילו במצב 'r' ייווצר קובץ ריק חדש"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! מצב 'r' (קריאה) מחייב שהקובץ כבר יהיה קיים (אחרת FileNotFoundError), ואילו 'w' ו-'a' יוצרים קובץ חדש אם אינו קיים.",
+          "wrongFeedback": "חשבו: האם אפשר לקרוא מקובץ שאינו קיים? ומה עושה מצב כתיבה 'w' לקובץ חדש?",
+          "remediation": {
+            "explanation": "פתיחה במצב 'r' (הוא גם ברירת המחדל) נכשלת ב-FileNotFoundError כשהקובץ חסר; מצבי כתיבה 'w' ו-'a' יוצרים קובץ חדש.",
+            "example": "לעומת זאת, אם הקובץ כן קיים, פתיחתו ב-'w' מוחקת מיד את כל תוכנו הקודם!"
+          }
+        },
+        {
+          "id": "c6141_l12_u1_add_c3",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "מה יקרה בעת הרצת השורה השלישית (שמחוץ לבלוק ה-with) בקטע הקוד הבא?",
+          "options": [
+            {
+              "id": "a",
+              "label": "הקובץ ייקרא מחדש מההתחלה"
+            },
+            {
+              "id": "b",
+              "label": "יוחזר '' (מחרוזת ריקה)"
+            },
+            {
+              "id": "c",
+              "label": "תיזרק שגיאת ValueError כי הקובץ כבר נסגר אוטומטית ביציאה מבלוק ה-with"
+            },
+            {
+              "id": "d",
+              "label": "תיזרק שגיאת FileNotFoundError"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctFeedback": "מדויק! מיד ביציאה מהזחת בלוק ה-with הקובץ נסגר אוטומטית, וכל ניסיון לקרוא מקובץ סגור זורק ValueError: I/O operation on closed file.",
+          "wrongFeedback": "שימו לב שרמת ההזחה של more = f.read() היא מחוץ לבלוק ה-with!",
+          "remediation": {
+            "explanation": "פקודת with סוגרת את הקובץ אוטומטית ביציאה מהבלוק המוזח. כדי לבצע פעולה נוספת יש להכניס אותה לתוך ה-with או לפתוח את הקובץ מחדש.",
+            "example": "f = open('a.txt'); f.close(); f.read() -> ValueError."
+          },
+          "codeBlock": "with open('report.txt', 'r') as f:\n    data = f.read()\nmore = f.read()"
+        },
+        {
+          "id": "c6141_l12_u1_add_c4",
+          "type": "multi_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "סמנו את כל המשפטים הנכונים על open(), נתיבים וסגירת קבצים בפייתון 3:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "הפונקציה open() פותחת 'צינור' לקובץ ואינה קוראת את תוכנו בעצמה",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "מצב הפתיחה המחדלי (ברירת מחדל) כשלא מעבירים ארגומנט mode הוא 'r'",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "כתיבת raw string כמו r\"C:\\data\\new.txt\" מונעת פירוש של \\n כירידת שורה",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "פתיחת קובץ קיים במצב 'w' מוחקת את תוכנו הקודם",
+              "correct": true
+            },
+            {
+              "id": "o5",
+              "label": "פתיחת קובץ קיים במצב 'w' ואז סגירתו מיד בלי לכתוב משאירה את התוכן הישן שלם",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מעולה! שלטתם בכל פרטי הפתיחה, הנתיבים והמצבים בפייתון 3.",
+          "wrongFeedback": "בדקו את o5: פתיחה במצב 'w' מאפסת מיד את הקובץ לאורך 0 עוד לפני כתיבת תו אחד!",
+          "remediation": {
+            "explanation": "open() רק מחזירה אובייקט קובץ; ברירת המחדל היא 'r'; raw strings או כפל לוכסנים (\\\\) מגנים מ-escape sequences; ו-'w' מוחקת תוכן קיים מיד בפתיחה.",
+            "example": "open('notes.txt') שקולה ל-open('notes.txt', 'r')."
+          }
         }
       ]
     },
@@ -449,6 +582,200 @@
             "explanation": "לקובץ יש סמן מיקום שמתקדם בכל קריאה (ובמצב 'a' הוא מתחיל בסוף הקובץ). אחרי read() הסמן ב-EOF, כך שקריאה נוספת ל-read()/readline() תחזיר '' ו-readlines() תחזיר [] כל עוד לא החזרנו את הסמן עם seek(0).",
             "example": "with open('notes.txt', 'a') as f: f.write('שורה חדשה\\n') — הסמן מתחיל בסוף הקובץ ומוסיף בלי למחוק שורות קיימות."
           }
+        },
+        {
+          "id": "c6141_l12_u2_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת",
+          "prompt": "הקובץ pets.txt מכיל בדיוק את המחרוזת \"cat\\ndog\" (שימו לב: ללא '\\n' בסוף השורה האחרונה). מה יחזירו שתי קריאות עוקבות ל-f.readlines()?",
+          "options": [
+            {
+              "id": "a",
+              "label": "ראשונה: ['cat\\n', 'dog']  |  שנייה (ב-EOF): []"
+            },
+            {
+              "id": "b",
+              "label": "ראשונה: ['cat\\n', 'dog\\n']  |  שנייה (ב-EOF): ''"
+            },
+            {
+              "id": "c",
+              "label": "ראשונה: ['cat', 'dog']  |  שנייה (ב-EOF): []"
+            },
+            {
+              "id": "d",
+              "label": "ראשונה: ['cat\\n', 'dog']  |  שנייה (ב-EOF): שגיאת EOFError"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! לשורה הראשונה יש '\\n' ('cat\\n'), לשורה האחרונה ללא תו שורה חדשה אין '\\n' ('dog'), וב-EOF הקריאה השנייה ל-readlines() מחזירה רשימה ריקה []!",
+          "wrongFeedback": "בדקו שתי עובדות חשובות בפייתון 3: (1) האם לשורה אחרונה ללא '\\n' בקובץ נוסף '\\n'? (2) מה מחזירה readlines() ב-EOF?",
+          "remediation": {
+            "explanation": "readlines() שומרת '\\n' אך ורק בסוף שורות שבהן קיים מעבר שורה בקובץ; לשורה אחרונה ללא '\\n' אין '\\n'. בסוף הקובץ (EOF) מתקבלת [] (ולא '' ולא שגיאה).",
+            "example": "לעומת זאת, ב-EOF הקריאות read() ו-readline() מחזירות '' (מחרוזת ריקה)."
+          }
+        },
+        {
+          "id": "c6141_l12_u2_add_c2",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות",
+          "prompt": "קראו את הפסקה על קריאת שורות ותו סוף השורה '\\n' בפייתון 3. האם היא נכונה כולה או שיש בה טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "לכל קובץ פתוח יש סמן פנימי המתקדם בכל פעולת קריאה עד להגעה ל-EOF."
+            },
+            {
+              "id": "s2",
+              "text": "לאחר הגעה ל-EOF, קריאה ל-read() או ל-readline() מחזירה '' ו-readlines() מחזירה [] ללא שגיאה."
+            },
+            {
+              "id": "s3",
+              "text": "כיוון שלכל שורה בקובץ — כולל תמיד השורה האחרונה — יש '\\n' בסופה, החיתוך line[:-1] בטוח תמיד להסרת מעבר השורה."
+            },
+            {
+              "id": "s4",
+              "text": "הדרך הבטוחה להסיר מעברי שורה מסוף שורה היא line.rstrip('\\r\\n') או line.strip()."
+            }
+          ],
+          "hasError": true,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: לשורה האחרונה בקובץ, אם אין אחריה תו שורה חדשה, אין '\\n' בסופה — ולכן line[:-1] ימחק בטעות את התו האחרון שלה!"
+            },
+            {
+              "id": "f2",
+              "label": "משפט 2 שגוי: קריאה ב-EOF תמיד זורקת שגיאה."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: line.strip() מוחק גם תווים באמצע השורה."
+            }
+          ],
+          "correctFeedback": "בול! זו נקודת דיוק חשובה בפייתון 3: לעולם אל תניחו שבסוף השורה האחרונה יש '\\n' ואל תשתמשו בעיוורון ב-line[:-1].",
+          "wrongFeedback": "בדקו את משפט 3: מה יעשה line[:-1] על השורה 'beta' אם אין בסופה '\\n'?",
+          "remediation": {
+            "explanation": "אם הקובץ מסתיים ב-'beta' (ללא '\\n'), אז 'beta'[:-1] יחזיר 'bet' וישחית את הנתונים! לעומת זאת 'beta'.rstrip('\\r\\n') ו-'beta\\n'.rstrip('\\r\\n') מחזירות שתיהן 'beta'.",
+            "example": "'alpha\\n'.strip() -> 'alpha', וגם 'beta'.strip() -> 'beta'."
+          },
+          "errorSegmentId": "s3",
+          "correctFixId": "f1"
+        },
+        {
+          "id": "c6141_l12_u2_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט (קובץ וירטואלי)",
+          "prompt": "ממשו את הפונקציה read_nonempty_lines(filename) הפותחת את קובץ הטקסט הווירטואלי filename לקריאה בבלוק with, עוברת על השורות ב-for line in f:, מנקה רווחים ותווי מעבר שורה בקצוות עם strip(), ומחזירה רשימה של כל השורות הלא-ריקות (שימו לב: ייתכן שלשורה האחרונה אין '\\n' וייתכנו שורות ריקות או שורות רווחים!).",
+          "starterCode": "def read_nonempty_lines(filename):\n    # פתחו עם with open(filename, 'r') as f:, נקו עם strip() ודלגו על שורות ריקות\n    pass\n",
+          "testCases": [
+            {
+              "label": "שורות רגילות, ריקות ושורה אחרונה ללא \\n",
+              "expr": "read_nonempty_lines('mixed.txt')",
+              "expected": "['alpha', 'beta', 'gamma']"
+            },
+            {
+              "label": "קובץ עם שורות רווחים בלבד",
+              "expr": "read_nonempty_lines('spaces.txt')",
+              "expected": "[]"
+            },
+            {
+              "label": "שורה בודדת ללא \\n",
+              "expr": "read_nonempty_lines('one.txt')",
+              "expected": "['solo']"
+            }
+          ],
+          "solutionHint": "אתחלו res = []. בתוך with open(filename, 'r') as f: עברו for line in f: clean = line.strip(); if clean: res.append(clean).",
+          "correctFeedback": "מצוין! טיפלתם נכון הן בשורות ריקות/רווחים והן בשורה האחרונה ללא '\\n'.",
+          "wrongFeedback": "ודאו שהשתמשתם ב-line.strip() (לא line[:-1] שהיה מקצץ את 'gamma' ל-'gamm' ואת 'solo' ל-'sol'!).",
+          "remediation": {
+            "explanation": "strip() מסירה בבטחה גם '\\n' וגם רווחים מובילים/סוגרים מבלי לפגוע בשורה אחרונה חסרת '\\n'.",
+            "example": "עבור 'alpha\\n\\n  beta  \\ngamma', מתקבל ['alpha', 'beta', 'gamma']."
+          },
+          "virtualFiles": {
+            "mixed.txt": "alpha\n\n  beta  \n   \ngamma",
+            "spaces.txt": "   \n\n\t\n",
+            "one.txt": "solo"
+          }
+        },
+        {
+          "id": "c6141_l12_u2_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב סמן קובץ",
+          "prompt": "הקובץ nums.txt מכיל בדיוק \"one\\ntwo\\nthree\" (ללא '\\n' בסוף השורה השלישית). עקבו אחר readline(), readlines() ו-EOF והשלימו את אורכי התוצאות:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(a) = "
+            },
+            {
+              "type": "input",
+              "id": "q1",
+              "placeholder": "אורך a",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(a)"
+            },
+            {
+              "type": "text",
+              "value": " , len(rest) = "
+            },
+            {
+              "type": "input",
+              "id": "q2",
+              "placeholder": "מספר שורות ב-rest",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(rest)"
+            },
+            {
+              "type": "text",
+              "value": " , len(rest[-1]) = "
+            },
+            {
+              "type": "input",
+              "id": "q3",
+              "placeholder": "אורך השורה האחרונה",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(rest[-1])"
+            },
+            {
+              "type": "text",
+              "value": " , len(eof_line) = "
+            },
+            {
+              "type": "input",
+              "id": "q4",
+              "placeholder": "אורך EOF readline",
+              "expected": "0",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(eof_line)"
+            },
+            {
+              "type": "text",
+              "value": " , len(eof_list) = "
+            },
+            {
+              "type": "input",
+              "id": "q5",
+              "placeholder": "אורך EOF readlines",
+              "expected": "0",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(eof_list)"
+            }
+          ],
+          "correctFeedback": "מדויק! a='one\\n' (אורך 4 כולל '\\n'), rest=['two\\n', 'three'] (2 שורות, האחרונה 'three' באורך 5 בלי '\\n'), וב-EOF מתקבלים '' (אורך 0) ו-[] (אורך 0)!",
+          "wrongFeedback": "בדקו היטב: 'one\\n' היא 3 אותיות + '\\n' = 4; 'three' ללא '\\n' היא באורך 5; וב-EOF מתקבלים '' ו-[].",
+          "remediation": {
+            "explanation": "כל פעולת קריאה ממשיכה מהמקום שבו הקודמת נעצרה: readline() קראה את השורה הראשונה, readlines() את שתי הנותרות, ואחריהן הסמן ב-EOF.",
+            "example": "שימו לב לטיפוסים ב-EOF: eof_line == '' (str) ואילו eof_list == [] (list)."
+          },
+          "codeBlock": "with open('nums.txt', 'r') as f:\n    a = f.readline()\n    rest = f.readlines()\n    eof_line = f.readline()\n    eof_list = f.readlines()\nprint(len(a), len(rest), len(rest[-1]), len(eof_line), len(eof_list))"
         }
       ]
     },
@@ -661,6 +988,156 @@
             "explanation": "חשוב לא למחוק רווחים פנימיים (strip מנקה רק קצוות) ולזכור להמיר מחרוזות ל-int/float לפני חישוב.",
             "example": "'  42\\n'.strip() -> '42' (מחרוזת), ואילו int('  42\\n'.strip()) -> 42 (מספר שלם)."
           }
+        },
+        {
+          "id": "c6141_l12_u3_add_c1",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "לפי תיעוד פייתון 3 (מצב טקסט — text mode), מדוע בקובץ טקסט בקידוד UTF-8 (כגון טקסט בעברית) אין להעביר מספר שרירותי כמו f.seek(3) אלא רק f.seek(0) או ערך שנשמר קודם מ-f.tell()?",
+          "options": [
+            {
+              "id": "a",
+              "label": "כי במצב טקסט f.tell() מחזירה ערך אטום (opaque cookie) ואינה אינדקס תווים — ב-UTF-8 תו עברי תופס 2 בתים, ולכן seek למספר שרירותי עלולה להיכשל או ליפול באמצע תו"
+            },
+            {
+              "id": "b",
+              "label": "כי הפונקציה f.seek() אינה קיימת כלל במצב טקסט"
+            },
+            {
+              "id": "c",
+              "label": "כי f.tell() תמיד מחזירה מחרוזת ולא מספר"
+            },
+            {
+              "id": "d",
+              "label": "כי f.seek(0) מוחקת את תוכן הקובץ"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! רק בדוגמאות ASCII (בית אחד לכל תו) ההיסט מתלכד מספרית עם ספירת התווים; בקוד כללי במצב טקסט משתמשים רק ב-seek(0) או בערך שנשמר מ-tell().",
+          "wrongFeedback": "היזכרו בהסבר הדיוק של פייתון 3 ביחידה 3 של שיעור 12 לגבי tell() ו-seek() במצב טקסט.",
+          "remediation": {
+            "explanation": "בקידוד רב-ביתי כמו UTF-8, תו אחד עשוי לתפוס 1–4 בתים. לכן תיעוד io.TextIOBase בפייתון 3 מגדיר ש-tell() מחזיר cookie אטום, ו-seek() בטוחה רק עם 0 או ערך שהוחזר מ-tell() על אותו קובץ.",
+            "example": "דפוס בטוח לכל קידוד: pos = f.tell(); ...; f.seek(pos); וכן f.seek(0) לחזרה להתחלה."
+          }
+        },
+        {
+          "id": "c6141_l12_u3_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מה בדיוק עושה f.flush() בפייתון 3, ומה נדרש בנוסף אם רוצים להבטיח כתיבה פיזית ממש לדיסק?",
+          "options": [
+            {
+              "id": "a",
+              "label": "f.flush() מרוקנת את חוצץ הכתיבה של פייתון אל הזרם / מערכת ההפעלה בלי לסגור את הקובץ ואינה מבטיחה כתיבה פיזית לדיסק; לכך נדרש os.fsync(f.fileno()) לאחר f.flush()"
+            },
+            {
+              "id": "b",
+              "label": "f.flush() סוגרת את הקובץ ומבטיחה כתיבה פיזית לדיסק"
+            },
+            {
+              "id": "c",
+              "label": "f.flush() מוחקת את כל מה שנכתב לקובץ עד כה"
+            },
+            {
+              "id": "d",
+              "label": "f.flush() מחזירה את סמן הקובץ ל-0"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! flush() מעבירה את הנתונים מהחוצץ הפנימי של פייתון אל הזרם / חוצץ מערכת ההפעלה, ורק os.fsync(f.fileno()) אחריה מבטיחה סנכרון פיזי לדיסק.",
+          "wrongFeedback": "בדקו שוב את ההבחנה בשיעור 12 בין flush() (ריקון לזרם/מערכת ההפעלה) לבין os.fsync() (כתיבה פיזית לדיסק).",
+          "remediation": {
+            "explanation": "f.flush() משאירה את הקובץ פתוח ומרוקנת את החוצץ של פייתון למערכת ההפעלה. כדי לדרוש ממערכת ההפעלה לסנכרן פיזית לאחסון יש לקרוא ל-os.fsync(f.fileno()) אחרי flush().",
+            "example": "לרוב עבודת קבצים רגילה מספיק בלוק with (שמבצע flush וסגירה אוטומטית ביציאה); os.fsync נדרש רק כשנחוצה עמידות פיזית מיידית."
+          }
+        },
+        {
+          "id": "c6141_l12_u3_add_c3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט (קובץ וירטואלי)",
+          "prompt": "ממשו את הפונקציה append_and_read(filename, extra_line) הפותחת את הקובץ הווירטואלי filename במצב 'a' (הוספה לסוף), כותבת אליו את extra_line + '\\n' בבלוק with, ולאחר מכן פותחת אותו מחדש במצב 'r' ומחזירה את כל תוכן הקובץ כמחרוזת.",
+          "starterCode": "def append_and_read(filename, extra_line):\n    # 1) פתחו ב-'a' וכתבו extra_line + '\\n'\n    # 2) פתחו ב-'r' והחזירו f.read()\n    pass\n",
+          "testCases": [
+            {
+              "label": "הוספה לקובץ קיים (log1.txt)",
+              "expr": "append_and_read('log1.txt', 'day2')",
+              "expected": "'day1\\nday2\\n'"
+            },
+            {
+              "label": "הוספה לקובץ עם שתי שורות (log2.txt)",
+              "expr": "append_and_read('log2.txt', 'end')",
+              "expected": "'a\\nb\\nend\\n'"
+            },
+            {
+              "label": "הוספה לקובץ ריק (empty_log.txt)",
+              "expr": "append_and_read('empty_log.txt', 'first')",
+              "expected": "'first\\n'"
+            }
+          ],
+          "solutionHint": "בלוק ראשון: with open(filename, 'a') as f: f.write(extra_line + '\\n'). בלוק שני: with open(filename, 'r') as f: return f.read().",
+          "correctFeedback": "מצוין! פתחתם במצב 'a' (שמתחיל בסוף הקובץ ושומר על התוכן הקיים), כתבתם עם '\\n' וקראתם הכול מחדש.",
+          "wrongFeedback": "אם השתמשתם במצב 'w' במקום 'a', התוכן המקורי ('day1\\n') נמחק! ודאו שהמצב הוא 'a' ושהוספתם '\\n'.",
+          "remediation": {
+            "explanation": "מצב 'a' ממקם את הסמן בסוף הקובץ ומצרף את הנתונים החדשים מבלי לדרוס שורות קודמות.",
+            "example": "בדיקות ה-virtualFiles משתמשות בשלושה שמות קבצים נפרדים כך שכל בדיקה עצמאית לחלוטין."
+          },
+          "virtualFiles": {
+            "log1.txt": "day1\n",
+            "log2.txt": "a\nb\n",
+            "empty_log.txt": ""
+          }
+        },
+        {
+          "id": "c6141_l12_u3_add_c4",
+          "type": "self_explain",
+          "difficultyTag": "תשובה קצרה",
+          "prompt": "הסבירו שלושה עקרונות בכתיבה לקבצים בפייתון 3: (1) מדוע f.writelines(['a', 'b']) כותבת 'ab' ולא שתי שורות, (2) מדוע f.write(42) זורקת שגיאה ואיך לתקן, ו-(3) מה ההבדל בין f.flush() לבין os.fsync().",
+          "placeholder": "הסבירו כל אחד משלושת העקרונות בקצרה ובמדויק...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "התנהגות writelines() לגבי '\\n'",
+              "hintKeywords": [
+                "\\n",
+                "ירידת שורה",
+                "אינה מוסיפה",
+                "צמוד",
+                "ab"
+              ],
+              "modelPoint": "writelines() כותבת את המחרוזות שברשימה ברצף ואינה מוסיפה '\\n' ביניהן אוטומטית, ולכן יש לכלול '\\n' במחרוזות עצמן."
+            },
+            {
+              "id": "r2",
+              "label": "דרישת str ב-write() והתיקון",
+              "hintKeywords": [
+                "str",
+                "מחרוזת",
+                "TypeError",
+                "str(42)",
+                "להמיר"
+              ],
+              "modelPoint": "f.write() מקבלת מחרוזת (str) בלבד; העברת המספר 42 זורקת TypeError ויש לתקן ל-f.write(str(42))."
+            },
+            {
+              "id": "r3",
+              "label": "הבחנה בין flush() ל-os.fsync()",
+              "hintKeywords": [
+                "חוצץ",
+                "מערכת ההפעלה",
+                "זרם",
+                "דיסק",
+                "פיזית",
+                "os.fsync"
+              ],
+              "modelPoint": "f.flush() מרוקנת את חוצץ פייתון לזרם/מערכת ההפעלה בלבד ואינה מבטיחה כתיבה פיזית לדיסק; לכתיבה פיזית לדיסק נדרשת קריאה ל-os.fsync(f.fileno()) לאחר flush()."
+            }
+          ],
+          "correctFeedback": "הסבר מדויק ומעמיק לפי תיעוד פייתון 3! שלטתם בכל דקויות הכתיבה לקבצים.",
+          "wrongFeedback": "בדקו שכיסיתם את שלושת הסעיפים: writelines בלי '\\n', דרישת str ב-write, וההבדל בין flush() ל-os.fsync().",
+          "remediation": {
+            "explanation": "הבנת שלושת העקרונות הללו מונעת קבצי פלט צמודים, קריסות TypeError והנחות שגויות על ריקון חוצצים.",
+            "example": "f.writelines(['a\\n', 'b\\n']); f.write(str(42)); f.flush()."
+          }
         }
       ]
     },
@@ -763,6 +1240,162 @@
             "explanation": "כפי שראינו בהרצאה 11 (שקופית 32), enumerate(f, 1) שימושית במיוחד להדפסת קובץ עם מספרי שורות אנושיים המתחילים ב-1 במקום ב-0.",
             "example": "for num, line in enumerate(f, 1): print(num, line.strip()) ידפיס 1 red, 2 green, 3 blue."
           }
+        },
+        {
+          "id": "c6141_l12_u4_add_c1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט (קובץ וירטואלי)",
+          "prompt": "ממשו את הפונקציה find_lines_with_keyword(filename, keyword) הפותחת את הקובץ הווירטואלי filename לקריאה בבלוק with, סורקת את השורות עם enumerate(f, 1) (מספור שורות החל מ-1), ומחזירה רשימה של מספרי השורות שבהן המילה keyword מופיעה (ללא תלות ברישיות: keyword.lower() in line.lower()).",
+          "starterCode": "def find_lines_with_keyword(filename, keyword):\n    # השתמשו ב-with open(...) וב-enumerate(f, 1)\n    pass\n",
+          "testCases": [
+            {
+              "label": "איתור שורות עם 'error' ללא תלות ברישיות",
+              "expr": "find_lines_with_keyword('server.txt', 'error')",
+              "expected": "[1, 3, 5]"
+            },
+            {
+              "label": "מילה שאינה מופיעה בקובץ",
+              "expr": "find_lines_with_keyword('server.txt', 'crash')",
+              "expected": "[]"
+            },
+            {
+              "label": "קובץ ללא '\\n' בשורה האחרונה",
+              "expr": "find_lines_with_keyword('short_log.txt', 'ok')",
+              "expected": "[1, 2]"
+            }
+          ],
+          "solutionHint": "אתחלו hits = [], target = keyword.lower(). בתוך with open(filename, 'r') as f: עברו for num, line in enumerate(f, 1): if target in line.lower(): hits.append(num).",
+          "correctFeedback": "עבודה מצוינת! שילבתם enumerate(f, 1) על אובייקט קובץ עם השוואה לא-תלוית רישיות.",
+          "wrongFeedback": "ודאו שהתחלתם את מספור השורות מ-1 (enumerate(f, 1) ולא enumerate(f)!) ושהמרתם גם את keyword וגם את line לאותיות קטנות.",
+          "remediation": {
+            "explanation": "אובייקט קובץ הוא iterable של שורות, ולכן enumerate(f, 1) ממספר שורות במספרים אנושיים החל מ-1 ישירות תוך קריאה יעילה.",
+            "example": "עבור קובץ בן 3 שורות שבהן המילה בשורה הראשונה והשלישית, מוחזר [1, 3]."
+          },
+          "virtualFiles": {
+            "server.txt": "ERROR: disk full\ninfo: started\nWarning: minor error\ninfo: ok\nError: timeout\n",
+            "short_log.txt": "OK init\nstatus: ok"
+          }
+        },
+        {
+          "id": "c6141_l12_u4_add_c2",
+          "type": "single_choice",
+          "difficultyTag": "איתור שגיאה",
+          "prompt": "בקובץ orders.txt יש שורות בפורמט category:amount וגם שורה ריקה ('\\n') בסוף הקובץ. מה יקרה אם נכתוב cat, amt = line.strip().split(':') מבלי לדלג קודם על שורות ריקות?",
+          "options": [
+            {
+              "id": "a",
+              "label": "תיזרק שגיאת ValueError כי ''.split(':') מחזיר [''] (אורך 1) ואי אפשר לפרקו לשני משתנים"
+            },
+            {
+              "id": "b",
+              "label": "cat ו-amt יקבלו מחרוזות ריקות בלי שגיאה"
+            },
+            {
+              "id": "c",
+              "label": "הלולאה תדלג אוטומטית על שורות ריקות"
+            },
+            {
+              "id": "d",
+              "label": "תיזרק שגיאת KeyError"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! עבור שורה ריקה, line.strip() הוא '', ו-''.split(':') מחזיר רשימה בת איבר יחיד [''], מה שגורם ל-ValueError בפירוק האריזה!",
+          "wrongFeedback": "חשבו מה מחזיר ''.split(':') וכמה משתנים יש משמאל ל-= ב-cat, amt = ...",
+          "remediation": {
+            "explanation": "לכן בתבנית עיבוד קובץ שורה-שורה חובה לבדוק after strip: if not clean: continue לפני הפיצול ופירוק האריזה.",
+            "example": "clean = line.strip(); if clean == '': continue מונע את הקריסה."
+          }
+        },
+        {
+          "id": "c6141_l12_u4_add_c3",
+          "type": "ordering",
+          "difficultyTag": "הבנה",
+          "prompt": "סדרו את 4 שלבי תבנית העבודה המקצועית לעיבוד קובץ נתונים מובנה (category:amount) שורה-אחר-שורה:",
+          "items": [
+            {
+              "id": "st3",
+              "label": "מנקים קצוות בעזרת clean = line.strip() ומדלגים על שורות ריקות (if not clean: continue)"
+            },
+            {
+              "id": "st1",
+              "label": "פותחים את הקובץ לקריאה בבלוק בטוח: with open(filename, 'r') as f:"
+            },
+            {
+              "id": "st4",
+              "label": "מפצלים לשדות (clean.split(':')), ממירים את הסכום ל-int/float וצוברים למילון"
+            },
+            {
+              "id": "st2",
+              "label": "סורקים את הקובץ שורה אחר שורה בלולאת for line in f:"
+            }
+          ],
+          "correctOrder": [
+            "st1",
+            "st2",
+            "st3",
+            "st4"
+          ],
+          "correctFeedback": "מושלם! פתיחה ב-with -> סריקה שורה-שורה -> ניקוי ודילוג על ריקות -> פיצול, המרה וצבירה.",
+          "wrongFeedback": "חשבו על הסדר הלוגי: מתי פותחים, מתי עוברים שורה-שורה, ומתי מנקים לפני פיצול לשדות?",
+          "remediation": {
+            "explanation": "תבנית ארבעת השלבים הזו משלבת את כל יסודות הקורס (קבצים, לולאות, מחרוזות, המרות טיפוס ומילונים) ומונעת באגי קצה.",
+            "example": "זוהי בדיוק התבנית שבה מומשה הפונקציה sum_by_category."
+          }
+        },
+        {
+          "id": "c6141_l12_u4_add_c4",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב קוד",
+          "prompt": "עקבו אחר עיבוד השורות (כולל שורת רווחים באמצע ושורה אחרונה ללא '\\n') והשלימו את הפלט:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(totals) = "
+            },
+            {
+              "type": "input",
+              "id": "t1",
+              "placeholder": "מספר קטגוריות",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(totals)"
+            },
+            {
+              "type": "text",
+              "value": " , totals['A'] = "
+            },
+            {
+              "type": "input",
+              "id": "t2",
+              "placeholder": "סכום A",
+              "expected": "25",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "totals['A']"
+            },
+            {
+              "type": "text",
+              "value": " , totals['B'] = "
+            },
+            {
+              "type": "input",
+              "id": "t3",
+              "placeholder": "סכום B",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "totals['B']"
+            }
+          ],
+          "correctFeedback": "מצוין! שורת הרווחים '  \\n' מתנקה ל-'' ומדולגת, 'A:10\\n' ו-'A:15' (ללא '\\n') מצטברות ל-25, ו-'B:5\\n' היא 5 -> 2 קטגוריות.",
+          "wrongFeedback": "שימו לב ששורה 2 היא רווחים בלבד ולכן מדולגת, וש-strip() עובדת חלק גם על 'A:15' שאין בסופה '\\n'!",
+          "remediation": {
+            "explanation": "השילוב clean = line.strip() + דילוג על clean == '' + totals.get(cat, 0) + int(amt) מטפל בכל סוגי השורות בצורה אחידה.",
+            "example": "בסיום totals == {'A': 25, 'B': 5}."
+          },
+          "codeBlock": "lines = ['A:10\\n', '  \\n', 'B:5\\n', 'A:15']\ntotals = {}\nfor line in lines:\n    clean = line.strip()\n    if clean == '':\n        continue\n    cat, amt = clean.split(':')\n    totals[cat] = totals.get(cat, 0) + int(amt)\nprint(len(totals), totals['A'], totals['B'])"
         }
       ]
     }
@@ -889,6 +1522,196 @@
         "explanation": "שילוב של split('-')[0] בתוך set comprehension מאפשר לחלץ בשורה אחת את כל הקידומות הייחודיות מקובץ נתונים.",
         "example": "אילו רצינו את המספרים שבצד ימין, היינו לוקחים int(line.split('-')[1])."
       }
+    },
+    {
+      "id": "c6141_l12_u1_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "במצב פתיחה 'a' (append), סמן הקובץ מתחיל בסוף הקובץ ולא בתחילתו.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! במצב 'a' הסמן מתחיל בסוף הקובץ כדי שכל כתיבה תתווסף לזנב הקובץ בלי למחוק תוכן קיים.",
+      "wrongFeedback": "היזכרו בהבהרת הדיוק של פייתון 3 בראש שיעור 12 לגבי מיקום הסמן במצב 'a'.",
+      "remediation": {
+        "explanation": "במצבים 'r', 'w' ו-'r+' הסמן מתחיל בהתחלה; במצב 'a' הסמן מתחיל בסוף הקובץ וכל כתיבה נכתבת לסופו.",
+        "example": "open('log.txt', 'a') שומר את כל השורות הקיימות ומוסיף אחריהן."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l12_u1_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "איזו מבין הדרכים הבאות מגדירה נתיב Windows בצורה בטוחה כך ש-\\t ו-\\n לא יתפרשו כתווי בריחה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "r\"C:\\temp\\notes.txt\""
+        },
+        {
+          "id": "b",
+          "label": "\"C:\\temp\\notes.txt\""
+        },
+        {
+          "id": "c",
+          "label": "'C:\\temp\\notes.txt'"
+        },
+        {
+          "id": "d",
+          "label": "open(\"C:\\temp\\notes.txt\", 'raw')"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! הוספת האות r לפני המירכאות (raw string) — או הכפלת כל לוכסן ל-\\\\ — מונעת פירוש של \\t ו-\\n כתווי בריחה.",
+      "wrongFeedback": "בדקו באילו אפשרויות הלוכסן האחורי לפני t ו-n מוגן מפירוש כ-escape sequence.",
+      "remediation": {
+        "explanation": "ב-b וב-c הצירופים \\t ו-\\n יתפרשו כטאב וירידת שורה; ב-d אין מצב פתיחה בשם 'raw'. רק a (או \"C:\\\\temp\\\\notes.txt\") תקינה.",
+        "example": "r'C:\\data\\new.txt' == 'C:\\\\data\\\\new.txt' הוא True."
+      },
+      "unitId": "u1"
+    },
+    {
+      "id": "c6141_l12_u2_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "כאשר הסמן כבר הגיע לסוף הקובץ (EOF), קריאה ל-f.read() מחזירה '' וקריאה ל-f.readlines() מחזירה [] מבלי לזרוק שגיאה.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! בפייתון הגעה ל-EOF אינה זורקת שגיאה: read()/readline() מחזירות '' ו-readlines() מחזירה [].",
+      "wrongFeedback": "בדקו את טבלת formulaReference של שיעור 12 לגבי ערכי ההחזרה ב-EOF.",
+      "remediation": {
+        "explanation": "זיהוי '' (אורך 0) ב-readline() או [] ב-readlines() הוא הדרך התקנית להבחין שהקובץ הסתיים.",
+        "example": "כדי לקרוא את הקובץ שוב יש להחזיר את הסמן להתחלה באמצעות f.seek(0)."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l12_u2_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מדוע מעבר ישיר על קובץ באמצעות for line in f: עדיף לרוב על f.readlines() כשעובדים עם קובץ טקסט גדול מאוד?",
+      "options": [
+        {
+          "id": "a",
+          "label": "כי for line in f: קורא שורה אחת בכל פעם וחוסך זיכרון, בעוד readlines() טוענת את כל השורות לרשימה אחת בזיכרון"
+        },
+        {
+          "id": "b",
+          "label": "כי for line in f: מסירה אוטומטית את תו ה-'\\n' מכל שורה"
+        },
+        {
+          "id": "c",
+          "label": "כי readlines() אינה מסוגלת לקרוא קבצים עם יותר מ-10 שורות"
+        },
+        {
+          "id": "d",
+          "label": "כי for line in f: פותחת וסוגרת את הקובץ בלי צורך ב-open()"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! אובייקט הקובץ הוא iterable שמזרים שורה-אחר-שורה ביעילות זיכרון (ועדיין שומר את '\\n' כשהוא קיים בשורה).",
+      "wrongFeedback": "חשבו על ההבדל בצריכת הזיכרון בין שמירת רשימה של מיליון שורות לבין עיבוד שורה אחת בכל פעם.",
+      "remediation": {
+        "explanation": "לולאת for line in f: מומלצת לעיבוד קבצים גדולים כי היא אינה דורשת לאחסן את כל הקובץ בזיכרון בבת אחת.",
+        "example": "בשני המקרים יש לנקות שורות בעזרת line.strip() או line.rstrip('\\r\\n')."
+      },
+      "unitId": "u2"
+    },
+    {
+      "id": "c6141_l12_u3_add_r1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "קריאה ל-f.flush() לבדה מבטיחה בפייתון 3 שהנתונים כבר נכתבו פיזית אל הדיסק הקשיח.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! f.flush() מרוקנת רק את חוצץ פייתון אל הזרם / מערכת ההפעלה; הבטחת כתיבה פיזית לדיסק מחייבת os.fsync(f.fileno()) לאחר flush().",
+      "wrongFeedback": "היזכרו בהבהרת הדיוק של פייתון 3 ביחידה 3 של שיעור 12 לגבי flush() מול os.fsync().",
+      "remediation": {
+        "explanation": "מערכת ההפעלה עצמה מחזיקה חוצץ כתיבה משלה; flush() מעבירה אליו את הנתונים, ורק os.fsync() מאלצת סנכרון פיזי לדיסק.",
+        "example": "f.flush() -> ריקון חוצץ פייתון ל-OS; os.fsync(f.fileno()) -> סנכרון פיזי לדיסק."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l12_u3_add_r2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מה יקרה בעת הרצת הקוד with open('num.txt', 'w') as f: f.write(123)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ייכתב המספר 123 לקובץ ויוחזר 3"
+        },
+        {
+          "id": "b",
+          "label": "תיזרק שגיאת TypeError כי write() מקבלת מחרוזת (str) בלבד"
+        },
+        {
+          "id": "c",
+          "label": "ייכתבו 123 רווחים לקובץ"
+        },
+        {
+          "id": "d",
+          "label": "הקובץ יישאר ריק ללא שגיאה"
+        }
+      ],
+      "correctOptionId": "b",
+      "correctFeedback": "מדויק! f.write() מקבלת רק str (אינה ממירה מספרים אוטומטית כמו print); יש לכתוב f.write(str(123)).",
+      "wrongFeedback": "איזה טיפוס ארגומנט דורשת המתודה f.write(s)?",
+      "remediation": {
+        "explanation": "בניגוד ל-print(123), המתודה write() של קובץ טקסט דורשת str במפורש וזורקת TypeError עבור int, float או list.",
+        "example": "f.write(str(123)) תכתוב '123' ותחזיר 3."
+      },
+      "unitId": "u3"
+    },
+    {
+      "id": "c6141_l12_u4_add_r1",
+      "type": "code_runner",
+      "difficultyTag": "חיזוק (קובץ וירטואלי)",
+      "prompt": "ממשו את הפונקציה unique_categories(filename) הקוראת קובץ טקסט וירטואלי שבו כל שורה לא-ריקה היא בפורמט category:amount, ומחזירה רשימה ממוינת (בסדר אלפביתי) של כל הקטגוריות הייחודיות שמופיעות בקובץ.",
+      "starterCode": "def unique_categories(filename):\n    # אספו קטגוריות ייחודיות ל-set תוך דילוג על שורות ריקות והחזירו sorted(...)\n    pass\n",
+      "testCases": [
+        {
+          "label": "קובץ עם כפילויות ושורה ריקה ושורה אחרונה ללא \\n",
+          "expr": "unique_categories('items.txt')",
+          "expected": "['books', 'games', 'music']"
+        },
+        {
+          "label": "קטגוריה בודדת חוזרת",
+          "expr": "unique_categories('same.txt')",
+          "expected": "['art']"
+        },
+        {
+          "label": "קובץ ריק",
+          "expr": "unique_categories('empty.txt')",
+          "expected": "[]"
+        }
+      ],
+      "solutionHint": "פתחו בבלוק with, אספו cats = set(), לכל שורה clean = line.strip(); אם clean לא ריקה הוסיפו cats.add(clean.split(':')[0]), והחזירו sorted(cats).",
+      "correctFeedback": "מעולה! שילבתם קריאת קובץ ב-with, דילוג על שורות ריקות, split(':'), קבוצה להסרת כפילויות ומיון עם sorted().",
+      "wrongFeedback": "ודאו שדילגתם על שורות ריקות לפני split(':') ושהחזרתם רשימה ממוינת (sorted(cats)).",
+      "remediation": {
+        "explanation": "איסוף קטגוריות ל-set תוך מעבר שורה-שורה מסיר כפילויות אוטומטית, ו-sorted() מחזירה פלט דטרמיניסטי מסודר.",
+        "example": "עבור 'books:10\\nmusic:5\\nbooks:20' מתקבל ['books', 'music']."
+      },
+      "virtualFiles": {
+        "items.txt": "music:20\nbooks:45\n\ngames:15\nbooks:10",
+        "same.txt": "art:10\nart:20\n",
+        "empty.txt": ""
+      },
+      "unitId": "u4"
+    },
+    {
+      "id": "c6141_l12_u4_add_r2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "אם בקובץ נתונים מובנה (category:amount) יש שורה ריקה '\\n' בסוף הקובץ, הפקודה cat, amount = line.strip().split(':') תדלג עליה אוטומטית ללא שגיאה.",
+      "correctAnswer": "false",
+      "correctFeedback": "נכון – הטענה שגויה! ''.split(':') מחזירה [''] (איבר אחד בלבד), ולכן פירוק האריזה לשני משתנים יזרוק ValueError; יש להוסיף if not clean: continue.",
+      "wrongFeedback": "מה תחזיר ''.split(':') והאם אפשר לפרק רשימה באורך 1 לשני משתנים?",
+      "remediation": {
+        "explanation": "שורות ריקות בקבצים הן מקור קלאסי ל-ValueError בפירוק שדות; בדיקת if not clean: continue לפני split() מונעת את התקלה.",
+        "example": "לכן תמיד מנקים clean = line.strip() ובודקים if not clean: continue."
+      },
+      "unitId": "u4"
     }
-  ]
+  ],
+  "sourceVerificationStatus": "approved_student_summary"
 }

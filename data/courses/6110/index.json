@@ -185,7 +185,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "שיעור 1 - הקדמה ובעיית הגוף נפש.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -197,7 +197,9 @@
       "gaps": [
         "שקופיות 52–56 חופפות לתחילת שיעור 2 ומשובצות שם.",
         "Descartes_4pg_meditations.pdf הוא סריקה ללא שכבת טקסט; הטיעונים בוססו על שקופיות ההרצאה הרשמיות."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-02",
@@ -207,7 +209,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "שיעור 2 - דואליזם וביהביוריזם.pdf",
       "practiceFile": null,
       "auxiliaryFile": "חומר קריאה רייל.pdf",
@@ -219,7 +221,9 @@
       "gaps": [
         "שקופיות 21 ו-47 מכילות תמונות בלבד ללא שכבת טקסט חילוצית.",
         "Descartes_4pg_meditations.pdf סרוק ללא שכבת טקסט."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-03",
@@ -229,7 +233,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "שיעור 3 - ביקורות על ביהביוריזם ותיאוריות זהות.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סוף שיעור 3.pdf, Block-PsychologismBehaviorism-1981_clean_file.pdf, Chomsky_1959_A Review of B  F  Skinners Verbal Behavior_easier_read.pdf",
@@ -238,7 +242,9 @@
         "Reading_report2_Fodor_1974_with_answers.pdf",
         "דוחות קריאה ונתוני סטודנטים"
       ],
-      "gaps": []
+      "gaps": [],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-04",
@@ -248,7 +254,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "שיעור 4 - תורת זהות וריבוי מימושים.pdf",
       "practiceFile": null,
       "auxiliaryFile": "fodor_1974_clean_version.pdf",
@@ -259,7 +265,9 @@
       ],
       "gaps": [
         "שקופיות 7 ו-25 כוללות תרשימים בלבד ללא שכבת טקסט."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-05",
@@ -269,7 +277,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-05.json",
       "unitCount": 3,
-      "questionCount": 10,
+      "questionCount": 22,
       "officialFile": "שיעור 5 ו6 משולב - פונקציונליזם וחישוב.pdf",
       "practiceFile": null,
       "auxiliaryFile": "Block_2007_what_is_functionalism.pdf",
@@ -280,7 +288,9 @@
       ],
       "gaps": [
         "שיעורים 5–6 סופקו במצגת משולבת רשמית אחת; מצגת תרגול נפרדת למכונות טורינג אינה בתיקיית המקורות."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 9
     },
     {
       "id": "lesson-06",
@@ -290,7 +300,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "שיעור 5 ו6 משולב - פונקציונליזם וחישוב.pdf",
       "practiceFile": null,
       "auxiliaryFile": "Fodor_Pylyshyn_1988_ConnectionistArchitecture.pdf",
@@ -302,7 +312,9 @@
       "gaps": [
         "החצי השני של המצגת המשולבת (שקופיות 24–51) משויך לשיעור זה.",
         "בעותק Fodor & Pylyshyn (1988) שבדרייב יש הפניה בעמ׳ 33 לתרשים 3, אך בעמ׳ 56 מופיעים תרשימים 1–2 בלבד (תרשים 3 חסר בעותק ואינו משוחזר כמקור)."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-07",
@@ -312,7 +324,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "שיעור 7 - גישות חישוביות שונות לקוגניציה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf, Fodor_Pylyshyn_1988_ConnectionistArchitecture.pdf",
@@ -324,7 +336,9 @@
       "gaps": [
         "שקופיות 10, 16–17, 23, 29–30, 37, 39, 44 ו-55 מכילות איורים/גרפים ללא שכבת טקסט מלאה; שקופיות 45 ו-58 מכילות הפניות תמציתיות בלבד למאמרים עכשוויים.",
         "בעותק Fodor & Pylyshyn (1988) שבדרייב קיימת הפניה בעמ׳ 33 לתרשים 3, אך התרשים עצמו חסר בעמ׳ 56 ואינו מיוחס למקור."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-08",
@@ -334,7 +348,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "שיעור 8 - ייצוגים במדעי הקוגניציה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -346,7 +360,9 @@
       "gaps": [
         "שקופיות 14, 16, 30–32, 35, 40, 61–63 ו-66–67 מכילות תרשימים, תמונות או צילומי מחקרים ללא שכבת טקסט מלאה.",
         "שקופית 10 מזכירה בקצרה את 2026 ללא פירוט תוצאות בגוף המצגת."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-09",
@@ -356,7 +372,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 11,
+      "questionCount": 27,
       "officialFile": "שיעור 9 - מאר ורמות הסבר.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -368,7 +384,9 @@
       "gaps": [
         "שקופיות 7–9, 20, 33, 38, 44 ו-55 מכילות תרשימים ואיורים ללא שכבת טקסט מלאה.",
         "מצגת שיעור 9 נעצרת בדוגמת הנגד הראשונה (אי-רלוונטיות) למודל המפל; ההמשך על הסבר פונקציונלי מופיע כעת בשיעור 10."
-      ]
+      ],
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-10",
@@ -378,7 +396,7 @@
       "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
       "dataPath": "data/courses/6110/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "FrankC.KeilRobe_2000_5“HowDoesItWork”versu_ExplanationandCogniti.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
@@ -390,7 +408,9 @@
       ],
       "gaps": [
         "מצגת הרצאה של המרצה לשיעור 10 לא הועלתה לדרייב; השיעור נבנה בסינתזה מקורית ממאמר הקריאה הרשמי בלבד."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-11",
@@ -400,7 +420,7 @@
       "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
       "dataPath": "data/courses/6110/lessons/lesson-11.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "Ward (2025) Natural Kinds and Machine Learning The Case of Male and Female Brains.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
@@ -412,7 +432,9 @@
       ],
       "gaps": [
         "מצגת הרצאה של המרצה לשיעור 11 לא הועלתה לדרייב; השיעור נבנה בסינתזה מקורית ממאמר הקריאה הרשמי בלבד."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-12",
@@ -422,7 +444,7 @@
       "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
       "dataPath": "data/courses/6110/lessons/lesson-12.json",
       "unitCount": 4,
-      "questionCount": 10,
+      "questionCount": 26,
       "officialFile": "colombo-et-al-2020-being-realist-about-bayes-and-the-predictive-processing-theory-of-mind.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
@@ -434,7 +456,9 @@
       ],
       "gaps": [
         "מצגת הרצאה של המרצה לשיעור 12 לא הועלתה לדרייב; השיעור נבנה בסינתזה מקורית ממאמר הקריאה הרשמי בלבד."
-      ]
+      ],
+      "sourceVerificationStatus": "reading_only_slides_missing",
+      "reinforcementCount": 12
     }
   ]
 }

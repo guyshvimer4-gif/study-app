@@ -1,0 +1,292 @@
+{
+  "courseId": "6116",
+  "courseName": "שיטות אלגבריות למדעי הקוגניציה",
+  "lessonId": "lesson-synthetic-test",
+  "lessonNumber": 99,
+  "title": "שיעור סינתטי לבדיקה: משוואות מעל R, נורמות ו-V_lambda",
+  "subtitle": "טיוטה סינתטית מלאה לבדיקת ייבוא, רינדור מתמטי, כיווניות RTL, פריסת מובייל 390px ושער מוכנות",
+  "courseCaveat": null,
+  "verificationNotice": "שיעור סינתטי לבדיקות רגרסיה בלבד — אינו מיועד לסימון כמוכן או לפרסום.",
+  "promptGuidance": "בדקו שלבי פתרון, ערך מוחלט, נורמות וסימונים מתמטיים.",
+  "officialSources": [
+    {
+      "file": "synthetic_regression_fixture.pdf",
+      "role": "מקור בדיקה סינתטי (Regression Test Fixture בלבד)",
+      "coverage": "יחידות u1–u2 סינתטיות"
+    }
+  ],
+  "excludedAndGaps": [
+    "טיוטה סינתטית אוטומטית לבדיקת שער המוכנות והתצוגה."
+  ],
+  "learningObjectives": [
+    "לאמת תצוגה תקינה של משוואות לינאריות, שברים, שורשים, מטריצות וקבוצות מעל R ללא היפוך RTL.",
+    "לאמת הפרדה בין ערך מוחלט/נורמה (|-3|, ||-3v||) לבין סימן לוגי, אינדקסי יווניות (V_lambda) ומקף מחבר בעברית (ו-σ, כש-χ²)."
+  ],
+  "formulaReference": [
+    {
+      "label": "משוואה לינארית ושבר בחזקה",
+      "formula": "sqrt(7)*x_1 - (3/4)^2*x_2 + 0*x_3 = -11",
+      "note": "בדיקת שורש, שבר בחזקה, אינדקס תחתי ומינוס אמיתי."
+    },
+    {
+      "label": "נורמה, מרחב עצמי ומטריצה",
+      "formula": "||-3v|| = |-3|*||v|| ; V_lambda = Null(lambda*I_n - A) ; det([[1, -2], [3, 1/2]])",
+      "note": "ערך מוחלט ונורמה אינם הופכים ל-⊢; מטריצה עם שבר בתא."
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "משוואות מעל R, מטריצות ושברים",
+      "englishTitle": "Synthetic Linear Equations & Matrices",
+      "summary": "בדיקת משוואות מעל R, שברים בחזקה, מטריצות וסכומים.",
+      "provenance": {
+        "course": "שיטות אלגבריות למדעי הקוגניציה (6116)",
+        "lesson": "שיעור סינתטי 99",
+        "officialFile": "synthetic_regression_fixture.pdf",
+        "slides": "עמ׳ 1–4",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "משוואות, שברים ומטריצות (Linear Algebra Test)",
+          "body": "נתונה המשוואה sqrt(7)*x_1 - (3/4)^2*x_2 = -11 מעל R, וכן המטריצה A = [[1, -2], [3, 1/2]] והסכום sum_{k=1}^3 k. שימו לב שערכים כמו (0/1) או שנים (2020/2021) אינם שברים אנכיים."
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב לסימנים ולמקפים בעברית",
+        "text": "הבדילו בין מינוס אמיתי כמו -11 לבין מקף מחבר בעברית כמו ב-R^3, ו-σ = 5 או כש-χ² = 0."
+      },
+      "questions": [
+        {
+          "id": "syn_u1_c1",
+          "type": "single_choice",
+          "difficultyTag": "בדיקת תצוגה",
+          "prompt": "איזו מן המשוואות הבאות היא לינארית במשתנים x_1, x_2, x_3 מעל R?",
+          "options": [
+            { "id": "a", "label": "sqrt(7)*x_1 - (3/4)*x_2 + 0*x_3 = -11" },
+            { "id": "b", "label": "x_1^2 + 3*x_2 - x_3 = 0" },
+            { "id": "c", "label": "x_1*x_2 + x_3 = 5" }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! המקדמים sqrt(7) ו-(3/4) הם סקלרים קבועים מעל R.",
+          "wrongFeedback": "בדקו שאין חזקה x_1^2 או מכפלת משתנים x_1*x_2.",
+          "remediation": {
+            "explanation": "משוואה לינארית מכילה כל משתנה בחזקה 1 בלבד.",
+            "example": "pi*x_1 - 2*x_2 = -5 היא לינארית."
+          }
+        },
+        {
+          "id": "syn_u1_c2",
+          "type": "calculation",
+          "difficultyTag": "חישוב",
+          "prompt": "חשבו את הדטרמיננטה של A = [[2, -1], [4, 3]].",
+          "fields": [
+            { "id": "det", "label": "det(A)", "expected": 10, "tolerance": 0.01, "unit": "סקלר ממשי" }
+          ],
+          "correctFeedback": "מדויק! det(A) = 2*3 - (-1)*4 = 6 + 4 = 10.",
+          "wrongFeedback": "השתמשו ב-ad - bc עם סימן מינוס מדויק.",
+          "remediation": {
+            "explanation": "במטריצה 2 x 2 הדטרמיננטה היא מכפלת האלכסון הראשי פחות המשני.",
+            "example": "det([[1, -2], [3, 1/2]]) = 1/2 - (-6) = 6.5."
+          }
+        },
+        {
+          "id": "syn_u1_c3",
+          "type": "multi_choice",
+          "difficultyTag": "הבחנה",
+          "prompt": "אילו ביטויים שייכים ל-R_{<3}[x]? סמנו את כל הנכונים.",
+          "options": [
+            { "id": "a", "label": "p(x) = -4 + (1/2)*x^2", "correct": true },
+            { "id": "b", "label": "q(x) = x^3 - 1", "correct": false },
+            { "id": "c", "label": "r(x) = 0", "correct": true }
+          ],
+          "correctFeedback": "מצוין! הדרגה של p ושל פולינום האפס קטנה ממש מ-3.",
+          "wrongFeedback": "פולינום מדרגה 3 אינו ב-R_{<3}[x].",
+          "remediation": {
+            "explanation": "R_{<3}[x] כולל פולינומים מדרגה לכל היותר 2 (ופולינום האפס).",
+            "example": "3 - 2*x + 5*x^2 in R_{<3}[x]."
+          }
+        },
+        {
+          "id": "syn_u1_c4",
+          "type": "true_false",
+          "difficultyTag": "הבנה",
+          "prompt": "נכון או לא נכון: עבור מטריצות הפיכות A, B מתקיים (AB)^{-1} = B^{-1} A^{-1}.",
+          "correctAnswer": "true",
+          "correctFeedback": "נכון! סדר הכפל מתהפך בהופכית של מכפלה.",
+          "wrongFeedback": "בדקו (AB)(B^{-1} A^{-1}) = A(B B^{-1})A^{-1} = I_n.",
+          "remediation": {
+            "explanation": "כדי לבטל קודם B ואז A, כופלים משמאל או מימין בסדר הפוך.",
+            "example": "כמו לנעול גרביים ואז נעליים — חולצים קודם נעליים."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "נורמות, מרחבים עצמיים V_lambda ושינוי בסיס P^B_C",
+      "englishTitle": "Norms, Eigenspaces & Basis Change",
+      "summary": "בדיקת ערך מוחלט |-3|, נורמות ||-3v||, V_lambda ו-P^B_C.",
+      "provenance": {
+        "course": "שיטות אלגבריות למדעי הקוגניציה (6116)",
+        "lesson": "שיעור סינתטי 99",
+        "officialFile": "synthetic_regression_fixture.pdf",
+        "slides": "עמ׳ 5–8",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "נורמה, V_lambda ו-P^B_C",
+          "body": "עבור c = -3 מתקיים ||-3v|| = |-3|*||v|| = 3*||v||. המרחב העצמי הוא V_lambda = Null(lambda*I_n - A), ומטריצת המעבר P^B_C מקיימת [v]_C = P^B_C [v]_B. במדדים נוספים מופיעים ŷ_i ו-x̄_Z ו-σ_x^2."
+        }
+      ],
+      "pitfallBox": {
+        "title": "זהירות עם ערך מוחלט",
+        "text": "הביטוי |-3| שווה 3 (ערך מוחלט של מספר שלילי) ואינו סימן לוגי."
+      },
+      "questions": [
+        {
+          "id": "syn_u2_c1",
+          "type": "calculation",
+          "difficultyTag": "חישוב",
+          "prompt": "אם ||v|| = 4, מהו ||-3v||?",
+          "fields": [
+            { "id": "norm", "label": "||-3v||", "expected": 12, "tolerance": 0.01, "unit": "יחידות אורך" }
+          ],
+          "correctFeedback": "מצוין! ||-3v|| = |-3|*||v|| = 3*4 = 12.",
+          "wrongFeedback": "נורמה תמיד אי-שלילית: הוציאו את |-3| = 3.",
+          "remediation": {
+            "explanation": "הומוגניות חיובית של הנורמה: ||c*v|| = |c|*||v||.",
+            "example": "עבור c = -2 ו-||v|| = 5 מקבלים ||-2v|| = 10."
+          }
+        },
+        {
+          "id": "syn_u2_c2",
+          "type": "single_choice",
+          "difficultyTag": "הבנה",
+          "prompt": "מהו ההגדרה של המרחב העצמי V_lambda עבור ערך עצמי lambda?",
+          "options": [
+            { "id": "a", "label": "V_lambda = Null(lambda*I_n - A)" },
+            { "id": "b", "label": "V_lambda = Col(lambda*I_n + A)" },
+            { "id": "c", "label": "V_lambda = {v in R^n : Av = 0}" }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "נכון! V_lambda כולל את וקטור האפס ואת כל הווקטורים העצמיים של lambda.",
+          "wrongFeedback": "השוואת Av = lambda*v שקולה ל-(lambda*I_n - A)v = 0.",
+          "remediation": {
+            "explanation": "העברת אגפים נותנת (lambda*I_n - A)v = 0, כלומר מרחב האפס Null(lambda*I_n - A).",
+            "example": "עבור lambda = 2 פותרים (2*I_n - A)v = 0."
+          }
+        },
+        {
+          "id": "syn_u2_c3",
+          "type": "matching",
+          "difficultyTag": "התאמה",
+          "prompt": "התאימו כל סימון למשמעותו:",
+          "leftItems": [
+            { "id": "l1", "label": "P^B_C", "correctTargetId": "r1" },
+            { "id": "l2", "label": "V_lambda", "correctTargetId": "r2" },
+            { "id": "l3", "label": "||-3v||", "correctTargetId": "r3" }
+          ],
+          "rightTargets": [
+            { "id": "r1", "label": "מטריצת המעבר מ-B ל-C" },
+            { "id": "r2", "label": "המרחב העצמי של lambda" },
+            { "id": "r3", "label": "3*||v||" }
+          ],
+          "correctFeedback": "כל ההתאמות נכונות!",
+          "wrongFeedback": "בדקו כל סימון מול ההגדרה ביחידה.",
+          "remediation": {
+            "explanation": "P^B_C מעבירה קואורדינטות מבסיס B לבסיס C; V_lambda הוא המרחב העצמי.",
+            "example": "[v]_C = P^B_C [v]_B."
+          }
+        },
+        {
+          "id": "syn_u2_c4",
+          "type": "self_explain",
+          "difficultyTag": "נימוק",
+          "prompt": "הסבירו מדוע 0 in V_lambda אף על פי ש-0 אינו וקטור עצמי.",
+          "placeholder": "הסבירו לפי הגדרת תת-מרחב והגדרת וקטור עצמי...",
+          "rubric": [
+            { "id": "r1", "label": "וקטור עצמי חייב להיות שונה מ-0", "modelPoint": "לפי ההגדרה v != 0 הוא תנאי לוווקטור עצמי.", "hintKeywords": ["שונה", "אפס", "v"] },
+            { "id": "r2", "label": "0 פותר את המערכת ההומוגנית", "modelPoint": "(lambda*I_n - A)*0 = 0 מתקיים תמיד.", "hintKeywords": ["הומוגנית", "Null", "פותר"] },
+            { "id": "r3", "label": "תנאי לתת-מרחב וקטורי", "modelPoint": "צירוף 0 הופך את V_lambda לתת-מרחב סגור.", "hintKeywords": ["תת-מרחב", "מרחב", "סגור"] }
+          ],
+          "correctFeedback": "נימוק מלא ומדויק!",
+          "wrongFeedback": "ודאו שהתייחסתם להגדרה של וקטור עצמי ולתנאי תת-מרחב.",
+          "remediation": {
+            "explanation": "V_lambda מוגדר כ-Null(lambda*I_n - A) ולכן מכיל את 0 כתת-מרחב, אף ש-0 עצמו אינו וקטור עצמי.",
+            "example": "בכל מערכת הומוגנית 0 הוא פתרון טריוויאלי."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "syn_u1_r1",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "המשוואה pi*x_1 - (1/5)*x_2 = 7 היא משוואה לינארית מעל R.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! pi ו-(1/5) הם סקלרים קבועים.",
+      "wrongFeedback": "בדקו אם המשתנים מופיעים בחזקה 1 בלבד.",
+      "remediation": {
+        "explanation": "מקדם אי-רציונלי אינו פוגע בלינאריות.",
+        "example": "sqrt(2)*x_1 + x_2 = 0 היא לינארית."
+      }
+    },
+    {
+      "id": "syn_u1_r2",
+      "unitId": "u1",
+      "type": "calculation",
+      "difficultyTag": "חיזוק",
+      "prompt": "חשבו את sum_{k=1}^3 (2*k).",
+      "fields": [
+        { "id": "s", "label": "ערך הסכום", "expected": 12, "tolerance": 0.01, "unit": "מספר שלם" }
+      ],
+      "correctFeedback": "מצוין! 2 + 4 + 6 = 12.",
+      "wrongFeedback": "הציבו k=1, 2, 3 וחברו.",
+      "remediation": {
+        "explanation": "2*1 + 2*2 + 2*3 = 2 + 4 + 6 = 12.",
+        "example": "sum_{k=1}^2 (3*k) = 3 + 6 = 9."
+      }
+    },
+    {
+      "id": "syn_u2_r1",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק",
+      "prompt": "מהו |-7|?",
+      "options": [
+        { "id": "a", "label": "7" },
+        { "id": "b", "label": "-7" },
+        { "id": "c", "label": "0" }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! ערך מוחלט מחזיר מרחק אי-שלילי מ-0.",
+      "wrongFeedback": "ערך מוחלט של מספר שלילי הוא חיובי.",
+      "remediation": {
+        "explanation": "|-a| = a לכל a > 0.",
+        "example": "|-3| = 3."
+      }
+    },
+    {
+      "id": "syn_u2_r2",
+      "unitId": "u2",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "prompt": "ההופכית של מטריצת המעבר P^B_C היא P^C_B.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! מעבר מ-B ל-C ואז מ-C ל-B מחזיר ל-B.",
+      "wrongFeedback": "(P^B_C)^{-1} = P^C_B לפי משפט 96.",
+      "remediation": {
+        "explanation": "אם [v]_C = P^B_C [v]_B אז [v]_B = P^C_B [v]_C.",
+        "example": "P^C_B P^B_C = I_n."
+      }
+    }
+  ]
+}
