@@ -4,6 +4,12 @@ import { renderQuestionCard } from './questions.js';
 
 const INFO_ICON_SVG = '<svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>';
 
+function formatCourseDate(iso) {
+  if (!iso) return '';
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(iso);
+}
+
 function computeTopicProgress(courseId, topic, lessonMetaMap) {
   let total = 0;
   let done = 0;
@@ -60,7 +66,7 @@ export function renderTopicMapView(container, courseIndex, topicsData, helpers) 
   container.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · מפת נושאים מלאה (${topics.length} נושאים) — לחצו על נושא לתרגול מיידי, או סמנו כמה נושאים יחד לתרגול משולב.</p>
+      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · מפת נושאים מלאה (${topics.length} נושאים)${courseIndex.lastUpdated ? ` · עדכון אחרון לקורס: <span class="ltr-inline">${escapeHtml(formatCourseDate(courseIndex.lastUpdated))}</span>` : ''} — לחצו על נושא לתרגול מיידי, או סמנו כמה נושאים יחד לתרגול משולב.</p>
       ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat, { courseId })}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:0.6rem;">
         <div class="progress-label-row">

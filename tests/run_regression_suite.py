@@ -453,9 +453,13 @@ def test_privacy_static_and_js_syntax():
     all_q_invalid_types = []
     all_order_dep = []
 
+    cat_course_by_id = {c["id"]: c for c in cat["courses"]}
     for cid in expected_cids:
         cdir = ROOT / f"data/courses/{cid}"
         idx = json.loads((cdir / "index.json").read_text(encoding="utf-8"))
+        c_upd = cat_course_by_id[cid].get("lastUpdated", "")
+        i_upd = idx.get("lastUpdated", "")
+        assert re.match(r"^\d{4}-\d{2}-\d{2}$", c_upd) and c_upd == i_upd, f"{cid}: per-course lastUpdated missing or mismatched ({c_upd} vs {i_upd})"
         tp = json.loads((cdir / "topics.json").read_text(encoding="utf-8"))
         fc = json.loads((cdir / "flashcards.json").read_text(encoding="utf-8"))
         ex = json.loads((cdir / "exam-sim.json").read_text(encoding="utf-8"))

@@ -49,6 +49,12 @@ function getLessonLabel(lessonObj, fallbackMeta) {
   return `שיעור ${num}`;
 }
 
+function formatCourseDate(iso) {
+  if (!iso) return '';
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(iso);
+}
+
 async function fetchJson(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`שגיאה בטעינת ${path} (${res.status})`);
@@ -396,10 +402,14 @@ async function openSourcesDialog() {
     <section>
       <h3 style="margin:0 0 0.5rem;">מדיניות בחירת מקורות, ספירה ופרטיות</h3>
       <p style="margin:0 0 0.6rem;font-size:0.92rem;color:var(--ink-secondary);">
-        נסרקו ${sum.courseFoldersCount} תיקיות קורסים (תאריך מניפסט מסונן: <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span>):
+        נסרקו ${sum.courseFoldersCount} תיקיות קורסים:
         <strong>${sum.displayedStudySourcesCount || 0} מקורות לימוד ייחודיים</strong> מוצגים על פני <strong>${sum.lessonsCount || 0} שיעורים/יחידות</strong>.
         מפתח הקריאה: ${escapeHtml(sum.readingKeyStatus)}.
       </p>
+      <h4 style="margin:0.4rem 0 0.35rem;font-size:0.92rem;">עדכון אחרון לפי קורס:</h4>
+      <ul style="margin:0 0 0.7rem;padding-inline-start:1.2rem;font-size:0.86rem;color:var(--ink-secondary);">
+        ${(catalog.courses || []).map((c) => `<li><strong>${escapeHtml(c.name)}</strong> (<span class="ltr-inline">${escapeHtml(c.code)}</span>): ${c.lastUpdated ? `<span class="ltr-inline">${escapeHtml(formatCourseDate(c.lastUpdated))}</span>` : 'לא צוין'}</li>`).join('')}
+      </ul>
       ${breakdownItems.length > 0 ? `
         <ul style="margin:0 0 0.7rem;padding-inline-start:1.2rem;font-size:0.88rem;color:var(--ink-secondary);">
           ${breakdownItems.map((note) => `<li>${formatRtlSafeHtml(note)}</li>`).join('')}
@@ -576,7 +586,7 @@ async function renderHome() {
         <span class="stat-pill"><strong>${activeCount}</strong> קורסים · <strong>${sum.lessonsCount || 0}</strong> יחידות ושיעורים</span>
         <span class="stat-pill"><strong>${sum.totalQuestionsCount || 0}</strong> שאלות מקוריות (ערבוב תמידי)</span>
         <span class="stat-pill">מפת נושאים + כרטיסיות שינון + סימולציות מבחן</span>
-        <span class="stat-pill">מניפסט מסונן <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span> · ללא פרטים אישיים</span>
+        <span class="stat-pill">עדכון אחרון מוצג לכל קורס בנפרד · ללא פרטים אישיים</span>
       </div>
     </section>
 
@@ -605,7 +615,7 @@ async function renderHome() {
         ${(c.questionStyles || []).slice(0, 4).map((s) => `<span class="style-chip">${escapeHtml(s)}</span>`).join('')}
       </div>
       <div class="course-card-footer">
-        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} ${c.id === '51033' ? 'יחידות learnr' : 'שיעורים'}${c.displayedSourceCount ? ` · ${c.displayedSourceCount} מקורות` : ''}` : `${c.folderItemCount} פריטים`}</span>
+        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} ${c.id === '51033' ? 'יחידות' : 'שיעורים'}${c.displayedSourceCount ? ` · ${c.displayedSourceCount} מקורות` : ''}` : `${c.folderItemCount} פריטים`}${c.lastUpdated ? ` · עודכן <span class="ltr-inline">${escapeHtml(formatCourseDate(c.lastUpdated))}</span>` : ''}</span>
         ${isActive
           ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">מפת נושאים ←</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>ממתין לאישור</button>`}
@@ -788,7 +798,7 @@ async function renderCourseLessonsView(courseId) {
   app.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות (שיעור מבוא ל-RStudio + יחידות learnr מ-Lesson02 עד Lesson14)' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}.</p>
+      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות (שיעור מבוא ל-RStudio + יחידות learnr מ-Lesson02 עד Lesson14)' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}${courseIndex.lastUpdated ? ` · עדכון אחרון לקורס: <span class="ltr-inline">${escapeHtml(formatCourseDate(courseIndex.lastUpdated))}</span>` : ''}.</p>
       ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${APP_INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:1rem;">
         <div class="progress-label-row">
