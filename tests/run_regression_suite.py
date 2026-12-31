@@ -683,6 +683,66 @@ def test_privacy_static_and_js_syntax():
     print(f"[E] PRIVACY_STATIC_JS_SYNTAX: PASS | {len(js_files)}/{len(js_files)} JS modules clean | {len(all_global_ids)} unique IDs | {scanned} public files scanned, 0 leaks")
 
 
+LENGTH_BIAS_ENFORCED_COURSES = ["51101"]
+
+
+def test_single_choice_length_bias():
+    order = ["51101", "6110", "6112", "6164", "51102", "51033", "6141", "6116"]
+    summary = []
+    grand_tot = grand_strict = grand_tie = 0
+    for cid in order:
+        tot = strict = tie = 0
+        cdir = ROOT / "data" / "courses" / cid
+        files = sorted((cdir / "lessons").glob("*.json"))
+        es = cdir / "exam-sim.json"
+        if es.is_file():
+            files.append(es)
+        for fp in files:
+            d = json.loads(fp.read_text(encoding="utf-8"))
+            qs = []
+            if fp.name == "exam-sim.json":
+                for sec in d.get("sections", []):
+                    qs.extend(sec.get("questions", []))
+            else:
+                for u in d.get("units", []):
+                    qs.extend(u.get("questions", []))
+                qs.extend(d.get("reinforcementQuestions", []))
+            for q in qs:
+                if q.get("type") != "single_choice":
+                    continue
+                opts = q.get("options", [])
+                corr_id = q.get("correctOptionId")
+                corr_len = None
+                other_lens = []
+                for o in opts:
+                    ln = len(str(o.get("label", "")).strip())
+                    if o.get("id") == corr_id:
+                        corr_len = ln
+                    else:
+                        other_lens.append(ln)
+                assert corr_len is not None and other_lens, f"Malformed single_choice {cid}/{fp.name}/{q.get('id')}"
+                mx_other = max(other_lens)
+                tot += 1
+                if corr_len > mx_other:
+                    strict += 1
+                if corr_len >= mx_other:
+                    tie += 1
+        sp = (100.0 * strict / tot) if tot else 0.0
+        tp = (100.0 * tie / tot) if tot else 0.0
+        grand_tot += tot
+        grand_strict += strict
+        grand_tie += tie
+        enforced = cid in LENGTH_BIAS_ENFORCED_COURSES
+        if enforced:
+            assert 20.0 <= sp <= 30.0, f"Length bias strict_longest out of 20-30% for {cid}: {strict}/{tot} ({sp:.1f}%)"
+            assert 20.0 <= tp <= 30.0, f"Length bias max_or_tie out of 20-30% for {cid}: {tie}/{tot} ({tp:.1f}%)"
+        tag = "ENFORCED" if enforced else "pending"
+        summary.append(f"{cid}:{sp:.1f}%/{tp:.1f}%({strict}/{tot},{tag})")
+    gsp = (100.0 * grand_strict / grand_tot) if grand_tot else 0.0
+    gtp = (100.0 * grand_tie / grand_tot) if grand_tot else 0.0
+    print(f"[F] SINGLE_CHOICE_LENGTH_BIAS: PASS | enforced={len(LENGTH_BIAS_ENFORCED_COURSES)}/8 | total={gsp:.1f}%/{gtp:.1f}% ({grand_strict}/{grand_tot}) | " + " ".join(summary))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backup", type=str, default=None, help="Path to baseline backup ZIP for immutability verification")
@@ -693,6 +753,7 @@ def main():
     test_math_bidi_regressions()
     test_sync_7_scenarios()
     test_privacy_static_and_js_syntax()
+    test_single_choice_length_bias()
     print("ALL_REGRESSION_SUITES_PASSED")
 
 
