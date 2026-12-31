@@ -1,0 +1,216 @@
+{
+  "courseId": "6110",
+  "hasPastExams": true,
+  "summaryNote": "אינדקס של 9 מבחני עבר מהדרייב (9 מעובדים וממופים לנושאי הקורס). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
+  "recurringTopics": [
+    {
+      "topicId": "t_functionalism_ctm",
+      "topicTitle": "פונקציונליזם, מכונות טורינג והתיאוריה החישובית (CTM / LOT)",
+      "years": [
+        "2003",
+        "2005",
+        "2008",
+        "2011",
+        "2021",
+        "2022"
+      ],
+      "examCount": 8
+    },
+    {
+      "topicId": "t_behaviorism_crit",
+      "topicTitle": "ביהביוריזם פילוסופי ופסיכולוגי וביקורותיו (רייל, בלוק, חומסקי)",
+      "years": [
+        "2003",
+        "2005",
+        "2008",
+        "2011",
+        "2021",
+        "2022"
+      ],
+      "examCount": 6
+    },
+    {
+      "topicId": "t_logic_dualism",
+      "topicTitle": "לוגיקה פילוסופית, בעיית הגוף-נפש ודואליזם (דקארט)",
+      "years": [
+        "2003",
+        "2005",
+        "2021",
+        "2022"
+      ],
+      "examCount": 5
+    },
+    {
+      "topicId": "t_explanation_marr",
+      "topicTitle": "רמות הסבר (מאר) והסבר פונקציונלי מול חוקים (קאמינס)",
+      "years": [
+        "2008",
+        "2021",
+        "2022"
+      ],
+      "examCount": 4
+    },
+    {
+      "topicId": "t_identity_mr",
+      "topicTitle": "תורת הזהות נפש-מוח וריבוי מימושים (פאטנם ופודור)",
+      "years": [
+        "2011",
+        "2021"
+      ],
+      "examCount": 3
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex_6110_03",
+      "fileName": "מבחן בית - מועד ב 2022.docx",
+      "driveFileId": "1WgLkII4DVurxm1JjKUzMnwjKEbaLdjr_",
+      "year": "2022",
+      "moed": "מועד ב׳",
+      "examType": "מבחן בית",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit",
+        "t_functionalism_ctm",
+        "t_explanation_marr"
+      ],
+      "structureNote": "מבחן בית · חלק א׳ שאלת חובה ארוכה (30%) + חלק ב׳ 7 שאלות קצרות (70%)."
+    },
+    {
+      "id": "ex_6110_09",
+      "fileName": "שאלות לדוגמה כהכנה למבחן 2021.pdf",
+      "driveFileId": "1-fNqMlMB9NPPq9VRrTTqGnLwExnkJ630",
+      "year": "2021",
+      "moed": "בחינה לדוגמה",
+      "examType": "שאלות הכנה / בחינה לדוגמה",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit",
+        "t_identity_mr",
+        "t_functionalism_ctm",
+        "t_explanation_marr"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_04",
+      "fileName": "מבחן בית 2021.docx",
+      "driveFileId": "1aZCvcx0fxxnUL4kCCuRSec-Uz4YfREIL",
+      "year": "2021",
+      "moed": "לא צוין",
+      "examType": "מבחן בית",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_logic_dualism",
+        "t_identity_mr",
+        "t_functionalism_ctm",
+        "t_explanation_marr"
+      ],
+      "structureNote": "מבחן בית · חלק א׳ 2 שאלות ארוכות (34%) + חלק ב׳ שאלות קצרות (66%)."
+    },
+    {
+      "id": "ex_6110_02",
+      "fileName": "מבחן 2011 מועד א' - שאלות.docx",
+      "driveFileId": "1rFzDEOEHHdFE1CMgHPlzD9rdUTnNajXT",
+      "year": "2011",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_behaviorism_crit",
+        "t_identity_mr",
+        "t_functionalism_ctm"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_01",
+      "fileName": "בחינה לדוגמא 2008.doc",
+      "driveFileId": "1W3YEEOS7BbAfKkxPgBD7bN7PxyYwMHEh",
+      "year": "2008",
+      "moed": "בחינה לדוגמה",
+      "examType": "שאלות הכנה / בחינה לדוגמה",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_behaviorism_crit",
+        "t_functionalism_ctm",
+        "t_explanation_marr"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_07",
+      "fileName": "פילוסופיים מועד א 2005.doc",
+      "driveFileId": "1RVI7sBKJish88Eg_MTXAMsTiD41yQfcW",
+      "year": "2005",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit",
+        "t_functionalism_ctm"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_06",
+      "fileName": "פילוסופיים מועד א 2004.doc",
+      "driveFileId": "1aa3qfLBLTy231tTNEMWj5hz4qbWkOwgI",
+      "year": "2004",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_08",
+      "fileName": "פילוסופיים מועד ב 2003.doc",
+      "driveFileId": "1Yk3UYnt4NqfHu6bPSbBBkMcclPLlSCTB",
+      "year": "2003",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    },
+    {
+      "id": "ex_6110_05",
+      "fileName": "פילוסופיים מועד א 2003.doc",
+      "driveFileId": "1kL8w3kbgGIzRUvQw4LC83pc_SsLhx_wW",
+      "year": "2003",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit",
+        "t_functionalism_ctm"
+      ],
+      "structureNote": "בחינת פילוסופיה של מדעי הקוגניציה · שאלות טיעון, השוואת עמדות וניתוח מאמרים."
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     "תרגולים 1 ו-5 (תרגול 1 תשפז.pptx ו-תרגול 5 טרנספורמציה לינארית ומדדי מיקום יחסי.pptx) וכן מסמכי ההרצאות שנוספו מאומתים כעת גם בתיקיית הדרייב הרשמית של הקורס.",
     "כפילויות פורמט (PDF מול PPTX) שדולגו כדי לא לספור שיעור פעמיים: lecture_01_Introduction.pptx, lecture_03_Dispersion.pdf (בשיעור 3 ההתאמה המדויקת היא ל-עותק של lecture_03_Dispersion.pptx, Moodle 181159), lecture_04_Visualization.pptx, Lecture_05_Standard_score.pptx, lecture_08_ChiSquare_Cramer.pptx, lecture_09_Probability_Basics.pptx ו-lecture_10_Conditional_Probability _1.pptx (35 שקופיות — זהה ל-PDF 223787). בשיעור 6 שתי הגרסאות (מצגת שיעור 6.pdf — Moodle 199958 ו-lecture_06_Correlation.pptx — Moodle 199959) אומתו כהתאמות מדויקות ומאוחדות בשיעור אחד בלבד.",
     "אימות Moodle לשיעורים 3, 6 ו-10: שיעור 3 אומת בהתאמת בייטים מדויקת ל-עותק של lecture_03_Dispersion.pptx (Moodle 181159); שיעור 6 אומת בהתאמה מדויקת הן ל-מצגת שיעור 6.pdf (Moodle 199958) והן ל-lecture_06_Correlation.pptx (Moodle 199959) ללא הכפלת שיעורים; שיעור 10 אומת בהתאמה מדויקת ל-lecture_10_Conditional_Probability _1.pdf (Moodle 223787).",
-    "הפרדת נוסחאונים ופערים פתוחים: עזר הנוסחאות הזמין והמאומת הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf) בלבד; נוסחאון לתשפ״ז טרם אומת ואינו קיים בדרייב. שקופית 35 בשיעור 10 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן לא הומצא תוכן לנושא זה."
+    "הפרדת נוסחאונים ואימות שיעור 11: עזר הנוסחאות הזמין והמאומת הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf) בלבד; נוסחאון לתשפ״ז טרם אומת ואינו קיים בדרייב. מצגת שיעור 11 (חוק בייס — lecture_11_Bayes.pdf, 43 שקופיות, סמסטר א׳ תשפ״ז) אומתה ונוספה כשיעור מלא (lesson-11)."
   ],
   "courseFormulas": [
     {
@@ -123,6 +123,18 @@
       "label": "מותנית, כפל ואי-תלות",
       "formula": "P(A|B) = P(A∩B) / P(B)  |  אי-תלות: P(A|B) = P(A)",
       "note": "הסתברות שלמה: ∑ P(B_i)·P(A|B_i)"
+    },
+    {
+      "section": "הסתברות",
+      "label": "חוק בייס והסתברות שלמה",
+      "formula": "P(A|B) = (P(A) * P(B|A)) / (P(A) * P(B|A) + P(A^c) * P(B|A^c))",
+      "note": "Prior * Likelihood / Evidence; היפוך התניה"
+    },
+    {
+      "section": "הסתברות",
+      "label": "חוק בייס לריבוי השערות",
+      "formula": "P(H_i|B) = (P(H_i) * P(B|H_i)) / sum_j(P(H_j) * P(B|H_j))",
+      "note": "התפלגות פוסטריורית על חלוקה זרה ומכסה; סכום = 1"
     }
   ],
   "zTable": [
@@ -196,7 +208,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "lecture 01 Introduction_PDF.pdf",
       "practiceFile": "תרגול 1 תשפז.pptx",
       "excludedFiles": [
@@ -215,7 +227,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "מצגת שיעור 2 18.10.26.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 2 מדדי מרכז.pptx",
@@ -236,7 +248,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "עותק של lecture_03_Dispersion.pptx",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 3 תשפז - .pptx",
@@ -259,7 +271,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "lecture_04_Visualization.pdf",
       "practiceFile": "תרגול 4 הצגת נתונים.pptx",
       "excludedFiles": [
@@ -277,7 +289,7 @@
       "statusLabel": "מוכן ללמידה (פיילוט מאושר)",
       "dataPath": "data/courses/51102/lessons/lesson-05.json",
       "unitCount": 5,
-      "questionCount": 35,
+      "questionCount": 38,
       "officialFile": "Lecture_05_Standard_score.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 5 טרנספורמציה לינארית ומדדי מיקום יחסי.pptx",
@@ -299,7 +311,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "מצגת שיעור 6.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 6 מדדי קשר תשפז.pptx",
@@ -322,7 +334,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "מצגת שיעור 7.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 7 רגרסיה לינארית תשפז.pptx",
@@ -343,7 +355,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "lecture_08_ChiSquare_Cramer.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 8 קרמר.pptx",
@@ -365,7 +377,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "lecture_09_Probability_Basics.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 9 יסודות ההסתברות.pptx",
@@ -386,7 +398,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "lecture_10_Conditional_Probability _1.pdf",
       "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
       "practiceFile": "תרגול 10 הסתברות מותנית ותלות.pptx",
@@ -394,10 +406,28 @@
         "lecture_10_Conditional_Probability _1.pptx (כפילות פורמט זהה ל-PDF — לא אונדקס)"
       ],
       "gaps": [
-        "שקופית 35 מפנה לשיעור הבא (חוק בייס), אך מקור מאומת לשיעור בייס אינו נמצא בדרייב ולכן הנושא אינו מכוסה באתר.",
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה בהתאמה מדויקת למקור Moodle (מזהה 223787; זהה לגרסת ה-PPTX בת 35 השקופיות שאינה נספרת כשיעור נפרד). שקופית 35 מפנה לשיעור הבא (חוק בייס), שטרם אומת ולכן לא הומצא עבורו תוכן.",
+      "verificationNotice": "גרסת ה-PDF (lecture_10_Conditional_Probability _1.pdf, 35 שקופיות) אומתה בהתאמה מדויקת למקור Moodle (מזהה 223787; זהה לגרסת ה-PPTX בת 35 השקופיות שאינה נספרת כשיעור נפרד). המשך הנושא (חוק בייס) מאומת ומכוסה כעת בשיעור 11 (lesson-11).",
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "title": "חוק בייס, הסתברות שלמה ועדכון אמונות",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51102/lessons/lesson-11.json",
+      "unitCount": 4,
+      "questionCount": 28,
+      "officialFile": "lecture_11_Bayes.pdf",
+      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "excludedFiles": [],
+      "gaps": [
+        "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
+      ],
+      "verificationNotice": "מצגת ההרצאה (lecture_11_Bayes.pdf, 43 שקופיות, סמסטר א׳ תשפ״ז) אומתה במלואה וכל התוכן והשאלות מקוריים לחלוטין.",
       "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     }

@@ -131,7 +131,8 @@
           "remediation": {
             "explanation": "הערך החיצוני row נשאר קבוע (1) בזמן ש-col סורק את כל איברי ['A', 'B']. רק לאחר מכן row מתעדכן ל-2 ו-col סורק שוב את ['A', 'B'].",
             "example": "עבור for x in [10, 20]: for y in [1, 2]: מתקבלים הזוגות (10,1), (10,2), (20,1), (20,2)."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l6_q2",
@@ -159,7 +160,8 @@
           "remediation": {
             "explanation": "התחלת j ב-i + 1 מבטיחה ש-i < j תמיד. לכן בודקים כל זוג אינדקסים שונים פעם אחת בלבד: רק (0,2)->3+7=10 ו-(3,4)->1+9=10 מקיימים את התנאי.",
             "example": "אילו j היה מתחיל מ-0, היינו מקבלים 5 התאמות: (3,7), (5,5), (7,3), (1,9), (9,1)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u1_add_c1",
@@ -195,7 +197,8 @@
           "remediation": {
             "explanation": "התבנית for i in range(len(L)): for j in range(i + 1, len(L)): בודקת כל זוג איברים שונים בדיוק פעם אחת.",
             "example": "עבור [2, 6, 5, 8] עם target=10: הזוגות הם (6,5)=11, (6,8)=14, (5,8)=13 -> 3 זוגות."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u1_add_c2",
@@ -226,7 +229,8 @@
           "remediation": {
             "explanation": "בלולאה מקוננת של M על N מתבצע הגוף הפנימי M × N פעמים. לעומת זאת פעולה איבר-מול-איבר בין שתי רשימות שוות אורך דורשת לולאה אחת בלבד.",
             "example": "עבור u=[1,2,3,4], v=[10,20,30,40]: מעבר מקביל נותן 4 סכומים; מקוננות נותנות 4 × 4 = 16 סכומים."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l06_u1_add_c3",
@@ -267,7 +271,8 @@
             "explanation": "לולאות מקוננות for row in mat: for x in row: סורקות בקלות רשימות דו-ממדיות גם כאשר לא כל השורות באותו אורך.",
             "example": "עבור [[2], [3, 4], [1]]: total == 10 ו-len == 3."
           },
-          "codeBlock": "mat = [[1, 2, 3], [4, 5]]\ntotal = 0\nfor row in mat:\n    for x in row:\n        total += x\nprint(total, len(mat))"
+          "codeBlock": "mat = [[1, 2, 3], [4, 5]]\ntotal = 0\nfor row in mat:\n    for x in row:\n        total += x\nprint(total, len(mat))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u1_add_c4",
@@ -317,6 +322,62 @@
           "remediation": {
             "explanation": "התנאי i < j המושג ע\"י range(i + 1, len(L)) הוא הדרך התקנית לסרוק כל זוג ייחודי של איברים ברשימה.",
             "example": "ברשימה באורך 5 יש 10 זוגות ייחודיים בלבד במקום 25."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l06_u1_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב לולאות מקוננות עם break פנימי",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר הלולאה המקוננת המשולשת (range(i, 5)) שבה מופיעה פקודת break בלולאה הפנימית. השלימו את שלושת הערכים המודפסים בסיום:",
+          "codeBlock": "count = 0\ntotal = 0\nbreaks = 0\nfor i in range(1, 5):\n    for j in range(i, 5):\n        if (i + j) % 4 == 0:\n            breaks += 1\n            break\n        count += 1\n        total += i * j\nprint(count, total, breaks)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "count = "
+            },
+            {
+              "type": "input",
+              "id": "vc",
+              "placeholder": "מספר",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "count"
+            },
+            {
+              "type": "text",
+              "value": " , total = "
+            },
+            {
+              "type": "input",
+              "id": "vt",
+              "placeholder": "מספר",
+              "expected": "24",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "total"
+            },
+            {
+              "type": "text",
+              "value": " , breaks = "
+            },
+            {
+              "type": "input",
+              "id": "vb",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "breaks"
+            }
+          ],
+          "correctFeedback": "מצוין! המעקב המלא: i=1 -> j=1 (+1), j=2 (+2), j=3 (1+3=4 -> break #1, מדלג על j=4); i=2 -> j=2 (2+2=4 -> break #2); i=3 -> j=3 (+9), j=4 (+12, ללא break!); i=4 -> j=4 (4+4=8 -> break #3). סה״כ count=4, total=1+2+9+12=24, breaks=3.",
+          "wrongFeedback": "זכרו שני עקרונות בלולאות מקוננות: (1) break עוצר רק את הלולאה הפנימית וממשיך לאיטרציה הבאה של i; (2) בדקו כל ערך של i בנפרד — עבור i=3 הסכומים הם 3+3=6 ו-3+4=7, כך שאף אחד אינו מתחלק ב-4 ולכן אין break באיטרציה i=3!",
+          "remediation": {
+            "explanation": "בטבלת מעקב ללולאה מקוננת רושמים עמודות עבור i, j, התנאי, count ו-total. ברגע ש-break מתבצע בלולאה הפנימית, מדלגים על שאר ערכי j עבור אותו i בלבד.",
+            "example": "עבור i=1: j רץ על 1, 2, 3, 4; כש-j=3 מתקיים (1+3)%4==0 ולכן j=4 לא נבדק, אך הלולאה החיצונית ממשיכה מיד ל-i=2."
           }
         }
       ]
@@ -383,7 +444,8 @@
           "remediation": {
             "explanation": "פייתון משתמשת בסוגריים עגולים גם לקיבוץ ביטויים אריתמטיים, ולכן (12) זהה ל-12. כדי ליצור tuple של איבר בודד חייבים פסיק נגרר: (12,).",
             "example": "בדומה לכך, type(('ok')) הוא str, בעוד type(('ok',)) הוא tuple."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l6_q4",
@@ -427,7 +489,8 @@
           "remediation": {
             "explanation": "אי-שינוי (immutability) מונע שינוי תוכן פנימי (t[1]=99, del t[0]), אך מאפשר קריאה (len), יצירת רשומה חדשה (t[1:], t + (40,)) ומחיקת המשתנה כולו (del t).",
             "example": "עבור t = (1, 2): t2 = t + (3,) תקין ומייצר רשומה חדשה (1, 2, 3), בעוד t.append(3) יזרוק AttributeError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u2_add_c1",
@@ -496,7 +559,8 @@
             "explanation": "רשומה ריקה היא (), רשומה בת איבר אחד דורשת פסיק נגרר (x,), וניתן להמיר בחופשיות בין list ל-tuple באמצעות list() ו-tuple().",
             "example": "list((5, 8)) == [5, 8] ו-tuple([5, 8]) == (5, 8)."
           },
-          "codeBlock": "t1 = ()\nt2 = ('ok',)\nt3 = tuple([10, 20, 30])\nprint(len(t1), len(t2), type(t2) == tuple, list(t3)[1])"
+          "codeBlock": "t1 = ()\nt2 = ('ok',)\nt3 = tuple([10, 20, 30])\nprint(len(t1), len(t2), type(t2) == tuple, list(t3)[1])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u2_add_c2",
@@ -527,7 +591,8 @@
           "remediation": {
             "explanation": "הפסיק הנגרר מגדיר רשומה בת איבר יחיד בפייתון, עם סוגריים (x,) או בלעדיהם x,.",
             "example": "type((7)) == int, אך type(7,) == tuple ו-type((7,)) == tuple."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l06_u2_add_c3",
@@ -574,7 +639,8 @@
             "example": "לאחר del t, ניסיון להדפיס את t יגרום ל-NameError."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u2_add_c4",
@@ -626,7 +692,8 @@
           "remediation": {
             "explanation": "סוגריים עגולים ריקים () הם tuple ריק; ערך יחיד בסוגריים בלי פסיק אינו tuple; הוספת פסיק יוצרת tuple באורך 1.",
             "example": "len(()) == 0, len((7,)) == 1, len(tuple('ab')) == 2."
-          }
+          },
+          "difficultyLevel": "standard"
         }
       ]
     },
@@ -714,7 +781,8 @@
           "remediation": {
             "explanation": "ב-rec האינדקסים הם 0:'Haifa', 1:30, 2:'Tel-Aviv', 3:30. לכן count(30)=2, index(30)=1, ו-'haifa' in rec הוא False כי ברשומה נמצאת 'Haifa'.",
             "example": "עבור t = ('A', 5, 'A'): t.count('A') == 2, t.index('A') == 0, ו-'a' in t == False."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l6_q6",
@@ -750,7 +818,8 @@
           "remediation": {
             "explanation": "פתרון נקי ויעיל הוא ליצור nums = [] ו-strs = [], להוסיף ב-append לפי isinstance, ולהחזיר (tuple(nums), tuple(strs)).",
             "example": "עבור [1, 'x']: nums=[1], strs=['x'], והתוצאה ((1,), ('x',))."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l06_u3_add_c1",
@@ -782,7 +851,8 @@
             "explanation": "אופרטור השרשור + / += על רשומה דורש רשומה בשני הצדדים. (3) הוא int ולכן t += (3) זורק TypeError; התיקון הוא t += (3,).",
             "example": "t = (1, 2); t += (3,) -> (1, 2, 3)."
           },
-          "codeBlock": "t = (1, 2)\nt += (3)\nprint(t)"
+          "codeBlock": "t = (1, 2)\nt += (3)\nprint(t)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u3_add_c2",
@@ -849,7 +919,8 @@
             "explanation": "חיתוך ושרשור של רשומות מחזירים רשומה חדשה בלי לשנות את t; t.count(x) סופרת מופעים ו-u.index(x) מחזירה את המיקום הראשון.",
             "example": "ב-u = (4, 2, 6, 9): האינדקסים הם 0->4, 1->2, 2->6, 3->9."
           },
-          "codeBlock": "t = (2, 4, 2, 6, 2)\nu = t[1:4] + (9,)\nprint(u[0], len(u), t.count(2), u.index(6))"
+          "codeBlock": "t = (2, 4, 2, 6, 2)\nu = t[1:4] + (9,)\nprint(u[0], len(u), t.count(2), u.index(6))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u3_add_c3",
@@ -885,7 +956,8 @@
           "remediation": {
             "explanation": "צבירה לרשימה עם append והמרה חד-פעמית ל-tuple בסיום היא גם נקייה וגם יעילה יותר מבניית tuple חדש בכל סיבוב.",
             "example": "עבור (5, 10): evens=[10] -> tuple(evens) == (10,)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u3_add_c4",
@@ -916,6 +988,49 @@
           "remediation": {
             "explanation": "לרשומות אין מתודת find(); אם לא בטוחים ש-x קיים, בודקים קודם if x in t: לפני קריאה ל-t.index(x).",
             "example": "לעומת זאת (10, 20, 30).count(99) אינה זורקת שגיאה ומחזירה 0."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l06_u3_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — שחלוף מטריצה לרשומות",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה transpose_rect(matrix) המקבלת מטריצה מלבנית (רשימה של שורות שוות-אורך, שכל שורה בה היא רשימה או רשומה) ומחזירה רשימה חדשה של רשומות (tuples) המייצגת את המטריצה המשוחלפת (שורות הופכות לעמודות). אם matrix ריקה או שהשורות בה ריקות — החזירו [].",
+          "starterCode": "def transpose_rect(matrix):\n    # בדקו מטריצה ריקה / שורות ריקות, ואז בנו כל עמודה כ-tuple באמצעות לולאה מקוננת\n    pass\n",
+          "testCases": [
+            {
+              "label": "מטריצה 2x3 רגילה",
+              "expr": "transpose_rect([[1, 2, 3], [4, 5, 6]])",
+              "expected": "[(1, 4), (2, 5), (3, 6)]"
+            },
+            {
+              "label": "וקטור עמודה 3x1 (מרשומות)",
+              "expr": "transpose_rect([(7,), (8,), (9,)])",
+              "expected": "[(7, 8, 9)]"
+            },
+            {
+              "label": "וקטור שורה 1x4",
+              "expr": "transpose_rect([[10, 20, 30, 40]])",
+              "expected": "[(10,), (20,), (30,), (40,)]"
+            },
+            {
+              "label": "מטריצה ריקה",
+              "expr": "transpose_rect([])",
+              "expected": "[]"
+            },
+            {
+              "label": "מטריצה עם שורות ריקות",
+              "expr": "transpose_rect([[], []])",
+              "expected": "[]"
+            }
+          ],
+          "solutionHint": "אם not matrix or not matrix[0]: return []. מספר העמודות הוא cols = len(matrix[0]). לכל c ב-range(cols), אספו col = [row[c] for row in matrix] והוסיפו tuple(col) לתוצאה.",
+          "correctFeedback": "מצוין! טיפלתם נכון בגבולות הממדים (1xN, Nx1, ריק ושורות ריקות) והחזרתם רשימה של tuples (שימו לב שבעמודת אורך 1 מתקבל (10,) עם פסיק!).",
+          "wrongFeedback": "ודאו שני דברים: (1) אם matrix הוא [[], []] אז len(matrix) == 2 אבל len(matrix[0]) == 0, וחייבים להחזיר []; (2) כל שורה בפלט חייבת להיות tuple (לא list!).",
+          "remediation": {
+            "explanation": "בשחלוף מטריצה m x n מתקבלת מטריצה n x m שבה האיבר בשורה c ועמודה r הוא matrix[r][c]. ניתן לבנות זאת בלולאה מקוננת או ב-list(zip(*matrix)).",
+            "example": "עבור [[1, 2], [3, 4], [5, 6]] (3x2), המשוחלפת היא [(1, 3, 5), (2, 4, 6)] (2x3)."
           }
         }
       ]
@@ -1003,7 +1118,8 @@
           "remediation": {
             "explanation": "אינדקסים 1, 3, 5 ברשומה הם 20, 40, 60 -> p=20, q=40, r=60. בשורה השנייה צד ימין (q, p) מחושב כ-(40, 20) ומושם ל-p, q.",
             "example": "עבור a, b = (5, 9); a, b = b, a -> נקבל a=9 ו-b=5."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l6_q8",
@@ -1054,7 +1170,8 @@
           "remediation": {
             "explanation": "רשומה נועלת את ההפניות לאובייקטים שבה, אך אם אחד האובייקטים הוא רשימה, אפשר לשנות את תוכן אותה רשימה (למשל גם עם box[0].append(7)).",
             "example": "באותו אופן, עבור t = ([10], 20): t[0].append(30) תקין ויהפוך את t ל-([10, 30], 20), אבל t[1] = 30 יזרוק TypeError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l6_q9",
@@ -1086,7 +1203,8 @@
           "remediation": {
             "explanation": "כאשר עוברים עם אינדקס i משותף על שתי רשימות שוות אורך, נוצרים רק len(u) איברים: u[0]+v[0]=7 ו-u[1]+v[1]=13.",
             "example": "אילו היינו כותבים שתי לולאות מקוננות (for x in u: for y in v:), היינו מקבלים 4 תוצאות: [7, 12, 8, 13]."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u4_add_c1",
@@ -1140,7 +1258,8 @@
             "explanation": "הרשומה החיצונית שומרת על ההפניות הקבועות שלה (len(rec)==2), בעוד תוכן הרשימה הפנימית ניתן לשינוי במקום.",
             "example": "לאחר השינויים, rec שווה ל-('Lab', [5, 20, 30])."
           },
-          "codeBlock": "rec = ('Lab', [10, 20])\nrec[1].append(30)\nrec[1][0] = 5\nprint(len(rec), len(rec[1]), rec[1][0])"
+          "codeBlock": "rec = ('Lab', [10, 20])\nrec[1].append(30)\nrec[1][0] = 5\nprint(len(rec), len(rec[1]), rec[1][0])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u4_add_c2",
@@ -1171,7 +1290,8 @@
           "remediation": {
             "explanation": "tuple unpacking מאפשר לשלוף איברים למשתנים בעלי שם בפקודה אחת בלי גישה מפורשת לאינדקסים [0], [1], [2].",
             "example": "עבור (7, 8, 9): a=7, b=8, c=9 -> (8, 9, 7)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u4_add_c3",
@@ -1202,7 +1322,8 @@
           "remediation": {
             "explanation": "גם יותר מדי ערכים וגם פחות מדי ערכים בפירוק אריזה גורמים לשגיאת ValueError.",
             "example": "כדי לפרק את (10, 20) נדרשים בדיוק שני משתנים: a, b = (10, 20)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l06_u4_add_c4",
@@ -1291,6 +1412,40 @@
           "remediation": {
             "explanation": "זכרו גם שפירוק אריזה מאפשר החלפת ערכי שני משתנים ללא משתנה עזר: a, b = b, a.",
             "example": "ב-box = ([1, 2], 3) מותר box[0][0] = 9, אך אסור box[0] = [9, 2]."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l06_u4_exam1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת רשימה בתוך Tuple ו-Aliasing",
+          "difficultyLevel": "exam_level",
+          "prompt": "מה יהיה הפלט (או השגיאה) בעת הרצת קטע הקוד הבא המשלב רשימה בתוך רשומה (tuple) ועותק רדוד?",
+          "codeBlock": "base = [10, 20]\nt = (base, base[:])\nbase.append(30)\nt[0][0] = 99\nt[1].append(40)\nprint(t[0], t[1], base)",
+          "options": [
+            {
+              "id": "o1",
+              "label": "[99, 20, 30] [10, 20, 40] [99, 20, 30]"
+            },
+            {
+              "id": "o2",
+              "label": "תיזרק שגיאת TypeError בשורה t[0][0] = 99 כי t היא tuple"
+            },
+            {
+              "id": "o3",
+              "label": "[99, 20, 30] [99, 20, 30, 40] [99, 20, 30]"
+            },
+            {
+              "id": "o4",
+              "label": "[99, 20] [10, 20, 40] [10, 20, 30]"
+            }
+          ],
+          "correctOptionId": "o1",
+          "correctFeedback": "מדויק! t[0] מצביע לאותה רשימה כמו base, בעוד t[1] הוא עותק נפרד base[:]. הפעולה t[0][0] = 99 אינה מחליפה את המצביע בתוך ה-tuple (דבר שאסור), אלא משנה איבר בתוך הרשימה ה-mutable ש-t[0] מצביע אליה — וזה חוקי לגמרי!",
+          "wrongFeedback": "הבחינו בין שינוי המצביע ברשומה (t[0] = [...] שזורק TypeError) לבין שינוי התוכן הפנימי של רשימה שהרשומה מכילה (t[0][0] = 99, שחוקי לחלוטין!). בנוסף, t[0] הוא alias של base ואילו t[1] הוא עותק נפרד שנוצר לפני append(30).",
+          "remediation": {
+            "explanation": "אי-השתנות של tuple פירושה שאי אפשר להחליף את ההפניות השמורות בתאי ה-tuple. אם תא ב-tuple מפנה לאובייקט mutable כמו list, ניתן לשנות את הרשימה עצמה במקום דרך ה-tuple או דרך משתנה אחר המצביע אליה.",
+            "example": "עבור t = ([1],): t[0] = [2] זורק TypeError, אך t[0].append(2) חוקי ומשאיר t == ([1, 2],)."
           }
         }
       ]
@@ -1324,7 +1479,8 @@
       "remediation": {
         "explanation": "בלולאות מקוננות בלתי תלויות, מספר הביצועים הכולל הוא מכפלת האורכים: 3 × 4 = 12.",
         "example": "עבור range(5) ובתוכה range(2), גוף הלולאה הפנימית ירוץ 5 × 2 = 10 פעמים."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l6_r2",
@@ -1356,7 +1512,8 @@
       "remediation": {
         "explanation": "מכיוון שמחרוזת היא סדרה של תווים, tuple('cat') יוצרת רשומה בת 3 תווים ('c', 'a', 't'). כדי לקבל רשומה בת איבר אחד שהוא המילה 'cat' כותבים ('cat',).",
         "example": "באופן דומה, list('hi') מחזיר ['h', 'i'] ולא ['hi']."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l6_r3",
@@ -1388,7 +1545,8 @@
       "remediation": {
         "explanation": "למרות הסימון += הדומה, עבור רשימות append() מוסיף לאותו אובייקט בזיכרון, בעוד עבור רשומות tup += (i,) שקול ל-tup = tup + (i,) ובונה בכל פעם אובייקט חדש.",
         "example": "לכן כשצוברים אלפי איברים, עדיף לצבור ב-list עם append ובסוף לבצע tuple(lst)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l6_r4",
@@ -1420,7 +1578,8 @@
       "remediation": {
         "explanation": "בפירוק אריזה a, b = tup, אם האורך של tup שונה מ-2 (יותר מדי או פחות מדי ערכים), פייתון עוצרת עם ValueError.",
         "example": "כדי לפרק את (1, 2, 3) נדרשים שלושה משתנים: x, y, z = (1, 2, 3)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u1_add_r1",
@@ -1449,7 +1608,8 @@
         "example": "עבור range(4) היו נספרים 3+2+1 = 6 זוגות."
       },
       "codeBlock": "c = 0\nfor i in range(5):\n    for j in range(i + 1, 5):\n        c += 1\nprint(c)",
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l06_u1_add_r2",
@@ -1463,7 +1623,8 @@
         "explanation": "חיבור מקביל (איבר-מול-איבר) דורש לולאה אחת בלבד (M תוצאות); לולאות מקוננות מיועדות למכפלה קרטזית (M × N תוצאות).",
         "example": "עבור u=[2,3], v=[5,10]: לולאה אחת נותנת [7, 13]."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u2_add_r1",
@@ -1477,7 +1638,8 @@
         "explanation": "בפייתון הפסיק הוא היוצר של tuple; הסוגריים העגולים הם לרוב לשם קריאות (חוץ מרשומה ריקה ()).",
         "example": "a = 1, 2 יוצר את הרשומה (1, 2), ו-b = 1, יוצר את (1,)."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u2_add_r2",
@@ -1509,7 +1671,8 @@
         "explanation": "מותר למחוק משתנה שמצביע על tuple באמצעות del t; לאחר המחיקה השם t אינו קיים עוד במרחב השמות.",
         "example": "בדומה לכך, גם x = 5; del x; print(x) יזרוק NameError."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u3_add_r1",
@@ -1523,7 +1686,8 @@
         "explanation": "בדיוק כמו במחרוזות, שרשור של שתי רשומות יוצר אובייקט חדש לחלוטין ואינו מפר immutability.",
         "example": "גם t += (3,) חוקי ופועל באותה צורה (יוצר tuple חדש)."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u3_add_r2",
@@ -1565,7 +1729,8 @@
         "example": "בסיום הלולאה t == (2, 4, 6)."
       },
       "codeBlock": "t = ()\nfor x in range(1, 4):\n    t += (x * 2,)\nprint(len(t), t[-1])",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l06_u4_add_r1",
@@ -1579,7 +1744,8 @@
         "explanation": "אפשר להפעיל כל מתודה המשנה רשימה (כגון append, sort או השמה לתא) על רשימה שנמצאת בתוך tuple.",
         "example": "לעומת זאת box[1] = 9 יזרוק TypeError כי הוא מנסה לשנות הפניה ברשומה עצמה."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l06_u4_add_r2",
@@ -1634,7 +1800,8 @@
         "example": "זו הזזה מחזורית ימינה של (1, 2, 3) אל (3, 1, 2)."
       },
       "codeBlock": "x, y, z = 1, 2, 3\nx, y, z = z, x, y\nprint(x, y, z)",
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "advanced"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

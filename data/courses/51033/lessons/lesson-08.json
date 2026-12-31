@@ -1,0 +1,1195 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-08",
+  "lessonNumber": 8,
+  "displayLabel": "Lesson08",
+  "title": "Lesson 08: זרימת עבודה מסכמת לסמסטר א׳ — ניקוי וניתוח ניסוי",
+  "subtitle": "אינטגרציה מלאה של כל כלי סמסטר א׳ (readr, dplyr, tidyr, ggplot2) בניתוח ניסוי קוגניטיבי מקצה לקצה: קידוד דיוק ותנאי תאימות, בקרת איכות ראשונית, סינון תלת-שלבי (חריגי זמן תגובה, טעויות ונבדקים בעייתיים), חישוב אפקט תוך-נבדקי עם pivot_wider, הצלבה בטוחה (left_join) ובחינת קשר בין אפקט לדיוק.",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "promptGuidance": "הקפידו על סדר שלבי הניקוי הקריטי: מחשבים אחוז דיוק ראשוני לכל נבדק לפני סינון תגובות שגויות, מציירים היסטוגרמת זמני תגובה גולמיים עם xlim() לפני קביעת סף חיתוך, מסירים נבדקים בעייתיים עם !(id %in% bad_ids), מחשבים אפקט תוך-נבדקי לאחר pivot_wider(), ומצרפים חזרה לטבלת הדיוק ב-left_join() או inner_join() כדי לא להחזיר נבדקים שנפסלו.",
+  "officialSources": [
+    {
+      "file": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
+      "role": "לומדת הקורס הרשמית (מקור ראשי)",
+      "coverage": "זרימת עבודה מלאה לניתוח מטלה קוגניטיבית (פרדיגמת סטרופ): ייבוא, יצירת עמודות דיוק ותאימות, סיכום ובקרת איכות ראשונית (שיעור תנאים ו-NA), סינון רב-שלבי (היסטוגרמה + xlim, סף זמן תגובה, תגובות שגויות, נבדקים מתחת לסף דיוק עם %in%), חישוב ממוצעי תנאים ו-pivot_wider להפרש תוך-נבדקי, ואיחוד בטוח עם טבלת הדיוק + גרף פיזור וקו מגמה."
+    }
+  ],
+  "excludedAndGaps": [
+    "אין שימוש כלל בקובץ הנתונים של התרגיל המסכם או בערכיו המספריים; כל הטבלאות, קטעי הקוד והתרגילים ביחידה מבוססים על ניסויים קוגניטיביים סינתטיים ומקוריים לחלוטין (מטלת חצים arrow_task ומטלת צליל-מילה pitch_task)."
+  ],
+  "learningObjectives": [
+    "ליצור עמודות מחקר בסיסיות מרמת הסבב הבודד (דיוק תגובה ותנאי תואם/לא-תואם) ולהפיק טבלת בקרת איכות ראשונית לכל נבדק (סך סבבים, שיעור תנאים, אחוז דיוק ובדיקת NA).",
+    "להשתמש בהיסטוגרמת זמני תגובה גולמיים עם xlim() כדי לאתר זנב חריגים לפני בחירת סף סינון, ולעקוב אחר מספר התצפיות שסוננו בכל שלב.",
+    "לבצע סינון תלת-שלבי בסדר הנכון: זמני תגובה קיצוניים, סבבים שגויים ונבדקים בעלי אחוז דיוק מתחת לסף (בעזרת pull() ו-!(id %in% bad_ids)).",
+    "לחשב ממוצעי זמן תגובה לפי נבדק ותנאי, להמיר לפורמט רחב (pivot_wider), להפיק אפקט תוך-נבדקי (incongruent - congruent) ולבחון את התפלגותו ומדדיו.",
+    "לצרף את טבלת האפקטים לטבלת הדיוק הראשונית בצורה בטוחה (left_join/inner_join ללא החזרת נבדקים פסולים), לצייר גרף פיזור + קו מגמה לינארי ולאתר נבדקי קצה."
+  ],
+  "formulaReference": [
+    {
+      "label": "קידוד דיוק ותנאי תאימות",
+      "formula": "mutate(is_correct = response == target, condition = ifelse(target == distractor, \"congruent\", \"incongruent\"))",
+      "note": "תאימות נבדקת בין שני מאפייני הגירוי; דיוק נבדק בין תגובת הנבדק למאפיין המטרה"
+    },
+    {
+      "label": "בקרת איכות ראשונית (לפני סינון!)",
+      "formula": "qc <- raw %>% group_by(id) %>% summarise(n = n(), n_inc = sum(condition == \"incongruent\"), acc = mean(is_correct))",
+      "note": "חובה לחשב acc לפני שמסננים תגובות שגויות, אחרת לכל נבדק יהיה 100% דיוק!"
+    },
+    {
+      "label": "סינון תלת-שלבי בטוח",
+      "formula": "bad_ids <- qc %>% filter(acc < 0.5) %>% pull(id) ; clean <- raw %>% filter(rt_ms < 3000, is_correct, !(id %in% bad_ids))",
+      "note": "תמיד !(id %in% bad_ids) ולא != מול וקטור מרובה מזהים"
+    },
+    {
+      "label": "אפקט תוך-נבדקי (pivot_wider)",
+      "formula": "group_by(id, condition) %>% summarise(m = mean(rt_ms)) %>% pivot_wider(names_from = condition, values_from = m) %>% mutate(eff = incongruent - congruent)",
+      "note": "אפקט חיובי מעיד על זמן תגובה איטי יותר בתנאי הלא-תואם (הפרעה קוגניטיבית)"
+    },
+    {
+      "label": "הצלבה בטוחה עם דיוק + פיזור ומגמה",
+      "formula": "final <- left_join(eff_df, qc, by = \"id\") ; ggplot(final, aes(acc, eff)) + geom_point() + geom_smooth(method = \"lm\")",
+      "note": "left_join(eff_df, qc) (או inner_join) שומרת רק נבדקים תקינים ומונעת החזרת נבדקים פסולים"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "ייבוא נתוני ניסוי, קידוד תנאים ודיוק ובקרת איכות ראשונית",
+      "englishTitle": "Trial-Level Coding & Initial Subject QC",
+      "summary": "היגיון פרדיגמת הפרעה קוגניטיבית (כגון סטרופ ומטלת חצים), יצירת עמודות דיוק ותאימות ב-mutate(), והפקת טבלת בקרת איכות ראשונית (ספירת סבבים, שיעור תנאים, אחוז דיוק ובדיקת NA).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson08",
+        "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
+        "slides": "סעיפי הלומדה: מבוא, תיאור הנתונים (מטלת סטרופ), יבוא, סיכום ראשוני"
+      },
+      "explanationBlocks": [
+        {
+          "heading": "פרדיגמת ההפרעה הקוגניטיבית וקידוד ברמת הסבב",
+          "body": "בניסויים קוגניטיביים רבים — כגון מטלת סטרופ הקלאסית (שבה הנבדק נדרש לדווח על צבע הדיו של המילה תוך התעלמות מהטקסט הכתוב, כפי שמודגם בתרשים) או מטלת חצים סינתטית (arrow_task, שבה מדווחים על כיוון החץ המרכזי תוך התעלמות מחצים מסיחים בצדדים) — מודדים את אפקט ההפרעה: ההפרש בזמן התגובה בין סבבים לא-תואמים (incongruent) לסבבים תואמים (congruent). כבר מיד לאחר הייבוא (read_csv) מפיקים בעזרת mutate() שתי עמודות יסוד:",
+          "bullets": [
+            "עמודת דיוק (is_correct): בודקת האם תגובת הנבדק (response) זהה למאפיין המטרה שעליו היה צריך להגיב (בסטרופ: צבע הגירוי, לא המילה; במטלת החצים: כיוון החץ המרכזי target_dir).",
+            "עמודת תנאי (condition): בודקת האם שני מאפייני הגירוי תואמים זה לזה (בסטרופ: צבע הדיו == טקסט המילה; במטלת החצים: target_dir == flanker_dir) ומקודדת \"congruent\" לעומת \"incongruent\"."
+          ],
+          "codeBlock": "# דוגמה על מטלה סינתטית (arrow_task — חץ מרכזי מול חצים מסיחים)\nlibrary(dplyr)\nlibrary(tidyr)\n\narrow_coded <- arrow_task %>%\n  mutate(\n    is_correct = response == target_dir,\n    condition  = ifelse(target_dir == flanker_dir, \"congruent\", \"incongruent\")\n  )",
+          "images": [
+            {
+              "src": "data/courses/51033/assets/lesson-08/images/stroop.JPG",
+              "alt": "הדגמת גירויי מטלת סטרופ — מילות צבעים הכתובות בצבע דיו שונה מהטקסט שלהן",
+              "caption": "פרדיגמת סטרופ: הנבדק נדרש לציין את צבע הדיו ולהתעלם מתוכן המילה — חוסר תאימות מאריך את זמן התגובה (אפקט סטרופ)."
+            }
+          ]
+        },
+        {
+          "heading": "סיכום ובקרת איכות ראשונית לפני כל סינון",
+          "body": "לפני שמוחקים אפילו שורה אחת מהניסוי, יוצרים טבלת סיכום ראשונית ברמת הנבדק (group_by(participant_id) %>% summarise(...)) ובודקים ערכים חסרים. מטרת השלב הזה היא לוודא שהמערך הניסויי פעל כמתוכנן ולחשב את מדד הדיוק האמיתי של כל נבדק.",
+          "bullets": [
+            "ספירת סבבים (n_trials = n()): מוודאים שכל נבדק השלים את מלוא הניסוי.",
+            "בדיקת מאזן תנאים (n_incongruent = sum(condition == \"incongruent\") או prop_congruent = mean(condition == \"congruent\")): בודקים האם שיעור הסבבים התואמים תואם לתכנון המחקר (למשל 1/3 תואמים ו-2/3 לא-תואמים כשיש 3 צבעים בסימטריה מלאה).",
+            "אחוז/פרופורציית דיוק (acc = mean(is_correct)): חובה לחשב זאת עכשיו — לפני שמסירים סבבים שגויים!",
+            "בדיקת ערכים חסרים: sum(is.na(arrow_coded)) או summary(arrow_coded) חושפים מיד האם קיימים NA בקובץ לפני שממשיכים."
+          ],
+          "codeBlock": "# בדיקת NA כללית וטבלת בקרת איכות ראשונית לכל נבדק\nsum(is.na(arrow_coded))\n\nqc_initial <- arrow_coded %>%\n  group_by(participant_id) %>%\n  summarise(\n    n_trials      = n(),\n    n_incongruent = sum(condition == \"incongruent\"),\n    prop_cong     = mean(condition == \"congruent\"),\n    acc           = mean(is_correct)\n  )"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות הרת-גורל — לחשב את אחוז הדיוק אחרי שכבר סיננתם את התגובות השגויות!",
+        "text": "אם מסננים תחילה filter(is_correct == TRUE) ורק אחר כך מחשבים acc = mean(is_correct), כל הנבדקים במחקר יקבלו דיוק של 1.00 (100%) — ואף נבדק שניחש באקראי לא ייפסל! לכן טבלת בקרת האיכות הראשונית (qc_initial) חייבת להיווצר מתוך הנתונים הגולמיים המקודדים, לפני הסרת השגיאות."
+      },
+      "questions": [
+        {
+          "id": "q51033_l8_u1_1",
+          "type": "calculation",
+          "difficultyTag": "חישוב QC ראשוני",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם 6 סבבים של נבדק S01 במטלת חצים סינתטית (arrow_task). הנבדק נדרש להשיב לפי target_dir (כיוון החץ המרכזי) ולהתעלם מ-flanker_dir. לאחר קידוד is_correct ו-condition, חשבו את שלושת מדדי ה-QC עבור S01:",
+          "dataTable": {
+            "caption": "טבלת arrow_task (נבדק S01, 6 סבבים)",
+            "headers": [
+              "trial",
+              "target_dir",
+              "flanker_dir",
+              "response",
+              "rt_ms"
+            ],
+            "rows": [
+              [
+                "1",
+                "Left",
+                "Left",
+                "Left",
+                "420"
+              ],
+              [
+                "2",
+                "Right",
+                "Left",
+                "Right",
+                "560"
+              ],
+              [
+                "3",
+                "Left",
+                "Right",
+                "Right",
+                "610"
+              ],
+              [
+                "4",
+                "Right",
+                "Right",
+                "Right",
+                "450"
+              ],
+              [
+                "5",
+                "Left",
+                "Right",
+                "Left",
+                "590"
+              ],
+              [
+                "6",
+                "Right",
+                "Left",
+                "Right",
+                "540"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "n_inc",
+              "label": "מספר הסבבים הלא-תואמים (n_incongruent)",
+              "expected": 4,
+              "tolerance": 0,
+              "unit": "סבבים",
+              "trapChecks": [
+                {
+                  "value": 2,
+                  "tolerance": 0,
+                  "message": "2 הוא מספר הסבבים התואמים (סבבים 1 ו-4); התבקשתם לספור את הלא-תואמים (סבבים 2, 3, 5, 6 = 4)."
+                }
+              ]
+            },
+            {
+              "id": "acc_prop",
+              "label": "פרופורציית הדיוק (acc = mean(is_correct), בין 0 ל-1, מעוגל ל-3 ספרות)",
+              "expected": 0.833,
+              "tolerance": 0.005,
+              "unit": "פרופורציה",
+              "trapChecks": [
+                {
+                  "value": 83.3,
+                  "tolerance": 0.5,
+                  "message": "83.3 הוא האחוז (0–100); התבקשתם להזין פרופורציה בין 0 ל-1 (5/6 = 0.833)."
+                },
+                {
+                  "value": 0.5,
+                  "tolerance": 0.01,
+                  "message": "0.5 מתקבל אם השוויתם response == flanker_dir במקום response == target_dir!"
+                }
+              ]
+            },
+            {
+              "id": "cong_prop",
+              "label": "פרופורציית הסבבים התואמים (mean(condition == \"congruent\"), מעוגל ל-3 ספרות)",
+              "expected": 0.333,
+              "tolerance": 0.005,
+              "unit": "פרופורציה",
+              "trapChecks": [
+                {
+                  "value": 0.667,
+                  "tolerance": 0.005,
+                  "message": "0.667 (4/6) היא פרופורציית הלא-תואמים; פרופורציית התואמים היא 2/6 = 0.333."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! 4 מתוך 6 סבבים לא-תואמים (2/6 = 0.333 תואמים), ו-S01 צדק ב-5 מתוך 6 סבבים (רק סבב 3 היה שגוי: target=Left אך response=Right -> 5/6 = 0.833).",
+          "wrongFeedback": "השוו בכל שורה: condition תואם כאשר target_dir == flanker_dir; ו-is_correct נכון כאשר response == target_dir.",
+          "remediation": {
+            "explanation": "שימו לב להפרדה הברורה: תאימות תלויה בגירוי בלבד (target מול flanker), ואילו דיוק תלוי בתגובת הנבדק מול המטרה (response מול target).",
+            "example": "סבב 2: target=Right, flanker=Left -> incongruent; response=Right == target -> is_correct = TRUE."
+          }
+        },
+        {
+          "id": "q51033_l8_u1_2",
+          "type": "fill_blank",
+          "difficultyTag": "כתיבת קוד QC",
+          "difficultyLevel": "advanced",
+          "prompt": "במטלת צליל-מילה סינתטית (pitch_task) יש עמודות tone_pitch (\"High\"/\"Low\"), word_shown (\"High\"/\"Low\") ו-key_resp. הנבדק נדרש להגיב לפי גובה הצליל (tone_pitch). השלימו את הקוד לקידוד דיוק, תנאי וסיכום QC לכל נבדק:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "qc <- pitch_task %>% mutate(is_correct = key_resp == "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "עמודת מטרה",
+              "expected": "tone_pitch",
+              "caseInsensitive": false,
+              "ariaLabel": "העמודה שאליה משווים את התגובה לדיוק"
+            },
+            {
+              "type": "text",
+              "value": ", cond = "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "פונקציית תנאי",
+              "expected": "ifelse",
+              "caseInsensitive": false,
+              "ariaLabel": "פונקציית יצירת תנאי דו-ערכי"
+            },
+            {
+              "type": "text",
+              "value": "(tone_pitch == word_shown, \"cong\", \"incong\")) %>% group_by(subj_id) %>% summarise(n_trials = "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "ספירה",
+              "expected": "n()",
+              "caseInsensitive": false,
+              "ariaLabel": "פונקציית ספירת סבבים"
+            },
+            {
+              "type": "text",
+              "value": ", acc = "
+            },
+            {
+              "type": "select",
+              "id": "b4",
+              "options": [
+                "בחרו…",
+                "mean(is_correct)",
+                "sum(is_correct)",
+                "n(is_correct)"
+              ],
+              "expected": "mean(is_correct)",
+              "ariaLabel": "חישוב פרופורציית דיוק"
+            },
+            {
+              "type": "text",
+              "value": ")"
+            }
+          ],
+          "correctFeedback": "מצוין! תגובה מושווית ל-tone_pitch, תנאי מקודד ב-ifelse(), סבבים נספרים ב-n() ודיוק מחושב ב-mean(is_correct).",
+          "wrongFeedback": "ודאו שהשוואת הדיוק היא מול tone_pitch (גובה הצליל, לא המילה הכתובה!) ושפרופורציית דיוק היא mean(is_correct) ולא sum().",
+          "remediation": {
+            "explanation": "מכיוון ש-is_correct היא עמודה לוגית (TRUE=1, FALSE=0), הפונקציה mean(is_correct) מחזירה בדיוק את שיעור התשובות הנכונות בין 0 ל-1.",
+            "example": "mean(c(TRUE, TRUE, FALSE, TRUE)) = 0.75."
+          }
+        },
+        {
+          "id": "q51033_l8_u1_3",
+          "type": "single_choice",
+          "difficultyTag": "הבחנה בין sum ל-mean ב-QC",
+          "difficultyLevel": "advanced",
+          "prompt": "חוקרת מריצה בתוך summarise() שתי שורות על עמודת condition:\n(1) a = sum(condition == \"incongruent\")\n(2) b = mean(condition == \"incongruent\")\nעבור נבדק שביצע 60 סבבים (מתוכם 40 לא-תואמים ו-20 תואמים), מה יחזירו a ו-b?",
+          "options": [
+            {
+              "id": "a",
+              "label": "a = 40 (מספר הסבבים הלא-תואמים) ו-b = 0.667 (פרופורציית הסבבים הלא-תואמים מתוך 60)."
+            },
+            {
+              "id": "b",
+              "label": "שתי השורות יזרקו שגיאה כי condition היא מחרוזת טקסט ולא מספר."
+            },
+            {
+              "id": "c",
+              "label": "a = 60 ו-b = 1 כי condition קיימת בכל השורות."
+            },
+            {
+              "id": "d",
+              "label": "a = 0.667 ו-b = 40."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! condition == \"incongruent\" מייצרת וקטור לוגי (TRUE/FALSE): sum() סופרת כמה TRUE יש (40), ו-mean() מחשבת את חלקם היחסי (40/60 = 0.667).",
+          "wrongFeedback": "זכרו שההשוואה condition == \"incongruent\" ממירה תחילה את המחרוזת לוקטור לוגי (1 ו-0) לפני ש-sum() ו-mean() פועלות עליו.",
+          "remediation": {
+            "explanation": "הטריק sum(cond) לספירה ו-mean(cond) לפרופורציה הוא מהכלים השימושיים ביותר בבקרת איכות של ניסויים ב-R.",
+            "example": "עבור 20 תואמים מתוך 60: sum(condition == \"congruent\") = 20, mean(...) = 0.333."
+          }
+        },
+        {
+          "id": "q51033_l8_u1_4",
+          "type": "spot_error",
+          "difficultyTag": "איתור ותיקון שגיאה",
+          "difficultyLevel": "exam_level",
+          "prompt": "סטודנט תיאר את ארבעת הצעדים הראשונים בניתוח ניסוי תגובה קוגניטיבי. קבעו האם התיאור תקין לחלוטין או שיש בו טעות מהותית שיש לאתר ולתקן:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "לאחר ייבוא קובץ הניסוי בודקים האם יש ערכים חסרים (NA) ומקודדים בעזרת mutate() עמודת דיוק (is_correct) ועמודת תאימות (condition)."
+            },
+            {
+              "id": "s2",
+              "text": "בשלב הסיכום הראשוני בודקים עבור כל נבדק כמה סבבים הוא ביצע ומה שיעור הסבבים התואמים כדי לוודא שהמערך הניסויי פעל לפי התכנון."
+            },
+            {
+              "id": "s3",
+              "text": "לפני שמחשבים בטבלת הסיכום הראשונית את אחוז הדיוק של כל נבדק (acc = mean(is_correct)), מסננים החוצה את כל הסבבים שבהם הנבדק טעה (filter(is_correct == TRUE)) כדי לקבל נתונים נקיים."
+            },
+            {
+              "id": "s4",
+              "text": "בטבלה שבה יש 3 צבעי גירוי וכל הצירופים של מילה × צבע מופיעים במידה שווה, מצופה ששליש (33.3%) מהסבבים יהיו תואמים ושני שלישים (66.7%) יהיו לא-תואמים."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "חייבים לחשב את אחוז הדיוק (acc) של כל נבדק מתוך כל הסבבים לפני שמסננים סבבים שגויים — אחרת לכל הנבדקים יתקבל דיוק מדומה של 100% ולא נוכל לזהות נבדקים בעייתיים!"
+            },
+            {
+              "id": "f2",
+              "label": "במערך סימטרי של 3 צבעים, שני שלישים מהסבבים אמורים להיות תואמים ורק שליש לא-תואמים."
+            },
+            {
+              "id": "f3",
+              "label": "לא ניתן לבדוק האם קיימים ערכי NA בטבלה לפני שמבצעים pivot_wider()."
+            }
+          ],
+          "correctFixId": "f1",
+          "correctFeedback": "בול! משפט 3 מכיל בדיוק את באג סדר הפעולות המסוכן ביותר בניקוי ניסויים: חישוב דיוק אחרי סינון שגיאות הופך כל נבדק ל-100% מדויק!",
+          "wrongFeedback": "חשבו מה יקרה ל-mean(is_correct) אם רגע קודם לכן הפעלתם filter(is_correct == TRUE)!",
+          "remediation": {
+            "explanation": "סדר חובה: (1) קידוד is_correct ו-condition -> (2) חישוב טבלת qc_initial כולל acc -> (3) רק אחר כך סינון סבבים שגויים לחישוב ממוצעי זמן תגובה!",
+            "example": "אחרי filter(is_correct == TRUE) העמודה is_correct כולה TRUE, ולכן mean(is_correct) == 1 תמיד."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "סינון רב-שלבי: חריגי זמן תגובה, שגיאות ונבדקים בעייתיים",
+      "englishTitle": "Multi-Stage Experimental Filtering",
+      "summary": "בדיקת התפלגות זמני תגובה גולמיים בהיסטוגרמה + xlim(), סינון זמני תגובה קיצוניים, סינון סבבים שגויים, פסילת נבדקים מתחת לסף דיוק עם pull() ו-!(id %in% bad_ids), ומעקב אחר ספירת תצפיות שסוננו.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson08",
+        "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
+        "slides": "סעיפי הלומדה: סינון נתונים (ערכים קיצוניים והיסטוגרמה עם xlim, סינון סבבים עם תגובות שגויות), סינון נבדקים בעייתיים"
+      },
+      "explanationBlocks": [
+        {
+          "heading": "היסטוגרמת זמני תגובה גולמיים + `xlim()` לפני בחירת סף סינון",
+          "body": "לפני שמחליטים על סף חיתוך לזמני תגובה קיצוניים, מציירים היסטוגרמה של זמני התגובה המקוריים ברמת הסבב (לא ממוצעי נבדקים!). לעיתים תצפית קיצונית אחת (למשל נבדק שלקח הפסקה של 40 שניות = 40,000 מ\"ש) מותחת את ציר ה-X כך שכל הנתונים האמיתיים נדחסים לקצה השמאלי.",
+          "bullets": [
+            "שלב הצפייה: מגבילים זמנית את הציר בגרף בעזרת + xlim(c(0, 5000)) מבלי לסנן עדיין את הטבלה המקורית — כך רואים את צורת הזנב ומעריכים סף הגיוני (למשל 3000 מ\"ש, שמעבר לו התגובות נדירות מאוד וסביר שאינן משקפות עיבוד מיידי).",
+            "שלב הסינון 1 (חריגי זמן תגובה): df_s1 <- arrow_coded %>% filter(rt_ms < 3000). עוקבים אחר מספר השורות שסוננו: nrow(arrow_coded) - nrow(df_s1).",
+            "שלב הסינון 2 (תגובות שגויות): df_s2 <- df_s1 %>% filter(is_correct == TRUE) — משום שבסבב שבו הנבדק טעה המטלה לא בוצעה כשורה וזמן התגובה אינו משקף עיבוד תקין."
+          ],
+          "codeBlock": "# 1. הצצה ויזואלית בלי לשנות את הטבלה\nggplot(arrow_coded, aes(x = rt_ms)) +\n  geom_histogram(binwidth = 50) +\n  xlim(c(0, 5000))\n\n# 2. סינון שלב 1 (RT < 3000) ושלב 2 (תגובות נכונות בלבד)\ndf_s1 <- arrow_coded %>% filter(rt_ms < 3000)\nn_dropped_rt <- nrow(arrow_coded) - nrow(df_s1)\n\ndf_s2 <- df_s1 %>% filter(is_correct == TRUE)\nn_dropped_err <- nrow(df_s1) - nrow(df_s2)"
+        },
+        {
+          "heading": "שלב הסינון 3: הסרת נבדקים בעייתיים באמצעות `pull()` ו-`!(id %in% bad_ids)`",
+          "body": "גם אם הסרנו סבבים שגויים בודדים, נבדק שדייק בפחות מ-50% מכלל הסבבים שלו (במטלה שבה רמת ניחוש אקראי היא למשל 33%, כך ש-50% נותן מרווח ביטחון סביר) כנראה לא הבין את ההוראות או ניחש — ולכן יש להסיר את כל הסבבים שלו (גם את הסבבים שבהם 'במקרה' צדק!).",
+          "bullets": [
+            "שולפים את מזהי הנבדקים לפסילה מתוך טבלת qc_initial (שחושבה לפני סינון השגיאות!) באמצעות filter(acc < 0.5) %>% pull(participant_id).",
+            "מסירים את כל שורותיהם מהטבלה בעזרת שלילת %in%: df_clean <- df_s2 %>% filter(!(participant_id %in% bad_ids)).",
+            "שימו לב לסדר ולספירה: סך התצפיות שנותרו (nrow(df_clean)) כולל רק תגובות נכונות, עם rt_ms < 3000, מנבדקים שדייקו בלפחות 50% מהסבבים המקוריים שלהם."
+          ],
+          "codeBlock": "# שליפת מזהי נבדקים בעייתיים מתוך qc_initial (שחושבה לפני סינון שגיאות!)\nbad_ids <- qc_initial %>%\n  filter(acc < 0.5) %>%\n  pull(participant_id)\n\n# הסרת כל התצפיות של הנבדקים הבעייתיים\ndf_clean <- df_s2 %>%\n  filter(!(participant_id %in% bad_ids))\n\nnrow(df_clean)   # מספר התצפיות התקינות הסופי"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שתי טעויות קלאסיות בהסרת נבדקים בעייתיים!",
+        "text": "(1) לכתוב select(id) במקום pull(id) ליצירת bad_ids — ואז bad_ids היא טבלה ולא וקטור, והביטוי !(id %in% bad_ids) לא יפסול אף נבדק! (2) לכתוב id != bad_ids במקום !(id %in% bad_ids) — שגורם למיחזור שגוי והשארת נבדקים פסולים בתוך הנתונים!"
+      },
+      "widget": {
+        "type": "r_pipeline_sim",
+        "title": "סימולטור שלבי ניקוי ועיבוד ניסוי ב-R",
+        "description": "עקבו שלב-אחר-שלב כיצד סינון, יצירת עמודות, סיכום קבוצות ושינוי צורת טבלה מעצבים את טבלת המחקר לפני הניתוח הסופי."
+      },
+      "questions": [
+        {
+          "id": "q51033_l8_u2_1",
+          "type": "calculation",
+          "difficultyTag": "מעקב סינון תלת-שלבי",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם 8 סבבים גולמיים משני נבדקים (P1 ו-P2, 4 סבבים לכל נבדק) במטלת arrow_task. מריצים עליהם את רצף הניקוי:\n• שלב 0 (QC על כל 8 הסבבים): חישוב acc לכל נבדק.\n• שלב 1: filter(rt_ms < 3000)\n• שלב 2: filter(is_correct == TRUE)\n• שלב 3: הסרת נבדקים ש-acc < 0.5 לפי שלב 0.\nחשבו כמה סבבים הוסרו בשלב 1, כמה נוספים הוסרו בשלב 2, וכמה סבבים סך הכול נותרו לאחר שלב 3:",
+          "dataTable": {
+            "caption": "טבלת arrow_task (8 סבבים מ-2 נבדקים)",
+            "headers": [
+              "id",
+              "trial",
+              "is_correct",
+              "rt_ms"
+            ],
+            "rows": [
+              [
+                "P1",
+                "1",
+                "TRUE",
+                "480"
+              ],
+              [
+                "P1",
+                "2",
+                "TRUE",
+                "520"
+              ],
+              [
+                "P1",
+                "3",
+                "FALSE",
+                "3400"
+              ],
+              [
+                "P1",
+                "4",
+                "TRUE",
+                "510"
+              ],
+              [
+                "P2",
+                "1",
+                "FALSE",
+                "600"
+              ],
+              [
+                "P2",
+                "2",
+                "FALSE",
+                "580"
+              ],
+              [
+                "P2",
+                "3",
+                "FALSE",
+                "620"
+              ],
+              [
+                "P2",
+                "4",
+                "TRUE",
+                "590"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "drop1",
+              "label": "מספר הסבבים שסוננו בשלב 1 (rt_ms >= 3000)",
+              "expected": 1,
+              "tolerance": 0,
+              "unit": "סבבים",
+              "trapChecks": [
+                {
+                  "value": 7,
+                  "tolerance": 0,
+                  "message": "7 הוא מספר הסבבים שנותרו אחרי שלב 1; סונן רק סבב 1 (P1 סבב 3 עם rt_ms = 3400)."
+                }
+              ]
+            },
+            {
+              "id": "drop2",
+              "label": "מספר הסבבים הנוספים שסוננו בשלב 2 (is_correct == FALSE מתוך מה שנותר)",
+              "expected": 3,
+              "tolerance": 0,
+              "unit": "סבבים",
+              "trapChecks": [
+                {
+                  "value": 4,
+                  "tolerance": 0,
+                  "message": "4 הוא סך השגיאות בטבלה המקורית, אך השגיאה של P1 (סבב 3, rt=3400) כבר סוננה בשלב 1! לכן בשלב 2 מסוננים 3 סבבים נוספים בלבד (P2 סבבים 1, 2, 3)!"
+                }
+              ]
+            },
+            {
+              "id": "remain",
+              "label": "מספר הסבבים הסופי שנותרו לאחר שלב 3 (הסרת נבדקים עם acc < 0.5)",
+              "expected": 3,
+              "tolerance": 0,
+              "unit": "סבבים",
+              "trapChecks": [
+                {
+                  "value": 4,
+                  "tolerance": 0,
+                  "message": "4 הוא מספר הסבבים לפני שלב 3 — אל תשכחו ש-P2 צדק רק ב-1/4 = 0.25 (< 0.5) ולכן גם הסבב הנכון היחיד שלו (סבב 4) מוסר בשלב 3!"
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! תפסתם גם את החפיפה (סבב 3 של P1 היה גם >=3000 וגם שגוי ולכן ירד בשלב 1, והשאיר רק 3 שגיאות לשלב 2), וגם את הסרת הסבב התקין של P2 (בעל דיוק 0.25) בשלב 3 -> נותרו 3 סבבים של P1!",
+          "wrongFeedback": "עקבו שלב-אחר-שלב: שורה שכבר ירדה בשלב 1 אינה נספרת שוב בשלב 2; ובשלב 3 בדקו את הדיוק הראשוני של P1 (3/4 = 0.75) מול P2 (1/4 = 0.25).",
+          "remediation": {
+            "explanation": "מעקב שורה-אחר-שורה מדגים מדוע חפיפה בין תנאי סינון (שגיאה + זמן תגובה קיצוני באותו סבב) משנה את ספירת הביניים, ומדוע פסילת נבדק מסירה גם את הסבבים שבהם ענה נכון.",
+            "example": "8 -> (שלב 1: -1) -> 7 -> (שלב 2: -3) -> 4 -> (שלב 3: הסרת P2, -1) -> 3."
+          }
+        },
+        {
+          "id": "q51033_l8_u2_2",
+          "type": "ordering",
+          "difficultyTag": "סדר צינור הניקוי",
+          "difficultyLevel": "exam_level",
+          "prompt": "סדרו את חמשת שלבי ניקוי נתוני הניסוי בסדר המתודולוגי והתכנותי הנכון:",
+          "items": [
+            {
+              "id": "i1",
+              "label": "קידוד עמודות is_correct ו-condition על הטבלה הגולמית באמצעות mutate()"
+            },
+            {
+              "id": "i2",
+              "label": "חישוב טבלת בקרת איכות ראשונית (qc_initial) כולל acc לכל נבדק ושליפת bad_ids עם acc < 0.5 ב-pull()"
+            },
+            {
+              "id": "i3",
+              "label": "הצגת היסטוגרמת זמני תגובה גולמיים עם + xlim(c(0, 5000)) לאבחון חריגים לפני סינון"
+            },
+            {
+              "id": "i4",
+              "label": "סינון סבבים קיצוניים (rt_ms < 3000) וסבבים שגויים (is_correct == TRUE)"
+            },
+            {
+              "id": "i5",
+              "label": "הסרת כל הסבבים של הנבדקים הבעייתיים בעזרת filter(!(participant_id %in% bad_ids))"
+            }
+          ],
+          "correctOrder": [
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5"
+          ],
+          "correctFeedback": "סדר מושלם! קודם מקודדים, מיד מחשבים QC ו-bad_ids לפני שמאבדים שורות, בודקים את התפלגות זמני התגובה הגולמיים ב-xlim(), ואז מבצעים את שלבי הסינון.",
+          "wrongFeedback": "הקפידו ש-qc_initial (ו-bad_ids) יחושבו לפני סינון הסבבים השגויים, ושההיסטוגרמה הגולמית תצויר לפני החיתוך ב-3000 מ\"ש.",
+          "remediation": {
+            "explanation": "חישוב QC וציור היסטוגרמת הגלם חייבים לקדום לסינון כדי לשמר את מלוא התמונה על הדיוק ועל זנב החריגים.",
+            "example": "קידוד -> QC ו-bad_ids -> היסטוגרמת גלם + xlim -> סינון RT ושגיאות -> סינון bad_ids."
+          }
+        },
+        {
+          "id": "q51033_l8_u2_3",
+          "type": "single_choice",
+          "difficultyTag": "שימוש ב-xlim ו-%in%",
+          "difficultyLevel": "advanced",
+          "prompt": "חוקרת רוצה (א) להסתכל בהיסטוגרמת זמני התגובה בין 0 ל-5000 מ\"ש בלי לשנות עדיין את הנתונים, ו-(ב) לאחר מכן להסיר את כל הסבבים של רשימת הנבדקים bad_ids (וקטור של 14 מזהים). איזה זוג פקודות מבצע את שתי המשימות נכון?",
+          "options": [
+            {
+              "id": "a",
+              "label": "(א) ggplot(raw, aes(x = rt_ms)) + geom_histogram() + xlim(c(0, 5000))  |  (ב) filter(df_s2, !(id %in% bad_ids))"
+            },
+            {
+              "id": "b",
+              "label": "(א) ggplot(qc_initial, aes(x = mean_rt)) + geom_histogram() + xlim(c(0, 5000))  |  (ב) filter(df_s2, id != bad_ids)"
+            },
+            {
+              "id": "c",
+              "label": "(א) raw <- raw %>% filter(rt_ms <= 5000)  |  (ב) filter(df_s2, id %in% bad_ids)"
+            },
+            {
+              "id": "d",
+              "label": "(א) ggplot(raw, aes(x = rt_ms)) + geom_histogram() + ylim(c(0, 5000))  |  (ב) filter(df_s2, !(id == bad_ids))"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! xlim() מציגה טווח על ציר X (זמני התגובה הגולמיים ב-raw) ללא שינוי הטבלה, ו-!(id %in% bad_ids) מסירה בבטחה את כל 14 הנבדקים הפסולים.",
+          "wrongFeedback": "בדקו שלוש מלכודות: (1) צריך את הנתונים הגולמיים raw (לא ממוצעי נבדקים), (2) זמני התגובה על ציר X (xlim, לא ylim), ו-(3) הסרה היא !(id %in% bad_ids) (ולא id != bad_ids או בלי שלילה!).",
+          "remediation": {
+            "explanation": "filter(df, id %in% bad_ids) שומרת דווקא את הנבדקים הפסולים! השלילה !(id %in% bad_ids) היא זו שמסירה אותם.",
+            "example": "df_clean <- df_s2 %>% filter(!(participant_id %in% bad_ids))."
+          }
+        },
+        {
+          "id": "q51033_l8_u2_4",
+          "type": "multi_choice",
+          "difficultyTag": "איתור באגים בסינון",
+          "difficultyLevel": "exam_level",
+          "prompt": "אילו מקטעי הקוד הבאים יגרמו לבאג מהותי (שגיאה או תוצאה שגויה) בתהליך הסרת נבדקים עם דיוק נמוך מ-50%? (בחרו את כל התשובות שגורמות לבאג!)",
+          "options": [
+            {
+              "id": "a",
+              "label": "bad_ids <- qc_initial %>% filter(acc < 0.5) %>% select(id)  # שימוש ב-select במקום pull",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "bad_ids <- qc_initial %>% filter(acc < 50) %>% pull(id)  # כאשר acc חושבה כ-mean(is_correct) בין 0 ל-1",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "label": "df_clean <- df_s2 %>% filter(id != bad_ids)  # שימוש ב-!= מול וקטור של 12 מזהים",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "label": "bad_ids <- qc_initial %>% filter(acc < 0.5) %>% pull(id); df_clean <- df_s2 %>% filter(!(id %in% bad_ids))",
+              "correct": false,
+              "trapMessage": "זהו דווקא הקוד התקין והבטוח לחלוטין!"
+            }
+          ],
+          "correctFeedback": "עין של מהנדסי נתונים! זיהיתם את כל שלושת הבאגים השקטים: select במקום pull (טבלה במקום וקטור), סף 50 מול סולם 0–1 (פוסל את כולם!), ו-!= מול וקטור (מיחזור שגוי).",
+          "wrongFeedback": "בדקו כל קטע: (a) מה מחזירה select?, (b) האם 0.85 קטן מ-50?, (c) מה קורה עם != מול וקטור?",
+          "remediation": {
+            "explanation": "כל שלוש הטעויות (select במקום pull, בלבול פרופורציה/אחוז 0.5 מול 50, ו-!= במקום !(x %in% v)) נפוצות ביותר בפרויקטים של R וגורמות לסינון שגוי בלי לקרוס!",
+            "example": "בדיקת שפיות: length(bad_ids) ובדיקת nrow(df_s2) - nrow(df_clean)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "אפקט תוך-נבדקי (`pivot_wider`), הצלבה בטוחה וקשר לדיוק",
+      "englishTitle": "Within-Subject Effects, Safe Joins & Accuracy-Effect Link",
+      "summary": "חישוב ממוצעי תנאים לכל נבדק, מעבר לפורמט רחב (pivot_wider) להפקת אפקט ההפרעה (incongruent - congruent), בחינת התפלגות האפקטים, הצלבה בטוחה עם טבלת הדיוק (left_join ללא החזרת נבדקים פסולים) וניתוח הקשר בין דיוק לאפקט.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson08",
+        "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
+        "slides": "סעיפי הלומדה: חישוב ממוצעי זמני התגובה, קשר בין דיוק להפרש הממוצעים"
+      },
+      "explanationBlocks": [
+        {
+          "heading": "חישוב אפקט תוך-נבדקי בעזרת `group_by` + `summarise` + `pivot_wider`",
+          "body": "לאחר שלושת שלבי הסינון, הטבלה df_clean מכילה אך ורק סבבים תקינים (נכונים, מתחת ל-3000 מ\"ש, מנבדקים שעברו את סף הדיוק). כעת מפיקים לכל נבדק את אפקט ההפרעה האישי שלו (זמן התגובה הממוצע בתנאי הלא-תואם פחות הממוצע בתנאי התואם):",
+          "bullets": [
+            "שלב א׳: מקבצים לפי נבדק ותנאי (group_by(participant_id, condition)) ומחשבים mean_rt = mean(rt_ms).",
+            "שלב ב׳: ממירים לפורמט רחב באמצעות pivot_wider(names_from = condition, values_from = mean_rt) — כעת לכל נבדק שורה אחת ושתי עמודות ממוצעים (congruent ו-incongruent).",
+            "שלב ג׳: מחשבים עמודת אפקט: mutate(effect_ms = incongruent - congruent). ערך חיובי מעיד שהנבדק הגיב לאט יותר בתנאי הלא-תואם!",
+            "שלב ד׳: מציירים היסטוגרמה של effect_ms (על פני כל הנבדקים) ובודקים האם רוב ההתפלגות מרוכזת מימין ל-0 (חיובית), וכן מחשבים את הממוצע וסטיית התקן של effect_ms על פני כלל המדגם."
+          ],
+          "codeBlock": "effect_df <- df_clean %>%\n  group_by(participant_id, condition) %>%\n  summarise(mean_rt = mean(rt_ms), .groups = \"drop\") %>%\n  pivot_wider(names_from = condition, values_from = mean_rt) %>%\n  mutate(effect_ms = incongruent - congruent)\n\n# הצגת התפלגות האפקטים וחישוב ממוצע וסטיית תקן כלליים\nggplot(effect_df, aes(x = effect_ms)) + geom_histogram(binwidth = 15) + theme_classic()\neffect_df %>% summarise(mean_eff = mean(effect_ms, na.rm = TRUE), sd_eff = sd(effect_ms, na.rm = TRUE))"
+        },
+        {
+          "heading": "הצלבה בטוחה עם טבלת הדיוק (`left_join`) וניתוח הקשר בין דיוק לאפקט",
+          "body": "בשלב האחרון בוחנים שאלה תיאורטית מרתקת: האם נבדקים שמושפעים יותר מהמסיח (אפקט הפרעה גדול יותר) גם נוטים לדייק פחות (לטעות יותר)? לשם כך מצרפים לטבלת effect_df את עמודת הדיוק acc מתוך טבלת qc_initial שיצרנו בתחילת הניתוח.",
+          "bullets": [
+            "בחירת סוג ה-join הקריטית: ב-qc_initial עדיין נמצאים הנבדקים שפסלנו! אם נשתמש ב-full_join או ב-right_join(effect_df, qc_initial), הנבדקים הפסולים יחזרו פנימה עם effect_ms = NA! לכן משתמשים ב-left_join(effect_df, qc_initial, by = \"participant_id\") או ב-inner_join — כך שומרים אך ורק את הנבדקים התקינים.",
+            "המחשה גרפית: גרף פיזור של הדיוק מול גודל האפקט עם קו מגמה לינארי (geom_point() + geom_smooth(method = \"lm\")) — גם כשענן הנקודות מפוזר, קו המגמה חושף בבירור האם קיים קשר שלילי בין דיוק לבין גודל האפקט.",
+            "איתור נבדק קצה: כדי למצוא את אפקט ההפרעה של הנבדק בעל אחוז הדיוק הנמוך ביותר (מבין הנבדקים התקינים), ממיינים בעזרת arrange(acc) %>% head(1) או משתמשים ב-which.min(final_df$acc)!"
+          ],
+          "codeBlock": "# הצלבה בטוחה שלא מחזירה נבדקים פסולים!\nfinal_df <- left_join(effect_df, qc_initial, by = \"participant_id\")\n\n# גרף פיזור + קו מגמה לינארי בין דיוק לגודל האפקט\nggplot(final_df, aes(x = acc, y = effect_ms)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\") +\n  theme_minimal()\n\n# איתור האפקט של הנבדק בעל הדיוק הנמוך ביותר מבין התקינים\nfinal_df %>% arrange(acc) %>% head(1)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת ההצלבה בסוף הניסוי — מדוע full_join(effect_df, qc_initial) הורס את הסינון!",
+        "text": "אם חיברתם את טבלת האפקטים (effect_df, נבדקים תקינים בלבד) עם טבלת הדיוק הראשונית (qc_initial, כל הנבדקים כולל הפסולים) באמצעות full_join(), הנבדקים שפסלתם בשלב 3 חוזרים לטבלה עם acc < 0.5 ו-effect_ms = NA! כתוצאה מכך, גם חיפוש הנבדק בעל הדיוק הנמוך ביותר (arrange(acc) %>% head(1)) ישלוף נבדק פסול עם NA במקום הנבדק התקין הנמוך ביותר!"
+      },
+      "questions": [
+        {
+          "id": "q51033_l8_u3_1",
+          "type": "calculation",
+          "difficultyTag": "חישוב אפקט תוך-נבדקי",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם ממוצעי זמן התגובה (במ\"ש) של 3 נבדקים תקינים בפורמט ארוך (לאחר כל הסינונים). הריצו את צינור ה-pivot_wider וחשבו את אפקט ההפרעה (incongruent - congruent) של P2, את ממוצע האפקטים על פני כל 3 הנבדקים, ואת האפקט של הנבדק שיופיע ראשון אחרי arrange(acc) (בהינתן דיוקים: P1 = 0.92, P2 = 0.74, P3 = 0.88):",
+          "dataTable": {
+            "caption": "טבלת ממוצעי תנאים (פורמט ארוך)",
+            "headers": [
+              "id",
+              "condition",
+              "mean_rt"
+            ],
+            "rows": [
+              [
+                "P1",
+                "congruent",
+                "500"
+              ],
+              [
+                "P1",
+                "incongruent",
+                "540"
+              ],
+              [
+                "P2",
+                "congruent",
+                "520"
+              ],
+              [
+                "P2",
+                "incongruent",
+                "610"
+              ],
+              [
+                "P3",
+                "congruent",
+                "480"
+              ],
+              [
+                "P3",
+                "incongruent",
+                "530"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "eff_p2",
+              "label": "אפקט ההפרעה של P2 (incongruent - congruent)",
+              "expected": 90,
+              "tolerance": 0.01,
+              "unit": "מ\"ש",
+              "trapChecks": [
+                {
+                  "value": -90,
+                  "tolerance": 0.01,
+                  "message": "-90 הוא congruent - incongruent (כיוון הפוך). חישבנו incongruent - congruent: 610 - 520 = 90."
+                }
+              ]
+            },
+            {
+              "id": "grand_eff",
+              "label": "ממוצע אפקט ההפרעה על פני כל 3 הנבדקים",
+              "expected": 60,
+              "tolerance": 0.01,
+              "unit": "מ\"ש",
+              "trapChecks": [
+                {
+                  "value": 530,
+                  "tolerance": 0.1,
+                  "message": "530 הוא ממוצע זמני התגובה הכולל, ולא ממוצע ההפרשים (40, 90, 50 -> ממוצע = 180/3 = 60)."
+                }
+              ]
+            },
+            {
+              "id": "min_acc_eff",
+              "label": "אפקט ההפרעה של הנבדק בעל אחוז הדיוק הנמוך ביותר",
+              "expected": 90,
+              "tolerance": 0.01,
+              "unit": "מ\"ש",
+              "trapChecks": [
+                {
+                  "value": 40,
+                  "tolerance": 0.01,
+                  "message": "40 הוא האפקט של P1 (שלו הדיוק הגבוה ביותר — 0.92); הנבדק בעל הדיוק הנמוך ביותר הוא P2 (0.74) שאפקט ההפרעה שלו 90 מ\"ש!"
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! האפקטים הם P1=40, P2=90, P3=50 -> ממוצע 60 מ\"ש; והנבדק בעל הדיוק הנמוך ביותר הוא P2 (0.74) שאפקט ההפרעה שלו הוא הגבוה ביותר (90 מ\"ש)!",
+          "wrongFeedback": "חשבו לכל נבדק incongruent - congruent (P1: 540-500=40, P2: 610-520=90, P3: 530-480=50), מצאו ממוצע, ואתרו למי יש acc מינימלי.",
+          "remediation": {
+            "explanation": "מעבר לפורמט רחב מאפשר לחסר עמודות בקלות (incongruent - congruent), ולאחר left_join עם qc_initial הפקודה arrange(acc) %>% head(1) שולפת מיד את הנבדק בעל הדיוק הנמוך ביותר.",
+            "example": "mean(c(40, 90, 50)) = 60; P2 (acc = 0.74) -> effect = 90."
+          }
+        },
+        {
+          "id": "q51033_l8_u3_2",
+          "type": "single_choice",
+          "difficultyTag": "בחירת join בטוח",
+          "difficultyLevel": "exam_level",
+          "prompt": "לטבלת effect_df יש 180 נבדקים תקינים (לאחר פסילת 12 נבדקים בעלי דיוק נמוך מ-50%). לטבלת qc_initial יש את כל 192 הנבדקים המקוריים ועמודת acc. סטודנט הריץ:\nmerged <- full_join(effect_df, qc_initial, by = \"id\")\nmerged %>% arrange(acc) %>% head(1)\nמה תהיה הבעיה בתוצאה שהוא יקבל?",
+          "options": [
+            {
+              "id": "a",
+              "label": "full_join() החזירה את 12 הנבדקים הפסולים (עם acc < 0.5 ו-effect_ms = NA), ולכן השורה הראשונה ב-arrange(acc) תהיה נבדק פסול עם effect_ms = NA במקום הנבדק התקין הנמוך ביותר!"
+            },
+            {
+              "id": "b",
+              "label": "full_join() תזרוק שגיאה כי ל-effect_df ול-qc_initial אין אותו מספר שורות."
+            },
+            {
+              "id": "c",
+              "label": "arrange(acc) ממיינת בסדר יורד ולכן תציג את הנבדק בעל הדיוק הגבוה ביותר."
+            },
+            {
+              "id": "d",
+              "label": "לא תהיה שום בעיה כי full_join() מסירה אוטומטית כל נבדק ש-acc < 0.5."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "אבחנה מדויקת! full_join() מחזירה את 12 הפסולים שדווקא להם הדיוק הנמוך ביותר — ו-left_join(effect_df, qc_initial, by = \"id\") (או inner_join) מונעת זאת לגמרי.",
+          "wrongFeedback": "זכרו מה full_join() עושה למזהים שקיימים רק בטבלה הימנית (qc_initial) — היא משאירה אותם עם NA בעמודות הטבלה השמאלית!",
+          "remediation": {
+            "explanation": "השוו תמיד את nrow(merged) ל-nrow(effect_df) מיד אחרי join! אם מספר השורות קפץ מ-180 ל-192, נכנסו נבדקים פסולים.",
+            "example": "נכון: final_df <- left_join(effect_df, qc_initial, by = \"id\")  # נשארות בדיוק 180 שורות."
+          }
+        },
+        {
+          "id": "q51033_l8_u3_3",
+          "type": "cloze_paragraph",
+          "difficultyTag": "סיכום שלב הניתוח הסופי",
+          "difficultyLevel": "advanced",
+          "prompt": "השלימו את תיאור השלבים הסופיים לחישוב האפקט התוך-נבדקי ולבחינת הקשר בינו לבין אחוז הדיוק:",
+          "wordBank": [
+            "pivot_wider",
+            "pivot_longer",
+            "left_join",
+            "full_join",
+            "geom_smooth",
+            "arrange"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "לאחר חישוב ממוצע זמן התגובה לפי נבדק ותנאי, ממירים את הטבלה לפורמט רחב בעזרת "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו…",
+                "pivot_wider",
+                "pivot_longer",
+                "bind_cols"
+              ],
+              "expected": "pivot_wider",
+              "ariaLabel": "המרה מארוך לרחב"
+            },
+            {
+              "type": "text",
+              "value": "(names_from = condition, values_from = mean_rt) ומחשבים effect = incongruent - congruent. כדי לצרף את עמודת הדיוק מ-qc_initial בלי להחזיר נבדקים פסולים משתמשים ב-"
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו…",
+                "left_join",
+                "full_join",
+                "right_join"
+              ],
+              "expected": "left_join",
+              "ariaLabel": "צירוף בטוח לטבלה המסוננת"
+            },
+            {
+              "type": "text",
+              "value": "(effect_df, qc_initial, by = \"id\"). להמחשת המגמה הלינארית בגרף הפיזור בין דיוק לאפקט מוסיפים "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו…",
+                "geom_smooth",
+                "geom_col",
+                "geom_boxplot"
+              ],
+              "expected": "geom_smooth",
+              "ariaLabel": "שכבת קו מגמה"
+            },
+            {
+              "type": "text",
+              "value": "(method = \"lm\"), ולאיתור הנבדק בעל הדיוק הנמוך ביותר ממיינים בעזרת "
+            },
+            {
+              "id": "b4",
+              "type": "select",
+              "options": [
+                "בחרו…",
+                "arrange",
+                "select",
+                "distinct"
+              ],
+              "expected": "arrange",
+              "ariaLabel": "מיון הטבלה לפי דיוק עולה"
+            },
+            {
+              "type": "text",
+              "value": "(acc) %>% head(1)."
+            }
+          ],
+          "correctFeedback": "מושלם! pivot_wider -> left_join -> geom_smooth(method = \"lm\") -> arrange(acc) %>% head(1).",
+          "wrongFeedback": "בדקו כל שלב: מארוך לרחב -> pivot_wider, צירוף שומר שמאל -> left_join, קו מגמה -> geom_smooth, מיון עולה -> arrange.",
+          "remediation": {
+            "explanation": "ארבעת הכלים האלו סוגרים מעגל מלא על כל מה שנלמד בסמסטר א׳ (Lesson 02 עד Lesson 08).",
+            "example": "effect_df %>% left_join(qc_initial, by = \"id\") %>% arrange(acc) %>% head(1)."
+          }
+        },
+        {
+          "id": "q51033_l8_u3_4",
+          "type": "spot_error",
+          "difficultyTag": "בדיקת דיוק מסכמת",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת כתבה סיכום בן 4 משפטים לפרשנות ממצאי הניתוח המסכם. קבעו האם כל ארבעת המשפטים מדויקים ללא שגיאה, או שיש בהם טעות שיש לאתר ולתקן:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "כאשר מגדירים effect_ms = incongruent - congruent, התפלגות היסטוגרמה שרובה נמצא מימין לערך 0 מעידה שרוב הנבדקים הגיבו לאט יותר בתנאי הלא-תואם."
+            },
+            {
+              "id": "s2",
+              "text": "שימוש ב-left_join(effect_df, qc_initial, by = \"id\") או ב-inner_join(effect_df, qc_initial, by = \"id\") מבטיח שנבדקים שהוסרו בסינון הדיוק לא יוחזרו לטבלה המסכמת."
+            },
+            {
+              "id": "s3",
+              "text": "אם בגרף הפיזור בין אחוז הדיוק (ציר X) לבין גודל אפקט ההפרעה (ציר Y) מתקבל קו מגמה לינארי בעל שיפוע שלילי, פירושו שנבדקים שנטו לטעות יותר (דיוק נמוך יותר) הראו לרוב אפקט הפרעה גדול יותר."
+            },
+            {
+              "id": "s4",
+              "text": "לאיתור גודל אפקט ההפרעה של הנבדק בעל אחוז הדיוק הנמוך ביותר בטבלה המסכמת, ניתן למיין בעזרת arrange(acc) ולהציץ בשורה הראשונה או להשתמש באינדוקס final_df$effect_ms[which.min(final_df$acc)]."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "אפקט חיובי ב-incongruent - congruent מעיד שהנבדקים הגיבו מהר יותר בתנאי הלא-תואם."
+            },
+            {
+              "id": "f2",
+              "label": "left_join(effect_df, qc_initial) מחזירה פנימה את הנבדקים שנפסלו, ולכן חובה להשתמש ב-full_join."
+            },
+            {
+              "id": "f3",
+              "label": "שיפוע שלילי בין אחוז דיוק לאפקט הפרעה מעיד שנבדקים מדויקים יותר חוו הפרעה גדולה יותר."
+            }
+          ],
+          "correctFeedback": "שליטה מוחלטת! זיהיתם שאין אף טעות — כל ארבעת המשפטים מדויקים מבחינה תכנותית ומחקרית!",
+          "wrongFeedback": "בדקו בזהירות כל משפט: (1) incongruent > congruent -> הפרש > 0; (2) left_join/inner_join שומרות על הסינון; (3) שיפוע שלילי = דיוק נמוך <-> אפקט גדול; (4) arrange(acc) ו-which.min(acc) מוצאות שתיהן את המינימום!",
+          "remediation": {
+            "explanation": "יכולת לקרוא סיכום מדעי-תכנותי ארוך ולאמת שכל ארבעת מרכיביו תקפים (ולא 'להמציא' שגיאה איפה שאין) היא סימן לשליטה אמיתית בחומר.",
+            "example": "אם X = acc עולה ו-Y = effect_ms יורד -> שיפוע שלילי -> ככל שהדיוק נמוך יותר, האפקט גדול יותר."
+          }
+        },
+        {
+          "id": "q51033_l8_u3_5",
+          "type": "self_explain",
+          "difficultyTag": "אינטגרציית סמסטר א׳",
+          "difficultyLevel": "exam_level",
+          "prompt": "אתם מציגים לצוות המעבדה את תכנון הסקריפט המלא שלכם לניתוח ניסוי הפרעה קוגניטיבית.\nהסבירו במילים שלכם את ההיגיון מאחורי שלוש החלטות מרכזיות בזרימת העבודה:\n(1) מדוע ממירים את טבלת ממוצעי התנאים לפורמט רחב (pivot_wider) כדי לחשב את אפקט ההפרעה לכל נבדק?\n(2) מדוע משתמשים ב-left_join(effect_df, qc_initial, by = \"id\") ולא ב-bind_cols() או ב-full_join()?\n(3) מה תורמת הוספת קו מגמה לינארי (geom_smooth(method = \"lm\")) מעל גרף פיזור צפוף בין אחוז הדיוק לבין גודל האפקט?",
+          "placeholder": "כתבו נימוק מדעי ותכנותי בהיר לשלוש ההחלטות…",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "תפקיד pivot_wider() בחישוב הפרש תוך-נבדקי",
+              "modelPoint": "בפורמט ארוך שני הממוצעים של אותו נבדק נמצאים בשתי שורות נפרדות וקשה לחסר אותם; pivot_wider() מציבה את congruent ואת incongruent בשתי עמודות נפרדות באותה שורה לכל נבדק, כך שאפשר לחשב mutate(effect = incongruent - congruent) בשורה אחת.",
+              "hintKeywords": [
+                "שתי עמודות",
+                "שורה אחת",
+                "לחסר",
+                "הפרש"
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "יתרון left_join() על פני bind_cols() ו-full_join()",
+              "modelPoint": "bind_cols() דורשת אותו מספר שורות ואותו סדר (ולכן נכשלת או מערבבת נבדקים אחרי פסילה!); full_join() מחזירה פנימה את הנבדקים שנפסלו עם NA; רק left_join(effect_df, qc_initial, by = \"id\") מצליבה לפי מזהה ושומרת אך ורק על הנבדקים התקינים.",
+              "hintKeywords": [
+                "מזהה",
+                "סדר",
+                "פסולים",
+                "NA"
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "תרומת geom_smooth(method = \"lm\") על גרף פיזור צפוף",
+              "modelPoint": "כשיש מאות או אלפי נבדקים, ענן הנקודות ב-geom_point() צפוף וקשה להבחין במגמה בעין; קו מגמה לינארי מרכז את כיוון הקשר (חיובי/שלילי/אפסי) וטעות התקן שלו וממחיש מיד האם דיוק נמוך יותר קשור לאפקט הפרעה גדול יותר.",
+              "hintKeywords": [
+                "ענן",
+                "כיוון",
+                "מגמה",
+                "שיפוע"
+              ]
+            }
+          ],
+          "correctFeedback": "סיכום סמסטר מרשים! חיברתם בהצלחה את כל מרכיבי הקורס — מבני נתונים, dplyr, tidyr, ggplot2 ומתודולוגיית מחקר.",
+          "wrongFeedback": "ודאו שנימקתם: למה pivot_wider מקל על חיסור תנאים, למה left_join עדיפה על bind_cols ו-full_join, ומה מוסיף קו המגמה על ענן נקודות.",
+          "remediation": {
+            "explanation": "כל פונקציה בצינור משרתת מטרה מתודולוגית מדויקת: pivot_wider לחישוב הפרש תוך-נבדקי, left_join לשמירת טוהר הסינון, ו-geom_smooth לחשיפת מגמה בענן נקודות צפוף.",
+            "example": "זהו בדיוק הדפוס של ניתוח נתונים אמיתי בפסיכולוגיה ובמדעי המוח ב-R."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l8_r1",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק קידוד מטלה",
+      "difficultyLevel": "standard",
+      "prompt": "במטלת סטרופ מוצגת המילה \"RED\" כתובה בדיו כחול (color = \"blue\", word = \"red\"), והנבדק לחץ על \"blue\" (response = \"blue\"). מה צריכים להיות ערכי is_correct ו-condition בסבב זה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "is_correct = TRUE, condition = \"incongruent\""
+        },
+        {
+          "id": "b",
+          "label": "is_correct = FALSE, condition = \"incongruent\""
+        },
+        {
+          "id": "c",
+          "label": "is_correct = TRUE, condition = \"congruent\""
+        },
+        {
+          "id": "d",
+          "label": "is_correct = FALSE, condition = \"congruent\""
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! המטלה היא לדווח על צבע הדיו (blue == blue -> TRUE), והגירוי לא-תואם (color \"blue\" != word \"red\" -> incongruent).",
+      "wrongFeedback": "הפרידו בין דיוק (תגובה מול צבע הדיו) לבין תאימות (צבע הדיו מול המילה הכתובה).",
+      "remediation": {
+        "explanation": "בסבב לא-תואם אפשר ורצוי לענות נכון — אפקט סטרופ נמדד דווקא על סבבים לא-תואמים שבהם הנבדק ענה נכון!",
+        "example": "color == response -> TRUE; color == word -> FALSE -> \"incongruent\"."
+      }
+    },
+    {
+      "id": "q51033_l8_r2",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק בדיקת NA",
+      "difficultyLevel": "standard",
+      "prompt": "קבעו האם הטענה הבאה נכונה או לא נכון:\nאם sum(is.na(exp_df)) מחזיר 0, פירושו שאין אף ערך חסר (NA) באף שורה ובאף עמודה בטבלה exp_df.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון מאוד! is.na(exp_df) בודקת כל תא בטבלה (שורות × עמודות), וסכום 0 מאשר שאין אף NA בקובץ.",
+      "wrongFeedback": "is.na() על טבלה שלמה בודקת כל תא ותא, ו-sum() סופרת את סך תאי ה-TRUE (ערכים חסרים).",
+      "remediation": {
+        "explanation": "בדיקת sum(is.na(df)) או anyNA(df) מיד אחרי הייבוא היא הרגל QC מצוין שלוקח שורה אחת.",
+        "example": "sum(is.na(df)) == 0 -> קובץ מלא ללא חוסרים."
+      }
+    },
+    {
+      "id": "q51033_l8_r3",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק סינון שגיאות",
+      "difficultyLevel": "standard",
+      "prompt": "מדוע בניתוח זמני תגובה (RT) של מטלה קוגניטיבית נהוג להסיר סבבים שבהם הנבדק טעה (is_correct == FALSE) לפני חישוב ממוצע זמן התגובה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "משום שסבב שגוי מעיד שהמטלה לא בוצעה כשורה (כגון לחיצה פזיזה או בלבול) ולכן זמן התגובה בו אינו משקף עיבוד תקין של התנאי."
+        },
+        {
+          "id": "b",
+          "label": "משום ש-R אינה מסוגלת לחשב mean() כאשר בעמודה אחרת יש FALSE."
+        },
+        {
+          "id": "c",
+          "label": "כדי להעלות באופן מלאכותי את אחוז הדיוק המדווח של המחקר ל-100%."
+        },
+        {
+          "id": "d",
+          "label": "משום שזמני התגובה בסבבים שגויים נשמרים תמיד כ-NA."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! לחיצות שגויות נובעות לרוב מאימפולסיביות, חוסר ריכוז או טעות מקש, ולכן אינן מודדות את זמן פתרון הקונפליקט הקוגניטיבי.",
+      "wrongFeedback": "זכרו שאחוז הדיוק מדווח מ-qc_initial (לפני הסרת שגיאות), בעוד ממוצע זמן התגובה מחושב רק על סבבים נכונים.",
+      "remediation": {
+        "explanation": "ניתוח קוגניטיבי סטנדרטי מפריד בין מדד הדיוק (על כל הסבבים) לבין מדד זמן התגובה (על סבבים נכונים ותקינים בלבד).",
+        "example": "df_rt <- df_s1 %>% filter(is_correct == TRUE)."
+      }
+    },
+    {
+      "id": "q51033_l8_r4",
+      "unitId": "u2",
+      "type": "calculation",
+      "difficultyTag": "חיזוק ספירת סבבים מסוננים",
+      "difficultyLevel": "advanced",
+      "prompt": "ניסוי מכיל 10,000 סבבים גולמיים. בשלב 1 סוננו סבבים עם rt_ms >= 3000 ונותרו 9,820 סבבים. בשלב 2 סוננו סבבים שגויים מתוך מה שנותר ונותרו 9,250 סבבים. בשלב 3 הוסרו כל הסבבים של נבדקים עם דיוק < 0.5 ונותרו 9,110 סבבים.\nחשבו כמה סבבים סוננו בשלב 1, כמה בשלב 2, וכמה סבבים סך הכול הוסרו לאורך כל שלושת השלבים:",
+      "fields": [
+        {
+          "id": "d1",
+          "label": "סבבים שסוננו בשלב 1",
+          "expected": 180,
+          "tolerance": 0,
+          "unit": "סבבים"
+        },
+        {
+          "id": "d2",
+          "label": "סבבים שסוננו בשלב 2",
+          "expected": 570,
+          "tolerance": 0,
+          "unit": "סבבים",
+          "trapChecks": [
+            {
+              "value": 750,
+              "tolerance": 0,
+              "message": "750 הוא 10,000 - 9,250 (שלב 1 + שלב 2 יחד); בשלב 2 לבדו ירדו 9,820 - 9,250 = 570 סבבים."
+            }
+          ]
+        },
+        {
+          "id": "dtot",
+          "label": "סך כל הסבבים שסוננו בכל שלושת השלבים",
+          "expected": 890,
+          "tolerance": 0,
+          "unit": "סבבים"
+        }
+      ],
+      "correctFeedback": "מצוין! שלב 1: 180, שלב 2: 570, שלב 3: 140, ובסך הכול 10,000 - 9,110 = 890 סבבים (8.9% מהנתונים).",
+      "wrongFeedback": "הפחיתו בכל שלב את מספר השורות אחרי הסינון ממספר השורות לפני אותו שלב.",
+      "remediation": {
+        "explanation": "תיעוד מדויק של כמה שורות ירדו בכל שלב (nrow(before) - nrow(after)) נדרש בכל פרק שיטות של מאמר מדעי.",
+        "example": "180 + 570 + 140 = 890 = 10000 - 9110."
+      }
+    },
+    {
+      "id": "q51033_l8_r5",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק פרשנות אפקט",
+      "difficultyLevel": "advanced",
+      "prompt": "בניתוח ניסוי הפרעה קוגניטיבית, חוקרת חישבה בטעות effect = congruent - incongruent (במקום incongruent - congruent) וקיבלה ממוצע אפקט של -48.5 מ\"ש. מה משמעות המספר השלילי הזה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "שזמן התגובה הממוצע בתנאי הלא-תואם היה ארוך (איטי) ב-48.5 מ\"ש מהתנאי התואם — כלומר קיים אפקט הפרעה קלאסי, פשוט הסימן הפוך בגלל סדר החיסור."
+        },
+        {
+          "id": "b",
+          "label": "שהנבדקים הגיבו מהר יותר בתנאי הלא-תואם ב-48.5 מ\"ש."
+        },
+        {
+          "id": "c",
+          "label": "שזמני התגובה עצמם בקובץ היו שליליים."
+        },
+        {
+          "id": "d",
+          "label": "שאין שום הבדל בין התנאים."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! אם congruent - incongruent = -48.5, אז incongruent - congruent = +48.5 מ\"ש — הנבדקים היו איטיים יותר בתנאי הלא-תואם!",
+      "wrongFeedback": "הציבו מספרים לדוגמה: אם congruent = 500 ו-incongruent = 548.5, אז congruent - incongruent = -48.5.",
+      "remediation": {
+        "explanation": "תמיד מוודאים מהו כיוון החיסור (A - B מול B - A) לפני שמפרשים את סימן הממוצע.",
+        "example": "incongruent (548.5) - congruent (500) = +48.5 מ\"ש."
+      }
+    },
+    {
+      "id": "q51033_l8_r6",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק איתור נבדק קצה",
+      "difficultyLevel": "advanced",
+      "prompt": "בטבלה המסכמת final_df (המכילה עמודות id, acc ו-effect_ms רק לנבדקים תקינים), אילו שתי דרכים יתנו בדיוק את גודל אפקט ההפרעה של הנבדק בעל אחוז הדיוק הנמוך ביותר?",
+      "options": [
+        {
+          "id": "a",
+          "label": "final_df %>% arrange(acc) %>% head(1) %>% pull(effect_ms)  וגם  final_df$effect_ms[which.min(final_df$acc)]"
+        },
+        {
+          "id": "b",
+          "label": "final_df %>% arrange(desc(acc)) %>% head(1) %>% pull(effect_ms)  וגם  final_df$effect_ms[which.max(final_df$acc)]"
+        },
+        {
+          "id": "c",
+          "label": "final_df %>% arrange(acc) %>% tail(1) %>% pull(effect_ms)  וגם  min(final_df$effect_ms)"
+        },
+        {
+          "id": "d",
+          "label": "final_df$effect_ms[min(final_df$acc)]  וגם  final_df %>% filter(acc == min(effect_ms))"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מצוין! arrange(acc) ממיינת מהדיוק הנמוך ביותר לגבוה (head(1) לוקח את המינימום), ו-which.min(final_df$acc) מוצאת את האינדקס של הדיוק הנמוך ביותר לשליפת effect_ms!",
+      "wrongFeedback": "הבחינו בין הנבדק בעל הדיוק הנמוך ביותר (arrange(acc) / which.min(acc)) לבין הנבדק בעל האפקט הנמוך ביותר (min(effect_ms))!",
+      "remediation": {
+        "explanation": "which.min(acc) מחזירה אינדקס שלם תקין (בעוד min(acc) היא שבר כמו 0.52 שאינו אינדקס!), ו-arrange(acc) %>% head(1) שולפת את אותה שורה בסגנון dplyr.",
+        "example": "final_df %>% arrange(acc) %>% slice(1) %>% pull(effect_ms)."
+      }
+    }
+  ]
+}

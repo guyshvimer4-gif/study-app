@@ -1,0 +1,491 @@
+{
+  "courseId": "6141",
+  "structureSource": "past_exams",
+  "durationMinutes": 135,
+  "totalPoints": 100,
+  "structureSummary": "סימולציית מבחן מלאה במבנה האמיתי של מבחני 2025 מועד א׳ ומועד ב׳ בקורס 6141 (שעתיים ורבע — 135 דקות · 100 נקודות · 3 חלקים): חלק א׳ חיזוי פלט ותכונות שפה (4 שאלות × 10 נק׳ = 40 נק׳), חלק ב׳ מעקב ביצוע (Tracing) וניתוח פונקציות, רקורסיה ו-OOP (2 שאלות × 15 נק׳ = 30 נק׳), וחלק ג׳ מימוש קוד ממפרט בסביבת פייתון מבודדת (2 שאלות × 15 נק׳ = 30 נק׳). כל השאלות מקוריות לחלוטין (ללא העתקה ממבחני עבר או משיעורים), וללא משוב תוך כדי המבחן — משוב מסכם וציון מוצגים בסיום בלבד.",
+  "structureNote": "מבוסס על מבנה מבחני סמסטר א׳ 2025 מועד א׳ ומועד ב׳ בקורס 6141: 135 דקות, 100 נקודות, 3 חלקים (40% ניתוח פלט, 30% מעקב פונקציות/רקורסיה/OOP, 30% מימוש קוד ממפרט). ללא משוב ביניים; 100% שאלות חדשות ומקוריות.",
+  "sections": [
+    {
+      "id": "sec_a",
+      "title": "חלק א׳ — חיזוי פלט ותכונות שפה",
+      "instructions": "4 שאלות רב-שלביות לחיזוי פלט וניתוח התנהגות שפת פייתון (10 נקודות לכל שאלה, סה״כ 40 נקודות): חיתוך מחרוזות ואופרטורים, aliasing וברירת מחדל mutable, מילונים וקבוצות, ו-comprehensions מקוננים.",
+      "pointsPerQuestion": 10,
+      "questions": [
+        {
+          "id": "exam_6141_q01",
+          "topicId": "t_strings_slicing",
+          "points": 10,
+          "type": "fill_blank",
+          "difficultyTag": "חלק א׳ · שאלה 1 (10 נק׳) — חיתוך שלילי, חילוק שלם וקצר חשמלי",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו במדויק אחר קטע הקוד הבא (חיתוך בצעד שלילי, חילוק שלם ושארית למספר שלילי, וקצר חשמלי באופרטור or) והשלימו את ארבעת הערכים שיופקו (מחרוזות ללא מירכאות):",
+          "codeBlock": "word = 'algorithm'\np1 = word[6:1:-2]\nnums = [10, -7, 4]\np2 = nums[1] // 2\np3 = nums[1] % 2\np4 = (len(p1) > 2) or (10 // 0 == 1)\nprint(p1, p2, p3, p4)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "p1 = "
+            },
+            {
+              "type": "input",
+              "id": "a1",
+              "placeholder": "מחרוזת",
+              "expected": "trg",
+              "numeric": false,
+              "ariaLabel": "p1"
+            },
+            {
+              "type": "text",
+              "value": " , p2 = "
+            },
+            {
+              "type": "input",
+              "id": "a2",
+              "placeholder": "מספר",
+              "expected": "-4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "p2"
+            },
+            {
+              "type": "text",
+              "value": " , p3 = "
+            },
+            {
+              "type": "input",
+              "id": "a3",
+              "placeholder": "מספר",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "p3"
+            },
+            {
+              "type": "text",
+              "value": " , p4 = "
+            },
+            {
+              "type": "select",
+              "id": "a4",
+              "options": [
+                "בחרו...",
+                "True",
+                "False",
+                "ZeroDivisionError"
+              ],
+              "expected": "True",
+              "ariaLabel": "p4"
+            }
+          ],
+          "correctFeedback": "מדויק! word[6:1:-2] שולף את האינדקסים 6 ('t'), 4 ('r'), 2 ('g') ועוצר לפני 1 -> 'trg' (אורך 3). בפייתון -7 // 2 == -4 (עיגול כלפי מטה) ו--7 % 2 == 1 (כי -4 * 2 + 1 == -7). מאחר ש-len('trg') > 2 הוא True, האופרטור or מבצע קצר חשמלי ואינו מריץ 10 // 0 -> True.",
+          "wrongFeedback": "בדקו כל מלכודת: (1) ב-'algorithm' אינדקס 6 הוא 't', 4 הוא 'r', 2 הוא 'g', ואינדקס 1 לא נכלל -> 'trg'; (2) -7 // 2 מעגל כלפי מטה ל--4 (לא -3!) ולכן -7 % 2 == 1; (3) or עוצר כשצד שמאל True ולכן לא קורס בחלוקה באפס.",
+          "remediation": {
+            "explanation": "שלושה חוקי ברזל בפייתון 3: בחיתוך stop אינו נכלל (גם בצעד שלילי), חילוק שלם // תמיד מעגל ל-floor (לכיוון מינוס אינסוף), ובאופרטור or אם צד שמאל Truthy צד ימין כלל אינו מוערך.",
+            "example": "עבור 'abcdefg'[5:1:-2] מתקבלים אינדקסים 5 ('f') ו-3 ('d') -> 'fd'; ו--5 // 2 == -3 עם -5 % 2 == 1."
+          }
+        },
+        {
+          "id": "exam_6141_q02",
+          "topicId": "t_functions_scope",
+          "points": 10,
+          "type": "single_choice",
+          "difficultyTag": "חלק א׳ · שאלה 2 (10 נק׳) — ברירת מחדל mutable, עותק רדוד והשמה מחדש",
+          "difficultyLevel": "exam_level",
+          "prompt": "מה יהיה הפלט המדויק של קטע הקוד הבא?",
+          "codeBlock": "def attach(val, bucket=[]):\n    bucket.append(val)\n    return bucket\n\ndef tweak(seq):\n    seq.append(9)\n    seq = [100]\n    return seq\n\nx = attach(1)\ny = attach(2)\nz = tweak(x[:])\nprint(x, y is x, z)",
+          "options": [
+            {
+              "id": "a",
+              "label": "[1, 2] True [100]"
+            },
+            {
+              "id": "b",
+              "label": "[1, 2, 9] True [100]"
+            },
+            {
+              "id": "c",
+              "label": "[1] False [100]"
+            },
+            {
+              "id": "d",
+              "label": "[1, 2] True [1, 2, 9]"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מצוין! שתי הקריאות attach(1) ו-attach(2) משתפות את אותה רשימת ברירת מחדל, ולכן x ו-y מצביעים לאותה רשימה [1, 2] (y is x -> True). הקריאה tweak(x[:]) מעבירה עותק נפרד, ולכן seq.append(9) משנה את העותק ולא את x; ואז seq = [100] מחזירה [100].",
+          "wrongFeedback": "עקבו אחר כל מצביע: (1) bucket=[] נוצרת פעם אחת בלבד ב-def, לכן x ו-y הם אותו אובייקט [1, 2]; (2) x[:] יוצר עותק חדש, לכן tweak אינה משנה את x; (3) השורה seq = [100] מפנה את seq לרשימה חדשה ומוחזרת כ-z.",
+          "remediation": {
+            "explanation": "בשאלה זו נפגשים שלושה מנגנוני זיכרון: mutable default argument משותף בין קריאות, חיתוך x[:] שמונע mutation אצל הקורא, והשמה מחדש (rebinding) בתוך פונקציה.",
+            "example": "אילו קראנו tweak(x) בלי [:], אז x היה הופך ל-[1, 2, 9] אך z עדיין היה [100]."
+          }
+        },
+        {
+          "id": "exam_6141_q03",
+          "topicId": "t_dicts_hashing",
+          "points": 10,
+          "type": "fill_blank",
+          "difficultyTag": "חלק א׳ · שאלה 3 (10 נק׳) — צבירה למילון, set comprehension ואופרטורי קבוצות",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר בניית מילון הסכומים ופעולות הקבוצות בקטע הקוד הבא והשלימו את ארבעת הערכים המודפסים (מחרוזת ללא מירכאות):",
+          "codeBlock": "pairs = [('oak', 3), ('pine', 5), ('oak', 2), ('cedar', 5)]\ntotals = {}\nfor name, qty in pairs:\n    totals[name] = totals.get(name, 0) + qty\nhigh = {k for k, v in totals.items() if v >= 5}\nother = {'pine', 'birch'}\nprint(totals['oak'], len(high & other), len(high ^ other), sorted(high - other)[0])",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "totals['oak'] = "
+            },
+            {
+              "type": "input",
+              "id": "d1",
+              "placeholder": "מספר",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "totals['oak']"
+            },
+            {
+              "type": "text",
+              "value": " , len(high & other) = "
+            },
+            {
+              "type": "input",
+              "id": "d2",
+              "placeholder": "מספר",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(high & other)"
+            },
+            {
+              "type": "text",
+              "value": " , len(high ^ other) = "
+            },
+            {
+              "type": "input",
+              "id": "d3",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(high ^ other)"
+            },
+            {
+              "type": "text",
+              "value": " , sorted(high - other)[0] = "
+            },
+            {
+              "type": "input",
+              "id": "d4",
+              "placeholder": "מחרוזת",
+              "expected": "cedar",
+              "numeric": false,
+              "ariaLabel": "sorted(high - other)[0]"
+            }
+          ],
+          "correctFeedback": "בול! totals == {'oak': 5, 'pine': 5, 'cedar': 5}, ולכן high == {'oak', 'pine', 'cedar'}. החיתוך high & other הוא {'pine'} (אורך 1); ההפרש הסימטרי high ^ other הוא {'oak', 'cedar', 'birch'} (אורך 3); ו-sorted(high - other) הוא ['cedar', 'oak'], שהאיבר הראשון בו הוא 'cedar'.",
+          "wrongFeedback": "ודאו שחיברתם את שני המופעים של 'oak' (3 + 2 = 5 -> נכנס ל-high!), ש-^ הוא הפרש סימטרי (בדיוק באחת הקבוצות: oak, cedar, birch), ושבמיון אלפביתי 'cedar' קודם ל-'oak'.",
+          "remediation": {
+            "explanation": "תבנית totals.get(name, 0) + qty צוברת סכומים למפתחות חוזרים. לאחר מכן & הוא חיתוך, ^ הוא הפרש סימטרי (איחוד פחות חיתוך), ו-- הוא הפרש קבוצות חד-כיווני.",
+            "example": "עבור A = {'a', 'b', 'c'} ו-B = {'b', 'd'}: A & B = {'b'}, A ^ B = {'a', 'c', 'd'}, A - B = {'a', 'c'}."
+          }
+        },
+        {
+          "id": "exam_6141_q04",
+          "topicId": "t_comp_trace_debug",
+          "points": 10,
+          "type": "single_choice",
+          "difficultyTag": "חלק א׳ · שאלה 4 (10 נק׳) — שחלוף מטריצה, enumerate וקומפרהנשן משולב",
+          "difficultyLevel": "exam_level",
+          "prompt": "מה ידפיס קטע הקוד הבא המשלב שחלוף מטריצה, enumerate(cols, 1), סינון if וביטוי מותנה if-else?",
+          "codeBlock": "mat = [[1, 4, 2], [5, 0, 1]]\ncols = [[row[c] for row in mat] for c in range(3)]\ntags = [\n    f'{i}:{sum(col)}' if sum(col) >= 5 else f'{i}:low'\n    for i, col in enumerate(cols, 1)\n    if max(col) > 2\n]\nprint(tags)",
+          "options": [
+            {
+              "id": "a",
+              "label": "['1:6', '2:low']"
+            },
+            {
+              "id": "b",
+              "label": "['0:6', '1:low']"
+            },
+            {
+              "id": "c",
+              "label": "['1:6', '2:low', '3:low']"
+            },
+            {
+              "id": "d",
+              "label": "['1:7', '2:6']"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! cols היא [[1, 5], [4, 0], [2, 1]]. עמודה 1 (i=1): max=5 > 2 (עוברת), sum=6 >= 5 -> '1:6'. עמודה 2 (i=2): max=4 > 2 (עוברת), sum=4 < 5 -> '2:low'. עמודה 3 (i=3): max=2 אינו גדול ממש מ-2 ולכן מסוננת החוצה!",
+          "wrongFeedback": "בדקו שלושה פרטים: (1) cols משחלפת את mat לעמודות (לא שורות!); (2) enumerate(cols, 1) מתחילה מ-1 (לא מ-0); (3) התנאי max(col) > 2 הוא גדול ממש, ולכן העמודה [2, 1] מסוננת החוצה.",
+          "remediation": {
+            "explanation": "כשמנתחים comprehension משולב, מריצים תמיד בסדר: קודם את הלולאה (for i, col in enumerate(cols, 1)), אחר כך את תנאי הסינון (if max(col) > 2), ורק בסוף את הביטוי המותנה שמשמאל.",
+            "example": "אילו תנאי הסינון היה max(col) >= 2, העמודה השלישית [2, 1] (סכום 3) הייתה נכנסת כ-'3:low'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec_b",
+      "title": "חלק ב׳ — מעקב ביצוע (Tracing) וניתוח פונקציות, רקורסיה ו-OOP",
+      "instructions": "2 שאלות מעקב וניתוח מעמיקות (15 נקודות לכל שאלה, סה״כ 30 נקודות): מעקב קריאות רקורסיביות ומקרה קצה שלילי, ומעקב מחלקות, הורשה (super()), הצללת תכונת מחלקה ו-isinstance מול type.",
+      "pointsPerQuestion": 15,
+      "questions": [
+        {
+          "id": "exam_6141_q05",
+          "topicId": "t_functions_scope",
+          "points": 15,
+          "type": "fill_blank",
+          "difficultyTag": "חלק ב׳ · שאלה 5 (15 נק׳) — טבלת מעקב רקורסיבית וספירת קריאות",
+          "difficultyLevel": "exam_level",
+          "prompt": "ערכו טבלת מעקב מדויקת לפונקציה הרקורסיבית fold_digits (הסופרת את מספר הקריאות הכולל כולל מקרה הבסיס), השלימו את ארבעת הערכים המספריים, וקבעו מה יקרה בקריאה fold_digits(-4):",
+          "codeBlock": "calls = 0\n\ndef fold_digits(n, acc=0):\n    global calls\n    calls += 1\n    if n == 0:\n        return acc\n    digit = n % 10\n    if digit % 2 == 0:\n        return fold_digits(n // 10, acc + digit)\n    return fold_digits(n // 10, acc - 1)\n\nres1 = fold_digits(4726)\nc1 = calls\ncalls = 0\nres2 = fold_digits(35)\nc2 = calls",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "res1 = "
+            },
+            {
+              "type": "input",
+              "id": "r1",
+              "placeholder": "מספר",
+              "expected": "11",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "res1"
+            },
+            {
+              "type": "text",
+              "value": " , c1 = "
+            },
+            {
+              "type": "input",
+              "id": "c1",
+              "placeholder": "מספר קריאות",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "c1"
+            },
+            {
+              "type": "text",
+              "value": " , res2 = "
+            },
+            {
+              "type": "input",
+              "id": "r2",
+              "placeholder": "מספר",
+              "expected": "-2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "res2"
+            },
+            {
+              "type": "text",
+              "value": " , c2 = "
+            },
+            {
+              "type": "input",
+              "id": "c2",
+              "placeholder": "מספר קריאות",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "c2"
+            },
+            {
+              "type": "text",
+              "value": " , תוצאת fold_digits(-4): "
+            },
+            {
+              "type": "select",
+              "id": "neg",
+              "options": [
+                "בחרו...",
+                "RecursionError (כי -1 // 10 == -1 לעולם לא מגיע ל-0)",
+                "יחזור 4 אחרי 2 קריאות",
+                "יחזור -4 אחרי 2 קריאות",
+                "יחזור 0 מיד בקריאה הראשונה"
+              ],
+              "expected": "RecursionError (כי -1 // 10 == -1 לעולם לא מגיע ל-0)",
+              "ariaLabel": "תוצאת fold_digits(-4)"
+            }
+          ],
+          "correctFeedback": "מעקב חד ומדויק! ל-4726: (4726,0)->ספרה 6 זוגית->(472,6)->ספרה 2 זוגית->(47,8)->ספרה 7 אי-זוגית->(4,7)->ספרה 4 זוגית->(0,11) בסיס -> res1=11 ב-5 קריאות! ל-35: (35,0)->(3,-1)->(0,-2) -> res2=-2 ב-3 קריאות. ול--4: -4 // 10 == -1 ו--1 // 10 == -1 לנצח, ולכן RecursionError!",
+          "wrongFeedback": "זכרו ש-calls += 1 רץ גם בקריאת מקרה הבסיס (n == 0)! לכן למספר בן k ספרות יש k + 1 קריאות. ובדקו: ספרה זוגית מוסיפה את ערך הספרה (6+2+4=12), וספרה אי-זוגית מפחיתה 1 (12 - 1 = 11). למספר שלילי -4 // 10 == -1, ולכן n לעולם אינו מגיע ל-0.",
+          "remediation": {
+            "explanation": "במעקב רקורסיבי רושמים כל מסגרת קריאה: (n, acc). כאן לכל ספרה זוגית d מתווסף d, ולכל ספרה אי-זוגית מתווסף -1, פלוס קריאה אחת אחרונה ל-n == 0. בנוסף, חילוק שלם // על מספר שלילי בפייתון נעצר ב--1 ולא ב-0!",
+            "example": "בדקו בפייתון: (-4) // 10 == -1, ו-(-1) // 10 == -1 — לכן פונקציה רקורסיבית על ספרות חייבת לבדוק n <= 0 או לטפל בסימן מראש."
+          }
+        },
+        {
+          "id": "exam_6141_q06",
+          "topicId": "t_oop_integration",
+          "points": 15,
+          "type": "fill_blank",
+          "difficultyTag": "חלק ב׳ · שאלה 6 (15 נק׳) — מעקב OOP: הצללת תכונת מחלקה, הורשה, super() ו-isinstance",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו במדויק אחר מחלקת האב Meter ומחלקת המשנה PeakMeter, השינוי על המופע מול השינוי על המחלקה, ובדיקות הטיפוס, והשלימו את ארבעת הערכים:",
+          "codeBlock": "class Meter:\n    unit_fee = 2\n\n    def __init__(self, label, reading=0):\n        self.label = label\n        self.reading = reading\n\n    def charge(self):\n        return self.reading * self.unit_fee\n\nclass PeakMeter(Meter):\n    def __init__(self, label, reading, bonus):\n        super().__init__(label, reading)\n        self.bonus = bonus\n\n    def charge(self):\n        return super().charge() + self.bonus\n\nm1 = Meter('A', 10)\nm2 = PeakMeter('B', 10, 5)\nm1.unit_fee = 3\nMeter.unit_fee = 4\nc1 = m1.charge()\nc2 = m2.charge()\ncheck1 = isinstance(m2, Meter)\ncheck2 = (type(m2) is Meter)\nprint(c1, c2, check1, check2)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "c1 = "
+            },
+            {
+              "type": "input",
+              "id": "o1",
+              "placeholder": "מספר",
+              "expected": "30",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "c1"
+            },
+            {
+              "type": "text",
+              "value": " , c2 = "
+            },
+            {
+              "type": "input",
+              "id": "o2",
+              "placeholder": "מספר",
+              "expected": "45",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "c2"
+            },
+            {
+              "type": "text",
+              "value": " , check1 = "
+            },
+            {
+              "type": "select",
+              "id": "o3",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "True",
+              "ariaLabel": "check1"
+            },
+            {
+              "type": "text",
+              "value": " , check2 = "
+            },
+            {
+              "type": "select",
+              "id": "o4",
+              "options": [
+                "בחרו...",
+                "True",
+                "False"
+              ],
+              "expected": "False",
+              "ariaLabel": "check2"
+            }
+          ],
+          "correctFeedback": "מצוין! השורה m1.unit_fee = 3 יצרה תכונת מופע פרטית על m1 בלבד (המצלילה את Meter.unit_fee), ולכן גם אחרי Meter.unit_fee = 4 עדיין c1 = 10 * 3 = 30! לעומת זאת ל-m2 אין תכונת מופע unit_fee ולכן היא קוראת את Meter.unit_fee המעודכנת (4): super().charge() = 10 * 4 = 40, פלוס bonus = 5 -> c2 = 45. לבסוף isinstance(m2, Meter) היא True (הורשה), אך type(m2) is Meter היא False (כי הטיפוס המדויק הוא PeakMeter).",
+          "wrongFeedback": "הבחינו בין m1.unit_fee = 3 (תכונת מופע שגוברת מעתה על תכונת המחלקה עבור m1 בלבד) לבין Meter.unit_fee = 4 (משפיעה על m2 שאין לה תכונת מופע unit_fee), וכן בין isinstance (מכבדת הורשה -> True) ל-type(...) is (שוויון טיפוס מדויק בלבד -> False).",
+          "remediation": {
+            "explanation": "בחיפוש self.unit_fee פייתון בודקת לפי סדר: מילון המופע (__dict__) -> מחלקת המופע -> מחלקות האב (MRO). לכן הצללה על m1 מנתקת את m1 מעדכונים עתידיים ב-Meter.unit_fee, בעוד m2 ממשיכה לרשת ממנה.",
+            "example": "אם היינו מוחקים del m1.unit_fee, אז m1.unit_fee הייתה חוזרת לראות את Meter.unit_fee == 4."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec_c",
+      "title": "חלק ג׳ — מימוש קוד ממפרט",
+      "instructions": "2 שאלות כתיבת קוד מלאות ממפרט (15 נקודות לכל שאלה, סה״כ 30 נקודות). הקוד נשמר אוטומטית ונבדק מול בדיקות היחידה בסביבת פייתון מבודדת רק לאחר הגשת המבחן (ללא קבצים וללא רשת).",
+      "pointsPerQuestion": 15,
+      "questions": [
+        {
+          "id": "exam_6141_q07",
+          "topicId": "t_comp_trace_debug",
+          "points": 15,
+          "type": "code_runner",
+          "difficultyTag": "חלק ג׳ · שאלה 7 (15 נק׳) — עיבוד רשומות, מילונים וקומפרהנשן",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה analyze_corridors(records, min_readings) המקבלת רשימת מחרוזות records ומספר שלם חיובי min_readings.\nכל מחרוזת לא-ריקה ב-records היא בפורמט 'station_id:delay_minutes' (ייתכנו רווחים מובילים/סוגרים סביב התחנה או המספר).\nכללי העיבוד:\n1. דלגו על שורות ריקות (או שורות רווחים בלבד).\n2. נרמלו כל station_id באמצעות strip().upper() והמירו את delay_minutes ל-int.\n3. דלגו על קריאות שגויות שבהן delay_minutes < 0 (שליליות); ערך 0 הוא תקין ונספר!\n4. החזירו מילון הממפה כל station_id שצבר לפחות min_readings קריאות תקינות לרשומה בת 3 ערכים: (count, max_delay, round(avg_delay, 2)), כאשר count הוא מספר הקריאות התקינות, max_delay הוא העיכוב המקסימלי, ו-avg_delay הוא הממוצע מעוגל ל-2 ספרות אחרי הנקודה.",
+          "starterCode": "def analyze_corridors(records, min_readings):\n    # נרמלו תחנות, סננו שורות ריקות וערכים שליליים, והחזירו מילון סטטיסטיקות\n    pass\n",
+          "referenceSolution": "def analyze_corridors(records, min_readings):\n    grouped = {}\n    for rec in records:\n        clean = rec.strip()\n        if not clean:\n            continue\n        station_part, delay_part = clean.split(':')\n        station = station_part.strip().upper()\n        delay = int(delay_part.strip())\n        if delay < 0:\n            continue\n        if station not in grouped:\n            grouped[station] = []\n        grouped[station].append(delay)\n    return {\n        st: (len(vals), max(vals), round(sum(vals) / len(vals), 2))\n        for st, vals in grouped.items()\n        if len(vals) >= min_readings\n    }\n",
+          "testCases": [
+            {
+              "label": "תחנות מרובות עם רישיות מעורבת, רווחים, שורה ריקה וערך שלילי",
+              "expr": "analyze_corridors([' c1 : 4 ', 'C1: 0', 'c2: 12', '  ', 'c1: -5', 'C1: 5', 'c2: 8'], 2)",
+              "expected": "{'C1': (3, 5, 3.0), 'C2': (2, 12, 10.0)}"
+            },
+            {
+              "label": "סינון תחנה שלא מגיעה ל-min_readings ועיגול ל-2 ספרות",
+              "expr": "analyze_corridors(['n1:1', 'n1:2', 'n1:4', 's1:9'], 3)",
+              "expected": "{'N1': (3, 4, 2.33)}"
+            },
+            {
+              "label": "אף תחנה אינה עומדת בסף min_readings",
+              "expr": "analyze_corridors(['a1:5', 'a1:-2', 'b1:3'], 2)",
+              "expected": "{}"
+            },
+            {
+              "label": "רשימת רשומות ריקה",
+              "expr": "analyze_corridors([], 1)",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "קבצו קודם למילון grouped[station] = [delay1, ...] תוך דילוג על שורות ריקות ועל delay < 0 (שמרו על delay == 0!). בסיום החזירו dict comprehension המסנן if len(vals) >= min_readings ומחשב (len(vals), max(vals), round(sum(vals) / len(vals), 2)).",
+          "correctFeedback": "מצוין! הקוד מטפל בדייקנות בכל מקרי הקצה — נרמול רישיות ורווחים, דילוג על ריקות ושליליים, הכללת 0, סינון min_readings ועיגול ממוצע.",
+          "wrongFeedback": "בדקו היכן הקוד סטה מהמפרט: (1) delay == 0 הוא ערך תקין (מסננים רק delay < 0); (2) שורות רווחים בלבד מדולגות לפני split(':'); (3) שמות התחנות מאוחדים ב-upper(); (4) הממוצע מעוגל עם round(..., 2).",
+          "remediation": {
+            "explanation": "הפרדה לשני שלבים — שלב 1 קיבוץ ערכים תקינים במילון עזר, ושלב 2 dict comprehension המסנן לפי min_readings ומחשב את הרשומה הסופית — שומרת על קוד קריא ונקי מבאגים.",
+            "example": "עבור C1 עם ערכים [4, 0, -5, 5]: הערך -5 נפסל, נשארים [4, 0, 5] -> אורך 3, מקסימום 5, ממוצע 9/3 = 3.0."
+          }
+        },
+        {
+          "id": "exam_6141_q08",
+          "topicId": "t_oop_integration",
+          "points": 15,
+          "type": "code_runner",
+          "difficultyTag": "חלק ג׳ · שאלה 8 (15 נק׳) — מחלקות, הכלה, אימות וקומפרהנשן (קליית קפה)",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו שתי מחלקות משתפות פעולה לניהול מלאי בית קלייה עצמאי (בזיכרון בלבד):\n1. המחלקה RoastBatch(lot_id, origin, kg, price_per_kg):\n   - שומרת lot_id ו-origin מנוקים מרווחים בקצוות (strip()), ואת kg ו-price_per_kg.\n   - אימות ב-__init__: אם lot_id ריק או origin ריק או kg < 0 או price_per_kg <= 0, יש לזרוק ValueError.\n   - batch_value(self): מחזירה round(self.kg * self.price_per_kg, 2).\n   - sell(self, amount): אם amount <= 0 או amount > self.kg זורקת ValueError; אחרת מפחיתה amount מ-self.kg ומחזירה את פדיון המכירה round(amount * self.price_per_kg, 2).\n2. המחלקה RoasteryShelf():\n   - מנהלת מילון פנימי של אצוות לפי lot_id.\n   - add_batch(self, batch): מוסיפה את batch (אם lot_id כבר קיים זורקת ValueError) ומחזירה self.\n   - origins_available(self): מחזירה set של כל ארצות המקור (origin) שיש להן לפחות אצווה אחת עם kg > 0.\n   - origin_values(self): מחזירה dict הממפה כל origin המופיעה במדף לסך batch_value() של כל האצוות מארץ מקור זו (מעוגל ל-2 ספרות).\n   - low_stock_ids(self, threshold): מחזירה רשימה ממוינת של כל ה-lot_id שהמלאי שלהן מקיים kg <= threshold.",
+          "starterCode": "class RoastBatch:\n    def __init__(self, lot_id, origin, kg, price_per_kg):\n        pass\n\n    def batch_value(self):\n        pass\n\n    def sell(self, amount):\n        pass\n\nclass RoasteryShelf:\n    def __init__(self):\n        pass\n\n    def add_batch(self, batch):\n        pass\n\n    def origins_available(self):\n        pass\n\n    def origin_values(self):\n        pass\n\n    def low_stock_ids(self, threshold):\n        pass\n",
+          "referenceSolution": "class RoastBatch:\n    def __init__(self, lot_id, origin, kg, price_per_kg):\n        clean_id = lot_id.strip()\n        clean_origin = origin.strip()\n        if not clean_id or not clean_origin or kg < 0 or price_per_kg <= 0:\n            raise ValueError('Invalid RoastBatch parameters')\n        self.lot_id = clean_id\n        self.origin = clean_origin\n        self.kg = kg\n        self.price_per_kg = price_per_kg\n\n    def batch_value(self):\n        return round(self.kg * self.price_per_kg, 2)\n\n    def sell(self, amount):\n        if amount <= 0 or amount > self.kg:\n            raise ValueError('Invalid sell amount')\n        self.kg -= amount\n        return round(amount * self.price_per_kg, 2)\n\nclass RoasteryShelf:\n    def __init__(self):\n        self._batches = {}\n\n    def add_batch(self, batch):\n        if batch.lot_id in self._batches:\n            raise ValueError('Duplicate lot_id')\n        self._batches[batch.lot_id] = batch\n        return self\n\n    def origins_available(self):\n        return {b.origin for b in self._batches.values() if b.kg > 0}\n\n    def origin_values(self):\n        origins = {b.origin for b in self._batches.values()}\n        return {\n            orig: round(sum(b.batch_value() for b in self._batches.values() if b.origin == orig), 2)\n            for orig in origins\n        }\n\n    def low_stock_ids(self, threshold):\n        return sorted([lot_id for lot_id, b in self._batches.items() if b.kg <= threshold])\n",
+          "testCases": [
+            {
+              "label": "מכירה חלקית ואימות יתרת מלאי ופדיון",
+              "expr": "(lambda b: (b.sell(2.5), b.kg, b.batch_value()))(RoastBatch('R1', 'Ethiopia', 10, 40))",
+              "expected": "(100.0, 7.5, 300.0)"
+            },
+            {
+              "label": "origins_available מסנן אצוות שמלאין 0",
+              "expr": "RoasteryShelf().add_batch(RoastBatch('R1', 'Kenya', 5, 30)).add_batch(RoastBatch('R2', 'Peru', 0, 25)).add_batch(RoastBatch('R3', 'Kenya', 2, 35)).origins_available()",
+              "expected": "{'Kenya'}"
+            },
+            {
+              "label": "origin_values צובר שווי לפי ארץ מקור כולל שווי 0",
+              "expr": "RoasteryShelf().add_batch(RoastBatch('R1', 'Kenya', 5, 30)).add_batch(RoastBatch('R2', 'Kenya', 2, 35)).add_batch(RoastBatch('R3', 'Peru', 0, 25)).origin_values()",
+              "expected": "{'Kenya': 220, 'Peru': 0}"
+            },
+            {
+              "label": "low_stock_ids כולל שוויון לסף וממוין אלפביתית",
+              "expr": "RoasteryShelf().add_batch(RoastBatch('B2', 'Peru', 3, 20)).add_batch(RoastBatch('A1', 'Kenya', 3, 30)).add_batch(RoastBatch('C3', 'Brazil', 8, 18)).low_stock_ids(3)",
+              "expected": "['A1', 'B2']"
+            },
+            {
+              "label": "מדף ריק מחזיר קבוצה/מילון/רשימה ריקים",
+              "expr": "(RoasteryShelf().origins_available(), RoasteryShelf().origin_values(), RoasteryShelf().low_stock_ids(5))",
+              "expected": "(set(), {}, [])"
+            }
+          ],
+          "solutionHint": "ב-RoastBatch אמתו תקינות ב-__init__ וב-sell (raise ValueError). ב-RoasteryShelf שמרו self._batches = {}, החזירו self מ-add_batch, והשתמשו ב-set/dict/list comprehensions עבור origins_available, origin_values ו-low_stock_ids.",
+          "correctFeedback": "מימוש OOP מרשים ונקי! שילבתם שתי מחלקות משתפות פעולה, אימות קלט, הכלה (Composition) ו-comprehensions מדויקים.",
+          "wrongFeedback": "בדקו: (1) האם add_batch מחזירה self וזורקת ValueError על lot_id כפול? (2) האם origins_available מסננת kg > 0 בעוד origin_values כוללת כל origin במדף? (3) האם low_stock_ids בודקת <= threshold ומחזירה רשימה ממוינת?",
+          "remediation": {
+            "explanation": "עיצוב נקי מפריד בין אחריות האצווה הבודדת (RoastBatch: אימות, חישוב שווי ומכירה) לבין אחריות המדף המכיל (RoasteryShelf: שמירת אוסף, שאילתות וסיכומים ב-comprehensions).",
+            "example": "אם אצווה נמכרת עד kg == 0, היא אינה מופיעה ב-origins_available() (אם אין אצווה אחרת מאותו מקור), אך עדיין מופיעה ב-low_stock_ids(0)."
+          }
+        }
+      ]
+    }
+  ]
+}

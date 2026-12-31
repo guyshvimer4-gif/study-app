@@ -111,7 +111,8 @@
           "remediation": {
             "explanation": "כדי לדמות הטלת קובייה רגילה (1 עד 6) משתמשים ב-random.randint(1, 6), ואילו כדי לרוץ בלולאה על המספרים 1 עד 6 כותבים range(1, 7).",
             "example": "random.randint(0, 1) מחזיר 0 או 1 (הטלת מטבע), בעוד list(range(0, 1)) הוא [0] בלבד."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l5_q2",
@@ -124,7 +125,8 @@
           "remediation": {
             "explanation": "random.random() מייצרת מספר ממשי x המקיים 0.0 <= x < 1.0, ולכן 1.0 לעולם אינו מתקבל.",
             "example": "תוצאות אפשריות הן 0.0, 0.4182 או 0.99999, אך לא 1.0."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l05_u1_add_c1",
@@ -176,7 +178,8 @@
           "remediation": {
             "explanation": "random.random() מחזירה float בחצי-קטע [0.0, 1.0), ואילו random.randint(x, y) מחזירה int בקטע הסגור [x, y].",
             "example": "כאשר x == y ב-randint(5, 5), יש רק ערך אפשרי אחד (5)."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l05_u1_add_c2",
@@ -207,7 +210,8 @@
           "remediation": {
             "explanation": "חובה לכתוב import random לפני קריאה ל-random.random() (מחזיר float) או random.randint(a, b) (מחזיר int).",
             "example": "import random; x = random.randint(1, 10) -> type(x) הוא int."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u1_add_c3",
@@ -246,7 +250,8 @@
           "remediation": {
             "explanation": "הקריאה random.randint(-2, 2) יכולה להחזיר כל אחד מ-5 השלמים {-2, -1, 0, 1, 2}, אך לא שברים ולא 3.",
             "example": "random.randint(-1, 1) יכולה להחזיר -1, 0 או 1."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u1_add_c4",
@@ -293,7 +298,8 @@
             "example": "לקובייה: random.randint(1, 6), ואילו ללולאה על 1..6: range(1, 7)."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -366,7 +372,8 @@
           "remediation": {
             "explanation": "התנאי נבדק בתחילת כל סיבוב. אחרי הוספת n=4, הסכום total מגיע ל-10 ו-n מתקדם ל-5. בבדיקה הבאה 10 < 10 הוא False, הלולאה נעצרת, ו-n - 1 מחזיר 4 (מספר האיברים שהתווספו).",
             "example": "אילו התנאי היה while total < 6: היינו עוצרים אחרי הוספת 1, 2, 3 (total=6, n=4, ולכן n-1=3)."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l5_q4",
@@ -397,7 +404,8 @@
           "remediation": {
             "explanation": "במעבר על מחרוזת, רשימה או טווח קבוע (1..50) מספר החזרות קבוע וידוע מראש, ולכן for קצרה ובטוחה יותר. בקליטה עד ערך תקין מספר הניסיונות אינו ידוע מראש ולכן משתמשים ב-while.",
             "example": "כך גם במשחק ניחוש מספר אקראי: while guess != secret: ממשיכה עד שהשחקן קולע."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l05_u2_add_c1",
@@ -438,7 +446,8 @@
             "explanation": "דפוס הדגל הבוליאני עוצר את ה-while בצורה נקייה ברגע שמתגלה ערך הזקיף, בלי לעבד את האיברים שאחריו (8 ו-2).",
             "example": "עבור [4, -1, 9]: הלולאה עוצרת ב-idx=1 עם total=4."
           },
-          "codeBlock": "data = [5, 3, -1, 8, 2]\ntotal = 0\nidx = 0\nkeep_going = True\nwhile keep_going and idx < len(data):\n    if data[idx] == -1:\n        keep_going = False\n    else:\n        total += data[idx]\n        idx += 1\nprint(total, idx)"
+          "codeBlock": "data = [5, 3, -1, 8, 2]\ntotal = 0\nidx = 0\nkeep_going = True\nwhile keep_going and idx < len(data):\n    if data[idx] == -1:\n        keep_going = False\n    else:\n        total += data[idx]\n        idx += 1\nprint(total, idx)",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l05_u2_add_c2",
@@ -474,7 +483,8 @@
           "remediation": {
             "explanation": "בדיקת גבול i < len(values) לפני values[i] != sentinel מבטיחה בטיחות מלאה (קצר-מעגל ב-and).",
             "example": "עבור [1, 2, 99, 5] עם זקיף 99: הסכום המוחזר הוא 3."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u2_add_c3",
@@ -510,7 +520,8 @@
           "remediation": {
             "explanation": "תבנית הדגל הבוליאני הופכת את תנאי הלולאה לקריא ומאפשרת לסיים בצורה מבוקרת בסיום הסיבוב הנוכחי.",
             "example": "בדפוס זה keep_going = True מאפשר כניסה ראשונה, ועדכון ל-False עוצר בבדיקת הסיבוב הבא."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l05_u2_add_c4",
@@ -563,6 +574,49 @@
           "remediation": {
             "explanation": "הבחנה נכונה בין for ל-while ומעקב מדויק אחר ערך המונה בסוף הסיבוב מונעים שגיאות off-by-one נפוצות.",
             "example": "ב-while total < 10: total += n; n += 1, בסיום n == 5 אף שנוספו רק 4 איברים (1..4)."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l05_u2_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — לולאת while עם תנאי כפול",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה collatz_steps_bounded(n, max_steps) המקבלת מספר שלם n ומגבלת צעדים max_steps. בכל צעד: אם n זוגי מחליפים אותו ב-n // 2, ואם אי-זוגי ב-3 * n + 1. הפונקציה תחזיר את מספר הצעדים הדרושים להגיע בדיוק ל-1, אך אם לא הגענו ל-1 בתוך max_steps צעדים (או אם n <= 0 או max_steps < 0) תחזיר -1.",
+          "starterCode": "def collatz_steps_bounded(n, max_steps):\n    # בדקו קלט לא תקין, הריצו לולאת while עד n == 1 או הגעה ל-max_steps\n    pass\n",
+          "testCases": [
+            {
+              "label": "n כבר שווה 1 עם 0 צעדים מותרים",
+              "expr": "collatz_steps_bounded(1, 0)",
+              "expected": "0"
+            },
+            {
+              "label": "מסלול מלא עבור 6 (6->3->10->5->16->8->4->2->1 = 8 צעדים)",
+              "expr": "collatz_steps_bounded(6, 10)",
+              "expected": "8"
+            },
+            {
+              "label": "גבול מדויק: max_steps == 8 עבור n=6",
+              "expr": "collatz_steps_bounded(6, 8)",
+              "expected": "8"
+            },
+            {
+              "label": "חריגה בצעד אחד: max_steps == 7 עבור n=6",
+              "expr": "collatz_steps_bounded(6, 7)",
+              "expected": "-1"
+            },
+            {
+              "label": "קלט לא תקין (n <= 0 או max_steps < 0)",
+              "expr": "(collatz_steps_bounded(0, 5), collatz_steps_bounded(-3, 5), collatz_steps_bounded(1, -1))",
+              "expected": "(-1, -1, -1)"
+            }
+          ],
+          "solutionHint": "בדקו תחילה if n <= 0 or max_steps < 0: return -1. אתחלו steps = 0, והריצו while n != 1 and steps < max_steps: עדכנו n ו-steps += 1. בסיום החזירו steps if n == 1 else -1.",
+          "correctFeedback": "מעולה! תנאי העצירה הכפול while n != 1 and steps < max_steps מבטיח שגם הגבול המדויק (steps == max_steps) וגם המקרה n == 1 עם max_steps == 0 יעבדו בלי שגיאת off-by-one.",
+          "wrongFeedback": "שימו לב למקרי הגבול: (1) עבור n=1 ו-max_steps=0 צריך להחזיר 0 (אפס צעדים, כי כבר ב-1!); (2) עבור n=6 ו-max_steps=8 צריך להחזיר 8 (הגעה בדיוק בצעד ה-8 היא חוקית); (3) עבור n <= 0 חייבים לעצור מיד כדי למנוע לולאה אינסופית!",
+          "remediation": {
+            "explanation": "בלולאת while עם שני תנאי יציאה (הצלחה או מיצוי תקציב), תמיד בדקו לאחר היציאה מהלולאה איזה מהתנאים גרם לעצירה (if n == 1).",
+            "example": "עבור n=3, max_steps=7: 3->10->5->16->8->4->2->1 לוקח 7 צעדים בדיוק -> בסיום steps==7 וגם n==1 ולכן מוחזר 7."
           }
         }
       ]
@@ -623,7 +677,8 @@
           "remediation": {
             "explanation": "כדי שלולאת while תסתיים, ערך המשתנה שבתנאי חייב להתקדם לעבר מצב שבו התנאי יהפוך ל-False. כאן step נשאר 2 תמיד.",
             "example": "תיקון הקוד הוא לשנות ל-step += 2, ואז step יעבור 2, 4, 6, 8, 10 והלולאה תסתיים עם total = 20."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l5_q6",
@@ -651,7 +706,8 @@
           "remediation": {
             "explanation": "המספרים שמגיעים אל acc += k הם 1, 2, 3 (4 מדולג ע\"י continue), 5, 6 (ב-7 מתבצע break). סכומם 1 + 2 + 3 + 5 + 6 = 17.",
             "example": "אילו תנאי היציאה היה k >= 6, גם 6 לא היה נוסף והסכום היה 11."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l05_u3_add_c1",
@@ -683,7 +739,8 @@
             "explanation": "בלולאת while (בשונה מ-for שמקדמת אוטומטית!), continue קופצת מיד לבדיקת התנאי ומדלגת על קידום המונה שבתחתית הלולאה.",
             "example": "תיקון נקי: להוסיף i += 1 לפני ה-continue, או לקדם את i בראש הלולאה."
           },
-          "codeBlock": "i = 0\nwhile i < 5:\n    if i == 2:\n        continue\n    print(i)\n    i += 1"
+          "codeBlock": "i = 0\nwhile i < 5:\n    if i == 2:\n        continue\n    print(i)\n    i += 1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u3_add_c2",
@@ -730,7 +787,8 @@
             "example": "במקום if i == 3: continue לפני i += 1, כותבים if i == 3: i += 1; continue."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u3_add_c3",
@@ -764,7 +822,8 @@
           "remediation": {
             "explanation": "ב-o2 ערכי x הם 5 -> 3 -> 1 -> -1 (עוצר!); ב-o4 ערכי k הם 1, 2, 3 ואז break עוצר. לעומת זאת o1 ו-o3 לעולם אינם נעצרים.",
             "example": "תמיד ודאו שמשתנה הבקרה מתקדם בכל מסלול אפשרי בתוך הלולאה לעבר תנאי העצירה."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u3_add_c4",
@@ -800,7 +859,8 @@
           "remediation": {
             "explanation": "השימוש ב-val <= target מבטיח שגם אם val מגיע בדיוק ל-target, מתבצעת עוד הכפלה אחת עד ש-val > target.",
             "example": "עבור base=2, target=8: 1->2->4->8 (עדיין <=8) -> 16 (עוצר ומחזיר 16)."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -871,7 +931,8 @@
           "remediation": {
             "explanation": "בלולאה הראשונה 'r' ו-'i' מתווספות, ואז ב-'v' מתבצע break מיד לפני out1 += ch וגם מדלג על ה-else. בלולאה השנייה 'z' לא מופיעה, הלולאה מסתיימת טבעית וה-else מוסיף '!'.",
             "example": "אם נסרוק [2, 4, 6] עם if x % 2 == 1: break ו-else: print('all even'), יודפס 'all even' כי לא היה break."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l5_q8",
@@ -907,7 +968,8 @@
           "remediation": {
             "explanation": "ההבדל בין break ל-continue קריטי כאן: עבור [3, 4, 5, 2] עם limit=8, אחרי 3+4=7 האיבר 5 חורג מהגבול ולכן עוצרים מיד (break) ומחזירים 2 – לא מדלגים אל 2 שבהמשך.",
             "example": "במבנה while: while i < len(nums) and total + nums[i] <= limit: total += nums[i]; i += 1 ואז return i."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l5_q9",
@@ -958,7 +1020,8 @@
           "remediation": {
             "explanation": "break שוברת את הלולאה ומדלגת על else; continue רק מקצרת את האיטרציה הנוכחית ואינה מונעת מה-else לרוץ בסיום טבעי.",
             "example": "אם בלולאת חיפוש מופעל continue על איברים מסוימים אך לעולם לא מופעל break, בלוק ה-else כן ירוץ בסוף."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u4_add_c1",
@@ -999,7 +1062,8 @@
             "explanation": "דפוס החיפוש הקלאסי עם while...else / for...else: כשמוצאים מבצעים break (ומדלגים על else), וכשמסיימים בלי למצוא ה-else מטפל במקרה 'לא נמצא'.",
             "example": "עבור [7, 14] היה מוחזר 7 מיד בסיבוב הראשון."
           },
-          "codeBlock": "def find_m7(nums):\n    i = 0\n    while i < len(nums):\n        if nums[i] % 7 == 0:\n            res = nums[i]\n            break\n        i += 1\n    else:\n        res = -1\n    return res\nprint(find_m7([10, 14, 21]), find_m7([10, 12, 15]))"
+          "codeBlock": "def find_m7(nums):\n    i = 0\n    while i < len(nums):\n        if nums[i] % 7 == 0:\n            res = nums[i]\n            break\n        i += 1\n    else:\n        res = -1\n    return res\nprint(find_m7([10, 14, 21]), find_m7([10, 12, 15]))",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l05_u4_add_c2",
@@ -1031,7 +1095,8 @@
             "explanation": "בלוק ה-else של לולאה בודק תנאי אחד בלבד: 'האם יצאנו מהלולאה דרך break?'. כיוון שהיה רק continue ולא break, ה-else רץ פעם אחת בסיום.",
             "example": "אפילו בלולאה ריקה (for x in []: ... else: print('Done')) יודפס Done כי לא היה break."
           },
-          "codeBlock": "for x in [1, 2, 3]:\n    if x == 2:\n        continue\nelse:\n    print('Done')"
+          "codeBlock": "for x in [1, 2, 3]:\n    if x == 2:\n        continue\nelse:\n    print('Done')",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u4_add_c3",
@@ -1067,7 +1132,8 @@
           "remediation": {
             "explanation": "העדיפות בין break ל-continue נקבעת לפי סדר ה-if בתוך הלולאה. בדיקת stop_val ראשונה מבטיחה עצירה מיידית.",
             "example": "עבור [1, 3, 6, 5], skip=2, stop=6: נסכמים 1+3=4, ב-6 יוצאים ב-break ו-5 לא נסכם."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l05_u4_add_c4",
@@ -1156,6 +1222,78 @@
           "remediation": {
             "explanation": "break ו-continue פועלות גם ב-for וגם ב-while, ובלוק else של לולאה שימושי במיוחד לטיפול במקרה שבו חיפוש לא מצא התאמה.",
             "example": "אם בלולאה הופעל break, ה-else מדולג תמיד."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l05_u4_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב while/continue/break/else",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר כל איטרציה של לולאת ה-while הבאה המשלבת continue, break ובלוק while...else. השלימו את ארבעת הערכים המודפסים בסיום:",
+          "codeBlock": "i = 0\ntotal = 0\nskipped = 0\ntag = \"none\"\nwhile i < 7:\n    i += 1\n    if i % 3 == 0:\n        skipped += 1\n        continue\n    if total + i > 10:\n        tag = \"broken\"\n        break\n    total += i\nelse:\n    tag = \"finished\"\nprint(i, total, skipped, tag)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "i = "
+            },
+            {
+              "type": "input",
+              "id": "vi",
+              "placeholder": "מספר",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של i"
+            },
+            {
+              "type": "text",
+              "value": " , total = "
+            },
+            {
+              "type": "input",
+              "id": "vtot",
+              "placeholder": "מספר",
+              "expected": "7",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של total"
+            },
+            {
+              "type": "text",
+              "value": " , skipped = "
+            },
+            {
+              "type": "input",
+              "id": "vskip",
+              "placeholder": "מספר",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של skipped"
+            },
+            {
+              "type": "text",
+              "value": " , tag = "
+            },
+            {
+              "type": "select",
+              "id": "vtag",
+              "options": [
+                "בחרו מחרוזת…",
+                "broken",
+                "finished",
+                "none"
+              ],
+              "expected": "broken",
+              "ariaLabel": "הערך של tag"
+            }
+          ],
+          "correctFeedback": "מעקב מדויק! האיטרציות: i=1 -> total=1; i=2 -> total=3; i=3 -> skipped=1, continue; i=4 -> total=7; i=5 -> total+5=12 > 10 -> tag='broken' ו-break! מאחר שהלולאה נעצרה ב-break, בלוק ה-else מדולג לחלוטין.",
+          "wrongFeedback": "בנו טבלת מעקב שורה-שורה: שימו לב ש-i גדל בתחילת הגוף (לפני ה-if), שכאשר i=3 מתבצע continue ולכן i=3 לא מתווסף ל-total, שכאשר i=5 מתקיים 7+5 > 10 ולכן break עוצר לפני הוספת 5 ולפני i=6, ושבלוק while...else אינו רץ אחרי break!",
+          "remediation": {
+            "explanation": "בפייתון בלוק else של לולאת while (או for) מתבצע אך ורק אם הלולאה הסתיימה באופן טבעי (התנאי הפך ל-False) ללא ביצוע break.",
+            "example": "אם total + i > 100 לעולם לא היה מתקיים, הלולאה הייתה רצה עד i=7 (skipped=2 עבור 3 ו-6) ואז else היה מעדכן tag='finished'."
           }
         }
       ]
@@ -1192,7 +1330,8 @@
       "remediation": {
         "explanation": "random.randint(a, b) מחזירה שלם אקראי המקיים a <= n <= b.",
         "example": "random.randint(7, 9) יכולה להחזיר 7, 8 או 9."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l5_r2",
@@ -1234,7 +1373,8 @@
       "remediation": {
         "explanation": "מעקב: (10->7, runs=1), (7->4, runs=2), (4->1, runs=3), (1->-2, runs=4). כעת -2 > 0 הוא False ונעצרים.",
         "example": "אילו התחלנו מ-x = 9, ערכי x היו 9->6->3->0 (3 ריצות וערך סופי 0)."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l5_r3",
@@ -1248,7 +1388,8 @@
       "remediation": {
         "explanation": "while True היא תבנית מקובלת ללולאות שתנאי העצירה שלהן נבדק באמצע או בסוף הגוף באמצעות break.",
         "example": "לדוגמה: while True: s = input(); if s == 'quit': break."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l5_r4",
@@ -1281,7 +1422,8 @@
       "remediation": {
         "explanation": "סכום כל הריבועים 1..5 הוא 1 + 4 + 9 + 16 + 25 = 55. מכיוון ש-continue דילגה על n=2, מורידים 2*2=4 ומקבלים 51.",
         "example": "אילו היה כתוב break במקום continue, הלולאה הייתה נעצרת ב-n=2 והסכום היה 1 בלבד."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l05_u1_add_r1",
@@ -1295,7 +1437,8 @@
         "explanation": "הסוגר המרובע משמאל מציין ש-0.0 כלול בטווח, והסוגר העגול מימין מציין ש-1.0 אינו כלול.",
         "example": "תמיד מתקיים 0.0 <= random.random() < 1.0."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l05_u1_add_r2",
@@ -1327,7 +1470,8 @@
         "explanation": "random.randint(a, b) מחזירה שלם המקיים a <= n <= b.",
         "example": "עבור הגרלת חודש (1..12) כותבים random.randint(1, 12)."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l05_u2_add_r1",
@@ -1369,7 +1513,8 @@
         "example": "אילו הדפסנו k - 1 היינו מקבלים 4 (המספר האחרון שהוכפל)."
       },
       "codeBlock": "k = 1\nprod = 1\nwhile prod < 20:\n    prod *= k\n    k += 1\nprint(prod, k)",
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l05_u2_add_r2",
@@ -1401,7 +1546,8 @@
         "explanation": "כיוון שתנאי while נבדק בכניסה לכל סיבוב, לולאה כמו x = 0; while x > 0: ... מדולגת במלואה.",
         "example": "עבור n = 0 בלולאת while n > 0: print(n), לא יודפס דבר."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l05_u3_add_r1",
@@ -1443,7 +1589,8 @@
         "example": "אילו התנאי היה n > 16, הלולאה הייתה נעצרת עדיין ב-32 (4 צעדים)."
       },
       "codeBlock": "n = 2\nsteps = 0\nwhile True:\n    steps += 1\n    n *= 2\n    if n >= 30:\n        break\nprint(steps, n)",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l05_u3_add_r2",
@@ -1476,7 +1623,8 @@
         "example": "if i == 2: i += 1; continue מדפיסה 0, 1, 3, 4 ומסתיימת בבטחה."
       },
       "codeBlock": "i = 0\nwhile i < 5:\n    if i == 2:\n        continue\n    print(i)\n    i += 1",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l05_u4_add_r1",
@@ -1490,7 +1638,8 @@
         "explanation": "for...else פירושו 'אם הלולאה סיימה בלי break'. רק ביצוע break מונע את הרצת ה-else.",
         "example": "for i in range(3): pass / else: print('OK') מדפיס 'OK' אחרי 3 סיבובים."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l05_u4_add_r2",
@@ -1519,7 +1668,8 @@
         "example": "אילו לא היה if ch == 'e': break, היינו מדלגים גם על 'e' ומקבלים 'bcdf'."
       },
       "codeBlock": "out = ''\nfor ch in 'abcdef':\n    if ch == 'e':\n        break\n    if ch in 'aeiou':\n        continue\n    out += ch\nprint(out)",
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "advanced"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

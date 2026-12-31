@@ -1,0 +1,844 @@
+{
+  "courseId": "6164",
+  "topics": [
+    {
+      "id": "t_cell_genetics",
+      "title": "מבנה התא, הדוגמה המרכזית ותורשה מנדליאנית",
+      "description": "תורת התא, אברונים, הדוגמה המרכזית (DNA→RNA→חלבון), תאי מערכת העצבים ותורשה מנדליאנית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6164_01",
+        "f_6164_02",
+        "f_6164_03",
+        "f_6164_04",
+        "f_6164_06",
+        "f_6164_07"
+      ]
+    },
+    {
+      "id": "t_dna_genomics",
+      "title": "DNA, כרומטין, מוטציות ושיטות גנומיות",
+      "description": "מבנה כימי וזיווג בסיסים, אריזת כרומטין, שכפול, סוגי מוטציות וכלים גנומיים (PCR, ריצוף, CRISPR).",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6164_02",
+        "f_6164_04"
+      ]
+    },
+    {
+      "id": "t_rna_epigenetics",
+      "title": "שעתוק RNA, שחבור חלופי ובקרה אפיגנטית",
+      "description": "עיבוד Pre-mRNA, שחבור חלופי, פקטורי שעתוק, מודיפיקציות היסטונים/מתילציה ו-RNA לא-מקודד.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 43,
+      "formulaIds": [
+        "f_6164_05",
+        "f_6164_07"
+      ]
+    },
+    {
+      "id": "t_proteins_signaling",
+      "title": "תרגום, קיפול חלבונים ואיתות תוך-תאי",
+      "description": "תרגום בריבוזום, רמות מבנה חלבון, שפרונים ומחלות קיפול, מודיפיקציות פוסט-תרגומיות ומסלולי איתות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6164_06"
+      ]
+    },
+    {
+      "id": "t_neuron_cell_bio",
+      "title": "אנטומיה וביולוגיה תאית של הנוירון והממברנה",
+      "description": "דוקטרינת הנוירון, תאי גליה, שלד התא וחלבוני מנוע (קינזין/דינאין), ממברנה ליפידית ומנגנוני הובלה ומשאבות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 83,
+      "formulaIds": []
+    },
+    {
+      "id": "t_passive_membrane",
+      "title": "פוטנציאל מנוחה ותכונות פסיביות (נרנסט, GHK, כבל)",
+      "description": "מפל אלקטרוכימי, משוואת נרנסט, משוואת GHK, מעגל R-C, קבוע זמן (τ) וקבוע אורך (λ).",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 42,
+      "formulaIds": [
+        "f_6164_08",
+        "f_6164_09",
+        "f_6164_10",
+        "f_6164_11",
+        "f_6164_12",
+        "f_6164_13",
+        "f_6164_14"
+      ]
+    },
+    {
+      "id": "t_action_potential",
+      "title": "תכונות אקטיביות, פוטנציאל פעולה ו-Patch Clamp",
+      "description": "תעלות Na⁺ ו-K⁺ תלויות מתח, קיבוע מתח (הודג׳קין-הקסלי), תקופות רפרקטוריות, מיאלין והולכה קופצנית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 42,
+      "formulaIds": [
+        "f_6164_15",
+        "f_6164_16",
+        "f_6164_17",
+        "f_6164_18"
+      ]
+    },
+    {
+      "id": "t_synaptic_release",
+      "title": "העברה סינפטית (1) — שחרור מוליכים עצביים ופלסטיות קצרת טווח",
+      "description": "תפקיד Ca²⁺, קומפלקס SNARE וסינפטוטגמין, שחרור קוונטי, מוליכים עצביים ופסיליטציה/דפרסיה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6164_19",
+        "f_6164_20"
+      ]
+    },
+    {
+      "id": "t_receptors_post",
+      "title": "העברה סינפטית (2) — קולטנים יונוטרופיים ומטבוטרופיים",
+      "description": "עקומות I-V, פוטנציאל היפוך, קולטני ACh/AMPA/NMDA/GABA, קולטני GPCR ושליחים שניוניים, קוצים דנדריטיים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 42,
+      "formulaIds": [
+        "f_6164_21"
+      ]
+    },
+    {
+      "id": "t_synaptic_plasticity",
+      "title": "פלסטיות סינפטית — LTP, LTD ושינויים תלויי-פעילות",
+      "description": "סינפסות חשמליות (Gap Junctions), פלסטיות קצרת-טווח, כלל הב, המעגל התלת-סינפטי בהיפוקמפוס, NMDA כגלאי צירוף מקרים, LTP (Early/Late), LTD, CaMKII, NO וביטוי גנים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_6164_22",
+        "f_6164_23",
+        "f_6164_24"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_6164_01",
+      "section": "הדוגמה המרכזית וגנטיקה",
+      "label": "זרימת מידע גנטי",
+      "formula": "DNA → RNA → חלבון",
+      "note": "שכפול (DNA פולימראז), שעתוק (RNA פולימראז), תרגום (ריבוזום)",
+      "topicIds": [
+        "t_cell_genetics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_02",
+      "section": "הדוגמה המרכזית וגנטיקה",
+      "label": "חלוקת תאים והגברת PCR",
+      "formula": "N = N₀ · 2ⁿ",
+      "note": "לאחר n דורות חלוקה או n מחזורי PCR אידיאליים",
+      "topicIds": [
+        "t_cell_genetics",
+        "t_dna_genomics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_03",
+      "section": "הדוגמה המרכזית וגנטיקה",
+      "label": "הכלאת הטרוזיגוטים מנדליאנית",
+      "formula": "גנוטיפ 1:2:1 | פנוטיפ 3:1",
+      "note": "עבור Dd × Dd בתכונה דומיננטית מלאה",
+      "topicIds": [
+        "t_cell_genetics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_04",
+      "section": "DNA, RNA וחלבונים",
+      "label": "חוקי משלימות DNA דו-גדילי",
+      "formula": "%A = %T, %G = %C, %A+%G = 50%",
+      "note": "פורין (A/G) מול פירימידין (T/C); ≈10.5 bp (3.6 nm) לסיבוב",
+      "topicIds": [
+        "t_cell_genetics",
+        "t_dna_genomics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_05",
+      "section": "DNA, RNA וחלבונים",
+      "label": "סדרי גודל גנומיים באדם",
+      "formula": "~3×10⁹ bp | ~2% מקודד חלבון",
+      "note": "20–30K גנים → 90–100K איזופורמים ע״י שחבור חלופי (~95%)",
+      "topicIds": [
+        "t_rna_epigenetics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_06",
+      "section": "DNA, RNA וחלבונים",
+      "label": "קידוד ואורך ORF",
+      "formula": "nt = 3·(n + 1) | קשרים פפטידיים = n − 1",
+      "note": "עבור חלבון בן n חומצות אמינו (כולל קודון סיום)",
+      "topicIds": [
+        "t_cell_genetics",
+        "t_proteins_signaling"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_07",
+      "section": "DNA, RNA וחלבונים",
+      "label": "גדלי RNA לא-מקודד ומעבר NPC",
+      "formula": "miRNA ≈22 nt | piRNA 24–32 nt | lncRNA >200 nt",
+      "note": "מעבר פסיבי דרך NPC עד ≈60 kDa",
+      "topicIds": [
+        "t_cell_genetics",
+        "t_rna_epigenetics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_08",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "חוק אוהם ומוליכות",
+      "formula": "ΔV = I · R ;  g = 1 / R",
+      "note": "(nA)·(MΩ) = mV ; 1/MΩ = 1 μS = 1,000 nS",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_09",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "משוואת נרנסט (קבוע השיעור)",
+      "formula": "Eᵢₒₙ = (25 mV / z) · ln([Ion]ₒᵤₜ / [Ion]ᵢₙ)",
+      "note": "RT/F מעוגל בשקופיות ל-25 mV עם ln",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_10",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "כוח מניע וזרם יוני",
+      "formula": "DF = Vₘ − Eᵢₒₙ ;  Iᵢₒₙ = gᵢₒₙ · (Vₘ − Eᵢₒₙ)",
+      "note": "במצב יציב סך הזרמים מתאפס",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_11",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "משוואת GHK (מוליכות)",
+      "formula": "Vₘ = (gₖEₖ + gₙₐEₙₐ + gᶜˡEᶜˡ) / (gₖ + gₙₐ + gᶜˡ)",
+      "note": "ממוצע משוקלל לפי מוליכות כל יון",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_12",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "משוואת GHK (חדירות)",
+      "formula": "Vₘ = 25·ln((Pₖ[K]ₒ+Pₙₐ[Na]ₒ+Pᶜˡ[Cl]ᵢ)/(Pₖ[K]ᵢ+Pₙₐ[Na]ᵢ+Pᶜˡ[Cl]ₒ))",
+      "note": "במנוחה Pₖ:Pₙₐ:Pᶜˡ ≈ 1:0.04:0.45",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_13",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "קבוע הזמן במעגל R-C",
+      "formula": "τ = Rₘ · Cₘ",
+      "note": "טעינה: 63% בזמן τ | פריקה: 37% בזמן τ",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_14",
+      "section": "נוירוביולוגיה ותכונות פסיביות",
+      "label": "קבוע האורך בתיאוריית הכבל",
+      "formula": "λ = √(d · Rₘ / (4 · Rᵢ))",
+      "note": "דעיכה מרחבית: V(x) = V₀·e⁻ˣ/λ (37% ב-x = λ)",
+      "topicIds": [
+        "t_passive_membrane"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_15",
+      "section": "פוטנציאל פעולה ומיאלין",
+      "label": "מוליכות יונית ב-Voltage Clamp",
+      "formula": "gₖ = Iₖ/(Vₘ−Eₖ) ;  gₙₐ = Iₙₐ/(Vₘ−Eₙₐ)",
+      "note": "מוליכות לעולם אינה שלילית",
+      "topicIds": [
+        "t_action_potential"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_16",
+      "section": "פוטנציאל פעולה ומיאלין",
+      "label": "אפקט n שכבות מיאלין",
+      "formula": "Rₜ = n·Rₘ , Cₜ = Cₘ/n ⇒ λ ∝ √n , τ קבוע",
+      "note": "הולכה קפיצית: ~120 m/s לעומת ~2 m/s",
+      "topicIds": [
+        "t_action_potential"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_17",
+      "section": "פוטנציאל פעולה ומיאלין",
+      "label": "Patch Clamp (מיקרו → מאקרו)",
+      "formula": "I = N · P₀ · γ · (Vₘ − E)",
+      "note": "מוליכות כוללת g = N·P₀·γ",
+      "topicIds": [
+        "t_action_potential"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_18",
+      "section": "פוטנציאל פעולה ומיאלין",
+      "label": "קצב ירי (Firing rate)",
+      "formula": "f = N / Δt (Hz)",
+      "note": "מוגבל ע״י התקופה הרפרקטורית (עד ~1000 Hz קיצון)",
+      "topicIds": [
+        "t_action_potential"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_19",
+      "section": "העברה סינפטית",
+      "label": "מפל ריכוזי Ca²⁺ וקואופרטיביות",
+      "formula": "[Ca²⁺]ₒ ≈ 1 mM, [Ca²⁺]ᵢ ≈ 100 nM (×10⁴) | Release ∝ [Ca²⁺]⁴",
+      "note": "פי 2 בסידן ⇒ פי 16 בשחרור",
+      "topicIds": [
+        "t_synaptic_release"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_20",
+      "section": "העברה סינפטית",
+      "label": "זמני מחזור השלפוחית",
+      "formula": "אקסוציטוזה ≈ 5 ms ;  אנדוציטוזה ≈ 10 s",
+      "note": "ניסויי הקפאה-שבר (Heuser & Reese, 1974)",
+      "topicIds": [
+        "t_synaptic_release"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_21",
+      "section": "העברה סינפטית",
+      "label": "עקומת I-V של קולטן יונוטרופי",
+      "formula": "I = g · (Vₘ − Eᵣₑᵥ)",
+      "note": "nAChR ו-AMPA: Eᵣₑᵥ ≈ 0 mV",
+      "topicIds": [
+        "t_receptors_post"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_22",
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "זרם ומקדם צימוד בסינפסה חשמלית",
+      "formula": "I_gap = g_gap · (V₁ − V₂) ;  k = ΔV_post / ΔV_pre",
+      "note": "תעלות Gap junction (קוטר ~1.5 nm, קונקסינים/קונקסונים) מעבירות אותות תת-ספיים, דפולריזציה והיפרפולריזציה",
+      "topicIds": [
+        "t_synaptic_plasticity"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_23",
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "המעגל התלת-סינפטי בהיפוקמפוס",
+      "formula": "EC —(Perforant path)→ DG —(Mossy fibers)→ CA3 —(Schaffer collaterals)→ CA1",
+      "note": "המודל הקלאסי לחקר LTP ו-LTD במוח יונקים",
+      "topicIds": [
+        "t_synaptic_plasticity"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6164_24",
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "פרוטוקולי Early LTP, Late LTP ו-LTD",
+      "formula": "1×1 s @ 100 Hz → Early LTP (<3 h) | 4×1 s @ 100 Hz → Late LTP (>8 h) | LFS → LTD",
+      "note": "Late LTP דורש שעתוק גנים, סינתזת חלבונים ויצירת קוצים דנדריטיים חדשים",
+      "topicIds": [
+        "t_synaptic_plasticity"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u4"
+        }
+      ]
+    }
+  ]
+}

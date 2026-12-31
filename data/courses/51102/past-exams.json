@@ -1,0 +1,575 @@
+{
+  "courseId": "51102",
+  "hasPastExams": true,
+  "summaryNote": "אינדקס של 22 מבחני עבר מהדרייב (22 מעובדים וממופים לנושאי הקורס). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
+  "recurringTopics": [
+    {
+      "topicId": "t_central_loss",
+      "topicTitle": "מדדי מרכז ופונקציות הפסד",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 22
+    },
+    {
+      "topicId": "t_dispersion_shape",
+      "topicTitle": "מדדי פיזור, צורת התפלגות וגרפים",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 21
+    },
+    {
+      "topicId": "t_zscore_normal",
+      "topicTitle": "טרנספורמציה לינארית, ציוני תקן והתפלגות נורמלית",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 21
+    },
+    {
+      "topicId": "t_correlation",
+      "topicTitle": "מדדי קשר למשתנים כמותיים וסדורים (פירסון וספירמן)",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 21
+    },
+    {
+      "topicId": "t_scales_vars",
+      "topicTitle": "סולמות מדידה, סוגי משתנים וטרנספורמציות מותרות",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "examCount": 19
+    },
+    {
+      "topicId": "t_chi_cramer",
+      "topicTitle": "קשר בסולם שמי — טבלאות שכיחות, חי בריבוע (χ²) וקרמר (V)",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2024",
+        "2025"
+      ],
+      "examCount": 18
+    },
+    {
+      "topicId": "t_regression",
+      "topicTitle": "רגרסיה לינארית ופירוק השונות",
+      "years": [
+        "2018",
+        "2019",
+        "2022",
+        "2024",
+        "2025"
+      ],
+      "examCount": 7
+    },
+    {
+      "topicId": "t_probability_cond",
+      "topicTitle": "יסודות ההסתברות, הסתברות מותנית, עצים ואי-תלות",
+      "years": [
+        "2017",
+        "2019",
+        "2020",
+        "2021",
+        "2026"
+      ],
+      "examCount": 6
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex_51102_20",
+      "fileName": "נוסחאון_תשפו.doc.pdf",
+      "driveFileId": "1sNqacD5A5MjL7rHCE2eXhgRarrtbdTCR",
+      "year": "2026",
+      "moed": "לא צוין",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_18",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפה סמסטר א מועד ב בלי תשובות.docx",
+      "driveFileId": "1k2V5_-XUWhZagoiQ3EBYgd55LQZOSZlw",
+      "year": "2025",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_17",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפה סמסטר א מועד א בלי תשובות.docx",
+      "driveFileId": "1xAoZmaSPS6XWK346dSYqR1W1j1USxZzP",
+      "year": "2025",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_16",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד ב.pdf",
+      "driveFileId": "1Vy8LC7wGm-O8cuIw24RSdYSEqtv8ZS2n",
+      "year": "2024",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_15",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד ב - ללא תשובות.pdf",
+      "driveFileId": "17u1uhaPXgdBvEBi6H-kJG5jJztAblfPZ",
+      "year": "2024",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_14",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד א.docx",
+      "driveFileId": "15qD_yXMnsZfAx_FOMC88rSL_AZLKoVHO",
+      "year": "2024",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_13",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד א - ללא תשובות.pdf",
+      "driveFileId": "18s6BQOzUWkFiEyNGAdRJVtTpQlnQdZqN",
+      "year": "2024",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_21",
+      "fileName": "סמסטר א מועד א ללא תשובות 2023.pdf",
+      "driveFileId": "1iU-PcE4jz7JkiaQs3rtUzXHv8nj6E0Dl",
+      "year": "2023",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_12",
+      "fileName": "2022 סמסטר א מועד ב.pdf",
+      "driveFileId": "1q-P7Lmoh0-25HzJUUpIXwkr6YjcsaQ33",
+      "year": "2022",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_11",
+      "fileName": "2022 סמסטר א מועד א.pdf",
+      "driveFileId": "16taP3FFGIvqXwjkQj6OGkDrWSIzst3WQ",
+      "year": "2022",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_22",
+      "fileName": "‏‏מאגר גרסאות 2021 סמסטר א מועד ב.pdf",
+      "driveFileId": "1xxSs4qSXsFVd8fwvv-XLlrYBqcnOmvY-",
+      "year": "2021",
+      "moed": "מועד ב׳",
+      "examType": "מאגר גרסאות מבחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_central_loss"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_19",
+      "fileName": "מאגר גרסאות 2021 סמסטר א מועד א.pdf",
+      "driveFileId": "1AIPCc-VpTjqIm0AOuX0RWMnj1snbUkH7",
+      "year": "2021",
+      "moed": "מועד א׳",
+      "examType": "מאגר גרסאות מבחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_10",
+      "fileName": "2021 סמסטר א מועד ב.pdf",
+      "driveFileId": "1I2kiHoZV7k7z3y6gBY7Gj5J6Ax1w_ZEZ",
+      "year": "2021",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_09",
+      "fileName": "2021 סמסטר א מועד א.pdf",
+      "driveFileId": "1oMM7TIC5A_rD9Iih5QOro-4jCGoVbBdA",
+      "year": "2021",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_08",
+      "fileName": "2020 סמסטר א מועד ב.pdf",
+      "driveFileId": "1VI5cKcoYc-r0OXjLtJcu-EFZH_auWRq7",
+      "year": "2020",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_07",
+      "fileName": "2020 סמסטר א מועד א.pdf",
+      "driveFileId": "1N3r67vXScq2mtWdqAjJoe5iwv4YMJ6Tm",
+      "year": "2020",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_06",
+      "fileName": "2019 סמסטר א מועד ב.pdf",
+      "driveFileId": "1NfNFpZTk8f6lSgrQeBSN1Ou4s6DWJkav",
+      "year": "2019",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_05",
+      "fileName": "2019 סמסטר א מועד א.pdf",
+      "driveFileId": "1W1p_3TF3BErDjtoDxcfoToe346_UWwyP",
+      "year": "2019",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_04",
+      "fileName": "2018 סמסטר א מועד ב.pdf",
+      "driveFileId": "1rVsR1FUB_IIRX5YBHuGpKnl-CG7yEvxT",
+      "year": "2018",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_regression",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_03",
+      "fileName": "2018 סמסטר א מועד א.pdf",
+      "driveFileId": "1b2hXOJ1RxtiK0sLiEJEnlC05L0SU0dMC",
+      "year": "2018",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_02",
+      "fileName": "2017 סמסטר א מועד ב.pdf",
+      "driveFileId": "1H0bEWrcpxNc9Z7FyRHHlR1o0SdQ4bCAZ",
+      "year": "2017",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    },
+    {
+      "id": "ex_51102_01",
+      "fileName": "2017 מועד א.pdf",
+      "driveFileId": "1hfvmkZaiLtbwMsVZ3jSIVTFO4ZFmyDx1",
+      "year": "2017",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_scales_vars",
+        "t_central_loss",
+        "t_dispersion_shape",
+        "t_zscore_normal",
+        "t_correlation",
+        "t_chi_cramer",
+        "t_probability_cond"
+      ],
+      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
+    }
+  ]
+}

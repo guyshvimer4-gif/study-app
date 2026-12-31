@@ -3,11 +3,11 @@
   "courseName": "תכנות מונחה עצמים בפייתון",
   "lessonId": "lesson-12",
   "lessonNumber": 12,
-  "title": "שיעור 12: עבודה עם קבצי טקסט — פתיחה, קריאה, כתיבה וסמן קובץ",
-  "subtitle": "open() ומצבי פתיחה ('r', 'w', 'a', 'r+'), בלוק with, קריאה (read/readline/readlines/for), סמן קובץ (seek/tell), כתיבה ועיבוד קבצים",
+  "title": "שיעור 12: קבצי טקסט, תחביר מקוצר מעודכן ואינטגרציית OOP ואוספים",
+  "subtitle": "קבצי טקסט (open/with/seek/tell), תחביר מקוצר מעודכן (list/set/dict comprehensions, התניה וקינון), ומחלקות מותאמות אישית עם הכלה, קומפרהנשן על אובייקטים, __str__/__repr__ ואימות קלט",
   "courseCaveat": null,
-  "verificationNotice": "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש; הניסוחים בנוגע למיקום הסמן במצב 'a', שורה אחרונה ללא '\\n', ערך אטום של tell() במצב טקסט ו-flush() מול os.fsync() עודכנו בהתאם לתיעוד הרשמי של פייתון 3 (io, os.fsync ו-Tutorial).",
-  "promptGuidance": "זכרו ש-open() פותחת צינור לקובץ ואינה קוראת אותו, שמצב 'w' מוחק תוכן קיים ושבמצב 'a' הסמן מתחיל בסוף הקובץ, ש-readline()/readlines() שומרות '\\n' רק כשקיים (לשורה אחרונה ללא תו שורה חדשה אין '\\n' וב-EOF מתקבלים '' או []), שבמצב טקסט tell() מחזירה ערך אטום (משתמשים ב-seek(0) או בערך שנשמר מ-tell()), ש-flush() מרוקנת חוצץ לזרם/מערכת ההפעלה ואינה מבטיחה כתיבה פיזית לדיסק (לכך נדרש os.fsync() אחרי flush()), וש-writelines() אינה מוסיפה ירידות שורה אוטומטית. בתרגילי הקוד הפעלת open() מתבצעת על קבצים וירטואליים מבודדים בזיכרון בלבד.",
+  "verificationNotice": "שולבו מקורות שבוע 12 הרשמיים: Lecture11TXTFiles.pdf, סיכום שיעור 12 המעודכן לתחביר רשימות מקוצר (סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx), ותרגיל הכיתה המשולב (ChocolatesEx.docx ו-chocolate empty.py — מושגי התכנון, הפירוק והאינטגרציה תורגלו בדומיין סינתטי מקורי לחלוטין של בנק זרעים בוטני, ללא העתקת שאלות או דוגמאות). סיכום הקבצים המאושר עודכן מול תיעוד פייתון 3.",
+  "promptGuidance": "זכרו ש-open() פותחת צינור לקובץ, מצב 'w' דורס ומצב 'a' מתחיל בסוף, ובמצב טקסט tell() מחזירה ערך אטום; בתחביר מקוצר תנאי סינון if נכתב בסוף ואילו ביטוי מותנה a if cond else b נכתב לפני ה-for, ובקינון ה-for הראשון הוא החיצוני והשני הפנימי; במחלקות הימנעו מערך ברירת מחדל mutable, אמתו קלט ב-__init__, והבחינו בין __str__ ל-__repr__. תרגילי הקוד ביחידות 5–6 רצים בזיכרון בלבד ללא קבצים וללא רשת.",
   "officialSources": [
     {
       "file": "Lecture11TXTFiles.pdf",
@@ -18,18 +18,34 @@
       "file": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
       "role": "סיכום שיעור מאושר לשימוש (לאחר בדיקת פרטיות)",
       "coverage": "נתיבים יחסיים/מוחלטים, raw strings (r'...') ו-escape sequences, flush(), פקודת with ותרגול עיבוד שורות"
+    },
+    {
+      "file": "סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx",
+      "role": "מקור רשמי מעודכן (שבוע 12)",
+      "coverage": "list/set/dict comprehensions, סינון if, ביטוי מותנה, קינון לולאות (for מקונן ושחלוף מטריצה), קומפרהנשן על tuples/dicts/strings והשוואת float"
+    },
+    {
+      "file": "ChocolatesEx.docx",
+      "role": "תרגיל כיתה רשמי (שבוע 12 — יישום בדומיין מקורי)",
+      "coverage": "פירוק בעיית ניהול רשומות לפונקציות/מתודות עזר, גישה בטוחה עם ברירת מחדל, איסוף קודים ייחודיים, פירוק מחרוזות מובנות ועדכון מצטבר (שולב בדומיין בנק זרעים מקורי)"
+    },
+    {
+      "file": "chocolate empty.py",
+      "role": "תבנית תרגיל כיתה רשמי (שבוע 12 — יישום בדומיין מקורי)",
+      "coverage": "ממשק פונקציות/מתודות מודולרי, הזרמת רשומות מחרוזת מובנות לעדכון אוסף וסיכום (ללא העתקת שמות או דוגמאות מהמקור)"
     }
   ],
   "excludedAndGaps": [
     "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס.",
-    "קובץ סיכום שיעור 12 (סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות; כל שמות הקבצים, הדוגמאות והתרגילים כאן מקוריים לחלוטין.",
-    "הבהרת דיוק מול תיעוד פייתון 3 (docs.python.org/3/library/io.html, os.fsync ו-tutorial/inputoutput): שקפים 55–57 במצגת הרשמית מדגימים מיקומי סמן בדוגמאות ASCII ספציפיות ולא כלל לכל קידוד (כגון UTF-8 בעברית)."
+    "קובץ סיכום שיעור 12 (סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות.",
+    "המושגים מתרגיל הכיתה של שבוע 12 (ChocolatesEx.docx ו-chocolate empty.py) שולבו ישירות בשיעור 12 (יחידה 6) בדומיין סינתטי מקורי לחלוטין של בנק זרעים בוטני (SeedLot ו-SeedVault), ללא העתקת דומיין, שמות מחלקות/פונקציות או שאלות.",
+    "הבהרת דיוק מול תיעוד פייתון 3 (io.TextIOBase, os.fsync): במצב טקסט tell() אטום ו-flush() מרוקנת לזרם/מ״ה ולא מבטיחה סנכרון פיזי לדיסק."
   ],
   "learningObjectives": [
-    "לפתוח קבצי טקסט באמצעות open(filename, mode) במצבים 'r', 'w', 'a', 'r+', לטפל בלוכסנים בנתיבים (\\\\ או r'...') ולסגור נכון בעזרת close() או with.",
-    "לקרוא קבצים בדרכים שונות (read(size), readline(), readlines(), מעבר ב-for line in f ו-enumerate) ולעקוב אחר תו סוף השורה \\n והגעה ל-EOF.",
-    "לשלוט בסמן הקובץ באמצעות seek() ו-tell(), ולכתוב לקובץ עם write(), writelines() ו-flush().",
-    "לממש עיבוד קבצי טקסט מלא: ניקוי סימני פיסוק (string.punctuation), פיצול שדות וסיכום נתונים למילון."
+    "לפתוח קבצי טקסט באמצעות open(filename, mode) במצבים 'r', 'w', 'a', 'r+', לטפל בלוכסנים בנתיבים ולקרוא/לכתוב בבלוק with תוך שליטה בסמן (seek/tell).",
+    "לממש עיבוד קבצי טקסט מלא: ניקוי סימני פיסוק (string.punctuation), פיצול שדות וסיכום נתונים למילון.",
+    "לכתוב ולנתח list/set/dict comprehensions מעודכנים: הבחנה בין סינון if לביטוי מותנה a if cond else b, קינון לולאות (כולל שחלוף מטריצות), מעבר על tuples/dicts/strings והימנעות מתופעות לוואי.",
+    "לשלב מחלקות מותאמות אישית, הכלה (Composition) של אוספי אובייקטים, קומפרהנשן על אובייקטים, מתודות __str__/__repr__, אימות קלט (ValueError) ופירוק מחרוזות מובנות למתודות עזר."
   ],
   "formulaReference": [
     {
@@ -56,6 +72,21 @@
       "label": "ניקוי פיסוק",
       "formula": "import string; string.punctuation",
       "note": "מחרוזת המכילה את כל סימני הפיסוק באנגלית, שימושית לניקוי מילים מקובץ."
+    },
+    {
+      "label": "סינון if מול ביטוי מותנה בקומפרהנשן",
+      "formula": "[x for x in seq if cond]  |  [a if cond else b for x in seq]",
+      "note": "סינון if (בלי else) מופיע בסוף ומצמצם איברים; a if cond else b מופיע לפני ה-for ומשנה כל איבר. אפשר לשלב את שניהם יחד."
+    },
+    {
+      "label": "קומפרהנשן מקונן ושחלוף מטריצה",
+      "formula": "[f(x, y) for x in A for y in B]  |  [[r[c] for r in mat] for c in range(cols)]",
+      "note": "בשטוח: ה-for הראשון חיצוני והשני פנימי. במטריצה מקוננת: ה-for החיצוני (מימין) קובע את איברי הרשימה החיצונית."
+    },
+    {
+      "label": "מחלקה, הכלה ומתודות קסם",
+      "formula": "class C: def __init__(self, ...): ...  |  __str__ / __repr__",
+      "note": "אמתו קלט בבנאי עם raise ValueError; הימנעו מברירת מחדל mutable (items=None); הדפסת רשימת אובייקטים משתמשת ב-__repr__."
     }
   ],
   "units": [
@@ -145,7 +176,8 @@
           "remediation": {
             "explanation": "r = read, w = write (מוחק קיים!), a = append (מוסיף לזנב), r+ = read & write.",
             "example": "ליומן אירועים שמתעדכן כל יום משתמשים ב-'a', כדי לא למחוק את התיעוד מאתמול."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l12_q2",
@@ -176,7 +208,8 @@
           "remediation": {
             "explanation": "במחרוזת רגילה בפייתון \\n הוא ירידת שורה ו-\\t הוא טאב. הוספת האות r לפני המירכאות (raw string) או הכפלת כל \\ ל-\\\\ מורה לפייתון להתייחס ללוכסן כתו רגיל.",
             "example": "open(r'C:\\data\\tasks.txt', 'r') או open('C:\\\\data\\\\tasks.txt', 'r')."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l12_q3",
@@ -230,7 +263,8 @@
           "remediation": {
             "explanation": "פייתון ומערכת ההפעלה אוגרות כתיבות בחוצץ (buffer) ונועלות משאבי קובץ פתוחים; סגירה מרוקנת את חוצץ הכתיבה לזרם/מערכת ההפעלה ומשחררת משאבים (ואילו להבטחת כתיבה פיזית לדיסק עצמו נדרשת קריאה ל-os.fsync() אחרי flush()). המבנה with open(...) as f: מבטיח סגירה אוטומטית ברגע שיוצאים מרמת ההזחה.",
             "example": "במקום f = open('a.txt'); data = f.read(); f.close() כותבים: with open('a.txt') as f: data = f.read()."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u1_add_c1",
@@ -261,7 +295,8 @@
           "remediation": {
             "explanation": "מצב 'a' מיועד להוספת רשומות לסוף קובץ (כגון קובץ לוג): הסמן ממוקם בסוף הקובץ הקיים, ואם הקובץ אינו קיים נוצר קובץ חדש.",
             "example": "with open('log.txt', 'a') as f: f.write('entry\\n') מצרפת שורה לסוף בלי לפגוע בשורות הקודמות."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l12_u1_add_c2",
@@ -292,7 +327,8 @@
           "remediation": {
             "explanation": "פתיחה במצב 'r' (הוא גם ברירת המחדל) נכשלת ב-FileNotFoundError כשהקובץ חסר; מצבי כתיבה 'w' ו-'a' יוצרים קובץ חדש.",
             "example": "לעומת זאת, אם הקובץ כן קיים, פתיחתו ב-'w' מוחקת מיד את כל תוכנו הקודם!"
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u1_add_c3",
@@ -324,7 +360,8 @@
             "explanation": "פקודת with סוגרת את הקובץ אוטומטית ביציאה מהבלוק המוזח. כדי לבצע פעולה נוספת יש להכניס אותה לתוך ה-with או לפתוח את הקובץ מחדש.",
             "example": "f = open('a.txt'); f.close(); f.read() -> ValueError."
           },
-          "codeBlock": "with open('report.txt', 'r') as f:\n    data = f.read()\nmore = f.read()"
+          "codeBlock": "with open('report.txt', 'r') as f:\n    data = f.read()\nmore = f.read()",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u1_add_c4",
@@ -363,7 +400,8 @@
           "remediation": {
             "explanation": "open() רק מחזירה אובייקט קובץ; ברירת המחדל היא 'r'; raw strings או כפל לוכסנים (\\\\) מגנים מ-escape sequences; ו-'w' מוחקת תוכן קיים מיד בפתיחה.",
             "example": "open('notes.txt') שקולה ל-open('notes.txt', 'r')."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -462,7 +500,8 @@
           "remediation": {
             "explanation": "כל קריאת read(n) ממשיכה בדיוק מהמקום שבו הקודמת נעצרה: 0..2 ('alp'), 3..4 ('ha'), 5 ('\\n'), 6..10 ('beta\\n', אורך 5), ומכאן ואילך EOF -> '' (אורך 0).",
             "example": "גם אם קובץ מכיל 3 תווים ('abc') ונבקש read(10), נקבל 'abc' בלי שגיאה, והקריאה הבאה תחזיר ''."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l12_q5",
@@ -493,7 +532,8 @@
           "remediation": {
             "explanation": "readlines() (וכן readline()) אינן מסירות את '\\n' כשהוא מופיע בקובץ — אך לשורה אחרונה ללא תו שורה חדשה אין '\\n' בסופה. ב-EOF, readlines() מחזירה רשימה ריקה [] ואילו read()/readline() מחזירות ''.",
             "example": "אם הקובץ מכיל 'aa\\nbb' (בלי '\\n' בסוף), f.readlines() תחזיר ['aa\\n', 'bb'], והקריאה הבאה ל-f.readlines() תחזיר []."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l12_u2_cloze1",
@@ -581,7 +621,8 @@
           "remediation": {
             "explanation": "לקובץ יש סמן מיקום שמתקדם בכל קריאה (ובמצב 'a' הוא מתחיל בסוף הקובץ). אחרי read() הסמן ב-EOF, כך שקריאה נוספת ל-read()/readline() תחזיר '' ו-readlines() תחזיר [] כל עוד לא החזרנו את הסמן עם seek(0).",
             "example": "with open('notes.txt', 'a') as f: f.write('שורה חדשה\\n') — הסמן מתחיל בסוף הקובץ ומוסיף בלי למחוק שורות קיימות."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u2_add_c1",
@@ -612,7 +653,8 @@
           "remediation": {
             "explanation": "readlines() שומרת '\\n' אך ורק בסוף שורות שבהן קיים מעבר שורה בקובץ; לשורה אחרונה ללא '\\n' אין '\\n'. בסוף הקובץ (EOF) מתקבלת [] (ולא '' ולא שגיאה).",
             "example": "לעומת זאת, ב-EOF הקריאות read() ו-readline() מחזירות '' (מחרוזת ריקה)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u2_add_c2",
@@ -659,7 +701,8 @@
             "example": "'alpha\\n'.strip() -> 'alpha', וגם 'beta'.strip() -> 'beta'."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u2_add_c3",
@@ -695,7 +738,8 @@
             "mixed.txt": "alpha\n\n  beta  \n   \ngamma",
             "spaces.txt": "   \n\n\t\n",
             "one.txt": "solo"
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l12_u2_add_c4",
@@ -775,7 +819,8 @@
             "explanation": "כל פעולת קריאה ממשיכה מהמקום שבו הקודמת נעצרה: readline() קראה את השורה הראשונה, readlines() את שתי הנותרות, ואחריהן הסמן ב-EOF.",
             "example": "שימו לב לטיפוסים ב-EOF: eof_line == '' (str) ואילו eof_list == [] (list)."
           },
-          "codeBlock": "with open('nums.txt', 'r') as f:\n    a = f.readline()\n    rest = f.readlines()\n    eof_line = f.readline()\n    eof_list = f.readlines()\nprint(len(a), len(rest), len(rest[-1]), len(eof_line), len(eof_list))"
+          "codeBlock": "with open('nums.txt', 'r') as f:\n    a = f.readline()\n    rest = f.readlines()\n    eof_line = f.readline()\n    eof_list = f.readlines()\nprint(len(a), len(rest), len(rest[-1]), len(eof_line), len(eof_list))",
+          "difficultyLevel": "exam_level"
         }
       ]
     },
@@ -874,7 +919,8 @@
           "remediation": {
             "explanation": "בדוגמאות ASCII (שקפים 55–57 במצגת), כל תו תופס בית אחד ולכן tell() מתלכדת מספריית עם מספר התווים. עם זאת, לפי תיעוד פייתון 3 (io.TextIOBase), במצב טקסט כללי tell() מחזירה ערך אטום (opaque) ולא אינדקס תווים — במיוחד ב-UTF-8 (עברית) שבו seek(k) למספר שרירותי עלולה להיכשל או ליפול באמצע תו. לכן משתמשים רק ב-seek(0) או בהחזרת ערך שנשמר מ-tell().",
             "example": "ב-UTF-8 עבור 'שלום', אחרי קריאת 'ש' הערך של tell() אינו 1 (כי 'ש' תופסת 2 בתים), ולכן שומרים pos = f.tell() ומעבירים f.seek(pos)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l12_q7",
@@ -906,7 +952,8 @@
           "remediation": {
             "explanation": "writelines(lst) שקולה לקריאות write(s) עוקבות על כל מחרוזת ברשימה. מכיוון שאין '\\n' אחרי 'sun' ואין אחרי 'moon', הן נכתבות צמודות כ-'sunmoon'.",
             "example": "כדי לקבל 3 שורות נפרדות יש להעביר ['sun\\n', 'moon\\n', 'star\\n'] או לכתוב '\\n'.join(['sun', 'moon', 'star'])."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l12_q8",
@@ -942,7 +989,8 @@
           "remediation": {
             "explanation": "פתרון נקי בסגנון הרצאה 11: punct = set(string.punctuation), ואז cleaned = ''.join([ch for ch in text if ch not in punct]).lower(), ואז ספירה על cleaned.split() (שמטפלת אוטומטית גם ב-'\\n' וברווחים!).",
             "example": "עבור 'Hi! Hi?\\n', אחרי הסרת פיסוק והמרה לקטנות מתקבל 'hi hi\\n', ו-split() מחזיר ['hi', 'hi'] -> {'hi': 2}."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l12_u3_spot1",
@@ -987,7 +1035,8 @@
           "remediation": {
             "explanation": "חשוב לא למחוק רווחים פנימיים (strip מנקה רק קצוות) ולזכור להמיר מחרוזות ל-int/float לפני חישוב.",
             "example": "'  42\\n'.strip() -> '42' (מחרוזת), ואילו int('  42\\n'.strip()) -> 42 (מספר שלם)."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l12_u3_add_c1",
@@ -1018,7 +1067,8 @@
           "remediation": {
             "explanation": "בקידוד רב-ביתי כמו UTF-8, תו אחד עשוי לתפוס 1–4 בתים. לכן תיעוד io.TextIOBase בפייתון 3 מגדיר ש-tell() מחזיר cookie אטום, ו-seek() בטוחה רק עם 0 או ערך שהוחזר מ-tell() על אותו קובץ.",
             "example": "דפוס בטוח לכל קידוד: pos = f.tell(); ...; f.seek(pos); וכן f.seek(0) לחזרה להתחלה."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l12_u3_add_c2",
@@ -1049,7 +1099,8 @@
           "remediation": {
             "explanation": "f.flush() משאירה את הקובץ פתוח ומרוקנת את החוצץ של פייתון למערכת ההפעלה. כדי לדרוש ממערכת ההפעלה לסנכרן פיזית לאחסון יש לקרוא ל-os.fsync(f.fileno()) אחרי flush().",
             "example": "לרוב עבודת קבצים רגילה מספיק בלוק with (שמבצע flush וסגירה אוטומטית ביציאה); os.fsync נדרש רק כשנחוצה עמידות פיזית מיידית."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l12_u3_add_c3",
@@ -1085,7 +1136,8 @@
             "log1.txt": "day1\n",
             "log2.txt": "a\nb\n",
             "empty_log.txt": ""
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l12_u3_add_c4",
@@ -1137,6 +1189,73 @@
           "remediation": {
             "explanation": "הבנת שלושת העקרונות הללו מונעת קבצי פלט צמודים, קריסות TypeError והנחות שגויות על ריקון חוצצים.",
             "example": "f.writelines(['a\\n', 'b\\n']); f.write(str(42)); f.flush()."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l12_u3_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מלכודת append ללא \\n ו-seek/tell",
+          "difficultyLevel": "exam_level",
+          "prompt": "הקובץ הווירטואלי log.txt (קידוד ASCII — בית אחד לתו) מכיל בתחילת הריצה בדיוק את 3 התווים \"A\\nB\" (שימו לב: אין תו ירידת שורה '\\n' אחרי B!). עקבו אחר הפתיחה במצב 'a' ואז במצב 'r' והשלימו את ארבעת הערכים המודפסים:",
+          "codeBlock": "# תוכן ראשוני של log.txt: \"A\\nB\" (ללא '\\n' בסוף)\nwith open(\"log.txt\", \"a\") as f:\n    pos_start = f.tell()\n    f.write(\"C\\nD\")\nwith open(\"log.txt\", \"r\") as f:\n    lines = f.readlines()\n    f.seek(0)\n    first = f.readline()\nprint(pos_start, len(lines), lines[1].strip(), first.strip())",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "pos_start = "
+            },
+            {
+              "type": "input",
+              "id": "ps",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "pos_start"
+            },
+            {
+              "type": "text",
+              "value": " , len(lines) = "
+            },
+            {
+              "type": "input",
+              "id": "ll",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(lines)"
+            },
+            {
+              "type": "text",
+              "value": " , lines[1].strip() = "
+            },
+            {
+              "type": "input",
+              "id": "l1",
+              "placeholder": "מחרוזת ללא מירכאות",
+              "expected": "BC",
+              "numeric": false,
+              "ariaLabel": "lines[1].strip()"
+            },
+            {
+              "type": "text",
+              "value": " , first.strip() = "
+            },
+            {
+              "type": "input",
+              "id": "fr",
+              "placeholder": "מחרוזת ללא מירכאות",
+              "expected": "A",
+              "numeric": false,
+              "ariaLabel": "first.strip()"
+            }
+          ],
+          "correctFeedback": "מעקב חד! במצב 'a' הסמן מתחיל בסוף הקובץ (מיקום 3 ב-ASCII). מאחר שלא היה '\\n' אחרי B, הכתיבה 'C\\nD' נצמדת מיד ל-B ויוצרת 'A\\nBC\\nD'! לכן readlines() מחזיר 3 שורות ['A\\n', 'BC\\n', 'D'] (השנייה היא 'BC'!), ואחרי seek(0) הקריאה readline() מחזירה 'A\\n'.",
+          "wrongFeedback": "זכרו ש-f.write() אינו מוסיף '\\n' אוטומטית וגם מצב 'a' אינו פותח שורה חדשה! לכן \"A\\nB\" + \"C\\nD\" = \"A\\nBC\\nD\", כלומר רק 3 שורות (לא 4!), והשורה השנייה (אינדקס 1) היא 'BC\\n'.",
+          "remediation": {
+            "explanation": "במצב 'a' הסמן ממוקם בסוף התו האחרון הקיים. אם הקובץ לא הסתיים ב-'\\n', הטקסט החדש ישורשר להמשך השורה האחרונה ולא יתחיל שורה חדשה.",
+            "example": "אם הקובץ הכיל 'hi' וכתבנו במצב 'a' את 'yo\\n', תוכן הקובץ יהפוך ל-'hiyo\\n' (שורה אחת בלבד)."
           }
         }
       ]
@@ -1207,7 +1326,8 @@
           "remediation": {
             "explanation": "עבור שורה כמו 'books:45\\n', הפעולה split(':') מחזירה ['books', '45\\n']. שימוש ב-int('45\\n') אמנם עובד, אך ניקוי עם line.strip() תחילה מבטיח שגם קטגוריות וגם שורות ריקות יטופלו בצורה בטוחה.",
             "example": "אפשר גם לאסוף את קבוצת הקטגוריות הייחודיות עם {line.split(':')[0] for line in f if line.strip()}."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l12_q10",
@@ -1239,7 +1359,8 @@
           "remediation": {
             "explanation": "כפי שראינו בהרצאה 11 (שקופית 32), enumerate(f, 1) שימושית במיוחד להדפסת קובץ עם מספרי שורות אנושיים המתחילים ב-1 במקום ב-0.",
             "example": "for num, line in enumerate(f, 1): print(num, line.strip()) ידפיס 1 red, 2 green, 3 blue."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u4_add_c1",
@@ -1274,7 +1395,8 @@
           "virtualFiles": {
             "server.txt": "ERROR: disk full\ninfo: started\nWarning: minor error\ninfo: ok\nError: timeout\n",
             "short_log.txt": "OK init\nstatus: ok"
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l12_u4_add_c2",
@@ -1305,7 +1427,8 @@
           "remediation": {
             "explanation": "לכן בתבנית עיבוד קובץ שורה-שורה חובה לבדוק after strip: if not clean: continue לפני הפיצול ופירוק האריזה.",
             "example": "clean = line.strip(); if clean == '': continue מונע את הקריסה."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l12_u4_add_c3",
@@ -1341,7 +1464,8 @@
           "remediation": {
             "explanation": "תבנית ארבעת השלבים הזו משלבת את כל יסודות הקורס (קבצים, לולאות, מחרוזות, המרות טיפוס ומילונים) ומונעת באגי קצה.",
             "example": "זוהי בדיוק התבנית שבה מומשה הפונקציה sum_by_category."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l12_u4_add_c4",
@@ -1395,7 +1519,838 @@
             "explanation": "השילוב clean = line.strip() + דילוג על clean == '' + totals.get(cat, 0) + int(amt) מטפל בכל סוגי השורות בצורה אחידה.",
             "example": "בסיום totals == {'A': 25, 'B': 5}."
           },
-          "codeBlock": "lines = ['A:10\\n', '  \\n', 'B:5\\n', 'A:15']\ntotals = {}\nfor line in lines:\n    clean = line.strip()\n    if clean == '':\n        continue\n    cat, amt = clean.split(':')\n    totals[cat] = totals.get(cat, 0) + int(amt)\nprint(len(totals), totals['A'], totals['B'])"
+          "codeBlock": "lines = ['A:10\\n', '  \\n', 'B:5\\n', 'A:15']\ntotals = {}\nfor line in lines:\n    clean = line.strip()\n    if clean == '':\n        continue\n    cat, amt = clean.split(':')\n    totals[cat] = totals.get(cat, 0) + int(amt)\nprint(len(totals), totals['A'], totals['B'])",
+          "difficultyLevel": "exam_level"
+        },
+        {
+          "id": "c6141_l12_u4_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — עיבוד קובץ ציונים עם מקרי קצה",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה parse_grade_report(filename) הפותחת קובץ טקסט וירטואלי לקריאה. כל שורה בקובץ עשויה להיות: שורה ריקה/רווחים בלבד (יש לדלג), שורת הערה המתחילה ב-'#' לאחר ניקוי רווחים (יש לדלג), או רשומת ציונים בפורמט \"name,s1,s2,...\" (עם רווחים אפשריים סביב הפסיקים או שורה אחרונה ללא '\\n'). אם רשומה אינה מכילה אף ציון (כגון \"Dana,\" או \"Dana\") — דלגו עליה. אם אותו סטודנט מופיע ביותר משורה אחת, צרפו את כל ציוניו. החזירו מילון הממפה כל שם סטודנט (מנוקה מרווחים) לממוצע ציוניו מעוגל ל-2 ספרות (round(avg, 2)).",
+          "starterCode": "def parse_grade_report(filename):\n    # פתחו עם with open(filename, 'r') as f, דלגו על ריקות והערות '#', צברו ציונים וחשבו ממוצע מעוגל\n    pass\n",
+          "virtualFiles": {
+            "grades_main.txt": "# semester grades\n  Noa , 90 , 80 , 100\n\nDan, 75, 85\n# empty student record below\nOmer,\nYael, 100, 95, 96",
+            "grades_multi.txt": "Avi, 80, 90\n  # bonus exam\nAvi, 100\nMaya, 70\nMaya, 75, 80",
+            "grades_comments.txt": "  # only comments\n\n   # nothing else\n",
+            "grades_empty.txt": ""
+          },
+          "testCases": [
+            {
+              "label": "קובץ ראשי עם הערות, שורה ריקה, רשומה בלי ציונים ושורה אחרונה בלי \\n",
+              "expr": "parse_grade_report('grades_main.txt')",
+              "expected": "{'Noa': 90.0, 'Dan': 80.0, 'Yael': 97.0}"
+            },
+            {
+              "label": "אותו סטודנט במספר שורות (צבירת כל הציונים)",
+              "expr": "parse_grade_report('grades_multi.txt')",
+              "expected": "{'Avi': 90.0, 'Maya': 75.0}"
+            },
+            {
+              "label": "קובץ המכיל הערות ושורות ריקות בלבד",
+              "expr": "parse_grade_report('grades_comments.txt')",
+              "expected": "{}"
+            },
+            {
+              "label": "קובץ ריק לחלוטין",
+              "expr": "parse_grade_report('grades_empty.txt')",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "לכל שורה: clean = line.strip(); אם not clean או clean.startswith('#'): continue. פצלו parts = [p.strip() for p in line.split(',')]; שם = parts[0], ציונים = [float(x) for x in parts[1:] if x]. אם יש ציונים ושם, הוסיפו לרשימה במילון, ובסיום החזירו {k: round(sum(v)/len(v), 2) for k, v in data.items()}.",
+          "correctFeedback": "מעולה! טיפלתם בכל מקרי הקצה של קבצי טקסט אמיתיים — שורות הערה עם רווחים מובילים, שורות ריקות, רשומה ללא ציונים, איחוד שורות של אותו סטודנט ושורה אחרונה ללא '\\n'.",
+          "wrongFeedback": "בדקו איזו בדיקה נכשלה: (1) נקו את השורה עם strip() לפני בדיקת startswith('#'); (2) ב-'Omer,' הפיצול לפי ',' נותן ['Omer', ''] — יש לסנן מחרוזות ריקות לפני המרה למספר ולא להכניס את 'Omer' למילון!; (3) אם אותו סטודנט מופיע פעמיים, אל תדרסו את רשימת הציונים שלו אלא האריכו אותה (extend).",
+          "remediation": {
+            "explanation": "בעיבוד קבצים מובנים תמיד מנקים שורה עם strip(), מדלגים על ריקות והערות, מנקים כל שדה אחרי split(','), ומסננים שדות ריקים לפני המרה ל-int/float.",
+            "example": "עבור 'Omer,'.split(',') מתקבל ['Omer', '']: סינון [x.strip() for x in parts[1:] if x.strip()] נותן [], ולכן נדלג על הרשומה בלי ZeroDivisionError."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "number": 5,
+      "title": "תחביר מקוצר מעודכן — List / Set / Dict, התניה, קינון ורצפים",
+      "englishTitle": "Updated Comprehensions: Filtering, Conditional Expressions, Nesting & Sequences",
+      "summary": "שימוש מתקדם ב-list/set/dict comprehensions על רצפים שונים (רשימות, tuples, מילונים ומחרוזות), הבחנה בין סינון if לביטוי מותנה if-else, קינון לולאות ושחלוף מטריצות, ומלכודות תופעות לוואי וקריאות.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 12",
+        "officialFile": "סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx",
+        "slides": "כל חלקי הסיכום המעודכן (תבנית בסיסית, set/dict, סינון if, קינון ומטריצות, קומפרהנשן על רצפים)",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "List, Set ו-Dict Comprehension: סינון if מול ביטוי מותנה (if-else)",
+          "body": "תחביר מקוצר (comprehension) בונה רשימה [...], קבוצה {...} (ללא כפילויות) או מילון {k: v ...} מתוך כל iterable (רשימה, tuple, מחרוזת, מילון או enumerate). הבחנה קריטית למבחן היא המיקום השונה של if למטרת סינון לעומת ביטוי מותנה (ternary) המשנה את הערך לכל איבר:",
+          "bullets": [
+            "סינון בלבד (if ללא else) — נכתב בסוף אחרי ה-for: [v for v in temps if v > 0]. איברים שלא עומדים בתנאי מושמטים.",
+            "ביטוי מותנה (a if cond else b) — נכתב בהתחלה לפני ה-for: ['warm' if v >= 20 else 'cool' for v in temps]. אורך הרשימה נשמר זהה לקלט.",
+            "שילוב שניהם יחד: [v * 2 if v < 10 else v for v in nums if v > 0] — תחילה מסננים (if v > 0), ורק על האיברים ששרדו מפעילים את הביטוי המותנה.",
+            "סוגריים מסולסלים: {w[0] for w in words} יוצר set (ייחודי), ואילו {w: len(w) for w in words} יוצר dict (בזכות הנקודתיים)."
+          ],
+          "codeBlock": "readings = [-3, 12, 24, 18, -1, 24]\nlabels = ['HIGH' if t >= 20 else 'OK' for t in readings if t >= 0]\n# ['OK', 'HIGH', 'OK', 'HIGH']\nunique_tens = {t // 10 for t in readings if t >= 0}   # {1, 2}\nscaled = {i: round(t * 1.1, 1) for i, t in enumerate(readings) if t > 0}"
+        },
+        {
+          "heading": "קינון (Nested Comprehensions), שחלוף מטריצות ומעבר על רצפים שונים",
+          "body": "ישנם שני סוגים שונים של קומפרהנשן מקונן ואסור לבלבל ביניהם: (1) קומפרהנשן שטוח עם שני for עוקבים (יוצר רשימה אחת שטוחה), ו-(2) קומפרהנשן בתוך קומפרהנשן (יוצר רשימה של רשימות, למשל לשחלוף מטריצה).",
+          "bullets": [
+            "קומפרהנשן שטוח: [f'{r}{c}' for r in 'AB' for c in (1, 2)] — ה-for הראשון (r in 'AB') הוא הלולאה החיצונית וה-for השני (c in (1, 2)) הוא הפנימית, לכן הסדר הוא ['A1', 'A2', 'B1', 'B2'].",
+            "שחלוף מטריצה (Transpose): [[row[c] for row in mat] for c in range(cols)] — ה-for החיצוני מימין (for c) רץ על אינדקסי העמודות, ולכל עמודה ה-comprehension הפנימי שולף את כל אברי העמודה.",
+            "מעבר על מילונים: [k for k in d] עובר על המפתחות בלבד; לערכים משתמשים ב-d.values() ולזוגות ב-d.items().",
+            "השוואת מספרים ממשיים (float): בגלל ייצוג בינארי, ערכים שבריים כמו 1.25 - int(1.25) מול 0.25 או 0.1 + 0.2 מול 0.3 עלולים להיכשל ב-==; לכן בודקים abs(a - b) < 0.001."
+          ],
+          "codeBlock": "mat = [[10, 20, 30], [40, 50, 60]]\ncols = [[row[c] for row in mat] for c in range(len(mat[0]))]\n# [[10, 40], [20, 50], [30, 60]]\nflat_pairs = [(r, c) for r in 'XY' for c in (1, 2)]  # [('X', 1), ('X', 2), ('Y', 1), ('Y', 2)]"
+        },
+        {
+          "heading": "מלכודות תופעות לוואי (Side Effects), יעילות וקריאות",
+          "body": "לא כל לולאת for כדאי להמיר ל-comprehension! שימוש שגוי פוגע בזיכרון, בביצועים ובקריאות הקוד:",
+          "bullets": [
+            "איסור תופעות לוואי: כתיבת [print(x) for x in data] או [out.append(x) for x in data] היא טעות סגנונית ובזבזנית — היא יוצרת רשימה מיותרת של [None, None, ...] שנזרקת מיד. לתופעות לוואי משתמשים בלולאת for רגילה.",
+            "מלכודת יעילות O(n^2): כתיבת [i for i, x in enumerate(vals) if x == max(vals)] מחשבת את max(vals) מחדש בכל איטרציה! יש לחשב פעם אחת לפני: top = max(vals), ואז [i for i, x in enumerate(vals) if x == top].",
+            "קריאות: כאשר נדרשים יותר משני תנאים או יותר משני קינונים, לולאת for רגילה ברורה, בטוחה וקלה יותר לניפוי שגיאות."
+          ]
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת תחביר קלאסית: היכן ממקמים if-else מול if מסנן?",
+        "text": "הקוד [x for x in nums if x > 0 else 0] יזרוק SyntaxError! כאשר יש else (ביטוי מותנה), הביטוי כולו חייב לבוא לפני ה-for: [x if x > 0 else 0 for x in nums]. רק סינון if (בלי else) נכתב בסוף."
+      },
+      "questions": [
+        {
+          "id": "c6141_l12_u5_q1",
+          "type": "single_choice",
+          "difficultyTag": "מלכודת תחביר והתניה",
+          "difficultyLevel": "advanced",
+          "prompt": "חיישן טמפרטורה מחזיר את הרשימה temps = [-4, 0, 12, 25, -2, 19]. רוצים לבנות רשימה חדשה המתעלמת לחלוטין מערכים שליליים (< 0), וממירה כל ערך אי-שלילי ל-'HOT' אם הוא >= 20 ואחרת ל-'MILD'. איזו פקודה חוקית ומפיקה בדיוק ['MILD', 'MILD', 'HOT', 'MILD']?",
+          "options": [
+            {
+              "id": "a",
+              "label": "['HOT' if t >= 20 else 'MILD' for t in temps if t >= 0]"
+            },
+            {
+              "id": "b",
+              "label": "['HOT' for t in temps if t >= 20 else 'MILD']"
+            },
+            {
+              "id": "c",
+              "label": "['HOT' if t >= 20 for t in temps if t >= 0 else 'MILD']"
+            },
+            {
+              "id": "d",
+              "label": "['HOT' if t >= 20 else 'MILD' for t in temps if t > 0]"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! הסינון if t >= 0 נמצא בסוף (משמיט רק שליליים ומשאיר את 0, 12, 25, 19), והביטוי המותנה 'HOT' if t >= 20 else 'MILD' נמצא לפני ה-for ומחזיר ['MILD', 'MILD', 'HOT', 'MILD'].",
+          "wrongFeedback": "בדקו שני דברים: (1) ב-b וב-c יש SyntaxError כי else אסור בחלק הסינון שאחרי ה-for; (2) ב-d התנאי t > 0 משמיט את 0 (שהוא אי-שלילי!) ולכן מחזיר רק 3 איברים.",
+          "remediation": {
+            "explanation": "התבנית המשולבת החוקית בפייתון היא תמיד: [expr_true if cond_expr else expr_false for item in seq if filter_cond]. הסינון בסוף מחליט אילו איברים ייכנסו, והביטוי בהתחלה מחליט איזה ערך ייכתב עבור כל איבר שנכנס.",
+            "example": "עבור temps = [-4, 0, 12, 25, -2, 19], האיברים המקיימים t >= 0 הם [0, 12, 25, 19], שמתורגמים ל-['MILD', 'MILD', 'HOT', 'MILD']."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q2",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב קינון ושחלוף",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר שלושת ביטויי ה-comprehension הבאים (שטוח מקונן, שחלוף מטריצה, ו-set comprehension על מילון) והשלימו את הערכים המודפסים (מחרוזות ללא מירכאות):",
+          "codeBlock": "codes = [f'{r}{c}' for r in 'AB' for c in range(1, 4) if r == 'A' or c % 2 == 1]\nmat = [[2, 5, 8], [1, 4, 7]]\ntrans = [[row[j] for row in mat] for j in range(3)]\nscores = {'dan': 85, 'noa': 92, 'gal': 88, 'ori': 74}\nbuckets = {v // 10 for k, v in scores.items() if len(k) == 3}\nprint(len(codes), codes[3], trans[1][1], len(buckets))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(codes) = "
+            },
+            {
+              "type": "input",
+              "id": "f1",
+              "placeholder": "מספר",
+              "expected": "5",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(codes)"
+            },
+            {
+              "type": "text",
+              "value": " , codes[3] = "
+            },
+            {
+              "type": "input",
+              "id": "f2",
+              "placeholder": "מחרוזת",
+              "expected": "B1",
+              "numeric": false,
+              "ariaLabel": "codes[3]"
+            },
+            {
+              "type": "text",
+              "value": " , trans[1][1] = "
+            },
+            {
+              "type": "input",
+              "id": "f3",
+              "placeholder": "מספר",
+              "expected": "4",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "trans[1][1]"
+            },
+            {
+              "type": "text",
+              "value": " , len(buckets) = "
+            },
+            {
+              "type": "input",
+              "id": "f4",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(buckets)"
+            }
+          ],
+          "correctFeedback": "מעקב מושלם! codes היא ['A1', 'A2', 'A3', 'B1', 'B3'] (אורך 5, אינדקס 3 הוא 'B1'); המטריצה המשוחלפת trans היא [[2, 1], [5, 4], [8, 7]] ולכן trans[1][1] == 4; ו-buckets היא {8, 9, 7} (אורך 3, כי 85//10 ו-88//10 שניהם 8).",
+          "wrongFeedback": "בדקו שלב-שלב: ב-codes הלולאה החיצונית היא r ('A' ואז 'B'): עבור 'A' נכנסים 1,2,3 (3 איברים) ועבור 'B' רק אי-זוגיים 1,3 (2 איברים) -> אינדקס 3 הוא 'B1'. ב-trans העמודה האמצעית (j=1) היא [5, 4]. ב-buckets ה-set מאחד את שני ה-8!",
+          "remediation": {
+            "explanation": "בקומפרהנשן שטוח ה-for הראשון (r) חיצוני ולכן כל 'A*' מופיע לפני 'B*'. בשחלוף [[row[j] for row in mat] for j in range(3)], האיבר trans[j][i] שווה ל-mat[i][j]. ב-set comprehension כפילויות (85//10=8 ו-88//10=8) נספרות פעם אחת בלבד.",
+            "example": "עבור mat = [[2, 5, 8], [1, 4, 7]], trans[1] היא העמודה השנייה [5, 4], והאיבר באינדקס 1 שלה הוא 4."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — שחלוף מטריצה ותיוג בקומפרהנשן",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה transpose_and_tag(grid, threshold) המקבלת מטריצה מלבנית grid (רשימה של רשימות של מספרים, או רשימה ריקה []) וסף מספרי threshold. אם grid ריקה (או השורה הראשונה שלה ריקה), החזירו ([], []). אחרת, השתמשו בתחביר רשימות מקוצר מקונן כדי להחזיר זוג (transposed_tags, col_sums): (1) transposed_tags היא המטריצה המשוחלפת שבה כל ערך v מוחלף במחרוזת 'HIGH' אם v >= threshold ואחרת 'LOW'; (2) col_sums היא רשימת סכומי העמודות של grid המקורית.",
+          "starterCode": "def transpose_and_tag(grid, threshold):\n    # טפלו במקרה ריק, ואז בנו transposed_tags ו-col_sums בעזרת comprehensions\n    pass\n",
+          "referenceSolution": "def transpose_and_tag(grid, threshold):\n    if not grid or not grid[0]:\n        return ([], [])\n    cols = len(grid[0])\n    transposed_tags = [\n        ['HIGH' if row[c] >= threshold else 'LOW' for row in grid]\n        for c in range(cols)\n    ]\n    col_sums = [sum(row[c] for row in grid) for c in range(cols)]\n    return (transposed_tags, col_sums)\n",
+          "testCases": [
+            {
+              "label": "מטריצה 2x3 רגילה עם סף 5",
+              "expr": "transpose_and_tag([[2, 5, 8], [6, 1, 4]], 5)",
+              "expected": "([['LOW', 'HIGH'], ['HIGH', 'LOW'], ['HIGH', 'LOW']], [8, 6, 12])"
+            },
+            {
+              "label": "מטריצה 3x2 עם ערכים שליליים ובדיקת שוויון לסף",
+              "expr": "transpose_and_tag([[-2, 0], [0, 3], [4, -1]], 0)",
+              "expected": "([['LOW', 'HIGH', 'HIGH'], ['HIGH', 'HIGH', 'LOW']], [2, 2])"
+            },
+            {
+              "label": "מטריצה 1x1",
+              "expr": "transpose_and_tag([[7]], 10)",
+              "expected": "([['LOW']], [7])"
+            },
+            {
+              "label": "מטריצה ריקה",
+              "expr": "transpose_and_tag([], 5)",
+              "expected": "([], [])"
+            }
+          ],
+          "solutionHint": "בדקו if not grid or not grid[0]: return ([], []). הגדירו cols = len(grid[0]), ובנו transposed_tags = [['HIGH' if row[c] >= threshold else 'LOW' for row in grid] for c in range(cols)] ו-col_sums = [sum(row[c] for row in grid) for c in range(cols)].",
+          "correctFeedback": "מעולה! שילבתם שחלוף מטריצה בקומפרהנשן מקונן, ביטוי מותנה if-else לפני ה-for, חישוב סכומי עמודות ומקרה קצה של מטריצה ריקה.",
+          "wrongFeedback": "בדקו שלושה פרטים: (1) במקרה grid == [] יש להחזיר ([], []) בלי IndexError על grid[0]; (2) התנאי הוא v >= threshold (כולל שוויון!); (3) בשחלוף, הלולאה החיצונית רצה על העמודות c והפנימית על השורות row.",
+          "remediation": {
+            "explanation": "בשחלוף מטריצה 2x3 מתקבלת מטריצה 3x2: לכל אינדקס עמודה c ב-range(len(grid[0])) אוספים את row[c] מכל שורה row ב-grid.",
+            "example": "עבור [[2, 5, 8], [6, 1, 4]], העמודה הראשונה היא [2, 6] (סכום 8) שמתויגת עם threshold=5 כ-['LOW', 'HIGH']."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q4",
+          "type": "multi_choice",
+          "difficultyTag": "מלכודות תופעות לוואי, מילונים וממשיים",
+          "difficultyLevel": "advanced",
+          "prompt": "סמנו את כל הקביעות הנכונות לגבי שימוש מקצועי בתחביר מקוצר (comprehensions) בפייתון 3:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "כתיבת [print(x) for x in items] לצורך הדפסה בלבד היא נוהג גרוע כי היא בונה בזיכרון רשימה מיותרת של ערכי None",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "ב-comprehension על מילון d, הכתיב [x for x in d] עובר על המפתחות בלבד; כדי לעבור על הערכים יש לכתוב d.values()",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "ב-comprehension כמו [i for i, v in enumerate(arr) if v == max(arr)], כדאי לחשב top = max(arr) פעם אחת לפני כן כדי לא לחשב מקסימום בכל איטרציה",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "בעבודה עם חלקים שבריים של float (למשל x - int(x)), בדיקת abs(a - b) < 0.001 אמינה יותר מבדיקת a == b בגלל ייצוג בינארי בזיכרון",
+              "correct": true
+            },
+            {
+              "id": "o5",
+              "label": "תחביר מקוצר מאפשר לפתור בעיות אלגוריתמיות שלא ניתן כלל לכתוב בעזרת לולאות for רגילות",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מדויק! שלטתם בכל עקרונות הקריאות, היעילות, האיטרציה על מילונים ודיוק float בסיכום המעודכן.",
+          "wrongFeedback": "שימו לב ל-o5: כפי שמודגש בסיכום שיעור 12 המעודכן, comprehension אינו מוסיף יכולת חישובית חדשה — כל comprehension ניתן לכתוב גם בלולאת for רגילה!",
+          "remediation": {
+            "explanation": "comprehension הוא תחביר תמציתי לבניית אוסף חדש (לא להרצת תופעות לוואי כמו print/append). חישוב מקדים של max(arr) חוסך זמן ריצה מריבועי ללינארי, ועל מילון ברירת המחדל היא מעבר על מפתחות.",
+            "example": "במקום [print(k) for k in d] כותבים לולאת for רגילה: for k in d: print(k)."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q5",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות — סדר קינון ב-comprehension",
+          "difficultyLevel": "exam_level",
+          "prompt": "קראו את ההסבר הבא על קומפרהנשן מקונן ומבני נתונים. האם ההסבר נכון כולו או שיש בו טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "החלפת הסוגריים המרובעים במסולסלים ללא נקודתיים, כגון {w[0] for w in words}, יוצרת set comprehension המסיר כפילויות אוטומטית."
+            },
+            {
+              "id": "s2",
+              "text": "כאשר רוצים לבנות מילון בשורה אחת, כותבים תבנית מפתח:ערך בתוך סוגריים מסולסלים, למשל {k: v * 2 for k, v in d.items()}."
+            },
+            {
+              "id": "s3",
+              "text": "בביטוי [a + b for a in L1 for b in L2], ה-for הראשון (a in L1) הוא הלולאה הפנימית וה-for השני (b in L2) הוא הלולאה החיצונית."
+            },
+            {
+              "id": "s4",
+              "text": "אפשר להפעיל list comprehension על כל רצף או iterable, כולל tuples, מחרוזות (תו-תו) ומפתחות/ערכים של מילון."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "correctFixId": "f1",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 3 שגוי: בביטוי [a + b for a in L1 for b in L2], ה-for הראשון (a in L1) הוא הלולאה החיצונית וה-for השני (b in L2) הוא הלולאה הפנימית!"
+            },
+            {
+              "id": "f2",
+              "label": "משפט 1 שגוי: סוגריים מסולסלים ב-comprehension יוצרים תמיד מילון ולא set."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: list comprehension עובד רק על רשימות ואינו עובד על מחרוזות או tuples."
+            }
+          ],
+          "correctFeedback": "בול! סדר ה-for בקומפרהנשן שטוח זהה בדיוק לסדר הכתיבה בלולאה מקוננת רגילה: ה-for הראשון הוא החיצוני והשני הוא הפנימי.",
+          "wrongFeedback": "בדקו את משפט 3 באמצעות דוגמה קטנה: מה מחזיר [a + b for a in ['p', 'q'] for b in ['1', '2']] — ['p1', 'p2', 'q1', 'q2'] או ['p1', 'q1', 'p2', 'q2']?",
+          "remediation": {
+            "explanation": "הביטוי [a + b for a in L1 for b in L2] שקול ללולאה: for a in L1: for b in L2: res.append(a + b). לכן a רץ לאט יותר (חיצוני) ו-b רץ מהר יותר (פנימי).",
+            "example": "עבור L1 = ['p', 'q'] ו-L2 = ['1', '2'] מתקבל ['p1', 'p2', 'q1', 'q2']."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q6",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה — כללי תחביר מקוצר",
+          "difficultyLevel": "advanced",
+          "prompt": "השלימו את המונחים החסרים בפסקה המסכמת את תבניות ה-comprehension בפייתון 3:",
+          "wordBank": [
+            "לפני ה-for",
+            "בסוף אחרי ה-for",
+            "d.items()",
+            "set",
+            "for רגילה",
+            "d.keys()"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "כאשר רוצים לסנן איברים ולהשמיט את אלו שלא עומדים בתנאי, כותבים תנאי if (ללא else) "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "בסוף אחרי ה-for",
+                "לפני ה-for",
+                "בתוך סוגריים עגולים בלבד"
+              ],
+              "expected": "בסוף אחרי ה-for",
+              "ariaLabel": "מיקום סינון if"
+            },
+            {
+              "type": "text",
+              "value": ". לעומת זאת, כאשר רוצים למפות כל איבר לאחד משני ערכים בעזרת a if cond else b, ממקמים את הביטוי "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו...",
+                "לפני ה-for",
+                "בסוף אחרי ה-for",
+                "מחוץ לסוגריים"
+              ],
+              "expected": "לפני ה-for",
+              "ariaLabel": "מיקום ביטוי מותנה"
+            },
+            {
+              "type": "text",
+              "value": ". כדי לבנות אוסף ללא כפילויות בסוגריים מסולסלים ללא נקודתיים יוצרים "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "טיפוס באנגלית",
+              "expected": [
+                "set"
+              ],
+              "caseInsensitive": true,
+              "ariaLabel": "טיפוס אוסף ייחודי"
+            },
+            {
+              "type": "text",
+              "value": ", וכדי לסנן מילון d לפי המפתח וגם לפי הערך יחד עוברים על "
+            },
+            {
+              "type": "select",
+              "id": "b4",
+              "options": [
+                "בחרו...",
+                "d.items()",
+                "d.keys()",
+                "d.values()"
+              ],
+              "expected": "d.items()",
+              "ariaLabel": "מתודה לזוגות מפתח-ערך"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מצוין! שלטתם בכל ארבעת כללי המפתח של תחביר מקוצר.",
+          "wrongFeedback": "הבחינו בין סינון (if בסוף) לביטוי מותנה (if-else לפני ה-for), זכרו ש-{x for x in ...} הוא set, וש-d.items() מחזיר זוגות (k, v).",
+          "remediation": {
+            "explanation": "כלל אצבע מהיר: סינון שייך לחלק האיטרציה (בסוף), שינוי ערך שייך לחלק הביטוי (בהתחלה), set מסיר כפילויות, ו-d.items() חושף גם מפתח וגם ערך.",
+            "example": "{k: v for k, v in d.items() if v > 0} בונה תת-מילון של כל הערכים החיוביים."
+          }
+        },
+        {
+          "id": "c6141_l12_u5_q7",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — אינדקס מילים בקומפרהנשן",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה index_word_initials(phrases, min_len) המקבלת רשימת מחרוזות phrases ומספר שלם min_len. פצלו כל מחרוזת למילים לפי רווחים (split()), המירו לאותיות קטנות, שמרו רק מילים שאורכן >= min_len, והחזירו מילון הממפה כל אות ראשונה ייחודית (מחרוזת באורך 1) לרשימה ממוינת של כל המילים הייחודיות המתחילות באות זו. בצעו זאת בזיכרון בלבד (ללא קבצים) תוך שימוש ב-set/dict/list comprehensions.",
+          "starterCode": "def index_word_initials(phrases, min_len):\n    # אספו מילים ייחודיות מתאימות, ואז בנו מילון {initial: sorted_words}\n    pass\n",
+          "referenceSolution": "def index_word_initials(phrases, min_len):\n    valid = {\n        w.lower()\n        for line in phrases\n        for w in line.split()\n        if len(w) >= min_len\n    }\n    initials = {w[0] for w in valid}\n    return {ch: sorted([w for w in valid if w[0] == ch]) for ch in initials}\n",
+          "testCases": [
+            {
+              "label": "משפטים עם כפילויות, רישיות מעורבת וסינון אורך",
+              "expr": "index_word_initials(['Sun rises now', 'sun shines bright', 'Sky is blue'], 4)",
+              "expected": "{'r': ['rises'], 's': ['shines'], 'b': ['blue', 'bright']}"
+            },
+            {
+              "label": "שמירת מילים מאורך 3 ומעלה כולל כפילות ברישיות שונה",
+              "expr": "index_word_initials(['Cat car', 'CAT cup', 'dog'], 3)",
+              "expected": "{'c': ['car', 'cat', 'cup'], 'd': ['dog']}"
+            },
+            {
+              "label": "אין מילים העומדות בסף האורך",
+              "expr": "index_word_initials(['a to be', 'hi'], 5)",
+              "expected": "{}"
+            },
+            {
+              "label": "רשימת משפטים ריקה",
+              "expr": "index_word_initials([], 1)",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "תחילה בנו set comprehension מקונן: valid = {w.lower() for line in phrases for w in line.split() if len(w) >= min_len}. לאחר מכן אספו initials = {w[0] for w in valid} והחזירו {ch: sorted([w for w in valid if w[0] == ch]) for ch in initials}.",
+          "correctFeedback": "עבודה אלגנטית! שילבתם set comprehension מקונן, סינון, נרמול רישיות ו-dict comprehension עם מיון.",
+          "wrongFeedback": "ודאו שהסרתם כפילויות (כולל 'Cat' ו-'CAT' לאחר lower()), שסיננתם עם len(w) >= min_len, ושכל רשימה במילון ממוינת (sorted).",
+          "remediation": {
+            "explanation": "שימוש ב-set comprehension מקונן {w.lower() for line in phrases for w in line.split() if len(w) >= min_len} פותר בבת אחת פיצול, נרמול רישיות, סינון והסרת כפילויות.",
+            "example": "עבור ['Cat car', 'CAT cup'], הקבוצה valid היא {'cat', 'car', 'cup'}, ולכן המפתח 'c' ממופה ל-['car', 'cat', 'cup']."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "number": 6,
+      "title": "אינטגרציה: מחלקות, הכלה (Composition), קומפרהנשן על אובייקטים ועיבוד רשומות",
+      "englishTitle": "OOP & Comprehensions Integration: Custom Classes, Composition, Parsing & Aggregation",
+      "summary": "בניית מערכת מונחית עצמים שלמה: מחלקות מותאמות אישית עם אימות קלט (ValueError), הכלה של אוספי אובייקטים, קומפרהנשן לסינון וצבירה מעל אובייקטים, __str__ מול __repr__, ופירוק מחרוזות רשומה מובנות למתודות עזר.",
+      "provenance": {
+        "course": "תכנות מונחה עצמים בפייתון (6141)",
+        "lesson": "שיעור 12",
+        "officialFile": "ChocolatesEx.docx",
+        "slides": "תרגיל כיתה משולב שבוע 12 (ChocolatesEx.docx + chocolate empty.py — מושגים יושמו בדומיין מקורי של בנק זרעים)",
+        "auxiliaryFile": "chocolate empty.py",
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מחלקות מותאמות אישית, אימות קלט ו-__str__ מול __repr__",
+          "body": "כשמממשים מערכת אמיתית בפייתון, איגוד הנתונים וההתנהגות במחלקות מונע טעויות של רשימות מקבילות ומאפשר לאכוף תקינות (invariants) כבר ברגע היצירה. נדגים זאת באמצעות דומיין מקורי של בנק זרעים בוטני (SeedLot):",
+          "bullets": [
+            "אימות בבנאי (__init__): בודקים שקוד הזן אינו ריק, שמחיר היחידה חיובי ושהמלאי אי-שלילי — ואחרת זורקים raise ValueError(...). כך לא יכול להיווצר אובייקט לא תקין.",
+            "הימנעות מברירת מחדל mutable: לעולם אל תכתבו def __init__(self, tags=[]): — השתמשו ב-tags=None ואתחלו self.tags = [] if tags is None else list(tags).",
+            "__str__ מול __repr__: המתודה __str__ מחזירה תיאור קריא למשתמש (נקראת ע״י print(lot) ו-str(lot)), ואילו __repr__ מחזירה ייצוג חד-משמעי למפתח — והיא זו שנקראת אוטומטית כאשר מדפיסים רשימה או מילון של אובייקטים כמו print([lot1, lot2])!"
+          ],
+          "codeBlock": "class SeedLot:\n    def __init__(self, code, region, unit_cost, stock=0):\n        clean_code = code.strip()\n        if not clean_code or unit_cost <= 0 or stock < 0:\n            raise ValueError('Invalid seed lot parameters')\n        self.code = clean_code\n        self.region = region.strip()\n        self.unit_cost = unit_cost\n        self.stock = stock\n\n    def total_value(self):\n        return self.unit_cost * self.stock\n\n    def __str__(self):\n        return f'{self.code} ({self.region}): {self.stock} packs'\n\n    def __repr__(self):\n        return f'SeedLot({self.code!r}, {self.region!r}, {self.unit_cost}, {self.stock})'"
+        },
+        {
+          "heading": "הכלה (Composition), פירוק מודולרי וקומפרהנשן מעל אוספי אובייקטים",
+          "body": "מחלקת מנהל כמו SeedVault מכילה (Composition — יחס 'יש לו') אוסף פנימי של אובייקטים או רשומות, וחושפת מתודות נקיות המבוססות על פירוק למתודות עזר קטנות ועל comprehensions:",
+          "bullets": [
+            "גישה בטוחה עם ברירת מחדל: שליפת פריטים של מעבדה לא קיימת מחזירה מילון ריק {} (או 0 לסכום) במקום לקרוס עם KeyError — וכדי למנוע aliasing חיצוני מחזירים עותק (dict(...)).",
+            "פירוק מחרוזות מובנות: רשומה כמו 'Galilee Lab|SUN:2,BAS:3' מפוצלת תחילה לפי '|' לשם המעבדה ולרצף הפריטים, ואז כל פריט מפוצל לפי ':' לקוד וכמות (int) במתודות עזר קטנות שמתודת העדכון משתמשת בהן.",
+            "קומפרהנשן מעל אובייקטים: איסוף אזורים ייחודיים {lot.region for lot in lots}, סינון קודים זמינים [lot.code for lot in lots if lot.stock > 0], וצבירה למילון {r: sum(l.total_value() for l in lots if l.region == r) for r in regions}."
+          ],
+          "codeBlock": "# קומפרהנשן מעל אוסף אובייקטים:\navailable_codes = sorted([lot.code for lot in vault_lots if lot.stock > 0])\nregions = {lot.region for lot in vault_lots}\nregion_val = {\n    reg: sum(lot.total_value() for lot in vault_lots if lot.region == reg)\n    for reg in regions\n}"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שתי מלכודות OOP נפוצות במבחנים: הדפסת רשימת אובייקטים ו-aliasing",
+        "text": "1) אם הגדרתם רק __str__ ולא __repr__, אז print(obj) ידפיס טקסט יפה, אבל print([obj]) ידפיס <__main__.SeedLot object at 0x...> כי רשימות קוראות ל-__repr__! 2) אם מתודה מחזירה ישירות את המילון הפנימי self._data[k], הקוד הקורא יכול לשנות אותו מבחוץ ולשבור את עקביות האובייקט — החזירו dict(self._data[k])."
+      },
+      "questions": [
+        {
+          "id": "c6141_l12_u6_q1",
+          "type": "single_choice",
+          "difficultyTag": "מתודות קסם — __str__ מול __repr__",
+          "difficultyLevel": "advanced",
+          "prompt": "במחלקה SeedLot הוגדרו המתודות הבאות: __str__ מחזירה 'LOT:SUN' ו-__repr__ מחזירה \"SeedLot('SUN')\". מה ידפיס קטע הקוד הבא?",
+          "codeBlock": "item = SeedLot('SUN')\nprint(item)\nprint([item])",
+          "options": [
+            {
+              "id": "a",
+              "label": "שורה 1: LOT:SUN  |  שורה 2: [SeedLot('SUN')]"
+            },
+            {
+              "id": "b",
+              "label": "שורה 1: LOT:SUN  |  שורה 2: [LOT:SUN]"
+            },
+            {
+              "id": "c",
+              "label": "שורה 1: SeedLot('SUN')  |  שורה 2: [SeedLot('SUN')]"
+            },
+            {
+              "id": "d",
+              "label": "שורה 1: SeedLot('SUN')  |  שורה 2: [LOT:SUN]"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! print(item) מפעילה str(item) -> __str__ ומדפיסה LOT:SUN, ואילו הדפסת רשימה print([item]) מפעילה repr() על כל איבר בתוכה -> __repr__ ומדפיסה [SeedLot('SUN')].",
+          "wrongFeedback": "הבחינו בין הדפסת אובייקט בודד (שמעדיפה __str__, ונופלת ל-__repr__ רק אם __str__ לא הוגדרה) לבין הדפסת מכל כמו list/dict/tuple (שתמיד קוראת ל-__repr__ של האיברים).",
+          "remediation": {
+            "explanation": "בפייתון __str__ נועדה לתצוגה ידידותית למשתמש, ו-__repr__ לייצוג טכני חד-משמעי. מיכלים (list, tuple, dict, set) תמיד ממירים את איבריהם באמצעות repr().",
+            "example": "אם במחלקה הוגדרה רק __repr__ (בלי __str__), אז גם print(item) וגם print([item]) ישתמשו ב-__repr__."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q2",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — מחלקת SeedLot וצבירה בקומפרהנשן",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו שני רכיבים בזיכרון (ללא קבצים):\n(1) המחלקה SeedLot עם __init__(self, code, region, unit_cost, stock=0): מנקים רווחים מ-code ומ-region עם strip(); אם code ריק או region ריק או unit_cost <= 0 או stock < 0 זורקים ValueError; שומרים את ארבע התכונות ב-self. ממשו total_value(self) המחזירה unit_cost * stock, את add_stock(self, qty) המוסיפה qty ל-stock (זורקת ValueError אם qty <= 0) ומחזירה את self.stock המעודכן, ואת __repr__(self) המחזירה f\"SeedLot({self.code!r}, {self.region!r}, {self.unit_cost}, {self.stock})\".\n(2) הפונקציה region_totals(lots, min_stock) המקבלת רשימת אובייקטי SeedLot ומספר שלם min_stock, ומחזירה (באמצעות comprehensions) מילון הממפה כל אזור (region) שיש בו לפחות אצווה אחת עם lot.stock >= min_stock לסכום של lot.total_value() של כל האצוות מאזור זה המקיימות lot.stock >= min_stock.",
+          "starterCode": "class SeedLot:\n    def __init__(self, code, region, unit_cost, stock=0):\n        pass\n\n    def total_value(self):\n        pass\n\n    def add_stock(self, qty):\n        pass\n\n    def __repr__(self):\n        pass\n\ndef region_totals(lots, min_stock):\n    pass\n",
+          "referenceSolution": "class SeedLot:\n    def __init__(self, code, region, unit_cost, stock=0):\n        clean_code = code.strip()\n        clean_region = region.strip()\n        if not clean_code or not clean_region or unit_cost <= 0 or stock < 0:\n            raise ValueError('Invalid SeedLot arguments')\n        self.code = clean_code\n        self.region = clean_region\n        self.unit_cost = unit_cost\n        self.stock = stock\n\n    def total_value(self):\n        return self.unit_cost * self.stock\n\n    def add_stock(self, qty):\n        if qty <= 0:\n            raise ValueError('qty must be positive')\n        self.stock += qty\n        return self.stock\n\n    def __repr__(self):\n        return f'SeedLot({self.code!r}, {self.region!r}, {self.unit_cost}, {self.stock})'\n\ndef region_totals(lots, min_stock):\n    filtered = [lot for lot in lots if lot.stock >= min_stock]\n    regions = {lot.region for lot in filtered}\n    return {\n        reg: sum(lot.total_value() for lot in filtered if lot.region == reg)\n        for reg in regions\n    }\n",
+          "testCases": [
+            {
+              "label": "יצירת SeedLot, ניקוי רווחים ו-__repr__",
+              "expr": "repr(SeedLot(' SUN ', ' Galilee ', 12, 5))",
+              "expected": "\"SeedLot('SUN', 'Galilee', 12, 5)\""
+            },
+            {
+              "label": "add_stock וחישוב total_value",
+              "expr": "(lambda s: (s.add_stock(3), s.total_value()))(SeedLot('BAS', 'Negev', 10, 4))",
+              "expected": "(7, 70)"
+            },
+            {
+              "label": "region_totals עם סינון min_stock וצבירה לפי אזור",
+              "expr": "region_totals([SeedLot('A', 'North', 10, 5), SeedLot('B', 'North', 20, 2), SeedLot('C', 'South', 15, 4), SeedLot('D', 'North', 8, 6)], 4)",
+              "expected": "{'North': 98, 'South': 60}"
+            },
+            {
+              "label": "region_totals כשאין אצוות העומדות בסף",
+              "expr": "region_totals([SeedLot('A', 'North', 10, 1)], 5)",
+              "expected": "{}"
+            }
+          ],
+          "solutionHint": "ב-__init__ נקו רווחים ואמתו תקינות (raise ValueError). ב-region_totals סננו תחילה filtered = [lot for lot in lots if lot.stock >= min_stock], אספו regions = {lot.region for lot in filtered}, והחזירו dict comprehension שסוכם lot.total_value() לכל אזור.",
+          "correctFeedback": "מצוין! מימשתם מחלקה נקייה עם אימות קלט ו-__repr__, ושילבתם קומפרהנשן מסנן וצובר מעל רשימת אובייקטים.",
+          "wrongFeedback": "בדקו: (1) האם ניקיתם רווחים מ-code ומ-region? (2) האם add_stock מחזירה את self.stock החדש? (3) ב-region_totals, אצוות עם stock < min_stock אינן נכנסות לסיכום ואינן יוצרות מפתח במילון!",
+          "remediation": {
+            "explanation": "סינון מוקדם לרשימה filtered מבטיח שאזורים שבהם אף אצווה לא עומדת ב-min_stock כלל לא יופיעו כמפתחות במילון התוצאה.",
+            "example": "בדוגמה השלישית SeedLot('B', 'North', 20, 2) מסוננת החוצה (2 < 4), ולכן North סוכם רק 10*5 + 8*6 = 98."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q3",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — מחלקת SeedVault (הכלה, פירוק רשומות וקומפרהנשן)",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את המחלקה SeedVault המנהלת הקצאות זרעים למעבדות מחקר (בזיכרון בלבד, ללא קבצים):\n- __init__(self, unit_prices): שומרת עותק של מילון המחירים unit_prices ({code: price}) ומאתחלת מבנה פנימי ריק להקצאות.\n- record_shipment(self, record_str): מקבלת מחרוזת בפורמט 'LabName|CODE:qty,CODE:qty' (למשל 'North Lab|SUN:2,BAS:3'). מפרקת את שם המעבדה ואת זוגות הקוד והכמות (מומלץ בעזרת מתודות עזר!). אם המעבדה כבר קיימת, מעדכנת את כמויות הזרעים שלה ואת העלות המצטברת; אם אינה קיימת, יוצרת עבורה רשומה חדשה. מחזירה self (כדי לאפשר שרשור קריאות).\n- get_lab_items(self, lab_name): מחזירה עותק של מילון הפריטים {code: qty} של המעבדה, או {} אם אינה קיימת.\n- get_lab_total(self, lab_name): מחזירה את העלות המצטברת של המעבדה, או 0 אם אינה קיימת.\n- all_distributed_codes(self): מחזירה set של כל קודי הזרעים הייחודיים שחולקו לכלל המעבדות.\n- summary_tuples(self): מחזירה רשימה ממוינת לפי שם מעבדה של רשומות (lab_name, total_cost).",
+          "starterCode": "class SeedVault:\n    def __init__(self, unit_prices):\n        pass\n\n    def record_shipment(self, record_str):\n        pass\n\n    def get_lab_items(self, lab_name):\n        pass\n\n    def get_lab_total(self, lab_name):\n        pass\n\n    def all_distributed_codes(self):\n        pass\n\n    def summary_tuples(self):\n        pass\n",
+          "referenceSolution": "class SeedVault:\n    def __init__(self, unit_prices):\n        self._prices = dict(unit_prices)\n        self._labs = {}\n\n    def _parse_record(self, record_str):\n        lab_part, items_part = record_str.split('|', 1)\n        lab_name = lab_part.strip()\n        pairs = []\n        for token in items_part.split(','):\n            tok = token.strip()\n            if not tok:\n                continue\n            code, qty_str = tok.split(':')\n            pairs.append((code.strip(), int(qty_str.strip())))\n        return lab_name, pairs\n\n    def record_shipment(self, record_str):\n        lab_name, pairs = self._parse_record(record_str)\n        items, total = self._labs.get(lab_name, ({}, 0))\n        for code, qty in pairs:\n            items[code] = items.get(code, 0) + qty\n            total += self._prices[code] * qty\n        self._labs[lab_name] = (items, total)\n        return self\n\n    def get_lab_items(self, lab_name):\n        if lab_name not in self._labs:\n            return {}\n        return dict(self._labs[lab_name][0])\n\n    def get_lab_total(self, lab_name):\n        if lab_name not in self._labs:\n            return 0\n        return self._labs[lab_name][1]\n\n    def all_distributed_codes(self):\n        return {code for items, _ in self._labs.values() for code in items}\n\n    def summary_tuples(self):\n        return sorted([(name, total) for name, (_, total) in self._labs.items()])\n",
+          "testCases": [
+            {
+              "label": "רישום משלוח בודד וחישוב סך עלות",
+              "expr": "SeedVault({'SUN': 10, 'BAS': 5}).record_shipment('North Lab|SUN:2,BAS:3').get_lab_total('North Lab')",
+              "expected": "35"
+            },
+            {
+              "label": "עדכון מצטבר של מעבדה קיימת בשני משלוחים",
+              "expr": "SeedVault({'SUN': 10, 'BAS': 5}).record_shipment('North Lab|SUN:2').record_shipment('North Lab|SUN:1,BAS:4').get_lab_items('North Lab')",
+              "expected": "{'SUN': 3, 'BAS': 4}"
+            },
+            {
+              "label": "איסוף כל הקודים הייחודיים שחולקו למספר מעבדות",
+              "expr": "SeedVault({'SUN': 10, 'BAS': 5, 'THY': 8}).record_shipment('North Lab|SUN:1,THY:2').record_shipment('South Lab|BAS:3,SUN:2').all_distributed_codes()",
+              "expected": "{'SUN', 'BAS', 'THY'}"
+            },
+            {
+              "label": "שאילתה על מעבדה לא קיימת (ברירות מחדל בטוחות)",
+              "expr": "(SeedVault({'SUN': 10}).get_lab_items('Missing'), SeedVault({'SUN': 10}).get_lab_total('Missing'))",
+              "expected": "({}, 0)"
+            },
+            {
+              "label": "רשימת סיכום ממוינת summary_tuples",
+              "expr": "SeedVault({'SUN': 10, 'BAS': 5}).record_shipment('Beta Lab|BAS:2').record_shipment('Alpha Lab|SUN:3').summary_tuples()",
+              "expected": "[('Alpha Lab', 30), ('Beta Lab', 10)]"
+            }
+          ],
+          "solutionHint": "שמרו ב-self._labs מיפוי lab_name -> (items_dict, total_cost). כתבו מתודת עזר _parse_record לפיצול לפי '|' ואז ',' ו-':'. ב-all_distributed_codes השתמשו ב-set comprehension מקונן {code for items, _ in self._labs.values() for code in items}, וב-summary_tuples ב-sorted([(k, t) for k, (_, t) in self._labs.items()]). אל תשכחו return self בסוף record_shipment!",
+          "correctFeedback": "עבודת אינטגרציה ברמה גבוהה! שילבתם OOP והכלה, פירוק מחרוזות מובנות, ברירות מחדל בטוחות, קומפרהנשן מקונן ומניעת aliasing.",
+          "wrongFeedback": "בדקו איזו בדיקה נכשלה: (1) האם record_shipment מחזירה self? (2) האם משלוח שני לאותה מעבדה מצטבר מעל הקיים ולא דורס? (3) האם מעבדה לא קיימת מחזירה {} ו-0? (4) האם summary_tuples ממוינת?",
+          "remediation": {
+            "explanation": "פירוק הבעיה למתודות קטנות (_parse_record, get_lab_items, get_lab_total, all_distributed_codes, summary_tuples) הופך את הקוד לקריא, נטול כפילויות וקל לתחזוקה.",
+            "example": "ב-record_shipment השימוש ב-items, total = self._labs.get(lab_name, ({}, 0)) מטפל באותו קוד נקי הן במעבדה חדשה והן בעדכון מעבדה קיימת."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q4",
+          "type": "spot_error",
+          "difficultyTag": "איתור טעויות — קטע קוד OOP נקי (בדיקת עירנות!)",
+          "difficultyLevel": "exam_level",
+          "prompt": "עיינו בקטע הקוד הנקי הבא של מחלקת Tray וקראו את ארבעת ההיגדים המתארים אותו. האם כל ההיגדים נכונים, או שיש טעות באחד מהם?",
+          "codeBlock": "class Tray:\n    def __init__(self, name, lots=None):\n        self.name = name\n        self._lots = list(lots) if lots is not None else []\n\n    def active_codes(self):\n        return {lot.code for lot in self._lots if lot.stock > 0}\n\n    def snapshot(self):\n        return list(self._lots)",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "השימוש בברירת המחדל lots=None ואתחול רשימה חדשה בתוך __init__ מונעים שיתוף בטעות של אותה רשימה בין שני מופעים שונים של Tray."
+            },
+            {
+              "id": "s2",
+              "text": "העתקת הפרמטר באמצעות list(lots) יוצרת רשימה פנימית נפרדת כך ש-append על הרשימה שהועברה מבחוץ לא ישנה את אורך self._lots."
+            },
+            {
+              "id": "s3",
+              "text": "המתודה active_codes משתמשת ב-set comprehension מעל האובייקטים ב-self._lots ומחזירה קבוצה של כל הקודים הייחודיים בעלי מלאי חיובי."
+            },
+            {
+              "id": "s4",
+              "text": "המתודה snapshot מחזירה עותק רדוד (list(self._lots)), ולכן הוספת פריט לרשימה המוחזרת לא תשנה את הרשימה הפנימית self._lots."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "משפט 1 שגוי: עדיף לכתוב def __init__(self, name, lots=[]): כדי לחסוך שורת תנאי."
+            },
+            {
+              "id": "f2",
+              "label": "משפט 3 שגוי: אי אפשר לגשת לתכונות של אובייקט (lot.code, lot.stock) בתוך set comprehension."
+            },
+            {
+              "id": "f3",
+              "label": "משפט 4 שגוי: list(self._lots) מחזירה מצביע זהה ל-self._lots (aliasing)."
+            }
+          ],
+          "correctFeedback": "מצוין — לא נפלתם במלכודת! כל ארבעת ההיגדים מדויקים לחלוטין וקטע הקוד מממש OOP נקי ובטוח.",
+          "wrongFeedback": "הקוד וכל ארבעת ההיגדים נכונים לגמרי! lots=None מונע mutable default משותף, list(...) יוצר רשימה נפרדת (עותק רדוד), ו-set comprehension עובד חלק על תכונות אובייקטים.",
+          "remediation": {
+            "explanation": "בדפוסי OOP מקצועיים בפייתון: תמיד משתמשים ב-None כברירת מחדל לאוסף mutable, יוצרים עותק בקלט/פלט כדי למנוע aliasing של המיכל, ומשלבים comprehensions לקריאות ויעילות.",
+            "example": "שימו לב לדקות נוספת: list(self._lots) הוא עותק רדוד — הרשימה עצמה נפרדת, אך האובייקטים שבתוכה הם עדיין אותם מופעי SeedLot."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q5",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב OOP, aliasing וקומפרהנשן",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו במדויק אחר יצירת האובייקטים, השינויים והקומפרהנשנים בקטע הקוד הבא, והשלימו את ארבעת הערכים המודפסים:",
+          "codeBlock": "class Packet:\n    def __init__(self, tag, grams):\n        self.tag = tag\n        self.grams = grams\n\np1 = Packet('SAGE', 20)\np2 = Packet('MINT', 35)\np3 = p1\np3.grams += 15\nshelf = [p1, p2, Packet('DILL', 10)]\nheavy = [p.tag for p in shelf if p.grams >= 35]\ntotal_g = sum(p.grams for p in shelf)\nprint(p1.grams, len(heavy), heavy[0], total_g)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "p1.grams = "
+            },
+            {
+              "type": "input",
+              "id": "k1",
+              "placeholder": "מספר",
+              "expected": "35",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "p1.grams"
+            },
+            {
+              "type": "text",
+              "value": " , len(heavy) = "
+            },
+            {
+              "type": "input",
+              "id": "k2",
+              "placeholder": "מספר",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(heavy)"
+            },
+            {
+              "type": "text",
+              "value": " , heavy[0] = "
+            },
+            {
+              "type": "input",
+              "id": "k3",
+              "placeholder": "מחרוזת",
+              "expected": "SAGE",
+              "numeric": false,
+              "ariaLabel": "heavy[0]"
+            },
+            {
+              "type": "text",
+              "value": " , total_g = "
+            },
+            {
+              "type": "input",
+              "id": "k4",
+              "placeholder": "מספר",
+              "expected": "80",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "total_g"
+            }
+          ],
+          "correctFeedback": "מעקב מדויק! p3 = p1 יוצר alias לאותו אובייקט, ולכן p3.grams += 15 משנה את p1.grams מ-20 ל-35! מכאן heavy היא ['SAGE', 'MINT'] (אורך 2, ראשון 'SAGE'), והסכום הוא 35 + 35 + 10 = 80.",
+          "wrongFeedback": "שימו לב לשורה p3 = p1: זו אינה העתקה של אובייקט אלא הפניה לאותו מופע בזיכרון! לכן p1.grams עולה ל-35 ונכנס גם ל-heavy (>= 35).",
+          "remediation": {
+            "explanation": "מופעים של מחלקות בפייתון הם mutable: השמה p3 = p1 גורמת לשני השמות להצביע לאותו מופע בדיוק, ולכן שינוי p3.grams מתבטא מיידית גם ב-p1.grams וב-shelf[0].grams.",
+            "example": "כדי לקבל מופע נפרד יש ליצור אובייקט חדש: p3 = Packet(p1.tag, p1.grams)."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q6",
+          "type": "multi_choice",
+          "difficultyTag": "זיהוי באגים קלאסיים ב-OOP",
+          "difficultyLevel": "advanced",
+          "prompt": "סמנו את כל תיאורי הבאגים הנכונים בכתיבת מחלקות והכלה בפייתון:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "כתיבת def __init__(self, log=[]): self.log = log גורמת לכל המופעים שנוצרים בלי ארגומנט log לשתף אותה רשימה אחת בזיכרון",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "אם בתוך __init__ כותבים stock = 0 במקום self.stock = 0, נוצר משתנה מקומי שנמחק בסיום הבנאי ולא נשמרת תכונה באובייקט",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "החזרת הפניה ישירה למילון פנימי של המחלקה (return self._items) מאפשרת לקוד חיצוני לשנות את המילון ולפגוע באימות הנתונים של המחלקה",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "אימות פרמטרים ב-__init__ באמצעות raise ValueError מבטיח שלא ייווצרו מופעים עם מחיר שלילי או קוד ריק",
+              "correct": true
+            },
+            {
+              "id": "o5",
+              "label": "פייתון מעבירה אוטומטית את self רק ל-__init__ אך אינה מעבירה אותו למתודות רגילות אחרות במחלקה",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! זיהיתם את כל ארבעת באגי ה-OOP המרכזיים (mutable default, שכחת self., חשיפת aliasing פנימי ואימות בבנאי).",
+          "wrongFeedback": "בדקו את o5: פייתון מעבירה אוטומטית את המופע כפרמטר ראשון (self) לכל מתודת מופע במחלקה — לא רק ל-__init__!",
+          "remediation": {
+            "explanation": "ארבעת העקרונות הללו (None לברירת מחדל mutable, שמירה על self., החזרת עותק מגן ואימות ב-__init__) הם אבני היסוד של תכנות מונחה עצמים בטוח בפייתון.",
+            "example": "במקום return self._items כתבו return dict(self._items)."
+          }
+        },
+        {
+          "id": "c6141_l12_u6_q7",
+          "type": "self_explain",
+          "difficultyTag": "שאלת תכנון ופירוק מודולרי (OOP + Comprehensions)",
+          "difficultyLevel": "exam_level",
+          "prompt": "הסבירו בצורה מנומקת ארבע החלטות תכנון בבניית מערכת ניהול מלאי והקצאות (כמו SeedLot + SeedVault): (1) מדוע עדיף לפרק את הלוגיקה למתודות עזר קטנות (פירוק מחרוזת, שליפה בטוחה, עדכון וסיכום) במקום פונקציה אחת ארוכה? (2) מה יתרון ההכלה (Composition) של אובייקטים לעומת ניהול כמה רשימות מקבילות? (3) מדוע חשוב לאמת קלט ב-__init__ ולהימנע מערכי ברירת מחדל mutable? (4) מתי תעדיפו comprehension על פני לולאת for רגילה ומתי להפך?",
+          "placeholder": "התייחסו לכל ארבעת הסעיפים: פירוק מודולרי, הכלה מול רשימות מקבילות, אימות ו-mutable default, ובחירה בין comprehension ללולאת for...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "יתרון הפירוק למתודות עזר קטנות (שימוש חוזר, בדיקות יחידה, מניעת כפילות קוד)",
+              "hintKeywords": [
+                "עזר",
+                "פירוק",
+                "מודולרי",
+                "כפילות",
+                "תחזוקה",
+                "בדיקה",
+                "קריא"
+              ],
+              "modelPoint": "פירוק לפונקציות/מתודות עזר ממוקדות מאפשר שימוש חוזר (למשל מתודת העדכון משתמשת בפירוק המחרוזת), מקל על בדיקה וניפוי שגיאות של כל שלב בנפרד, ומונע כפילות באגים."
+            },
+            {
+              "id": "r2",
+              "label": "יתרון ההכלה (Composition) ואובייקטים על פני רשימות מקבילות",
+              "hintKeywords": [
+                "הכלה",
+                "Composition",
+                "אובייקט",
+                "אינדקס",
+                "סנכרון",
+                "כימוס",
+                "תכונות"
+              ],
+              "modelPoint": "באובייקטים כל התכונות הקשורות (קוד, אזור, מחיר, מלאי) ארוזות יחד במקום להסתמך על סנכרון אינדקסים שביר בין רשימות מקבילות; ההכלה מרכזת גישה ועדכון דרך ממשק מוגן אחד."
+            },
+            {
+              "id": "r3",
+              "label": "אימות קלט ב-__init__ (ValueError) והימנעות מ-mutable default (None)",
+              "hintKeywords": [
+                "ValueError",
+                "אימות",
+                "mutable",
+                "None",
+                "משותף",
+                "שלילי"
+              ],
+              "modelPoint": "אימות ב-__init__ עם raise ValueError מונע היווצרות אובייקטים בלתי תקינים; שימוש ב-None במקום [] או {} בברירת מחדל מונע שיתוף מצב שגוי בין מופעים שונים."
+            },
+            {
+              "id": "r4",
+              "label": "קריטריון הבחירה בין comprehension ללולאת for רגילה",
+              "hintKeywords": [
+                "comprehension",
+                "תופעות לוואי",
+                "קריאות",
+                "אוסף חדש",
+                "for",
+                "לוגיקה"
+              ],
+              "modelPoint": "משתמשים ב-comprehension לבניית רשימה/קבוצה/מילון חדשים באופן תמציתי ונקי (סינון/מיפוי); משתמשים בלולאת for רגילה כשיש תופעות לוואי (עדכון מילון מצטבר, הדפסה) או תנאים/קינונים מורכבים הפוגעים בקריאות."
+            }
+          ],
+          "correctFeedback": "תשובה הנדסית מעולה! כיסיתם מודולריות, הכלה, אימות ושמירת תקינות, ושיקולי קריאות ב-comprehensions.",
+          "wrongFeedback": "ודאו שעניתם במפורש על כל 4 הסעיפים: פירוק למתודות עזר, הכלה מול רשימות מקבילות, אימות + mutable default, ומתי comprehension מול for.",
+          "remediation": {
+            "explanation": "תכנות מונחה עצמים נקי משלב אובייקטים מאומתים, הכלה שמרכזת את אוסף הנתונים, פירוק למתודות עזר ובחירה מושכלת בין comprehension (ליצירת אוסף) ל-for (לעדכון מצב ותופעות לוואי).",
+            "example": "ב-SeedVault: record_shipment משתמשת בלולאת for (כי היא מעדכנת מצב קיים), ואילו all_distributed_codes ו-summary_tuples משתמשות ב-comprehension (כי הן בונות אוסף חדש)."
+          }
         }
       ]
     }
@@ -1413,7 +2368,8 @@
       "remediation": {
         "explanation": "פתיחה ב-'w' מאפסת קובץ קיים לאורך 0 לפני הכתיבה הראשונה. לשמירת תוכן קיים והוספה בסוף חובה להשתמש במצב 'a'.",
         "example": "open('notes.txt', 'a') שומר את השורות הקיימות ומוסיף אחריהן."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l12_r2",
@@ -1445,7 +2401,8 @@
       "remediation": {
         "explanation": "בפייתון סוף קובץ (EOF) אינו זורק שגיאה: read() ו-readline() מחזירות '' (מחרוזת ריקה באורך 0), ו-readlines() מחזירה [] (רשימה ריקה). כמו כן, לשורה אחרונה ללא תו שורה חדשה בסוף הקובץ אין '\\n' בסופה.",
         "example": "לכן לולאת קריאה ידנית נראית כך: line = f.readline(); while line != '': ...; line = f.readline()."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l12_r3",
@@ -1477,7 +2434,8 @@
       "remediation": {
         "explanation": "המתודה write(s) בפייתון 3 מחזירה int המציין כמה תווים נכתבו. לעומתה, writelines(lst) מחזירה None.",
         "example": "f.write('abc\\n') תכתוב 4 תווים ותחזיר 4."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l12_r4",
@@ -1521,7 +2479,8 @@
       "remediation": {
         "explanation": "שילוב של split('-')[0] בתוך set comprehension מאפשר לחלץ בשורה אחת את כל הקידומות הייחודיות מקובץ נתונים.",
         "example": "אילו רצינו את המספרים שבצד ימין, היינו לוקחים int(line.split('-')[1])."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l12_u1_add_r1",
@@ -1535,7 +2494,8 @@
         "explanation": "במצבים 'r', 'w' ו-'r+' הסמן מתחיל בהתחלה; במצב 'a' הסמן מתחיל בסוף הקובץ וכל כתיבה נכתבת לסופו.",
         "example": "open('log.txt', 'a') שומר את כל השורות הקיימות ומוסיף אחריהן."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u1_add_r2",
@@ -1567,7 +2527,8 @@
         "explanation": "ב-b וב-c הצירופים \\t ו-\\n יתפרשו כטאב וירידת שורה; ב-d אין מצב פתיחה בשם 'raw'. רק a (או \"C:\\\\temp\\\\notes.txt\") תקינה.",
         "example": "r'C:\\data\\new.txt' == 'C:\\\\data\\\\new.txt' הוא True."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u2_add_r1",
@@ -1581,7 +2542,8 @@
         "explanation": "זיהוי '' (אורך 0) ב-readline() או [] ב-readlines() הוא הדרך התקנית להבחין שהקובץ הסתיים.",
         "example": "כדי לקרוא את הקובץ שוב יש להחזיר את הסמן להתחלה באמצעות f.seek(0)."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u2_add_r2",
@@ -1613,7 +2575,8 @@
         "explanation": "לולאת for line in f: מומלצת לעיבוד קבצים גדולים כי היא אינה דורשת לאחסן את כל הקובץ בזיכרון בבת אחת.",
         "example": "בשני המקרים יש לנקות שורות בעזרת line.strip() או line.rstrip('\\r\\n')."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u3_add_r1",
@@ -1627,7 +2590,8 @@
         "explanation": "מערכת ההפעלה עצמה מחזיקה חוצץ כתיבה משלה; flush() מעבירה אליו את הנתונים, ורק os.fsync() מאלצת סנכרון פיזי לדיסק.",
         "example": "f.flush() -> ריקון חוצץ פייתון ל-OS; os.fsync(f.fileno()) -> סנכרון פיזי לדיסק."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u3_add_r2",
@@ -1659,7 +2623,8 @@
         "explanation": "בניגוד ל-print(123), המתודה write() של קובץ טקסט דורשת str במפורש וזורקת TypeError עבור int, float או list.",
         "example": "f.write(str(123)) תכתוב '123' ותחזיר 3."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l12_u4_add_r1",
@@ -1696,7 +2661,8 @@
         "same.txt": "art:10\nart:20\n",
         "empty.txt": ""
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l12_u4_add_r2",
@@ -1710,8 +2676,194 @@
         "explanation": "שורות ריקות בקבצים הן מקור קלאסי ל-ValueError בפירוק שדות; בדיקת if not clean: continue לפני split() מונעת את התקלה.",
         "example": "לכן תמיד מנקים clean = line.strip() ובודקים if not clean: continue."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
+    },
+    {
+      "id": "c6141_l12_u5_r1",
+      "unitId": "u5",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "difficultyLevel": "standard",
+      "prompt": "הביטוי {x % 4 for x in [1, 5, 9, 2]} יוצר קבוצה (set) בעלת שני איברים בלבד ({1, 2}), ולא מילון.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! סוגריים מסולסלים ללא נקודתיים יוצרים set comprehension, וכל השאריות 1, 1, 1, 2 מצטמצמות לקבוצה {1, 2} באורך 2.",
+      "wrongFeedback": "בדקו האם יש נקודתיים (key: value) בתוך הסוגריים המסולסלים, וחשבו מהן השאריות של 1, 5, 9, 2 בחלוקה ב-4.",
+      "remediation": {
+        "explanation": "בפייתון {expr for x in seq} הוא set comprehension (ללא כפילויות), ורק {k: v for x in seq} הוא dict comprehension.",
+        "example": "1%4=1, 5%4=1, 9%4=1, 2%4=2 -> {1, 2}."
+      }
+    },
+    {
+      "id": "c6141_l12_u5_r2",
+      "unitId": "u5",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — מלכודת תופעות לוואי",
+      "difficultyLevel": "advanced",
+      "prompt": "מה יהיה הערך של המשתנה res לאחר הרצת הקוד הבא?",
+      "codeBlock": "out = []\nres = [out.append(x * 10) for x in [2, 4, 6]]",
+      "options": [
+        {
+          "id": "a",
+          "label": "[None, None, None]"
+        },
+        {
+          "id": "b",
+          "label": "[20, 40, 60]"
+        },
+        {
+          "id": "c",
+          "label": "None"
+        },
+        {
+          "id": "d",
+          "label": "שגיאת TypeError"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "בול! המתודה list.append() משנה את out במקום ומחזירה None, ולכן ה-list comprehension אוסף [None, None, None] — דוגמה קלאסית מדוע לא משתמשים ב-comprehension לתופעות לוואי!",
+      "wrongFeedback": "מה מחזירה הקריאה out.append(20) עצמה?",
+      "remediation": {
+        "explanation": "list.append() תמיד מחזירה None. לכן [out.append(...) for ...] בונה רשימת None מיותרת. הדרך הנכונה היא res = [x * 10 for x in [2, 4, 6]] או לולאת for רגילה.",
+        "example": "באופן זהה, [print(i) for i in range(3)] מדפיס 0, 1, 2 ומחזיר [None, None, None]."
+      }
+    },
+    {
+      "id": "c6141_l12_u5_r3",
+      "unitId": "u5",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק — dict comprehension משולב",
+      "difficultyLevel": "advanced",
+      "prompt": "עקבו אחר ה-dict comprehension המשלב סינון וביטוי מותנה, והשלימו את התוצאות (מחרוזות ללא מירכאות):",
+      "codeBlock": "d = {'k1': 10, 'k2': 25, 'k3': 15}\nres = {k: ('big' if v >= 20 else 'small') for k, v in d.items() if v > 10}\nprint(len(res), res['k2'], res['k3'])",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "len(res) = "
+        },
+        {
+          "type": "input",
+          "id": "r1",
+          "placeholder": "מספר",
+          "expected": "2",
+          "numeric": true,
+          "tolerance": 0,
+          "ariaLabel": "len(res)"
+        },
+        {
+          "type": "text",
+          "value": " , res['k2'] = "
+        },
+        {
+          "type": "input",
+          "id": "r2",
+          "placeholder": "מחרוזת",
+          "expected": "big",
+          "numeric": false,
+          "ariaLabel": "res['k2']"
+        },
+        {
+          "type": "text",
+          "value": " , res['k3'] = "
+        },
+        {
+          "type": "input",
+          "id": "r3",
+          "placeholder": "מחרוזת",
+          "expected": "small",
+          "numeric": false,
+          "ariaLabel": "res['k3']"
+        }
+      ],
+      "correctFeedback": "מדויק! 'k1' מסונן החוצה (10 אינו גדול ממש מ-10), 'k2' מקבל 'big' (25 >= 20), ו-'k3' מקבל 'small' (15 < 20).",
+      "wrongFeedback": "בדקו את תנאי הסינון v > 10 (גדול ממש — 10 לא נכנס!), ואז את הביטוי המותנה עבור 25 ועבור 15.",
+      "remediation": {
+        "explanation": "ב-dict comprehension אפשר לשים ביטוי מותנה בערך (וגם במפתח) יחד עם סינון if בסוף על d.items().",
+        "example": "המילון המתקבל הוא {'k2': 'big', 'k3': 'small'}."
+      }
+    },
+    {
+      "id": "c6141_l12_u6_r1",
+      "unitId": "u6",
+      "type": "true_false",
+      "difficultyTag": "חיזוק",
+      "difficultyLevel": "standard",
+      "prompt": "במחלקה המוגדרת עם def __init__(self, items=[]): self.items = items, שני מופעים שנוצרים ללא ארגומנט (Box() ו-Box()) מצביעים לאותה רשימה בדיוק בזיכרון.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון! ערך ברירת המחדל [] מוערך פעם אחת בלבד בעת הגדרת הפונקציה __init__, ולכן כל המופעים משתפים אותה רשימה. התיקון הוא items=None.",
+      "wrongFeedback": "מתי פייתון יוצרת את אובייקט ברירת המחדל [] — בכל קריאה ל-__init__ או פעם אחת בזמן הגדרת המחלקה?",
+      "remediation": {
+        "explanation": "ערכי ברירת מחדל של פרמטרים בפייתון נוצרים פעם אחת בעת הרצת הוראת def. עבור אובייקט mutable (list/dict/set) חייבים להשתמש ב-None כברירת מחדל.",
+        "example": "def __init__(self, items=None): self.items = [] if items is None else list(items)."
+      }
+    },
+    {
+      "id": "c6141_l12_u6_r2",
+      "unitId": "u6",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — קומפרהנשן על אובייקטים",
+      "difficultyLevel": "advanced",
+      "prompt": "נתונה רשימת אובייקטים lots עם התכונות code ו-stock: ('A', 4), ('B', 0), ('C', 9). מה תחזיר הפקודה הבאה?",
+      "codeBlock": "res = (sum(lot.stock for lot in lots if lot.stock > 0), [lot.code for lot in lots if lot.stock == 0])",
+      "options": [
+        {
+          "id": "a",
+          "label": "(13, ['B'])"
+        },
+        {
+          "id": "b",
+          "label": "(13, 'B')"
+        },
+        {
+          "id": "c",
+          "label": "(3, ['B'])"
+        },
+        {
+          "id": "d",
+          "label": "(13, ['A', 'C'])"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! סכום המלאי החיובי הוא 4 + 9 = 13, ורשימת הקודים עם מלאי 0 היא ['B'] (רשימה באורך 1).",
+      "wrongFeedback": "בדקו מה סוג התוצאה של [lot.code for ...] (רשימה!) ומה סוכם sum(lot.stock ...) (ערכי stock, לא ספירת איברים).",
+      "remediation": {
+        "explanation": "ביטוי גנרטור בתוך sum(...) מסכם תכונות אובייקטים ביעילות בלי ליצור רשימת ביניים, ו-list comprehension מחזיר תמיד רשימה.",
+        "example": "אילו רצינו רק לספור כמה אובייקטים בעלי מלאי חיובי, היינו כותבים sum(1 for lot in lots if lot.stock > 0)."
+      }
+    },
+    {
+      "id": "c6141_l12_u6_r3",
+      "unitId": "u6",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — גישה בטוחה ב-Composition",
+      "difficultyLevel": "standard",
+      "prompt": "במחלקת SeedVault, מדוע מתודת החיפוש get_lab_total(lab_name) צריכה לבדוק שייכות (או להשתמש ב-get) ולהחזיר 0 כאשר lab_name אינו במילון הפנימי, במקום לכתוב ישירות return self._labs[lab_name][1]?",
+      "options": [
+        {
+          "id": "a",
+          "label": "כדי למנוע שגיאת KeyError במקרה של מעבדה שטרם קיבלה משלוח ולאפשר שימוש בטוח במתודה גם מתוך מתודות עדכון וסיכום"
+        },
+        {
+          "id": "b",
+          "label": "כי בפייתון אסור להשתמש בסוגריים מרובעים [] על מילון בתוך מחלקה"
+        },
+        {
+          "id": "c",
+          "label": "כי return self._labs[lab_name][1] מוחקת אוטומטית את הערך מהמילון"
+        },
+        {
+          "id": "d",
+          "label": "כי מילונים בפייתון מחזירים תמיד None כשמפתח חסר"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון מאוד! גישה ישירה למפתח חסר ב-dict זורקת KeyError; טיפול נקי במפתח חסר עם ערך ברירת מחדל (0 או {}) הופך את הממשק לחסין ושמיש.",
+      "wrongFeedback": "מה קורה בפייתון כשניגשים ל-d[k] עבור מפתח k שאינו קיים במילון d?",
+      "remediation": {
+        "explanation": "בפייתון d[k] זורק KeyError כאשר k לא נמצא, בעוד בדיקת if k not in d או d.get(k, default) מאפשרות להחזיר ערך ברירת מחדל מוסכם (0 או {} או עותק).",
+        "example": "ב-get_lab_total: entry = self._labs.get(lab_name); return 0 if entry is None else entry[1]."
+      }
     }
   ],
-  "sourceVerificationStatus": "approved_student_summary"
+  "sourceVerificationStatus": "verified_exact"
 }

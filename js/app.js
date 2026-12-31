@@ -16,11 +16,19 @@ import { buildExportPrompt } from './prompt-export.js';
 import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, setRenderCourseContext, isolateLtrPlain } from './bidi.js';
 import { renderSyncDialogBody, renderManageDialogBody } from './sync-ui.js';
 import { evaluateLessonReadiness } from './readiness-check.js';
+import { renderTopicMapView, renderFormulaSheetView, renderTopicPracticeView } from './topics-view.js';
+import { renderFlashcardsView } from './flashcards.js';
+import { renderExamSimView } from './exam-sim.js';
+import { renderPastExamsView } from './past-exams.js';
 
 const cache = {
   catalog: null,
   courseIndex: {},
-  lessonData: {}
+  lessonData: {},
+  topics: {},
+  flashcards: {},
+  examSim: {},
+  pastExams: {}
 };
 
 let pendingConfirmAction = null;
@@ -39,6 +47,14 @@ async function fetchJson(path) {
   const res = await fetch(path);
   if (!res.ok) throw new Error(`שגיאה בטעינת ${path} (${res.status})`);
   return res.json();
+}
+
+async function fetchOptionalJson(path, fallback = null) {
+  try {
+    return await fetchJson(path);
+  } catch {
+    return fallback;
+  }
 }
 
 async function getCatalog() {
@@ -78,7 +94,6 @@ async function getCourseIndex(courseId, indexPath) {
   }
   if (!base) throw new Error(`לא נמצא אינדקס עבור הקורס ${courseId}`);
 
-  // Merge any custom imported lessons for this course (ALWAYS 'pending_review' — never auto-marked 'ready')
   const customLessons = Object.values(bundles.lessons || {}).filter((l) => l.courseId === courseId);
   for (const cl of customLessons) {
     const existingIdx = base.lessons.findIndex((l) => l.id === cl.lessonId);
@@ -119,6 +134,112 @@ async function getLessonData(courseId, lessonId, dataPath) {
   return cache.lessonData[key];
 }
 
+async function getTopicsData(courseId) {
+  if (!cache.topics[courseId]) {
+    cache.topics[courseId] = await fetchOptionalJson(`data/courses/${courseId}/topics.json`, { courseId, topics: [], formulas: [] });
+  }
+  return cache.topics[courseId];
+}
+
+async function getFlashcardsData(courseId) {
+  if (!cache.flashcards[courseId]) {
+    cache.flashcards[courseId] = await fetchOptionalJson(`data/courses/${courseId}/flashcards.json`, { courseId, cards: [] });
+  }
+  return cache.flashcards[courseId];
+}
+
+async function getExamSimData(courseId) {
+  if (!cache.examSim[courseId]) {
+    cache.examSim[courseId] = await fetchOptionalJson(`data/courses/${courseId}/exam-sim.json`, { courseId, structureSource: 'no_past_exams_fallback', durationMinutes: 60, sections: [] });
+  }
+  return cache.examSim[courseId];
+}
+
+async function getPastExamsData(courseId) {
+  if (!cache.pastExams[courseId]) {
+    cache.pastExams[courseId] = await fetchOptionalJson(`data/courses/${courseId}/past-exams.json`, { courseId, hasPastExams: false, exams: [], recurringTopics: [] });
+  }
+  return cache.pastExams[courseId];
+}
+
+// Persistent Top Bars: Courses Bar + Study Sub-Bar (NO sidebar anywhere!)
+async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig = null) {
+  const catalog = await getCatalog();
+  const coursesBar = document.getElementById('courses-bar');
+  const subbar = document.getElementById('study-subbar');
+
+  if (coursesBar) {
+    const activeCourses = (catalog.courses || []).filter((c) => c.status === 'active' || c.status === 'pilot_active');
+    coursesBar.innerHTML = `
+      <div class="courses-bar-inner">
+        <a href="#/" class="course-tab-pill ${!activeCourseId ? 'is-active' : ''}">🏠 דף הבית</a>
+        ${activeCourses.map((c) => `
+          <a href="#/course/${encodeURIComponent(c.id)}" class="course-tab-pill ${activeCourseId === c.id ? 'is-active' : ''}">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="tab-code ltr-inline">${escapeHtml(c.code)}</span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (!subbar) return;
+  if (!activeCourseId) {
+    subbar.hidden = true;
+    subbar.innerHTML = '';
+    return;
+  }
+
+  const cidEnc = encodeURIComponent(activeCourseId);
+  const lessonsTabLabel = activeCourseId === '51033' ? '📚 יחידות learnr' : '📚 לפי שיעור';
+  const tabs = [
+    { id: 'topics', href: `#/course/${cidEnc}`, label: '🗺 מפת נושאים' },
+    { id: 'formulas', href: `#/course/${cidEnc}/formulas`, label: '📐 דף נוסחאות' },
+    { id: 'flashcards', href: `#/course/${cidEnc}/flashcards`, label: '🃏 כרטיסיות שינון' },
+    { id: 'exam-sim', href: `#/course/${cidEnc}/exam-sim`, label: '📝 סימולציית מבחן' },
+    { id: 'past-exams', href: `#/course/${cidEnc}/past-exams`, label: '📂 מבחני עבר' },
+    { id: 'lessons', href: `#/course/${cidEnc}/lessons`, label: lessonsTabLabel }
+  ];
+
+  subbar.hidden = false;
+  subbar.innerHTML = `
+    <div class="study-subbar-inner">
+      ${tabs.map((t) => `<a href="${t.href}" class="subbar-tab ${activeSection === t.id ? 'is-active' : ''}">${t.label}</a>`).join('')}
+    </div>
+    ${unitStripConfig ? '<div class="unit-strip" id="active-unit-strip"></div>' : ''}
+  `;
+
+  if (unitStripConfig) {
+    const strip = subbar.querySelector('#active-unit-strip');
+    const lbl = document.createElement('span');
+    lbl.className = 'unit-strip-label';
+    lbl.textContent = 'יחידות השיעור:';
+    strip.appendChild(lbl);
+
+    for (const u of unitStripConfig.units) {
+      const m = computeUnitMastery(u, unitStripConfig.state);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unit-pill-btn' + (u.id === unitStripConfig.activeUnitId ? ' is-current' : '');
+      btn.dataset.unitId = u.id;
+      btn.innerHTML = `
+        <span>${u.number}. ${formatRtlSafeHtml(u.title, { courseId: activeCourseId })}</span>
+        <span class="status-dot ${m.status}" title="סטטוס: ${m.label}" aria-label="${m.label}"></span>
+      `;
+      btn.addEventListener('click', () => unitStripConfig.onSelectUnit(u.id));
+      strip.appendChild(btn);
+    }
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'btn btn-ghost btn-sm';
+    resetBtn.style.marginInlineStart = 'auto';
+    resetBtn.textContent = '↺ איפוס יחידה';
+    resetBtn.addEventListener('click', unitStripConfig.onResetActiveUnit);
+    strip.appendChild(resetBtn);
+  }
+}
+
 // Theme
 function initTheme() {
   const theme = getTheme();
@@ -137,6 +258,17 @@ function updateThemeButton(theme) {
   const isDark = theme === 'dark';
   btn.setAttribute('aria-pressed', String(isDark));
   icon.textContent = isDark ? '☀️' : '🌙';
+}
+
+// Lightbox for tutorial images
+function openImageLightbox(src, alt, caption) {
+  const dlg = document.getElementById('lightbox-dialog');
+  if (!dlg) return;
+  document.getElementById('lightbox-caption').textContent = caption || alt || 'תצוגה מוגדלת';
+  document.getElementById('lightbox-dialog-body').innerHTML = `
+    <img src="${escapeHtml(src)}" alt="${escapeHtml(alt || '')}" style="max-inline-size:100%;max-block-size:74vh;border-radius:8px;background:#fff;" />
+  `;
+  dlg.showModal();
 }
 
 // Native Dialog Helpers
@@ -188,7 +320,14 @@ function setupDialogs() {
   });
 }
 
-function askConfirm(message, onConfirm) {
+function askConfirm(message, onConfirm, opts = {}) {
+  const titleEl = document.getElementById('confirm-dialog-title');
+  const btnEl = document.getElementById('btn-confirm-action');
+  if (titleEl) titleEl.textContent = opts.title || 'אישור איפוס';
+  if (btnEl) {
+    btnEl.textContent = opts.confirmLabel || 'אישור ואיפוס';
+    btnEl.className = opts.variant === 'primary' ? 'btn btn-primary' : 'btn btn-danger';
+  }
   document.getElementById('confirm-dialog-message').textContent = message;
   pendingConfirmAction = onConfirm;
   document.getElementById('confirm-dialog').showModal();
@@ -244,7 +383,7 @@ async function openSourcesDialog() {
       <h3 style="margin:0 0 0.5rem;">מדיניות בחירת מקורות, ספירה ופרטיות</h3>
       <p style="margin:0 0 0.6rem;font-size:0.92rem;color:var(--ink-secondary);">
         נסרקו ${sum.courseFoldersCount} תיקיות קורסים (תאריך מניפסט מסונן: <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span>):
-        <strong>${sum.displayedStudySourcesCount || 0} מקורות לימוד ייחודיים</strong> מוצגים על פני <strong>${sum.lessonsCount || 0} שיעורים/נושאים</strong> (מתוך ${sum.physicalItemsInCourseFolders || sum.filesInCourseFolders} פריטים פיזיים בתיקיות הקורסים בדרייב, לא כולל ${sum.rootFilesSkipped} פריטים בשורש שדולגו).
+        <strong>${sum.displayedStudySourcesCount || 0} מקורות לימוד ייחודיים</strong> מוצגים על פני <strong>${sum.lessonsCount || 0} שיעורים/יחידות</strong>.
         מפתח הקריאה: ${escapeHtml(sum.readingKeyStatus)}.
       </p>
       ${breakdownItems.length > 0 ? `
@@ -267,6 +406,7 @@ async function openReferenceDialog(overrideCourseId) {
   const targetId = overrideCourseId || currentCourseId || (currentLessonContext && currentLessonContext.courseId) || (activeCourses[0] && activeCourses[0].id) || '51102';
   const courseMeta = catalog.courses.find((c) => c.id === targetId) || activeCourses[0];
   const courseIndex = await getCourseIndex(courseMeta.id, courseMeta.indexPath);
+  const topicsData = await getTopicsData(courseMeta.id);
   const ld = (currentLessonContext && currentLessonContext.courseId === courseMeta.id) ? currentLessonContext.lessonData : null;
 
   document.getElementById('reference-dialog-title').textContent =
@@ -275,43 +415,31 @@ async function openReferenceDialog(overrideCourseId) {
     formatRtlSafeHtml(courseIndex.referenceFootnote || `מקור: חומרי הקורס הרשמיים של ${courseIndex.name} (${courseIndex.code})`);
 
   const body = document.getElementById('reference-dialog-body');
+  const dlg = document.getElementById('reference-dialog');
 
   const selectorHtml = `
-    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-block-end:0.9rem;">
-      <label for="ref-course-select" style="font-size:0.86rem;font-weight:700;">הצגת דף עזר לקורס:</label>
-      <select id="ref-course-select" class="inline-select">
-        ${activeCourses.map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === courseMeta.id ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.code)})</option>`).join('')}
-      </select>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;justify-content:space-between;margin-block-end:0.9rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+        <label for="ref-course-select" style="font-size:0.86rem;font-weight:700;">הצגת דף עזר לקורס:</label>
+        <select id="ref-course-select" class="inline-select">
+          ${activeCourses.map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === courseMeta.id ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.code)})</option>`).join('')}
+        </select>
+      </div>
+      <a href="#/course/${encodeURIComponent(courseMeta.id)}/formulas" class="btn btn-secondary btn-sm" id="ref-open-full-formulas">פתיחת דף נוסחאות מלא</a>
     </div>
   `;
 
-  let lessonSection = '';
-  if (ld && Array.isArray(ld.formulaReference) && ld.formulaReference.length > 0) {
-    const lRows = ld.formulaReference.map((f) => `
-      <tr>
-        <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label, { courseId: courseMeta.id })}</td>
-        <td><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId: courseMeta.id })}</span></td>
-        <td style="text-align:start;font-size:0.84rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '', { courseId: courseMeta.id })}</td>
-      </tr>
-    `).join('');
-    lessonSection = `
-      <h3 style="margin:0 0 0.5rem;">עזר לשיעור הפעיל — ${formatRtlSafeHtml(ld.title, { courseId: courseMeta.id })}</h3>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead><tr><th>נושא</th><th>נוסחה / תחביר / מושג</th><th>הערה</th></tr></thead>
-          <tbody>${lRows}</tbody>
-        </table>
-      </div>
-    `;
-  }
+  const allFormulas = (topicsData && Array.isArray(topicsData.formulas) && topicsData.formulas.length > 0)
+    ? topicsData.formulas
+    : (courseIndex.courseFormulas || []).map((f, i) => ({ ...f, id: `cf_${i}` }));
 
-  const allFormulas = courseIndex.courseFormulas || [];
   const courseRows = allFormulas.map((f) => `
     <tr>
       <td style="text-align:start;font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(f.section || '')}</td>
       <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label, { courseId: courseMeta.id })}</td>
       <td><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId: courseMeta.id })}</span></td>
       <td style="text-align:start;font-size:0.82rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '', { courseId: courseMeta.id })}</td>
+      <td><a href="#/course/${encodeURIComponent(courseMeta.id)}/topic-practice?formula=${encodeURIComponent(f.id)}" class="btn btn-primary btn-sm ref-practice-link">תרגל</a></td>
     </tr>
   `).join('');
 
@@ -345,12 +473,10 @@ async function openReferenceDialog(overrideCourseId) {
   body.innerHTML = `
     ${selectorHtml}
     ${courseIndex.varianceConventionNote ? `<p style="margin:0 0 0.85rem;font-size:0.88rem;color:var(--ink-secondary);">${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId: courseMeta.id })}</p>` : ''}
-    ${lessonSection}
     ${courseRows ? `
-      <h3 style="margin:${lessonSection ? '1.15rem' : '0'} 0 0.5rem;">דף עזר מלא — ${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h3>
       <div class="data-table-wrap">
         <table class="data-table">
-          <thead><tr><th>חלק</th><th>נושא</th><th>נוסחה / מושג</th><th>הערה</th></tr></thead>
+          <thead><tr><th>חלק</th><th>נושא</th><th>נוסחה / מושג</th><th>הערה</th><th>תרגול</th></tr></thead>
           <tbody>${courseRows}</tbody>
         </table>
       </div>
@@ -362,8 +488,12 @@ async function openReferenceDialog(overrideCourseId) {
   if (sel) {
     sel.addEventListener('change', () => openReferenceDialog(sel.value));
   }
+  const fullLink = body.querySelector('#ref-open-full-formulas');
+  if (fullLink) fullLink.addEventListener('click', () => dlg.close());
+  body.querySelectorAll('.ref-practice-link').forEach((a) => {
+    a.addEventListener('click', () => dlg.close());
+  });
 
-  const dlg = document.getElementById('reference-dialog');
   if (!dlg.open) dlg.showModal();
 }
 
@@ -398,11 +528,12 @@ function setBreadcrumbs(items) {
   }).join(' ');
 }
 
-// Views
+// === Views ===
 async function renderHome() {
   currentCourseId = null;
   currentLessonContext = null;
   setRenderCourseContext('');
+  await renderTopBars(null);
   const app = document.getElementById('app');
   const catalog = await getCatalog();
   setBreadcrumbs([{ label: 'בחירת קורס' }]);
@@ -414,31 +545,30 @@ async function renderHome() {
   const sum = catalog.inventorySummary;
   app.innerHTML = `
     <section class="hero-banner">
-      <h1>אתר לימוד אינטראקטיבי — סמסטר א׳</h1>
+      <h1>פסיכוקוניציה — מערכת לימוד אינטראקטיבית לסמסטר א׳</h1>
       <p class="hero-lead">
-        מסלול הלמידה: בחירת קורס ← בחירת שיעור/נושא ← טעינה עצלה של החומר הרלוונטי בלבד, הסבר מדורג עם שאלות מקוריות, משוב מידי והסבר חלופי, ומפת חוזקות אישית.
+        בחרו קורס כדי לפתוח מפת נושאים מלאה (כולל שילוב כמה נושאים יחד), דף נוסחאות עם מעבר ישיר לתרגול, כרטיסיות שינון בחזרה מרווחת, סימולציית מבחן ללא משוב תוך כדי ואינדקס מבחני עבר.
       </p>
       <div class="pilot-callout">
         <p>
           <strong>כל ${activeCount} קורסי הסמסטר פעילים וזמינים ללמידה!</strong>
-          כל שיעור נטען בנפרד (טעינה עצלה) רק בעת בחירתו, ההתקדמות נשמרת מקומית בדפדפן, ובסרגל העליון ניתן לסרוק עדכונים אינקרמנטלית או לייבא/לייצא חומרים לשיתוף.
+          בכל שאלה סדר האפשרויות מתערבב אוטומטית בכל כניסה, ההתקדמות והכרטיסיות נשמרות מקומית בדפדפן, וכל השאלות מקוריות לחלוטין.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-          <a href="#/course/51102" class="btn btn-primary">חשיבה סטטיסטית (51102)</a>
           <button type="button" id="home-sync-btn" class="btn btn-secondary">🔄 סריקת עדכונים</button>
         </div>
       </div>
       <div class="inventory-stats">
-        <span class="stat-pill"><strong>${activeCount}</strong> קורסים · <strong>${sum.lessonsCount || 88}</strong> שיעורים/נושאים</span>
-        <span class="stat-pill"><strong>${sum.displayedStudySourcesCount || 142}</strong> מקורות לימוד מוצגים (מתוך ${sum.physicalItemsInCourseFolders || sum.filesInCourseFolders} פריטים פיזיים בדרייב)</span>
-        <span class="stat-pill"><strong>${sum.rootFilesSkipped}</strong> פריטי שורש דולגו</span>
+        <span class="stat-pill"><strong>${activeCount}</strong> קורסים · <strong>${sum.lessonsCount || 0}</strong> יחידות ושיעורים</span>
+        <span class="stat-pill"><strong>${sum.totalQuestionsCount || 0}</strong> שאלות מקוריות (ערבוב תמידי)</span>
+        <span class="stat-pill">מפת נושאים + כרטיסיות שינון + סימולציות מבחן</span>
         <span class="stat-pill">מניפסט מסונן <span class="ltr-inline">${escapeHtml(sum.manifestDate || catalog.updatedAt || '')}</span> · ללא פרטים אישיים</span>
       </div>
     </section>
 
     <div class="section-heading">
-      <h2>תשעת הקורסים בסמסטר</h2>
-      <span>בחרו קורס כדי לראות את רשימת השיעורים, המקורות והפערים</span>
+      <h2>שמונת הקורסים בסמסטר</h2>
+      <span>בחרו קורס כדי לפתוח את מפת הנושאים, הנוסחאות, הכרטיסיות, הסימולציה ומבחני העבר</span>
     </div>
     <section class="courses-grid" id="courses-grid"></section>
   `;
@@ -461,9 +591,9 @@ async function renderHome() {
         ${(c.questionStyles || []).slice(0, 4).map((s) => `<span class="style-chip">${escapeHtml(s)}</span>`).join('')}
       </div>
       <div class="course-card-footer">
-        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} ${c.id === '51184' ? 'נושאים/יחידות' : 'שיעורים'}${c.displayedSourceCount ? ` · ${c.displayedSourceCount} מקורות מוצגים` : ''}` : `${c.folderItemCount} פריטים בתיקייה`}</span>
+        <span class="course-meta">${c.lessonCount ? `${c.lessonCount} ${c.id === '51033' ? 'יחידות learnr' : 'שיעורים'}${c.displayedSourceCount ? ` · ${c.displayedSourceCount} מקורות` : ''}` : `${c.folderItemCount} פריטים`}</span>
         ${isActive
-          ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">${c.id === '51184' ? 'בחירת נושא' : 'בחירת שיעור'}</a>`
+          ? `<a href="#/course/${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">מפת נושאים ←</a>`
           : `<button type="button" class="btn btn-ghost btn-sm" disabled>ממתין לאישור</button>`}
       </div>
     `;
@@ -471,22 +601,143 @@ async function renderHome() {
   }
 }
 
-async function renderCourseView(courseId) {
-  currentCourseId = courseId;
-  currentLessonContext = null;
-  setRenderCourseContext(courseId);
-  const app = document.getElementById('app');
+async function resolveCourse(courseId) {
   const catalog = await getCatalog();
   const courseMeta = catalog.courses.find((c) => c.id === courseId);
   if (!courseMeta) {
     window.location.hash = '#/';
-    return;
+    return null;
   }
-
   const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
+  return { catalog, courseMeta, courseIndex };
+}
+
+async function renderCourseTopicsPage(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'topics');
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
-    { label: `${courseIndex.name} (${courseIndex.code})` }
+    { label: `${courseIndex.name} (${courseIndex.code})` },
+    { label: 'מפת נושאים' }
+  ]);
+  const topicsData = await getTopicsData(courseId);
+  renderTopicMapView(document.getElementById('app'), courseIndex, topicsData, { getLessonData });
+}
+
+async function renderCourseTopicPracticePage(courseId, queryParams) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  const activeTab = queryParams.get('formula') ? 'formulas' : 'topics';
+  await renderTopBars(courseId, activeTab);
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: queryParams.get('formula') ? 'תרגול לפי נוסחה' : 'תרגול לפי נושא' }
+  ]);
+  const topicsData = await getTopicsData(courseId);
+  await renderTopicPracticeView(document.getElementById('app'), courseIndex, topicsData, queryParams, { getLessonData });
+}
+
+async function renderCourseFormulasPage(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'formulas');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'דף נוסחאות' }
+  ]);
+  const topicsData = await getTopicsData(courseId);
+  renderFormulaSheetView(document.getElementById('app'), courseIndex, topicsData);
+}
+
+async function renderCourseFlashcardsPage(courseId, queryParams) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'flashcards');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'כרטיסיות שינון' }
+  ]);
+  const [topicsData, flashcardsData] = await Promise.all([
+    getTopicsData(courseId),
+    getFlashcardsData(courseId)
+  ]);
+  renderFlashcardsView(document.getElementById('app'), courseIndex, topicsData, flashcardsData, queryParams, { askConfirm });
+}
+
+async function renderCourseExamSimPage(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'exam-sim');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'סימולציית מבחן' }
+  ]);
+  const [topicsData, examSimData] = await Promise.all([
+    getTopicsData(courseId),
+    getExamSimData(courseId)
+  ]);
+  renderExamSimView(document.getElementById('app'), courseIndex, topicsData, examSimData, { askConfirm });
+}
+
+async function renderCoursePastExamsPage(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'past-exams');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'מבחני עבר' }
+  ]);
+  const [topicsData, pastExamsData] = await Promise.all([
+    getTopicsData(courseId),
+    getPastExamsData(courseId)
+  ]);
+  renderPastExamsView(document.getElementById('app'), courseIndex, topicsData, pastExamsData);
+}
+
+async function renderCourseLessonsView(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'lessons');
+  const app = document.getElementById('app');
+
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: courseId === '51033' ? 'יחידות learnr (Lesson02–Lesson14)' : 'לפי שיעור' }
   ]);
 
   let totalCourseQ = 0;
@@ -506,7 +757,7 @@ async function renderCourseView(courseId) {
   app.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseIndex.courseId === '51184' ? 'נושאים/יחידות זמינים' : 'שיעורים זמינים'} ללמידה עצלה לפי יחידה.</p>
+      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות learnr מלאות (Lesson02–Lesson14) מתוך קובצי ה-Rmd המקוריים' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}.</p>
       ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">ℹ ${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:1rem;">
         <div class="progress-label-row">
@@ -518,13 +769,13 @@ async function renderCourseView(courseId) {
         </div>
       </div>
       <div class="pilot-callout">
-        <p><strong>${(courseIndex.lessons || []).length} ${courseIndex.courseId === '51184' ? 'נושאים/יחידות פעילים' : 'שיעורים פעילים'}:</strong> לכל יחידה הסבר מדורג לפי המקור הרשמי, שאלות מקוריות, משוב מידי + דוגמה חלופית בטעות, מפת חוזקות ופרומפט נקי.</p>
+        <p><strong>${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות learnr פעילות' : 'שיעורים פעילים'}:</strong> הסברים מפורטים, תמונות והמחשות, שאלות מקוריות עם ערבוב אוטומטי, משוב מידי ומפת חוזקות.</p>
         ${firstReady ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה: ${escapeHtml(getLessonLabel(firstReady))}</a>` : ''}
       </div>
     </section>
 
     <div class="section-heading">
-      <h2>${courseIndex.courseId === '51184' ? 'נושאי הסילבוס והמקורות הרשמיים בקורס' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
+      <h2>${courseId === '51033' ? 'יחידות learnr (Lesson02 עד Lesson14)' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
       <span>כל יחידה נטענת בנפרד (טעינה עצלה) רק בעת פתיחתה</span>
     </div>
     <section class="lesson-list" id="lesson-list"></section>
@@ -583,13 +834,12 @@ async function renderCourseView(courseId) {
 async function renderLessonView(courseId, lessonId) {
   currentCourseId = courseId;
   setRenderCourseContext(courseId);
-  const catalog = await getCatalog();
-  const courseMeta = catalog.courses.find((c) => c.id === courseId);
-  if (!courseMeta) { window.location.hash = '#/'; return; }
-  const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
   const lessonMeta = (courseIndex.lessons || []).find((l) => l.id === lessonId);
   if (!lessonMeta) {
-    window.location.hash = `#/course/${courseId}`;
+    window.location.hash = `#/course/${courseId}/lessons`;
     return;
   }
 
@@ -598,6 +848,24 @@ async function renderLessonView(courseId, lessonId) {
   const state = loadLessonState(courseId, lessonId);
   const activeUnit = lessonData.units.find((u) => u.id === state.activeUnitId) || lessonData.units[0];
   const activeIdx = lessonData.units.findIndex((u) => u.id === activeUnit.id);
+
+  // Top bars with horizontal unit strip (ZERO sidebar!)
+  await renderTopBars(courseId, 'lessons', {
+    units: lessonData.units,
+    activeUnitId: activeUnit.id,
+    state,
+    onSelectUnit: (uid) => {
+      setActiveUnit(courseId, lessonId, uid);
+      renderLessonView(courseId, lessonId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    onResetActiveUnit: () => {
+      askConfirm(`לאפס את כל התשובות ביחידה ${activeUnit.number} (${isolateLtrPlain(activeUnit.title)})?`, () => {
+        resetUnit(courseId, lessonId, activeUnit, lessonData.reinforcementQuestions);
+        renderLessonView(courseId, lessonId);
+      });
+    }
+  });
 
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
@@ -657,8 +925,7 @@ async function renderLessonView(courseId, lessonId) {
     ov.className = 'verification-banner';
     ov.setAttribute('role', 'note');
     ov.innerHTML = `
-      <strong>טיוטה מקומית — ממתין לבדיקה (${lessonMeta.overridesDefault ? 'גובר מקומית על ברירת המחדל בדפדפן זה בלבד' : 'מקומי לדפדפן זה בלבד'}):</strong>
-      ייבוא מקומי אינו מסמן חומר כמוכן ואינו מפרסם את האתר. להשוואה מול ברירת המחדל פתחו חלון פרטי נקי, או הסירו את הטיוטה דרך <strong>📦 ייבוא / ייצוא</strong> בלי לאפס נתוני לימוד.
+      <strong>טיוטה מקומית — ממתין לבדיקה:</strong>
       <ul style="margin:0.45rem 0 0;padding-inline-start:1.2rem;font-size:0.84rem;">${checksList}</ul>
     `;
     app.appendChild(ov);
@@ -677,57 +944,8 @@ async function renderLessonView(courseId, lessonId) {
   `;
   app.appendChild(prog);
 
-  const grid = document.createElement('div');
-  grid.className = 'lesson-grid';
-
-  const sidebar = document.createElement('aside');
-  sidebar.className = 'unit-sidebar';
-  sidebar.setAttribute('aria-label', 'יחידות השיעור');
-  sidebar.innerHTML = `<h2>יחידות לפי סדר השיעור</h2>`;
-  const navList = document.createElement('ul');
-  navList.className = 'unit-nav-list';
-
-  for (const u of lessonData.units) {
-    const m = computeUnitMastery(u, state);
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'unit-nav-btn' + (u.id === activeUnit.id ? ' is-current' : '');
-    btn.innerHTML = `
-      <span class="unit-nav-title">${u.number}. ${formatRtlSafeHtml(u.title)}</span>
-      <span class="status-dot ${m.status}" title="סטטוס: ${m.label}" aria-label="${m.label}"></span>
-    `;
-    btn.addEventListener('click', () => {
-      setActiveUnit(courseId, lessonId, u.id);
-      renderLessonView(courseId, lessonId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    li.appendChild(btn);
-    navList.appendChild(li);
-  }
-  sidebar.appendChild(navList);
-
-  const sideDivider = document.createElement('hr');
-  sideDivider.className = 'sidebar-divider';
-  sidebar.appendChild(sideDivider);
-
-  const sideResetBtn = document.createElement('button');
-  sideResetBtn.type = 'button';
-  sideResetBtn.className = 'btn btn-ghost btn-sm';
-  sideResetBtn.style.inlineSize = '100%';
-  sideResetBtn.textContent = 'איפוס יחידה נוכחית';
-  sideResetBtn.addEventListener('click', () => {
-    askConfirm(`לאפס את כל התשובות ביחידה ${activeUnit.number} (${isolateLtrPlain(activeUnit.title)})?`, () => {
-      resetUnit(courseId, lessonId, activeUnit, lessonData.reinforcementQuestions);
-      renderLessonView(courseId, lessonId);
-    });
-  });
-  sidebar.appendChild(sideResetBtn);
-
-  grid.appendChild(sidebar);
-
   const panel = document.createElement('div');
-  panel.className = 'unit-panel';
+  panel.className = 'unit-panel lesson-grid';
 
   const unitCard = document.createElement('section');
   unitCard.className = 'unit-card';
@@ -782,6 +1000,27 @@ async function renderLessonView(courseId, lessonId) {
       pre.appendChild(code);
       bDiv.appendChild(pre);
     }
+    if (Array.isArray(blk.images) && blk.images.length > 0) {
+      const figWrap = document.createElement('div');
+      figWrap.className = 'lesson-figures';
+      for (const imgObj of blk.images) {
+        const fig = document.createElement('figure');
+        fig.className = 'lesson-figure';
+        const img = document.createElement('img');
+        img.src = imgObj.src;
+        img.alt = imgObj.alt || blk.heading || 'תרשים שיעור';
+        img.loading = 'lazy';
+        img.addEventListener('click', () => openImageLightbox(imgObj.src, imgObj.alt, imgObj.caption));
+        fig.appendChild(img);
+        if (imgObj.caption) {
+          const cap = document.createElement('figcaption');
+          cap.innerHTML = formatRtlSafeHtml(imgObj.caption);
+          fig.appendChild(cap);
+        }
+        figWrap.appendChild(fig);
+      }
+      bDiv.appendChild(figWrap);
+    }
     unitCard.appendChild(bDiv);
   }
 
@@ -816,11 +1055,12 @@ async function renderLessonView(courseId, lessonId) {
 
         const activeM = computeUnitMastery(activeUnit, updated);
         unitCard.querySelector('.unit-header .badge').textContent = activeM.label;
-        const dots = navList.querySelectorAll('.status-dot');
+        const stripDots = document.querySelectorAll('#active-unit-strip .status-dot');
         lessonData.units.forEach((u, ui) => {
+          if (!stripDots[ui]) return;
           const um = computeUnitMastery(u, updated);
-          dots[ui].className = `status-dot ${um.status}`;
-          dots[ui].title = `סטטוס: ${um.label}`;
+          stripDots[ui].className = `status-dot ${um.status}`;
+          stripDots[ui].title = `סטטוס: ${um.label}`;
         });
       }
     );
@@ -867,8 +1107,7 @@ async function renderLessonView(courseId, lessonId) {
   }
 
   panel.appendChild(footerNav);
-  grid.appendChild(panel);
-  app.appendChild(grid);
+  app.appendChild(panel);
 
   const lIdx = courseIndex.lessons.findIndex((l) => l.id === lessonId);
   const lessonNav = document.createElement('div');
@@ -877,7 +1116,7 @@ async function renderLessonView(courseId, lessonId) {
   const nextL = lIdx >= 0 && lIdx < courseIndex.lessons.length - 1 ? courseIndex.lessons[lIdx + 1] : null;
   lessonNav.innerHTML = `
     ${prevL ? `<a href="#/course/${courseId}/lesson/${prevL.id}" class="btn btn-ghost btn-sm">→ ${prevL.displayLabel ? 'הקודם' : 'שיעור קודם'}: ${formatRtlSafeHtml(prevL.title)}</a>` : '<span></span>'}
-    ${nextL ? `<a href="#/course/${courseId}/lesson/${nextL.id}" class="btn btn-secondary btn-sm">${nextL.displayLabel ? 'הבא' : 'שיעור הבא'}: ${formatRtlSafeHtml(nextL.title)} ←</a>` : `<a href="#/course/${courseId}" class="btn btn-secondary btn-sm">חזרה לכל היחידות בקורס</a>`}
+    ${nextL ? `<a href="#/course/${courseId}/lesson/${nextL.id}" class="btn btn-secondary btn-sm">${nextL.displayLabel ? 'הבא' : 'שיעור הבא'}: ${formatRtlSafeHtml(nextL.title)} ←</a>` : `<a href="#/course/${courseId}/lessons" class="btn btn-secondary btn-sm">חזרה לכל היחידות בקורס</a>`}
   `;
   app.appendChild(lessonNav);
 }
@@ -885,15 +1124,15 @@ async function renderLessonView(courseId, lessonId) {
 async function renderMasteryPage(courseId, lessonId) {
   currentCourseId = courseId;
   setRenderCourseContext(courseId);
-  const catalog = await getCatalog();
-  const courseMeta = catalog.courses.find((c) => c.id === courseId);
-  if (!courseMeta) { window.location.hash = '#/'; return; }
-  const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
   const lessonMeta = courseIndex.lessons.find((l) => l.id === lessonId);
-  if (!lessonMeta) { window.location.hash = `#/course/${courseId}`; return; }
+  if (!lessonMeta) { window.location.hash = `#/course/${courseId}/lessons`; return; }
   const lessonData = await getLessonData(courseId, lessonId, lessonMeta.dataPath);
   currentLessonContext = { courseId, lessonId, lessonData };
   const state = loadLessonState(courseId, lessonId);
+  await renderTopBars(courseId, 'lessons');
 
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
@@ -932,15 +1171,15 @@ async function renderMasteryPage(courseId, lessonId) {
 async function renderPracticePage(courseId, lessonId) {
   currentCourseId = courseId;
   setRenderCourseContext(courseId);
-  const catalog = await getCatalog();
-  const courseMeta = catalog.courses.find((c) => c.id === courseId);
-  if (!courseMeta) { window.location.hash = '#/'; return; }
-  const courseIndex = await getCourseIndex(courseId, courseMeta.indexPath);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
   const lessonMeta = courseIndex.lessons.find((l) => l.id === lessonId);
-  if (!lessonMeta) { window.location.hash = `#/course/${courseId}`; return; }
+  if (!lessonMeta) { window.location.hash = `#/course/${courseId}/lessons`; return; }
   const lessonData = await getLessonData(courseId, lessonId, lessonMeta.dataPath);
   currentLessonContext = { courseId, lessonId, lessonData };
   const state = loadLessonState(courseId, lessonId);
+  await renderTopBars(courseId, 'lessons');
 
   const selectedIds = currentPracticeUnitIds && currentPracticeUnitIds.length > 0
     ? currentPracticeUnitIds
@@ -992,13 +1231,28 @@ async function renderPracticePage(courseId, lessonId) {
 }
 
 async function router() {
-  const hash = window.location.hash || '#/';
+  const rawHash = window.location.hash || '#/';
+  const [pathPart, queryStr] = rawHash.split('?');
+  const queryParams = new URLSearchParams(queryStr || '');
+
   try {
-    const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const parts = pathPart.replace(/^#\/?/, '').split('/').filter(Boolean).map((p) => decodeURIComponent(p));
     if (parts.length === 0) {
       await renderHome();
     } else if (parts[0] === 'course' && parts.length === 2) {
-      await renderCourseView(parts[1]);
+      await renderCourseTopicsPage(parts[1]);
+    } else if (parts[0] === 'course' && parts[2] === 'topic-practice') {
+      await renderCourseTopicPracticePage(parts[1], queryParams);
+    } else if (parts[0] === 'course' && parts[2] === 'formulas') {
+      await renderCourseFormulasPage(parts[1]);
+    } else if (parts[0] === 'course' && parts[2] === 'flashcards') {
+      await renderCourseFlashcardsPage(parts[1], queryParams);
+    } else if (parts[0] === 'course' && parts[2] === 'exam-sim') {
+      await renderCourseExamSimPage(parts[1]);
+    } else if (parts[0] === 'course' && parts[2] === 'past-exams') {
+      await renderCoursePastExamsPage(parts[1]);
+    } else if (parts[0] === 'course' && parts[2] === 'lessons') {
+      await renderCourseLessonsView(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'lesson' && parts.length === 4) {
       await renderLessonView(parts[1], parts[3]);
     } else if (parts[0] === 'course' && parts[2] === 'lesson' && parts[4] === 'mastery') {

@@ -1,0 +1,1032 @@
+{
+  "courseId": "51033",
+  "courseName": "יישום ותכנות ב-R",
+  "lessonId": "lesson-11",
+  "lessonNumber": 11,
+  "displayLabel": "Lesson11",
+  "title": "Lesson 11: קורלציה ומודלים לינאריים (Correlation & lm)",
+  "subtitle": "חישוב מקדמי מתאם (cor), מטריצות קורלציה ו-ggcorrplot, בדיקת מובהקות (cor.test), התאמת מודל לינארי (lm), פענוח summary() וזיהוי מגמות לא-לינאריות עם loess ו-subset.",
+  "courseCaveat": null,
+  "verificationNotice": null,
+  "sourceVerificationStatus": "verified_exact",
+  "promptGuidance": "הפרד בבירור בין כיוון ועוצמת המתאם לבין מובהקותו הסטטיסטית (p-value ורווח סמך), הדגש שמתאם אינו סיבתיות, הבהר את סדר הנוסחה y ~ x ב-lm(), והדגם כיצד geom_smooth(method = \"loess\") ו-subset חושפים מגמות לא-לינאריות.",
+  "officialSources": [
+    {
+      "file": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
+      "role": "לומדה רשמית של הקורס",
+      "coverage": "מבוא לקשר לינארי; קורלציה (cor, method, use); טבלת קורלציות ו-ggcorrplot; בדיקת מובהקות (cor.test ופירוש פלט); רגרסיה לינארית (lm, summary, subset, na.action, coefficients); מגמות שאינן לינאריות (loess ומודלים מפוצלים)"
+    }
+  ],
+  "excludedAndGaps": [
+    "כל הדוגמאות, מערכי הנתונים והשאלות ביחידה זו נכתבו מחדש באופן מקורי על תרחישים סינתטיים (מעבדת שינה ואור כחול, שאלון מסוגלות אקדמית וניסוי UX של סרטוני הדרכה), ללא העתקה מ-Lesson11.Rmd."
+  ],
+  "learningObjectives": [
+    "לחשב מתאם פירסון וספירמן בעזרת cor() ולהתמודד נכון עם ערכים חסרים באמצעות הארגומנט use = \"complete.obs\".",
+    "לייצר מטריצת קורלציות מטבלה נומרית בלבד, להציגה ב-ggcorrplot(lab = TRUE) ולהיזהר מהסקת סיבתיות בנוכחות משתנים מתערבים.",
+    "להריץ cor.test() ולפרש את כל רכיבי הפלט: סטטיסטי t, דרגות חופש (n - 2), p-value, רווח סמך ומקדם המתאם.",
+    "להתאים מודל רגרסיה לינארית בעזרת lm(y ~ x, data, subset, na.action), לשלוף מקדמים ולפענח את טבלת summary().",
+    "להבחין בין קשר לינארי (method = \"lm\") לבין מגמה לא-לינארית (method = \"loess\") ולפצל מודלים לפי סף באמצעות subset."
+  ],
+  "formulaReference": [
+    {
+      "label": "חישוב קורלציה וטיפול ב-NA",
+      "formula": "cor(x, y, method = \"pearson\", use = \"complete.obs\")",
+      "note": "ברירות מחדל: method = \"pearson\" (ניתן גם \"spearman\"), use = \"everything\" (מחזיר NA אם יש NA)"
+    },
+    {
+      "label": "מטריצת קורלציות וגרף צבעים",
+      "formula": "mat <- cor(num_df); ggcorrplot::ggcorrplot(mat, lab = TRUE)",
+      "note": "מקבלת טבלה עם עמודות מספריות בלבד; האלכסון שווה 1 והמטריצה סימטרית"
+    },
+    {
+      "label": "מבחן מובהקות לקורלציה",
+      "formula": "ct <- cor.test(x, y); ct$p.value < 0.05",
+      "note": "דרגות החופש הן df = n - 2; אם 0 בתוך רווח הסמך 95% המבחן הדו-זנבי אינו מובהק"
+    },
+    {
+      "label": "מודל רגרסיה לינארית",
+      "formula": "m <- lm(y ~ x, data = df, subset = cond, na.action = \"na.omit\")",
+      "note": "y (תלוי/מנובא) תמיד משמאל לטילדה ~, ו-x (מנבא) מימין"
+    },
+    {
+      "label": "מקדמי הרגרסיה וסיכום המודל",
+      "formula": "m$coefficients[1] (Intercept) | m$coefficients[2] (Slope) | summary(m)",
+      "note": "summary() מדפיסה Residuals, טבלת Coefficients (Estimate, SE, t, p) ו-R-squared"
+    },
+    {
+      "label": "קו מגמה לינארי מול לא-לינארי",
+      "formula": "geom_smooth(method = \"lm\")  |  geom_smooth(method = \"loess\")",
+      "note": "loess (ברירת המחדל) מתאימה עקומה גמישה שחושפת כיפופים ואפקטי סף"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "קורלציה (cor), ערכים חסרים ומטריצת קורלציות (ggcorrplot)",
+      "englishTitle": "Correlation, Missing Values & Correlation Matrices",
+      "summary": "חישוב מקדם המתאם בין שני וקטורים, השוואת pearson ו-spearman, התמודדות עם NA דרך use, הפקת מטריצת קורלציות ותיקוף שאלונים, ומגבלת הקשר מול סיבתיות.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson11",
+        "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
+        "slides": "סעיפים: מבוא; קורלציה (cor, method, use); טבלת קורלציה ו-ggcorrplot",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "הפונקציה cor() — ארגומנטים, method ו-use לערכים חסרים",
+          "body": "מקדם המתאם (Correlation) הוא מדד בין -1 ל-1 המתאר את הכיוון ואת עוצמת הקשר הלינארי בין שני משתנים כמותיים (חיובי = עלייה משותפת, שלילי = מגמות מנוגדות, קרוב ל-0 = היעדר קשר לינארי). ב-R מחשבים אותו באמצעות cor():",
+          "bullets": [
+            "x ו-y: שני וקטורים מספריים באותו אורך (או טבלה אחת המכילה עמודות מספריות בלבד).",
+            "method: ברירת המחדל היא \"pearson\" (מתאם פירסון לינארי); לקשר מונוטוני המבוסס על דירוגים ניתן לציין method = \"spearman\".",
+            "use (המקבילה ל-na.rm): ברירת המחדל היא \"everything\" — בדומה ל-na.rm = FALSE, נוכחות של NA בודד תגרום לכל הפונקציה להחזיר NA! כדי להשמיט תצפיות המכילות ערך חסר לפני החישוב מציינים use = \"complete.obs\"."
+          ],
+          "codeBlock": "# מתאם בין דקות שינה עמוקה לציון שליפה מהזיכרון\nr_pearson <- cor(x = sleep_lab$deep_sleep_min,\n                 y = sleep_lab$recall_score,\n                 use = \"complete.obs\")\n\n# מתאם ספירמן (מבוסס דירוגים)\nr_spearman <- cor(sleep_lab$screen_min,\n                  sleep_lab$melatonin,\n                  method = \"spearman\",\n                  use = \"complete.obs\")"
+        },
+        {
+          "heading": "מטריצת קורלציות, ggcorrplot ובעיית המשתנים המתערבים",
+          "body": "כאשר עובדים עם שאלון רב-פריטים או עם מערך נתונים מרובה משתנים, מעבירים ל-cor() טבלה מסוננת הכוללת עמודות מספריות בלבד (למשל אחרי select()). הפלט הוא מטריצה ריבועית בעלת שתי תכונות קבועות:",
+          "bullets": [
+            "האלכסון הראשי שווה תמיד ל-1 (המתאם של כל משתנה עם עצמו).",
+            "המטריצה סימטרית סביב האלכסון: cor(A, B) זהה ל-cor(B, A), ולכן די לקרוא משולש אחד מעל או מתחת לאלכסון.",
+            "הצגה גרפית עם חבילת ggcorrplot: הפקודה ggcorrplot(cor_mat, lab = TRUE) מציירת מפת חום צבעונית (אדום למתאם חיובי, כחול לשלילי, לבן לקרוב ל-0) עם הערכים המספריים בתוך כל תא. זוהי דרך מצוינת לתקף שאלון (פריטים שאמורים למדוד אותו מושג יתאמו בחוזקה).",
+            "ביקורת מתודולוגית חיונית: קורלציה אינה מוכיחה סיבתיות! אם במטריצה הדמוגרפית רואים שמשתנה X קשור בחוזקה גם לגיל, להשכלה או לצריכת קפאין, ייתכן שהקשר בין X ל-Y הוא עקיף בלבד ונובע ממשתנה מתערב (Confounder)."
+          ],
+          "codeBlock": "library(ggcorrplot)\n\n# בחירת עמודות מספריות בלבד לפני חישוב מטריצת הקורלציות\nnum_df <- sleep_lab %>%\n  select(deep_sleep_min, recall_score, screen_min, melatonin, caffeine_mg)\n\ncor_mat <- cor(num_df, use = \"complete.obs\")\nggcorrplot(cor_mat, lab = TRUE)"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שתי טעויות נפוצות ב-cor() — עמודת טקסט בטבלה וכתיבת na.rm = TRUE",
+        "text": "בניגוד ל-mean() ו-sd(), הפונקציה cor() אינה מקבלת את הארגומנט na.rm = TRUE — כתיבת na.rm = TRUE בתוך cor() תגרום לשגיאה! חייבים להשתמש ב-use = \"complete.obs\". בנוסף, הזנת טבלה שמכילה אפילו עמודה אחת של טקסט או פקטור (כמו participant_id או gender) לתוך cor(df) תכשיל את החישוב בשגיאת 'x' must be numeric."
+      },
+      "questions": [
+        {
+          "id": "q51033_l11_u1_1",
+          "type": "single_choice",
+          "difficultyTag": "טיפול בערכים חסרים ושיטת מתאם ב-cor()",
+          "difficultyLevel": "advanced",
+          "prompt": "בווקטורים screen_min ו-melatonin יש תצפית אחת חסרה (NA). חוקרת רוצה לחשב ביניהם מתאם ספירמן (מונוטוני) ולהתעלם מהתצפית החסרה. איזו פקודה תעבוד ללא שגיאה ותחזיר מספר תקין?",
+          "options": [
+            {
+              "id": "a",
+              "label": "cor(screen_min, melatonin, method = \"spearman\", use = \"complete.obs\")"
+            },
+            {
+              "id": "b",
+              "label": "cor(screen_min, melatonin, method = \"spearman\", na.rm = TRUE)"
+            },
+            {
+              "id": "c",
+              "label": "cor(screen_min, melatonin, method = \"spearman\", use = \"everything\")"
+            },
+            {
+              "id": "d",
+              "label": "cor(screen_min, melatonin, type = \"spearman\", drop_na = TRUE)"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! ב-cor() הארגומנט לשיטה הוא method = \"spearman\", והארגומנט לטיפול בערכים חסרים הוא use = \"complete.obs\" (ולא na.rm = TRUE). ברירת המחדל use = \"everything\" הייתה מחזירה NA.",
+          "wrongFeedback": "היזכרו איזה ארגומנט מחליף את na.rm בפונקציה cor(), ומה מחזירה ברירת המחדל \"everything\" כשקיים NA.",
+          "remediation": {
+            "explanation": "הארגומנטים הרשמיים של cor() הם x, y, use ו-method. כתיבת na.rm = TRUE זורקת שגיאת ארגומנט לא מוכר, ואילו use = \"everything\" מחזירה NA.",
+            "example": "cor(c(1, 2, NA, 4), c(2, 4, 6, 8), use = \"complete.obs\") מחזירה 1."
+          }
+        },
+        {
+          "id": "q51033_l11_u1_2",
+          "type": "multi_choice",
+          "difficultyTag": "תכונות מטריצת קורלציות ו-ggcorrplot",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת בנתה טבלה num_df בת 5 עמודות מספריות של שאלון מסוגלות אקדמית והריצה mat <- cor(num_df, use = \"complete.obs\") ולאחריה ggcorrplot(mat, lab = TRUE). סמנו את כל ההיגדים הנכונים:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "ממדי המטריצה mat הם 5 שורות על 5 עמודות, וכל 5 התאים שעל האלכסון הראשי שווים בדיוק ל-1.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "המטריצה סימטרית, כך שהערך בשורה 2 עמודה 4 זהה לערך בשורה 4 עמודה 2.",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "אם בטבלה הייתה נשארת גם עמודת מחרוזת (כגון department), הפקודה cor(num_df) הייתה מחזירה שגיאה.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "הארגומנט lab = TRUE בתוך ggcorrplot() מחשב אוטומטית p-values ומסיר מהגרף כל מתאם שאינו מובהק.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! המטריצה ריבועית (5x5), אלכסון של 1, סימטרית, ודורשת עמודות מספריות בלבד. lab = TRUE פשוט מדפיס את התוויות המספריות של מקדמי המתאם על גבי התאים הצבעוניים.",
+          "wrongFeedback": "בדקו מה בדיוק עושה הארגומנט lab = TRUE ב-ggcorrplot() (קיצור של labels — הצגת הערכים בתוך כל משבצת).",
+          "remediation": {
+            "explanation": "cor() מחשבת רק מקדמי מתאם r (לא p-values). ב-ggcorrplot(), הארגומנט lab = TRUE מציג את ערכי r המעוגלים בתוך המשבצות הצבעוניות.",
+            "example": "בדיקת מובהקות של כל מתאם נעשית באמצעות cor.test()."
+          }
+        },
+        {
+          "id": "q51033_l11_u1_3",
+          "type": "fill_blank",
+          "difficultyTag": "בניית צינור למטריצת קורלציות ואיור",
+          "difficultyLevel": "standard",
+          "prompt": "השלימו את הקוד המסיר את עמודת הטקסט id מהטבלה sleep_lab, מחשב מטריצת קורלציות תוך התעלמות מערכים חסרים, ומצייר אותה עם ערכים מספריים:",
+          "codeBlock": "num_sleep <- ______(sleep_lab, -id)\ncor_mat <- cor(num_sleep, ___ = \"complete.obs\")\n__________(cor_mat, lab = TRUE)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "הסרת עמודת id: "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "פונקציית בחירת עמודות",
+              "expected": "select",
+              "caseInsensitive": false,
+              "ariaLabel": "פונקציית dplyr לבחירה או הסרה של עמודות"
+            },
+            {
+              "type": "text",
+              "value": "(sleep_lab, -id)  |  ארגומנט ה-NA ב-cor: "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "שם ארגומנט",
+              "expected": "use",
+              "caseInsensitive": false,
+              "ariaLabel": "שם הארגומנט ב-cor לטיפול בערכים חסרים"
+            },
+            {
+              "type": "text",
+              "value": " = \"complete.obs\"  |  פונקציית הציור: "
+            },
+            {
+              "type": "input",
+              "id": "b3",
+              "placeholder": "פונקציית גרף קורלציה",
+              "expected": "ggcorrplot",
+              "caseInsensitive": false,
+              "ariaLabel": "שם הפונקציה לציור מטריצת קורלציות"
+            },
+            {
+              "type": "text",
+              "value": "(cor_mat, lab = TRUE)"
+            }
+          ],
+          "correctFeedback": "כל הכבוד! select(..., -id) מנקה עמודות לא-מספריות, use = \"complete.obs\" מטפלת ב-NA, ו-ggcorrplot() מציירת את מפת החום עם תוויות.",
+          "wrongFeedback": "בדקו את שלוש הפונקציות/ארגומנטים: בחירת עמודות ב-dplyr (select), טיפול ב-NA ב-cor (use), וציור המטריצה (ggcorrplot).",
+          "remediation": {
+            "explanation": "לפני הפעלת cor() על טבלה חייבים להסיר עמודות טקסט/מזהה עם select(). לאחר מכן ggcorrplot(mat, lab = TRUE) ממחישה מיד אילו קשרים חזקים חיוביים או שליליים.",
+            "example": "אם יש כמה עמודות טקסט, כותבים select(df, -id, -group) או בוחרים במפורש רק את העמודות המספריות."
+          }
+        },
+        {
+          "id": "q51033_l11_u1_4",
+          "type": "matching",
+          "difficultyTag": "מיפוי פונקציות ופרמטרים בקורלציה",
+          "difficultyLevel": "standard",
+          "prompt": "התאימו בין כל ביטוי R לבין המשמעות או ההשפעה שלו:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "cor(x, y, use = \"everything\")",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "cor(x, y, use = \"complete.obs\")",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "cor(x, y, method = \"spearman\")",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "ggcorrplot(cor_mat, lab = TRUE)",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t2",
+              "label": "משמיט תצפיות עם NA לפני החישוב ומחזיר את המתאם על הנתונים השלמים"
+            },
+            {
+              "id": "t4",
+              "label": "מצייר מפת חום צבעונית של מטריצת קורלציות עם הערכים המספריים בכל תא"
+            },
+            {
+              "id": "t1",
+              "label": "ברירת המחדל — תחזיר NA אם קיים אפילו ערך חסר אחד באחד הווקטורים"
+            },
+            {
+              "id": "t3",
+              "label": "מחשב מתאם מבוסס דירוגים (מונוטוני) במקום מתאם פירסון לינארי"
+            }
+          ],
+          "correctFeedback": "מצוין! הבחנה מדויקת בין ברירת המחדל \"everything\", הפתרון ל-NA \"complete.obs\", מתאם ספירמן והצגת המטריצה ב-ggcorrplot.",
+          "wrongFeedback": "השוו בין \"everything\" (שאינה מתעלמת מ-NA) לבין \"complete.obs\" (שמשמיטה שורות חסרות), ובין \"spearman\" ל-ggcorrplot.",
+          "remediation": {
+            "explanation": "כל ארגומנט ב-cor() שולט בהיבט אחר: method בשיטת החישוב, ו-use בהתנהגות מול NA.",
+            "example": "אם cor(a, b) מחזירה NA למרות שיש עשרות מספרים תקינים, הוספת use = \"complete.obs\" תפתור זאת מיד."
+          }
+        },
+        {
+          "id": "q51033_l11_u1_5",
+          "type": "self_explain",
+          "difficultyTag": "ביקורת מתודולוגית — משתנים מתערבים במטריצת קורלציות",
+          "difficultyLevel": "exam_level",
+          "prompt": "במחקר תצפיתי על 500 מבוגרים נמצא מתאם חזק r = 0.68 בין צריכת קפאין יומית לבין ציוני ערנות בוקר. אולם כשחישבו מטריצת קורלציות רחבה יותר, התגלה שצריכת הקפאין מתואמת בחוזקה גם עם שעות שינה (r = -0.62), גיל (r = 0.55) ועומס עבודה (r = 0.60), ושכל אלה מתואמים גם עם הערנות. הסבירו במילים שלכם: (1) מדוע מטריצת הקורלציות מציבה סימן שאלה על המסקנה ש\"קפאין גורם לערנות\", (2) כיצד קשור לכך העיקרון \"קורלציה אינה סיבתיות\", ו-(3) מה יידרש (או מה אפשר לבדוק) כדי לבודד קשר ישיר.",
+          "placeholder": "הסבירו את בעיית המשתנים המתערבים במטריצה, ההבחנה בין מתאם לסיבתיות וכיצד להתקדם...",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "זיהוי משתנים מתערבים (קשר עקיף): הקשר החזק של קפאין עם גיל, שינה ועומס עבודה מרמז שהקשר לערנות עשוי להיות עקיף או מוסבר על ידי משתנה שלישי.",
+              "hintKeywords": [
+                "עקיף",
+                "מתערב",
+                "משתנה שלישי",
+                "גיל",
+                "שינה",
+                "גורמים נוספים"
+              ],
+              "modelPoint": "מאחר שמשתנים דמוגרפיים והתנהגותיים נוספים מתואמים גם עם קפאין וגם עם ערנות, ייתכן שהקשר בין קפאין לערנות עקיף ומושפע ממשתנים מתערבים."
+            },
+            {
+              "id": "r2",
+              "label": "עקרון קורלציה אינה סיבתיות: מחקר מתאמי/תצפיתי מודד השתנות משותפת בלבד ואינו מוכיח ששינוי בקפאין הוא שגורם לשינוי בערנות.",
+              "hintKeywords": [
+                "סיבתיות",
+                "לא סיבתיות",
+                "השתנות משותפת",
+                "תצפיתי"
+              ],
+              "modelPoint": "קורלציה מעידה על השתנות משותפת בלבד ואינה מוכיחה סיבתיות או כיווניות סיבתית."
+            },
+            {
+              "id": "r3",
+              "label": "הצעת המשך מתודולוגית: ניסוי מבוקר עם הקצאה אקראית (מניפולציה של קפאין) או שליטה סטטיסטית במשתנים הנוספים (כגון רגרסיה מרובה).",
+              "hintKeywords": [
+                "ניסוי",
+                "הקצאה אקראית",
+                "רגרסיה מרובה",
+                "בקרה",
+                "פיקוח"
+              ],
+              "modelPoint": "כדי לבחון סיבתיות דרוש ניסוי מבוקר עם הקצאה אקראית, וברמת הניתוח ניתן להכניס משתנים נוספים לרגרסיה מרובה."
+            }
+          ],
+          "correctFeedback": "ניתוח מתודולוגי מצוין! חיברתם ישירות בין הממצא בטבלת הקורלציות לבעיית המשתנים המתערבים ולצורך בניסוי או בבקרה.",
+          "wrongFeedback": "ודאו שהתייחסתם לשלושת הצירים: המשתנים המתערבים במטריצה (קשר עקיף), העיקרון שקורלציה אינה סיבתיות, ודרך לבחון קשר ישיר.",
+          "remediation": {
+            "explanation": "מטריצת קורלציות רחבה אינה רק כלי תיאורי — היא גם מנגנון בקרה שחושף האם המשתנה שמעניין אותנו סבוך במשתנים מתערבים אחרים.",
+            "example": "בדיוק כפי שבמחקרי רווחה והכנסה מתגלה שהכנסה מתואמת גם עם גיל, השכלה ומצב משפחתי."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "בדיקת מובהקות הקורלציה (cor.test) ופירוש הפלט",
+      "englishTitle": "Correlation Significance Testing with cor.test()",
+      "summary": "התמודדות עם רעש דגימה, הרצת cor.test(), פענוח סטטיסטי t, דרגות חופש (n - 2), p-value, רווח סמך 95% ומקדם המתאם, וגישה תכנותית לשדות הפלט.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson11",
+        "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
+        "slides": "סעיף: בדיקת מובהקות (cor.test, df = n - 2, רווח סמך, p.value < sig_level)",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "מדוע צריך cor.test() וכיצד קוראים כל שורה בפלט?",
+          "body": "מקדם מתאם שמחושב ממדגם מושפע הן מהמתאם האמיתי באוכלוסייה והן מרעש דגימה אקראי. לכן כדי להסיק על האוכלוסייה בודקים את השערת האפס (H0: אין קשר לינארי באוכלוסייה, כלומר rho = 0) בעזרת הפונקציה cor.test():",
+          "bullets": [
+            "סטטיסטי t ודרגות חופש (df): מובהקות הקורלציה מבוססת על מבחן t, כאשר מספר דרגות החופש הוא תמיד df = n - 2 (מספר זוגות התצפיות השלמות פחות 2).",
+            "p-value: ההסתברות לקבל במדגם מתאם קיצוני כמו שקיבלנו (או יותר, בבדיקה דו-זנבית כברירת מחדל) אם באוכלוסייה אין כל קשר. בודקים בקוד באמצעות res$p.value < 0.05.",
+            "95 percent confidence interval: רווח הסמך למתאם באוכלוסייה. כלל זהב: אם 0 נמצא בתוך רווח הסמך (קצה תחתון שלילי וקצה עליון חיובי), לא ניתן לדחות את H0 ברמת אלפא 0.05! אם שני הקצוות באותו סימן (0 מחוץ לרווח), המתאם מובהק.",
+            "sample estimates — cor: בשורה התחתונה מודפס מקדם המתאם עצמו (אותו ערך ש-cor() הייתה מחזירה)."
+          ],
+          "codeBlock": "ct <- cor.test(x = sleep_lab$screen_min, y = sleep_lab$recall_score)\nprint(ct)\n\n# בדיקה לוגית ישירה מול רמת המובהקות\nsig_level <- 0.05\nct$p.value < sig_level\n\n# שליפת הערכים המרכזיים מתוך האובייקט\nct$estimate   # מקדם המתאם r\nct$conf.int   # רווח הסמך 95%"
+        }
+      ],
+      "pitfallBox": {
+        "title": "טעות חשיבה קריטית — לבלבל בין סימן של r לבין מובהקות!",
+        "text": "כאשר פלט cor.test() מציג r = -0.14 ו-p-value = 0.51 (ורווח סמך [-0.51, 0.28]), סטודנטים רבים מתבלבלים ובוחרים ב\"המתאם שלילי במובהק\" רק כי המספר שלילי! כאשר p >= 0.05, המסקנה היחידה היא שהמתאם אינו שונה במובהק מאפס — הסימן השלילי במדגם עשוי לנבוע מרעש אקראי בלבד."
+      },
+      "questions": [
+        {
+          "id": "q51033_l11_u2_1",
+          "type": "calculation",
+          "difficultyTag": "דרגות חופש ואחוז שונות מוסברת מ-cor.test",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת הריצה cor.test() על מדגם מלא של n = 28 נבדקים לבדיקת הקשר בין דקות חשיפה לאור כחול לרמת המלטונין, וקיבלה מקדם מתאם פירסון r = -0.65 (p < 0.001). חשבו: (1) כמה דרגות חופש (df) יודפסו בפלט של cor.test(), ו-(2) מהו מקדם ההסבר R^2 (הפרופורציה של השונות המוסברת, בין 0 ל-1)?",
+          "fields": [
+            {
+              "id": "df_cor",
+              "label": "דרגות החופש df בפלט cor.test()",
+              "expected": 26,
+              "tolerance": 0.01,
+              "unit": "דרגות חופש",
+              "trapChecks": [
+                {
+                  "value": 27,
+                  "tolerance": 0.01,
+                  "message": "27 הוא n - 1 (מתאים למבחן t למדגם בודד). במבחן קורלציה cor.test() דרגות החופש הן תמיד n - 2 = 28 - 2 = 26!"
+                },
+                {
+                  "value": 28,
+                  "tolerance": 0.01,
+                  "message": "28 הוא גודל המדגם n; דרגות החופש במבחן קורלציה הן n - 2 = 26."
+                }
+              ]
+            },
+            {
+              "id": "r2_val",
+              "label": "מקדם ההסבר R^2 (בין 0 ל-1)",
+              "expected": 0.4225,
+              "tolerance": 0.005,
+              "unit": "פרופורציה",
+              "trapChecks": [
+                {
+                  "value": -0.4225,
+                  "tolerance": 0.005,
+                  "message": "R^2 הוא ריבוע של r, ולכן הוא תמיד אי-שלילי! (-0.65)^2 = +0.4225."
+                },
+                {
+                  "value": 42.25,
+                  "tolerance": 0.5,
+                  "message": "השאלה מבקשת פרופורציה בין 0 ל-1 (0.4225), לא אחוזים (42.25%)."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! ב-cor.test() דרגות החופש הן df = n - 2 = 26, ו-R^2 = (-0.65)^2 = 0.4225 (כלומר 42.25% מהשונות משותפת/מוסברת).",
+          "wrongFeedback": "זכרו שתי נוסחאות מרכזיות: במבחן קורלציה df = n - 2, ומקדם ההסבר הוא r בריבוע (תמיד חיובי).",
+          "remediation": {
+            "explanation": "בקורלציה אומדים שני פרמטרים של הקו (קבוע ושיפוע), ולכן df = n - 2. העלאת r = -0.65 בריבוע מבטלת את הסימן השלילי ונותנת 0.4225.",
+            "example": "אילו n = 20 ו-r = 0.5, נקבל df = 18 ו-R^2 = 0.25."
+          }
+        },
+        {
+          "id": "q51033_l11_u2_2",
+          "type": "single_choice",
+          "difficultyTag": "פענוח מלא של פלט cor.test()",
+          "difficultyLevel": "exam_level",
+          "prompt": "התבוננו בפלט הבא של cor.test() מניסוי שבו נמדדו רמת לחץ וציון יצירתיות ב-24 נבדקים. איזה זוג ערכים מייצג נכונה את מקדם המתאם (r) ואת ה-p-value, ומהי המסקנה?",
+          "codeBlock": "Pearson's product-moment correlation\ndata:  lab$stress and lab$creativity\nt = -0.6632, df = 22, p-value = 0.5141\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.5146  0.2797\nsample estimates:\n    cor \n-0.1400",
+          "options": [
+            {
+              "id": "a",
+              "label": "מקדם המתאם הוא -0.1400, ה-p-value הוא 0.5141, והמסקנה היא שהקשר אינו שונה במובהק מאפס (0 אף כלול ברווח הסמך)."
+            },
+            {
+              "id": "b",
+              "label": "מקדם המתאם הוא -0.6632, ה-p-value הוא 0.5141, והמסקנה היא שיש קשר שלילי חזק אך לא מובהק."
+            },
+            {
+              "id": "c",
+              "label": "מקדם המתאם הוא -0.1400, ה-p-value הוא 0.5141, והמסקנה היא שהמתאם קטן במובהק מאפס כי ערכו שלילי."
+            },
+            {
+              "id": "d",
+              "label": "מקדם המתאם הוא -0.5146, ה-p-value הוא 0.2797, וניתן לדחות את השערת האפס."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! -0.6632 הוא סטטיסטי t, המספרים [-0.5146, 0.2797] הם רווח הסמך 95% (הכולל את 0), מקדם המתאם מופיע תחת sample estimates: cor = -0.1400, ומאחר ש-p = 0.5141 > 0.05 הקשר אינו מובהק.",
+          "wrongFeedback": "הבחינו בין ארבעת המספרים בפלט: t (סטטיסטי המבחן), p-value (מובהקות), רווח הסמך (שני קצוות) ו-sample estimates: cor (המתאם עצמו).",
+          "remediation": {
+            "explanation": "בפלט cor.test() ערך הקורלציה עצמו מופיע תמיד בשורה האחרונה תחת cor. כאשר p > 0.05 וגם 0 נמצא בתוך רווח הסמך, לא דוחים את H0.",
+            "example": "אם רווח הסמך הוא [-0.51, 0.28], הערך 0 נמצא בתוכו — התאמה מושלמת לכך ש-p > 0.05."
+          }
+        },
+        {
+          "id": "q51033_l11_u2_3",
+          "type": "spot_error",
+          "difficultyTag": "זיהוי שגיאת פירוש בפלט cor.test()",
+          "difficultyLevel": "exam_level",
+          "prompt": "קראו את דוח הניתוח שכתב סטודנט לאחר הרצת cor.test() על מדגם בן 30 משתתפים (r = -0.18, t = -0.97, df = 28, p-value = 0.34, 95% CI = [-0.51, 0.19]). האם הדוח מדויק כולו, או שיש בו טעות?",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "המבחן בוצע על 30 זוגות תצפיות, ולכן בפלט הופיעו 28 דרגות חופש (df = n - 2)."
+            },
+            {
+              "id": "s2",
+              "text": "השערת האפס שנבדקה בברירת המחדל הדו-זנבית היא שאין קשר לינארי בין שני המשתנים באוכלוסייה (rho = 0)."
+            },
+            {
+              "id": "s3",
+              "text": "מאחר שמקדם המתאם שהתקבל במדגם הוא שלילי (r = -0.18), ניתן להסיק שהמתאם באוכלוסייה קטן במובהק מאפס ולדחות את השערת האפס."
+            },
+            {
+              "id": "s4",
+              "text": "רווח הסמך של 95% נע מ--0.51 ועד +0.19, כלומר הוא חוצה את הערך 0."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "מאחר ש-p-value = 0.34 גדול מ-0.05 (ורווח הסמך כולל את 0), לא ניתן לדחות את השערת האפס ואין להסיק שהמתאם קטן במובהק מאפס למרות ש-r שלילי במדגם."
+            },
+            {
+              "id": "f2",
+              "label": "מספר דרגות החופש עבור 30 משתתפים ב-cor.test() אמור להיות 29 ולא 28."
+            },
+            {
+              "id": "f3",
+              "label": "רווח סמך שחוצה את 0 מעיד תמיד שההשערה האלטרנטיבית הוכחה ברמת ביטחון 95%."
+            }
+          ],
+          "correctFixId": "f1",
+          "correctFeedback": "כל הכבוד! זיהיתם את הטעות הקלאסית: סימן שלילי של r במדגם אינו מספיק לקבוע שהקשר קטן במובהק מאפס כאשר p = 0.34 > 0.05.",
+          "wrongFeedback": "חפשו משפט שמסיק מובהקות רק לפי הסימן של r תוך התעלמות מ-p-value = 0.34 ומרווח הסמך שכולל את 0.",
+          "remediation": {
+            "explanation": "מובהקות נקבעת לפי p-value < alpha (ושקול לכך ש-0 מחוץ לרווח הסמך הדו-צדדי), לא לפי השאלה האם r שונה בדיוק מ-0 במדגם.",
+            "example": "במדגם אקראי מתוך אוכלוסייה שבה rho = 0, כמעט תמיד נקבל r קצת חיובי או קצת שלילי (כמו -0.18) בגלל רעש דגימה."
+          }
+        },
+        {
+          "id": "q51033_l11_u2_4",
+          "type": "true_false",
+          "difficultyTag": "קשר בין רווח סמך 95% למובהקות דו-זנבית",
+          "difficultyLevel": "advanced",
+          "prompt": "בפלט של cor.test() דו-זנבי עם רמת ביטחון 95% (alpha = 0.05), אם רווח הסמך הוא [-0.12, 0.41], פירוש הדבר ש-p-value חייב להיות גדול מ-0.05 ולא ניתן לדחות את השערת האפס.",
+          "correctAnswer": "true",
+          "correctFeedback": "נכון מאוד! קיימת דואליות מדויקת בין רווח סמך 95% לבין מבחן דו-זנבי ברמת alpha = 0.05: כיוון ש-0 נמצא בתוך [-0.12, 0.41], H0 אינה נדחית ו-p > 0.05.",
+          "wrongFeedback": "בדקו האם הערך 0 (ערך השערת האפס של המתאם) נמצא בתוך הקטע [-0.12, 0.41] או מחוצה לו.",
+          "remediation": {
+            "explanation": "אם 0 כלול ברווח הסמך 95%, הערך 0 הוא אומדן סביר ל-rho ולכן אי-אפשר לדחות H0: rho = 0 ברמת אלפא 0.05.",
+            "example": "לעומת זאת, אילו רווח הסמך היה [0.14, 0.62], שני הקצוות חיוביים (0 מחוץ לרווח), ולכן p < 0.05."
+          }
+        },
+        {
+          "id": "q51033_l11_u2_5",
+          "type": "multi_choice",
+          "difficultyTag": "עבודה תכנותית עם אובייקט cor.test()",
+          "difficultyLevel": "advanced",
+          "prompt": "הרצנו את השורה res <- cor.test(df$x, df$y). סמנו את כל ההיגדים הנכונים לגבי עבודה עם האובייקט res בקוד R:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "הביטוי res$p.value < 0.05 מחזיר TRUE אם הקורלציה מובהקת ברמת אלפא 0.05 ו-FALSE אחרת.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "אין צורך להריץ קודם cor(df$x, df$y) כדי לדעת את ערך המתאם, כי cor.test() מחשבת ומציגה אותו גם תחת res$estimate.",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "השורה print(res) תציג את ערך t, דרגות החופש, ה-p-value, רווח הסמך וערך המתאם יחד.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "אפשר להזין ל-cor.test() טבלה שלמה בת 10 עמודות ולקבל מיד מטריצה של כל ה-p-values בבת אחת.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! res$p.value, res$estimate ו-print(res) מספקים גישה ישירה לכל נתוני המבחן. לעומת זאת, cor.test() עובדת על זוג וקטורים x ו-y בלבד (בניגוד ל-cor() שמקבלת גם טבלה).",
+          "wrongFeedback": "הבחינו בין cor() (שיכולה לקבל טבלה ולהחזיר מטריצה) לבין cor.test() (שבודקת זוג וקטורים x ו-y בכל פעם).",
+          "remediation": {
+            "explanation": "cor.test(x, y) מקבלת שני וקטורים ומחזירה רשימה (htest) עם שדות כמו p.value, statistic, parameter, conf.int ו-estimate.",
+            "example": "אם רוצים p-value לכל זוג עמודות בטבלה, צריך להריץ cor.test() בלולאה או באמצעות חבילה ייעודית."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "רגרסיה לינארית (lm), פלט summary() ומגמות לא-לינאריות",
+      "englishTitle": "Linear Regression (lm), summary() Output & Non-Linear Trends",
+      "summary": "התאמת מודל לינארי ב-lm(y ~ x), שימוש ב-subset וב-na.action, פירוש מלא של summary() (Residuals, Coefficients, R-squared), הבדלים מ-cor.test(), וזיהוי לא-לינאריות בעזרת loess.",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson11",
+        "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
+        "slides": "סעיפים: רגרסיה לינארית (lm, formula, subset, na.action); פלט הרגרסיה (summary); מגמות שאינן לינאריות (loess ומודלים מפוצלים)",
+        "auxiliaryFile": null,
+        "gaps": []
+      },
+      "explanationBlocks": [
+        {
+          "heading": "בניית מודל לינארי עם lm() ופענוח פלט summary()",
+          "body": "בעוד קורלציה מתארת את חוזק הקשר בין שני משתנים בלבד, רגרסיה לינארית מתאימה משוואת ישר (y_hat = Intercept + Slope * x) שמאפשרת לנבא ערכי y עבור ערכי x חדשים וגם להתרחב לרגרסיה מרובה (עם כמה מנבאים). ב-R משתמשים ב-lm():",
+          "bullets": [
+            "formula (y ~ x): המשתנה התלוי/המנובא (y) נכתב תמיד משמאל ל-~, והמשתנה המנבא/הבלתי-תלוי (x) מימין.",
+            "data, subset ו-na.action: הארגומנט subset מאפשר להגביל את ההתאמה לתת-קבוצה (למשל subset = age_yrs <= 30, מקביל ל-filter() לפני המודל); ציון na.action = \"na.omit\" מבטיח השמטת שורות עם NA (בעוד na.action = \"na.fail\" יעצור את המודל בשגיאה אם קיים NA).",
+            "שליפת מקדמים: model$coefficients[1] מחזיר את הקבוע (Intercept — נקודת החיתוך עם ציר Y כאשר x = 0), ו-model$coefficients[2] מחזיר את השיפוע (קצב השינוי ב-y על כל עלייה של יחידה אחת ב-x).",
+            "פענוח summary(model): מציג ארבעה חלקים — Call (הנוסחה שהורצה), Residuals (סטיות התצפיות מהקו הישר), טבלת Coefficients (Estimate, Std. Error, t value, Pr(>|t|) וכוכביות מובהקות ***), ובחלק התחתון את Multiple R-squared (אחוז השונות המוסברת של המודל)."
+          ],
+          "codeBlock": "# ניבוי ציון שליפה מהזיכרון לפי דקות שינה עמוקה\nm_all <- lm(recall_score ~ deep_sleep_min,\n            data = sleep_lab,\n            na.action = \"na.omit\")\n\nsummary(m_all)\nintercept <- m_all$coefficients[1]\nslope     <- m_all$coefficients[2]\n\n# מודל מוגבל לתת-קבוצה (משתתפים מתחת לגיל 30)\nm_young <- lm(recall_score ~ deep_sleep_min,\n              data = sleep_lab,\n              subset = age_yrs <= 30,\n              na.action = \"na.omit\")"
+        },
+        {
+          "heading": "זיהוי מגמות לא-לינאריות עם loess ופיצול מודלים לפי סף",
+          "body": "לעיתים קו ישר יחיד (geom_smooth(method = \"lm\")) מחמיץ את הסיפור האמיתי בנתונים — למשל בניסוי UX שבו הארכת סרטון הדרכה מעלה הבנה עד 90 שניות, אך מעבר ל-90 שניות ההקשבה יורדת או מתייצבת. במקרה כזה איור הנתונים קריטי:",
+          "bullets": [
+            "עקומת loess: הפקודה geom_smooth(method = \"loess\") (שהיא גם ברירת המחדל של geom_smooth() ללא ארגומנטים) מציירת עקומה גמישה ובלתי-לינארית שמגלה מיד כיפופים, רוויה או צורת U הפוכה.",
+            "מסקנה מתודולוגית חיונית: היעדר קשר לינארי מובהק ב-lm() אינו אומר שאין קשר בין המשתנים — ייתכן שקיים קשר חזק שאינו לינארי!",
+            "פיצול לפי סף עם subset: כאשר תרשים loess מצביע על נקודת מפנה (למשל משך 90 שניות), ניתן להריץ שני מודלי lm() נפרדים — אחד עם subset = duration <= 90 ואחד עם subset = duration > 90 — ולהשוות ישירות בין השיפועים שלהם (coefficients[2])."
+          ],
+          "codeBlock": "# בדיקה חזותית של קו ישר מול עקומת loess גמישה\nggplot(ux_df, aes(x = duration_sec, y = completion_rate)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"loess\", color = \"blue\")\n\n# פיצול המודל לפני ואחרי נקודת הסף 90 שניות\nm_short <- lm(completion_rate ~ duration_sec, data = ux_df, subset = duration_sec <= 90)\nm_long  <- lm(completion_rate ~ duration_sec, data = ux_df, subset = duration_sec > 90)\nc(m_short$coefficients[2], m_long$coefficients[2])"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שימו לב — היפוך y ~ x ופרשנות מובהקות ה-Intercept מול השיפוע",
+        "text": "שתי טעויות קלאסיות ב-lm(): (1) כתיבת lm(x ~ y) במקום lm(y ~ x) תיתן משוואה הפוכה לגמרי עם שיפוע ויחידות שגויים; (2) ב-summary(model), העובדה ששורת ה-(Intercept) מובהקת (***) מעידה רק שנקודת החיתוך ב-x = 0 שונה מאפס — המבחן המרכזי לקשר הלינארי בין המשתנים הוא מובהקות שורת השיפוע (שם המשתנה המנבא), המקבילה למובהקות של cor.test()."
+      },
+      "questions": [
+        {
+          "id": "q51033_l11_u3_1",
+          "type": "calculation",
+          "difficultyTag": "ניבוי ערך וחישוב שייר (Residual) מפלט lm()",
+          "difficultyLevel": "advanced",
+          "prompt": "התאמתם מודל lm(recall_score ~ deep_sleep_min, data = sleep_lab) וקיבלתם בפלט summary(): Intercept = 18.5 ושיפוע deep_sleep_min = 0.45. (1) מהו ציון השליפה המנובא (y_hat) עבור נבדק שישן 40 דקות שינה עמוקה? (2) אם ציון השליפה שנמדד בפועל לאותו נבדק היה 41, מהו השייר (Residual = y - y_hat) שלו?",
+          "fields": [
+            {
+              "id": "y_hat",
+              "label": "הציון המנובא y_hat עבור 40 דקות",
+              "expected": 36.5,
+              "tolerance": 0.05,
+              "unit": "נקודות",
+              "trapChecks": [
+                {
+                  "value": 18,
+                  "tolerance": 0.05,
+                  "message": "חישבתם רק 0.45 * 40 = 18 ושכחתם להוסיף את הקבוע (Intercept = 18.5)!"
+                },
+                {
+                  "value": 740.45,
+                  "tolerance": 0.5,
+                  "message": "החלפתם בין הקבוע לשיפוע (18.5 * 40 + 0.45)! זכרו: Intercept הוא הקבוע, והשיפוע מוכפל ב-x."
+                }
+              ]
+            },
+            {
+              "id": "resid_val",
+              "label": "השייר (Residual = y_obs - y_hat)",
+              "expected": 4.5,
+              "tolerance": 0.05,
+              "unit": "נקודות",
+              "trapChecks": [
+                {
+                  "value": -4.5,
+                  "tolerance": 0.05,
+                  "message": "הפכתם את סדר החיסור! שייר מוגדר כנצפה פחות מנובא: 41 - 36.5 = +4.5."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! המשוואה היא y_hat = 18.5 + 0.45 * 40 = 36.5, והשייר הוא y - y_hat = 41 - 36.5 = +4.5 (הנבדק הצליח ב-4.5 נקודות יותר מתחזית הקו הישר).",
+          "wrongFeedback": "הציבו x = 40 במשוואה y_hat = Intercept + Slope * x, ואז חשבו Residual = נצפה (41) פחות מנובא.",
+          "remediation": {
+            "explanation": "במודל לינארי y_hat = b0 + b1 * x: b0 הוא ה-Intercept (18.5) ו-b1 הוא השיפוע (0.45). השייר (Residual) מודד את סטיית התצפית האמיתית מהקו הישר: e = y - y_hat.",
+            "example": "שייר חיובי (+4.5) פירושו שהנקודה נמצאת מעל קו הרגרסיה; שייר שלילי פירושו שהיא מתחת לקו."
+          }
+        },
+        {
+          "id": "q51033_l11_u3_2",
+          "type": "single_choice",
+          "difficultyTag": "תחביר lm(), כיוון הנוסחה ושליפת שיפוע",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת רוצה לנבא את ציון הלחץ (stress_idx, המשתנה התלוי) על סמך מספר שעות העבודה השבועי (work_hrs, המשתנה המנבא), רק עבור עובדים בעלי ותק של לפחות 3 שנים (tenure >= 3), תוך השמטת שורות עם NA ושמירת השיפוע במשתנה b1. איזה קטע קוד מבצע זאת בדיוק?",
+          "options": [
+            {
+              "id": "a",
+              "label": "m <- lm(stress_idx ~ work_hrs, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- m$coefficients[2]"
+            },
+            {
+              "id": "b",
+              "label": "m <- lm(work_hrs ~ stress_idx, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- m$coefficients[2]"
+            },
+            {
+              "id": "c",
+              "label": "m <- lm(stress_idx ~ work_hrs, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- m$coefficients[1]"
+            },
+            {
+              "id": "d",
+              "label": "m <- lm(stress_idx ~ work_hrs, data = emp_df, filter = tenure >= 3, na.rm = TRUE); b1 <- m$slope"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מצוין! הנוסחה היא תלוי ~ מנבא (stress_idx ~ work_hrs), הסינון הפנימי הוא subset, הטיפול ב-NA הוא na.action = \"na.omit\", והשיפוע נמצא תמיד במקום השני m$coefficients[2] (בעוד [1] הוא ה-Intercept).",
+          "wrongFeedback": "בדקו שלושה פרטים: מי משמאל לטילדה ~ (המנובא stress_idx), מה שם ארגומנט הסינון ב-lm() (subset), ובאיזה אינדקס ב-coefficients נמצא השיפוע ([1] או [2]).",
+          "remediation": {
+            "explanation": "בווקטור m$coefficients האיבר הראשון [1] הוא תמיד (Intercept), והאיבר השני [2] הוא שיפוע המנבא הראשון.",
+            "example": "אם כותבים lm(work_hrs ~ stress_idx), מקבלים ניבוי של שעות עבודה לפי לחץ — ההפך ממה שהתבקש."
+          }
+        },
+        {
+          "id": "q51033_l11_u3_3",
+          "type": "cloze_paragraph",
+          "difficultyTag": "פסקת השלמה — lm(), summary() ו-loess",
+          "difficultyLevel": "advanced",
+          "prompt": "השלימו את המונחים החסרים בפסקה המתארת בניית מודלים לינאריים ובדיקת מגמות לא-לינאריות ב-R:",
+          "wordBank": [
+            "y ~ x",
+            "x ~ y",
+            "summary",
+            "subset",
+            "loess",
+            "na.fail"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "כדי להתאים מודל רגרסיה לינארית המנבא משתנה תלוי y מתוך משתנה מנבא x, מעבירים לפונקציה lm() את הנוסחה "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו...",
+                "y ~ x",
+                "x ~ y"
+              ],
+              "expected": "y ~ x",
+              "ariaLabel": "תחביר הנוסחה ב-lm"
+            },
+            {
+              "type": "text",
+              "value": ". כדי לקבל את טבלת המקדמים המלאה כולל טעויות תקן, ערכי t, ערכי p ו-R-squared מריצים על אובייקט המודל את הפונקציה "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "פונקציית סיכום",
+              "expected": [
+                "summary",
+                "summary()"
+              ],
+              "caseInsensitive": false,
+              "ariaLabel": "הפונקציה המדפיסה את פלט הרגרסיה המלא"
+            },
+            {
+              "type": "text",
+              "value": ". אם חושדים שהקשר אינו קו ישר, אפשר להמחיש זאת בגרף באמצעות geom_smooth(method = \""
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו...",
+                "loess",
+                "na.fail"
+              ],
+              "expected": "loess",
+              "ariaLabel": "שיטת ההחלקה הלא-לינארית ב-geom_smooth"
+            },
+            {
+              "type": "text",
+              "value": "\"), ולפצל את המודל הלינארי לתתי-טווחים באמצעות הארגומנט "
+            },
+            {
+              "type": "input",
+              "id": "b4",
+              "placeholder": "ארגומנט סינון",
+              "expected": "subset",
+              "caseInsensitive": false,
+              "ariaLabel": "הארגומנט ב-lm לסינון תת-קבוצה"
+            },
+            {
+              "type": "text",
+              "value": "."
+            }
+          ],
+          "correctFeedback": "מצוין! שלטתם בכל רכיבי העבודה עם lm(), summary(), geom_smooth(method = \"loess\") ו-subset.",
+          "wrongFeedback": "בדקו: y ~ x (תלוי משמאל), summary() לפלט המלא, \"loess\" לקו מתעגל, ו-subset להגבלת השורות במודל.",
+          "remediation": {
+            "explanation": "שילוב של lm(), summary() ו-geom_smooth(method = \"loess\") מאפשר גם לאמוד משוואה מדויקת וגם לוודא חזותית שהנחת הלינאריות אכן הולמת את הנתונים.",
+            "example": "אם loess מתעגל בצורה חדה בנקודה x = 90, שני מודלי lm עם subset = x <= 90 ו-subset = x > 90 חושפים את שני השיפועים השונים."
+          }
+        },
+        {
+          "id": "q51033_l11_u3_4",
+          "type": "ordering",
+          "difficultyTag": "תהליך עבודה לזיהוי ופיצול קשר לא-לינארי",
+          "difficultyLevel": "advanced",
+          "prompt": "בניסוי UX אתם חושדים שהקשר בין אורך סרטון הדרכה לבין שיעור השלמת משימה משתנה מעבר לנקודת סף. סדרו את חמשת השלבים הבאים בסדר המחקרי-תכנותי הנכון:",
+          "items": [
+            {
+              "id": "s1",
+              "label": "התאמת מודל לינארי כולל אחד lm(completion ~ duration, data = ux_df) ובחינת summary() שלו."
+            },
+            {
+              "id": "s2",
+              "label": "ציור תרשים פיזור עם geom_point() והוספת עקומה גמישה geom_smooth(method = \"loess\") כדי לבדוק חזותית האם הקשר מתעגל."
+            },
+            {
+              "id": "s3",
+              "label": "זיהוי נקודת המפנה (הסף, למשל 90 שניות) שבה שיפוע העקומה משתנה בחדות."
+            },
+            {
+              "id": "s4",
+              "label": "התאמת שני מודלי lm() נפרדים בעזרת הארגומנט subset — אחד עבור duration <= 90 ואחד עבור duration > 90."
+            },
+            {
+              "id": "s5",
+              "label": "שליפת שני השיפועים (coefficients[2]) ובדיקת המובהקות שלהם בכל תת-טווח כדי להשוות את המגמות."
+            }
+          ],
+          "correctOrder": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "correctFeedback": "מושלם! בדיוק כך חוקרים מזהים אפקט סף: מתחילים במודל כולל, מאיירים עם loess כדי לגלות את הכיפוף, מאתרים את הסף, מפצלים עם subset ומשווים בין השיפועים.",
+          "wrongFeedback": "חשבו מה צריך לבצע כדי לגלות את נקודת המפנה (איור עם loess) לפני שניתן להגדיר את תנאי ה-subset ולשלוף את השיפועים המפוצלים.",
+          "remediation": {
+            "explanation": "בלי לבחון גרף עם loess, אי אפשר לדעת אם קשר חלש ב-lm() נובע מחוסר קשר או מקשר שמשנה כיוון/נעצר אחרי סף מסוים.",
+            "example": "אם עד 90 שניות השיפוע הוא +0.40 ומעל 90 שניות השיפוע הוא -0.02, מודל יחיד מערבב שתי תופעות שונות."
+          }
+        },
+        {
+          "id": "q51033_l11_u3_5",
+          "type": "multi_choice",
+          "difficultyTag": "השוואה מעמיקה בין קורלציה לרגרסיה לינארית",
+          "difficultyLevel": "exam_level",
+          "prompt": "סמנו את כל ההיגדים הנכונים לגבי ההבדלים והקשרים בין cor.test() לבין lm() + summary() ב-R:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "ברגרסיה פשוטה עם מנבא יחיד (y ~ x), ערך ה-p של השיפוע ב-summary(lm(...)) זהה לערך ה-p של cor.test(x, y).",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "בניגוד ל-cor(), מודל lm() מאפשר ליצור תחזיות מספריות עבור ערכי x חדשים וגם להוסיף יותר ממנבא אחד (רגרסיה מרובה).",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "אם מודל lm(y ~ x) יוצא לא מובהק עם R-squared קרוב ל-0, עדיין ייתכן שקיים בין x ל-y קשר חזק אך לא-לינארי (כגון קשת או פרבולה).",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "אם שורת ה-(Intercept) ב-summary(lm(y ~ x)) מסומנת בשלוש כוכביות (***), פירוש הדבר בהכרח שיש קשר לינארי מובהק בין x ל-y.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! הבחנה חדה: ה-Intercept רק בודק האם y שונה מ-0 כאשר x = 0; מובהקות הקשר הלינארי נבחנת בשורת השיפוע (שהיא שקולה ל-cor.test() ברגרסיה פשוטה).",
+          "wrongFeedback": "בדקו היטב מה בודק ה-Intercept (נקודת המפגש עם ציר Y) לעומת שורת השיפוע (הקשר בין x ל-y).",
+          "remediation": {
+            "explanation": "גם כשאין שום קשר בין x ל-y (שיפוע 0, p = 0.90), אם ציוני y נעים סביב 70, ה-Intercept יהיה ~70 ומובהק מאוד (***) — פשוט כי 70 רחוק מ-0!",
+            "example": "כדי לדעת אם המשתנים קשורים לינארית, בודקים תמיד את ה-p-value של שורת המנבא (השיפוע), לא של ה-Intercept."
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcementQuestions": [
+    {
+      "id": "q51033_l11_u1_r1",
+      "unitId": "u1",
+      "type": "true_false",
+      "difficultyTag": "חיזוק — סימטריה ואלכסון במטריצת קורלציה",
+      "difficultyLevel": "standard",
+      "prompt": "בכל מטריצת קורלציות המופקת באמצעות cor(num_df), הערכים לאורך האלכסון הראשי שווים ל-1 משום שכל משתנה נמצא במתאם מושלם עם עצמו.",
+      "correctAnswer": "true",
+      "correctFeedback": "נכון מאוד! cor(x, x) = 1 תמיד, ולכן האלכסון הראשי מורכב כולו מ-1.",
+      "wrongFeedback": "חשבו מהו המתאם של משתנה כלשהו עם עצמו — תמיד +1.",
+      "remediation": {
+        "explanation": "במטריצת קורלציות השורה ה-i והעמודה ה-i מייצגות את אותו המשתנה, ולכן תא (i, i) שווה ל-1.",
+        "example": "ב-ggcorrplot() כל האלכסון צבוע בצבע האדום החזק ביותר עם הערך 1."
+      }
+    },
+    {
+      "id": "q51033_l11_u1_r2",
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — פירוש ערך קורלציה חלש במטריצה",
+      "difficultyLevel": "advanced",
+      "prompt": "במטריצת קורלציות של שאלון רווחה נמצאו ארבעת המתאמים הבאים מול ציון הסיפוק הכללי: עניין (+0.72), שיעמום (-0.68), עייפות (-0.09) ואופטימיות (+0.81). איזה משתנה קשור לסיפוק הכללי בקשר הלינארי החלש ביותר?",
+      "options": [
+        {
+          "id": "a",
+          "label": "עייפות (r = -0.09), משום שערכו המוחלט הוא הקרוב ביותר ל-0."
+        },
+        {
+          "id": "b",
+          "label": "שיעמום (r = -0.68), משום שהוא המספר השלילי הקטן ביותר."
+        },
+        {
+          "id": "c",
+          "label": "עניין (r = +0.72), משום שהוא קטן מ-+0.81."
+        },
+        {
+          "id": "d",
+          "label": "אופטימיות (r = +0.81), משום שהיא קרובה ל-1."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! חוזק הקשר נמדד לפי הערך המוחלט |r| (המרחק מ-0). |-0.68| = 0.68 הוא קשר שלילי חזק מאוד, ואילו |-0.09| = 0.09 הוא הקשר החלש ביותר.",
+      "wrongFeedback": "זכרו שמתאם שלילי כמו -0.68 הוא קשר חזק (בכיוון הפוך), ולא קשר חלש! הקשר החלש ביותר הוא זה שהכי קרוב ל-0.",
+      "remediation": {
+        "explanation": "הסימן (+/-) מציין את כיוון הקשר, והגודל המוחלט |r| מציין את חוזקו. ערכים קרובים ל-0 מצביעים על קשר לינארי חלש.",
+        "example": "ב-ggcorrplot() ערך -0.09 ייצבע כמעט בלבן, בעוד -0.68 ייצבע בכחול כהה."
+      }
+    },
+    {
+      "id": "q51033_l11_u2_r1",
+      "unitId": "u2",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — שליפת p-value מ-cor.test()",
+      "difficultyLevel": "standard",
+      "prompt": "הרצנו ct <- cor.test(df$sleep, df$memory). איזה ביטוי שולף אך ורק את ערך ה-p מתוך ct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ct$p.value"
+        },
+        {
+          "id": "b",
+          "label": "ct$pvalue()"
+        },
+        {
+          "id": "c",
+          "label": "p.value(ct)"
+        },
+        {
+          "id": "d",
+          "label": "ct$cor.p"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! באובייקטי מבחן סטטיסטי ב-R (כמו cor.test ו-t.test), שם השדה של ערך המובהקות הוא p.value ושולפים אותו עם $.",
+      "wrongFeedback": "זכרו כיצד ניגשים לשדה בתוך רשימת תוצאות של מבחן ב-R באמצעות $ (עם נקודה בין p ל-value).",
+      "remediation": {
+        "explanation": "ct$p.value מחזיר את המספר המדויק של ערך ה-p, וניתן להשוותו מיד: ct$p.value < 0.05.",
+        "example": "round(ct$p.value, 3) מדפיסה את ערך ה-p מעוגל ל-3 ספרות."
+      }
+    },
+    {
+      "id": "q51033_l11_u2_r2",
+      "unitId": "u2",
+      "type": "fill_blank",
+      "difficultyTag": "חיזוק — הרצת cor.test ובדיקה מול אלפא",
+      "difficultyLevel": "advanced",
+      "prompt": "השלימו את הקוד המבצע מבחן מובהקות לקורלציה בין העמודות hours ו-score בטבלה study, ובודק לוגית האם המבחן מובהק ברמת אלפא 0.05:",
+      "codeBlock": "ct <- ________(x = study$hours, y = study$score)\nis_sig <- ct$_______ < 0.05",
+      "templateParts": [
+        {
+          "type": "text",
+          "value": "הפונקציה למבחן מובהקות: "
+        },
+        {
+          "type": "input",
+          "id": "b1",
+          "placeholder": "פונקציה",
+          "expected": "cor.test",
+          "caseInsensitive": false,
+          "ariaLabel": "הפונקציה לבדיקת מובהקות קורלציה"
+        },
+        {
+          "type": "text",
+          "value": "(...)  |  שליפת ערך ה-p: ct$"
+        },
+        {
+          "type": "input",
+          "id": "b2",
+          "placeholder": "שם השדה",
+          "expected": "p.value",
+          "caseInsensitive": false,
+          "ariaLabel": "שם שדה ערך ה-p"
+        },
+        {
+          "type": "text",
+          "value": " < 0.05"
+        }
+      ],
+      "correctFeedback": "מדויק! cor.test() מריצה את המבחן, ו-ct$p.value < 0.05 בודקת האם ניתן לדחות את H0.",
+      "wrongFeedback": "ודאו את הנקודה בשם הפונקציה (cor.test) ובשם השדה (p.value).",
+      "remediation": {
+        "explanation": "cor.test() משלבת חישוב מתאם ובדיקת מובהקות, והשדה p.value מאפשר קבלת החלטה אוטומטית בקוד.",
+        "example": "אפשר גם להריץ בתוך לולאה על קבוצות שונות ולאסוף ct$p.value לכל קבוצה."
+      }
+    },
+    {
+      "id": "q51033_l11_u3_r1",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — שינוי קו מגמה ב-ggplot2",
+      "difficultyLevel": "standard",
+      "prompt": "כיצד מציירים מעל נקודות הפיזור ב-ggplot2 קו רגרסיה לינארי ישר (ולא עקומה מתעגלת)?",
+      "options": [
+        {
+          "id": "a",
+          "label": "geom_smooth(method = \"lm\")"
+        },
+        {
+          "id": "b",
+          "label": "geom_smooth(method = \"loess\")"
+        },
+        {
+          "id": "c",
+          "label": "geom_smooth()"
+        },
+        {
+          "id": "d",
+          "label": "geom_line(method = \"cor\")"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! ברירת המחדל של geom_smooth() (עבור מדגמים קטנים/בינוניים) היא loess המתעגלת; כדי לקבל קו ישר של רגרסיה לינארית מציינים method = \"lm\".",
+      "wrongFeedback": "זכרו ש-geom_smooth() ללא ארגומנטים מפעילה loess (לא ישר), ולכן נדרש method = \"lm\".",
+      "remediation": {
+        "explanation": "method = \"lm\" מפעיל את מודל הרגרסיה הלינארית של R ומצייר את הקו הישר הטוב ביותר.",
+        "example": "ggplot(df, aes(x, y)) + geom_point() + geom_smooth(method = \"lm\")."
+      }
+    },
+    {
+      "id": "q51033_l11_u3_r2",
+      "unitId": "u3",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק — פירוש פיצול מודלים לפי סף",
+      "difficultyLevel": "exam_level",
+      "prompt": "במחקר על שעות תרגול שבועיות וציון פסנתר, חוקר הריץ שני מודלי lm() מפוצלים: עבור עד 10 שעות (subset = hrs <= 10) התקבל שיפוע +4.2 (p < 0.001), ועבור מעל 10 שעות (subset = hrs > 10) התקבל שיפוע +0.15 (p = 0.62). מהי הפרשנות הנכונה?",
+      "options": [
+        {
+          "id": "a",
+          "label": "קיים אפקט סף/רוויה: עד 10 שעות תרגול כל שעה נוספת קשורה לשיפור מובהק של 4.2 נקודות, אך מעבר ל-10 שעות הקשר הלינארי נעלם ואינו מובהק."
+        },
+        {
+          "id": "b",
+          "label": "מעל 10 שעות תרגול הציון הממוצע צונח באופן מובהק מתחת לציון של מי שתרגל 2 שעות."
+        },
+        {
+          "id": "c",
+          "label": "המודל השני שגוי תחבירית, כי אסור להשוות שיפועים של שני תתי-מדגמים עם subset."
+        },
+        {
+          "id": "d",
+          "label": "הקשר אחיד ולינארי לכל אורך הטווח משום ששני השיפועים בעלי סימן חיובי."
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "מדויק! שיפוע גדול ומובהק (+4.2) מתחת לסף 10 שעות ושיפוע זעיר ולא מובהק (+0.15, p = 0.62) מעל הסף מדגימים אפקט רוויה (הקשר אינו לינארי אחיד).",
+      "wrongFeedback": "השוו בין שני השיפועים (+4.2 מובהק מול +0.15 לא מובהק — קו שטוח כמעט לחלוטין), והיזהרו מלהסיק ירידה כשהשיפוע אינו שלילי.",
+      "remediation": {
+        "explanation": "פיצול מודל עם subset חושף מתי השיפוע חד ומובהק ומתי הוא מתיישר לאפס (רוויה).",
+        "example": "שיפוע +0.15 שאינו מובהק (p = 0.62) מעיד על יישור קו (פלאטו), לא על ירידה."
+      }
+    }
+  ]
+}

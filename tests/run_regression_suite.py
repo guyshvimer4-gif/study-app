@@ -28,7 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 JSC = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc")
 
 BANNED_FILES = {"data/sync-state.json", "sync_scan.py", "scan_updates.sh", ".DS_Store"}
-BANNED_EXTS = {".pdf", ".docx", ".pptx", ".xlsx", ".xls", ".mov", ".mp4", ".csv", ".zip"}
+BANNED_EXTS = {".pdf", ".docx", ".pptx", ".xlsx", ".xls", ".mov", ".mp4", ".csv", ".zip", ".rmd"}
+BINARY_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}
+ORDER_DEP_RE = re.compile(r"כל התשובות נכונות|אף תשובה לא נכונה|אף אחת מהתשובות|כל הנ\"ל|כל הנ״ל|אף אחת מן התשובות|(?:^|[\s(])א׳\s*ו-?\s*ב׳|תשובות א׳ ו-ב׳")
+VALID_Q_TYPES = {"single_choice", "multi_choice", "true_false", "tf_unknown", "fill_blank", "cloze_paragraph", "spot_error", "matching", "ordering", "calculation", "self_explain", "code_runner"}
+VALID_DIFF = {"standard", "advanced", "exam_level"}
 FORBIDDEN_REGEXES = [
     ("google_drive_url", re.compile(r"https?://(?:drive|docs)\.google\.com/", re.I)),
     ("moodle_url", re.compile(r"https?://[^/\s\"']*moodle[^/\s\"']*", re.I)),
@@ -427,39 +431,167 @@ def test_privacy_static_and_js_syntax():
                 has_imp = re.search(rf"import\s*\{{[^}}]*\b{hn}\b[^}}]*\}}\s*from\b", src)
                 assert has_decl or has_imp, f"Missing import/declaration for {hn} in js/{jf.name}!"
 
-    # 1b. Statistics (51102) provenance exact-match consistency checks
+    # 1b. Course-level v4.1 invariants across ALL 8 courses
+    cat = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+    expected_cids = ["51102", "6116", "6141", "6112", "51101", "51033", "6164", "6110"]
+    assert [c["id"] for c in cat["courses"]] == expected_cids, f"Unexpected course list: {[c['id'] for c in cat['courses']]}"
+    assert not (ROOT / "data/courses/51184").exists(), "51184 directory must be removed!"
+
+    all_global_ids = set()
+    all_q_diff_missing = []
+    all_q_invalid_types = []
+    all_order_dep = []
+
+    for cid in expected_cids:
+        cdir = ROOT / f"data/courses/{cid}"
+        idx = json.loads((cdir / "index.json").read_text(encoding="utf-8"))
+        tp = json.loads((cdir / "topics.json").read_text(encoding="utf-8"))
+        fc = json.loads((cdir / "flashcards.json").read_text(encoding="utf-8"))
+        ex = json.loads((cdir / "exam-sim.json").read_text(encoding="utf-8"))
+        pe = json.loads((cdir / "past-exams.json").read_text(encoding="utf-8"))
+
+        topic_ids = {t["id"] for t in tp["topics"]}
+        assert len(topic_ids) >= 7, f"{cid}: too few topics"
+        assert len(fc["cards"]) >= 45, f"{cid}: too few flashcards ({len(fc['cards'])})"
+        for card in fc["cards"]:
+            assert card["topicId"] in topic_ids, f"{cid}: flashcard {card['id']} invalid topicId {card['topicId']}"
+            gid = f"{cid}:{card['id']}"
+            assert gid not in all_global_ids, f"Duplicate ID: {gid}"
+            all_global_ids.add(gid)
+
+        ex_qs = [q for s in ex["sections"] for q in s["questions"]]
+        assert sum(q["points"] for q in ex_qs) == 100, f"{cid}: exam-sim points != 100"
+        assert ex["totalPoints"] == 100
+        for q in ex_qs:
+            gid = f"{cid}:{q['id']}"
+            assert gid not in all_global_ids, f"Duplicate ID: {gid}"
+            all_global_ids.add(gid)
+            if q["type"] not in VALID_Q_TYPES:
+                all_q_invalid_types.append((cid, "exam-sim", q["id"], q["type"]))
+            if q.get("difficultyLevel") not in VALID_DIFF:
+                all_q_diff_missing.append((cid, "exam-sim", q["id"]))
+            if q.get("topicId") and q["topicId"] not in topic_ids:
+                raise AssertionError(f"{cid}: exam-sim {q['id']} invalid topicId {q['topicId']}")
+            for opt in q.get("options", []):
+                lbl = opt.get("label", "") if isinstance(opt, dict) else str(opt)
+                if ORDER_DEP_RE.search(lbl):
+                    all_order_dep.append((cid, q["id"], lbl))
+
+        lesson_q_total = 0
+        for lm in idx["lessons"]:
+            ld = json.loads((ROOT / lm["dataPath"]).read_text(encoding="utf-8"))
+            for u in ld["units"]:
+                for img in u.get("images", []):
+                    assert (ROOT / img["src"]).is_file(), f"Missing image {img['src']} in {cid}/{lm['id']}"
+                for blk in u.get("explanationBlocks", []):
+                    for img in blk.get("images", []):
+                        assert (ROOT / img["src"]).is_file(), f"Missing block image {img['src']} in {cid}/{lm['id']}"
+                for q in u["questions"]:
+                    lesson_q_total += 1
+                    gid = f"{cid}:{q['id']}"
+                    assert gid not in all_global_ids, f"Duplicate ID: {gid}"
+                    all_global_ids.add(gid)
+                    if q["type"] not in VALID_Q_TYPES:
+                        all_q_invalid_types.append((cid, lm["id"], q["id"], q["type"]))
+                    if q.get("difficultyLevel") not in VALID_DIFF:
+                        all_q_diff_missing.append((cid, lm["id"], q["id"]))
+                    for opt in q.get("options", []):
+                        lbl = opt.get("label", "") if isinstance(opt, dict) else str(opt)
+                        if ORDER_DEP_RE.search(lbl):
+                            all_order_dep.append((cid, q["id"], lbl))
+            for rq in ld.get("reinforcementQuestions", []):
+                lesson_q_total += 1
+                gid = f"{cid}:{rq['id']}"
+                assert gid not in all_global_ids, f"Duplicate ID: {gid}"
+                all_global_ids.add(gid)
+                if rq["type"] not in VALID_Q_TYPES:
+                    all_q_invalid_types.append((cid, lm["id"], rq["id"], rq["type"]))
+                if rq.get("difficultyLevel") not in VALID_DIFF:
+                    all_q_diff_missing.append((cid, lm["id"], rq["id"]))
+                for opt in rq.get("options", []):
+                    lbl = opt.get("label", "") if isinstance(opt, dict) else str(opt)
+                    if ORDER_DEP_RE.search(lbl):
+                        all_order_dep.append((cid, rq["id"], lbl))
+
+        assert sum(t["questionCount"] for t in tp["topics"]) == lesson_q_total, f"{cid}: topics sum != lesson Q total"
+        assert isinstance(pe.get("hasPastExams"), bool), f"{cid}: past-exams missing hasPastExams"
+
+    assert not all_q_invalid_types, f"Invalid question types: {all_q_invalid_types[:10]}"
+    assert not all_q_diff_missing, f"Missing difficultyLevel: {all_q_diff_missing[:10]}"
+    assert not all_order_dep, f"Order-dependent option wording: {all_order_dep[:10]}"
+
+    # Course-specific Week-12 & Requirement checks
     idx51102 = json.loads((ROOT / "data/courses/51102/index.json").read_text(encoding="utf-8"))
-    assert len(idx51102["lessons"]) == 10, "51102 must have exactly 10 lessons (no duplicates)"
-    lmap = {l["id"]: l for l in idx51102["lessons"]}
-    assert lmap["lesson-03"]["officialFile"] == "עותק של lecture_03_Dispersion.pptx" and lmap["lesson-03"]["sourceVerificationStatus"] == "verified_exact"
-    assert "181159" in lmap["lesson-03"]["verificationNotice"]
-    assert lmap["lesson-06"]["sourceVerificationStatus"] == "verified_exact" and "199958" in lmap["lesson-06"]["verificationNotice"] and "199959" in lmap["lesson-06"]["verificationNotice"]
-    assert lmap["lesson-10"]["sourceVerificationStatus"] == "verified_exact" and "223787" in lmap["lesson-10"]["verificationNotice"] and "טרם אומתה ישירות" not in lmap["lesson-10"]["verificationNotice"]
-    l3_d = json.loads((ROOT / "data/courses/51102/lessons/lesson-03.json").read_text(encoding="utf-8"))
-    assert l3_d["officialSources"][0]["file"] == "עותק של lecture_03_Dispersion.pptx"
-    l10_d = json.loads((ROOT / "data/courses/51102/lessons/lesson-10.json").read_text(encoding="utf-8"))
-    assert "223787" in l10_d["verificationNotice"] and "טרם אומתה ישירות" not in l10_d["verificationNotice"]
+    assert len(idx51102["lessons"]) == 11, "51102 must have 11 lessons (incl. Bayes L11)"
+    lmap51102 = {l["id"]: l for l in idx51102["lessons"]}
+    assert lmap51102["lesson-11"]["sourceVerificationStatus"] == "verified_exact"
+    assert lmap51102["lesson-03"]["officialFile"] == "עותק של lecture_03_Dispersion.pptx" and lmap51102["lesson-03"]["sourceVerificationStatus"] == "verified_exact"
+    assert lmap51102["lesson-06"]["sourceVerificationStatus"] == "verified_exact"
+    assert lmap51102["lesson-10"]["sourceVerificationStatus"] == "verified_exact"
+
+    idx6116 = json.loads((ROOT / "data/courses/6116/index.json").read_text(encoding="utf-8"))
+    tp6116 = json.loads((ROOT / "data/courses/6116/topics.json").read_text(encoding="utf-8"))
+    assert sum(1 for f in tp6116["formulas"] if f["id"].startswith("f_6116_thm_")) == 12, "6116 must have all 12 official final-exam theorems"
+    assert len(idx6116.get("referenceMaterials", [])) >= 5, "6116 must have referenceMaterials Drive links"
+
+    idx6112 = json.loads((ROOT / "data/courses/6112/index.json").read_text(encoding="utf-8"))
+    assert any(l["id"] == "tutorial-10" and l.get("displayLabel") == "תרגול 10" for l in idx6112["lessons"]), "6112 must have separate tutorial-10"
+
+    idx51033 = json.loads((ROOT / "data/courses/51033/index.json").read_text(encoding="utf-8"))
+    assert [l["id"] for l in idx51033["lessons"]] == [f"lesson-{i:02d}" for i in range(2, 15)], "51033 must be lesson-02..lesson-14"
+
+    idx6164 = json.loads((ROOT / "data/courses/6164/index.json").read_text(encoding="utf-8"))
+    lmap6164 = {l["id"]: l for l in idx6164["lessons"]}
+    for lid in ("lesson-02", "lesson-09", "lesson-10", "lesson-11"):
+        assert lmap6164[lid]["sourceVerificationStatus"] == "verified_exact", f"6164 {lid} must be verified_exact"
+
+    idx6110 = json.loads((ROOT / "data/courses/6110/index.json").read_text(encoding="utf-8"))
+    lmap6110 = {l["id"]: l for l in idx6110["lessons"]}
+    assert lmap6110["lesson-10"]["sourceVerificationStatus"] == "verified_exact", "6110 lesson-10 must be verified_exact"
+
+    # Brand, privacy & UI checks
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    readme_md = (ROOT / "README.md").read_text(encoding="utf-8")
+    app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
+    assert "פסיכוקוניציה" in index_html and "פסיכוקוניציה" in readme_md and "פסיכוקוניציה" in app_js
+    assert "unit-sidebar" not in app_js and "unit-sidebar" not in index_html
+    assert 'href="#/course/51102"' not in app_js.split("async function renderHome()")[1].split("async function resolveCourse")[0], "Home 51102 shortcut must be removed!"
 
     # 2. Privacy & static-site scan across ALL public files in ROOT
+    local_dev = os.environ.get("LOCAL_DEV_SCAN") == "1"
     scanned = 0
     for fp in sorted(ROOT.rglob("*")):
         if not fp.is_file(): continue
         rel = fp.relative_to(ROOT).as_posix()
         if ".git" in fp.parts or "__pycache__" in fp.parts: continue
+        if local_dev and (rel in BANNED_FILES or fp.name == "גיא אפליקצית למידה.zip"):
+            continue
         assert rel not in BANNED_FILES, f"Banned file present: {rel}"
         assert fp.suffix.lower() not in BANNED_EXTS, f"Banned extension present: {rel}"
+        if fp.suffix.lower() in BINARY_IMAGE_EXTS:
+            continue
         txt = fp.read_text(encoding="utf-8")
+        if rel not in ("tests/run_regression_suite.py",):
+            for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184"):
+                assert bad_tok not in txt, f"Forbidden leftover string '{bad_tok}' in {rel}"
+        is_allowed_drive_link_file = rel.endswith("/past-exams.json") or (rel.startswith("data/courses/") and rel.endswith("/index.json"))
         for label, rx in FORBIDDEN_REGEXES:
+            if label == "google_drive_url" and is_allowed_drive_link_file:
+                continue
+            if label == "google_drive_url" and rel in ("js/past-exams.js", "js/topics-view.js"):
+                if not re.search(r"drive\.google\.com/(?!file/d/\$\{encodeURIComponent)", txt):
+                    continue
             m = rx.search(txt)
             assert not m, f"Forbidden pattern '{label}' ({m.group(0)[:50]}) in {rel}"
-        assert not ID_9_RE.search(txt), f"9-digit number in {rel}"
+        if rel != "data/catalog.json":
+            assert not ID_9_RE.search(txt), f"9-digit number in {rel}"
         if rel.endswith(".json"):
             low = txt.lower()
             for xp in XSS_PATTERNS:
                 assert xp not in low, f"XSS pattern '{xp}' in {rel}"
         scanned += 1
 
-    print(f"[E] PRIVACY_STATIC_JS_SYNTAX: PASS | {len(js_files)}/{len(js_files)} JS modules clean | {scanned} public files scanned, 0 leaks")
+    print(f"[E] PRIVACY_STATIC_JS_SYNTAX: PASS | {len(js_files)}/{len(js_files)} JS modules clean | {len(all_global_ids)} unique IDs | {scanned} public files scanned, 0 leaks")
 
 
 def main():

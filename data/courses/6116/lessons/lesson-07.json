@@ -129,7 +129,8 @@
           "remediation": {
             "explanation": "פעולות שורה הן צירופים לינאריים של השורות ולכן משמרות את Row(A) ואת פתרונות Ax = 0 (Null(A)). על העמודות הן פועלות ככפל משמאל במטריצה הפיכה U, ששומר על אי-תלות וממד העמודות אך משנה את וקטורי העמודה עצמם.",
             "example": "עבור A = [[1, 0], [0, 0]] ו-B = [[0, 0], [1, 0]] (שקולות שורה): Row(A) = Row(B) = Span{(1,0)^T}, Null(A) = Null(B) = Span{(0,1)^T}, dim(Col) = 1 בשתיהן, אך Col(A) != Col(B)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l7_u1_q2",
@@ -191,7 +192,8 @@
           "remediation": {
             "explanation": "במטריצה m x n: Col(A) subset R^m, Row(A) subset R^n, Null(A) subset R^n. ב-R המדורגת, כל שורה לא-אפסית נותנת איבר בבסיס Row(A), כל עמודת מוביל מצביעה על עמודה מקורית ב-A עבור Col(A), וכל משתנה חופשי נותן וקטור בסיס אחד ל-Null(A).",
             "example": "אם ל-A מסדר 2 x 4 יש RREF = [[1, 3, 0, -1], [0, 0, 1, 4]], אז Col(A) subset R^2 (בסיס: עמודות 1, 3 של A), ו-dim(Null(A)) = 2."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6116_l07_u1_add_c1",
@@ -243,7 +245,8 @@
               "id": "r4",
               "label": "תת-מרחב של R^3: אוסף כל y in R^3 המקיימים A^T y = 0"
             }
-          ]
+          ],
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6116_l07_u1_add_c2",
@@ -290,7 +293,8 @@
               "label": "משפט 4 שגוי: ממד מרחב האפסים שווה למספר האיברים המובילים, כלומר 2."
             }
           ],
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u1_add_c3",
@@ -360,7 +364,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u1_add_c4",
@@ -410,7 +415,40 @@
               ],
               "modelPoint": "האיברים המובילים ב-R נמצאים בעמודות 1 ו-3, ולכן בסיס ל-Col(A) הוא עמודות 1 ו-3 של A המקורית: {(1, 2, -1)^T, (-1, -1, 2)^T}. שולפים מ-A כי פעולות שורה משנות את Col(A) (למשל מאפסות את השורה האחרונה ב-R) אך משמרות את יחסי התלות בין העמודות."
             }
-          ]
+          ],
+          "difficultyLevel": "exam_level"
+        },
+        {
+          "id": "c6116_l07_u1_exam1",
+          "type": "single_choice",
+          "difficultyTag": "רמת מבחן — אינווריאנטיות תחת דירוג (Col מול Row מול Null)",
+          "difficultyLevel": "exam_level",
+          "prompt": "תהא A מטריצה מסדר 4 x 5 מעל R. לאחר דירוג גאוס–ז׳ורדן מתקבלת הצורה המדורגת הקנונית R, שבה האיברים המובילים נמצאים בעמודות 1, 3 ו-4 בלבד. איזו מן הטענות הבאות נכונה **תמיד**?",
+          "options": [
+            {
+              "id": "a",
+              "label": "עמודות 1, 3 ו-4 של A (המקורית) הן בסיס ל-Col(A), שלוש השורות השונות מאפס של R הן בסיס ל-Row(A), ומתקיים dim(Null(A)) = 2."
+            },
+            {
+              "id": "b",
+              "label": "עמודות 1, 3 ו-4 של R (המדורגת) הן בסיס ל-Col(A), שלוש השורות השונות מאפס של R הן בסיס ל-Row(A), ומתקיים dim(Null(A)) = 2."
+            },
+            {
+              "id": "c",
+              "label": "עמודות 1, 3 ו-4 של A הן בסיס ל-Col(A), ומתקיים dim(Null(A)) = 1 ו-dim(Null(A^T)) = 2."
+            },
+            {
+              "id": "d",
+              "label": "פעולות שורה משמרות את כל שלושת המרחבים, ולכן Null(A) = Null(R), Row(A) = Row(R) וגם Col(A) = Col(R)."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! פעולות שורה משמרות את Row(A) ואת Null(A) אך **אינן** משמרות את Col(A) — הן רק משמרות את קשרי התלות בין העמודות. לכן בסיס ל-Col(A) לוקחים תמיד מעמודות המוביל של A המקורית, בסיס ל-Row(A) משורות R הלא-אפסיות, וממשפט הממדים הראשון dim(Null(A)) = n - r(A) = 5 - 3 = 2 (ואילו dim(Null(A^T)) = 4 - 3 = 1).",
+          "wrongFeedback": "היזהרו מהטעות הקלאסית ביותר בפרק 2.4: עמודות המוביל של R הן בסיס ל-Col(R) (שבו הכניסה הרביעית תמיד 0!), לא ל-Col(A)! בנוסף בדקו מי מספר העמודות n = 5 (עבור Null(A)) ומי מספר השורות m = 4 (עבור Null(A^T)).",
+          "remediation": {
+            "explanation": "פעולות שורה אלמנטריות משמרות: (1) Row(A) = Row(R), (2) Null(A) = Null(R), (3) r(A) = r(R) ואינדקסי עמודות המוביל. הן אינן משמרות את Col(A), ולכן בסיס ל-Col(A) נלקח מ-A המקורית לפי אינדקסי הצירים של R.",
+            "example": "למטריצה A = [[1, 2], [2, 4]] יש R = [[1, 2], [0, 0]]. מרחב העמודות Col(A) = Span{(1, 2)^T}, אך Col(R) = Span{(1, 0)^T} != Col(A)!"
+          }
         }
       ]
     },
@@ -500,7 +538,8 @@
           "remediation": {
             "explanation": "עבור A מסדר m x n: dim(Null(A)) = n - r(A), ואילו עבור A^T מסדר n x m: dim(Null(A^T)) = m - r(A).",
             "example": "עבור A מסדר 5 x 3 עם r(A) = 2: dim(Null(A)) = 3 - 2 = 1 ו-dim(Null(A^T)) = 5 - 2 = 3."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6116_l7_u2_q2",
@@ -557,7 +596,8 @@
           "remediation": {
             "explanation": "השקילות AB = 0 <=> Col(B) subset Null(A) היא מפתח-על בתרגילי דרגה ומרחבי מטריצה: ברגע שיש הכלה בין תתי-מרחבים, משפט 79 נותן אי-שוויון ממדים ומשפט הממדים הראשון הופך אותו לדרגות.",
             "example": "אם A, B in M_{4 x 4} מקיימות AB = 0 ו-r(A) = 3, אז בהכרח r(B) <= 4 - 3 = 1."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6116_l07_u2_add_c1",
@@ -613,7 +653,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6116_l07_u2_add_c2",
@@ -647,7 +688,8 @@
               "label": "אם A, C in M_{m x n} אז תמיד r(A + C) = r(A) + r(C)",
               "correct": false
             }
-          ]
+          ],
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u2_add_c3",
@@ -737,7 +779,8 @@
               "type": "text",
               "value": "."
             }
-          ]
+          ],
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u2_add_c4",
@@ -784,7 +827,89 @@
                 }
               ]
             }
-          ]
+          ],
+          "difficultyLevel": "exam_level"
+        },
+        {
+          "id": "c6116_l07_u2_exam1",
+          "type": "calculation",
+          "difficultyTag": "רמת מבחן — משפט הממדים הראשון ודרגת מכפלה r(AD)",
+          "difficultyLevel": "exam_level",
+          "prompt": "תהא A מטריצה מסדר 5 x 8 שעבורה ידוע כי dim(Null(A)) = 5, ותהא B מטריצה מסדר 8 x 6 שעבורה ידוע כי r(B) = 4.\nהשתמשו במשפט הממדים הראשון ובאי-שוויון הדרגה למכפלה r(XY) <= min{r(X), r(Y)} כדי לחשב:\n(1) דרגת המטריצה r(A)\n(2) dim(Null(A^T))\n(3) dim(Null(B))\n(4) תהא D מטריצה כלשהי מסדר 8 x 7. מהו הערך **המינימלי** האפשרי של dim(Null(A*D))?",
+          "fields": [
+            {
+              "id": "rank_a",
+              "label": "r(A)",
+              "expected": 3,
+              "tolerance": 0.01,
+              "unit": "דרגה",
+              "trapChecks": [
+                {
+                  "value": 0,
+                  "tolerance": 0.01,
+                  "message": "חיסרתם ממספר השורות 5 במקום ממספר העמודות 8! זכרו: r(A) + dim(Null(A)) = n = 8."
+                }
+              ]
+            },
+            {
+              "id": "null_at",
+              "label": "dim(Null(A^T))",
+              "expected": 2,
+              "tolerance": 0.01,
+              "unit": "ממד",
+              "trapChecks": [
+                {
+                  "value": 5,
+                  "tolerance": 0.01,
+                  "message": "זו dim(Null(A))! ל-A^T יש סדר 8 x 5 (כלומר 5 עמודות) ודרגתה r(A^T) = r(A) = 3, לכן dim(Null(A^T)) = 5 - 3 = 2."
+                }
+              ]
+            },
+            {
+              "id": "null_b",
+              "label": "dim(Null(B))",
+              "expected": 2,
+              "tolerance": 0.01,
+              "unit": "ממד",
+              "trapChecks": [
+                {
+                  "value": 4,
+                  "tolerance": 0.01,
+                  "message": "חיסרתם ממספר השורות 8 במקום ממספר העמודות 6! ל-B יש 6 עמודות, לכן dim(Null(B)) = 6 - 4 = 2."
+                }
+              ]
+            },
+            {
+              "id": "min_null_ad",
+              "label": "המינימום האפשרי של dim(Null(A*D))",
+              "expected": 4,
+              "tolerance": 0.01,
+              "unit": "ממד",
+              "trapChecks": [
+                {
+                  "value": 3,
+                  "tolerance": 0.01,
+                  "message": "3 הוא המקסימום האפשרי של r(A*D)! כעת הציבו במשפט הממדים על A*D (מסדר 5 x 7): dim(Null(A*D)) = 7 - r(A*D) >= 7 - 3 = 4."
+                },
+                {
+                  "value": 2,
+                  "tolerance": 0.01,
+                  "message": "השתמשתם במספר השורות 5 במקום במספר העמודות 7 של A*D!"
+                },
+                {
+                  "value": 0,
+                  "tolerance": 0.01,
+                  "message": "לא ייתכן ש-dim(Null(A*D)) = 0 כי r(A*D) <= r(A) = 3 < 7."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! r(A) = 8 - 5 = 3; מאחר ש-A^T מסדר 8 x 5 ו-r(A^T) = 3 מקבלים dim(Null(A^T)) = 5 - 3 = 2; ל-B (מסדר 8 x 6) יש dim(Null(B)) = 6 - 4 = 2; ול-A*D (מסדר 5 x 7) מתקיים r(A*D) <= min{r(A), r(D)} <= 3 ולכן dim(Null(A*D)) = 7 - r(A*D) >= 4 (וערך 4 מתקבל למשל כש-D בעלת דרגה מלאה או בוחרת 3 עמודות מובילות).",
+          "wrongFeedback": "הקפידו בכל סעיף על מספר העמודות הנכון בנוסחה r(X) + dim(Null(X)) = (מס׳ עמודות X): ל-A יש 8 עמודות, ל-A^T יש 5 עמודות, ל-B יש 6 עמודות, ולמכפלה A*D (מסדר 5 x 7) יש 7 עמודות ודרגתה חסומה מלמעלה ע״י r(A) = 3.",
+          "remediation": {
+            "explanation": "אי-שוויון הדרגה r(AD) <= min{r(A), r(D)} בשילוב עם משפט הממדים הראשון dim(Null(AD)) = n_D - r(AD) נותן חסם תחתון מיידי לממד מרחב האפסים של מכפלת מטריצות.",
+            "example": "אם A מסדר 3 x 6 עם r(A) = 2 ו-D מסדר 6 x 5, אז r(AD) <= 2 ולכן dim(Null(AD)) = 5 - r(AD) >= 3."
+          }
         }
       ]
     },
@@ -872,7 +997,8 @@
           "remediation": {
             "explanation": "מציאת [v]_B שקולה תמיד לפתרון מערכת המשוואות המורחבת שבה וקטורי הבסיס B הם העמודות ו-v הוא אגף ימין.",
             "example": "ב-R^2 עם B = ((1, 1)^T, (1, -1)^T) ו-v = (4, 2)^T: c_1 + c_2 = 4 ו-c_1 - c_2 = 2 => c_1 = 3, c_2 = 1, כלומר [v]_B = (3, 1)^T."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l7_u3_q2",
@@ -928,7 +1054,8 @@
           "remediation": {
             "explanation": "כשמחשבים [p(x)]_B בבסיס פולינומים משולשי (דרגות עולות 0, 1, 2), קל לפתור מלמעלה למטה — מתחילים מהחזקה הגבוהה ביותר x^2 ומחלצים אחורה.",
             "example": "בבסיס (1, x + 1, (x + 1)^2) עבור q(x) = 3 + 4x + x^2: c_3 = 1, 2*c_3 + c_2 = 4 => c_2 = 2, c_1 + c_2 + c_3 = 3 => c_1 = 0."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u3_add_c1",
@@ -998,7 +1125,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u3_add_c2",
@@ -1029,7 +1157,8 @@
               "label": "מסקנה 94 חלה על R^n בלבד ולא על פולינומים"
             }
           ],
-          "correctOptionId": "a"
+          "correctOptionId": "a",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u3_add_c3",
@@ -1042,7 +1171,8 @@
             "explanation": "למשל [b_1]_B = (1, 0, 0)^T, ואילו בבסיס B' = (b_2, b_1, b_3) מתקיים b_1 = 0*b_2 + 1*b_1 + 0*b_3, ולכן [b_1]_{B'} = (0, 1, 0)^T != (1, 0, 0)^T!",
             "example": "בגלל חשיבות הסדר מסמנים בסיס סדור בסוגריים עגולים (b_1, ..., b_n) ולא במסולסלים."
           },
-          "correctAnswer": "false"
+          "correctAnswer": "false",
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6116_l07_u3_add_c4",
@@ -1090,7 +1220,8 @@
               ],
               "modelPoint": "לכן c_1*u_1 + ... + c_k*u_k = 0 <=> [c_1*u_1 + ... + c_k*u_k]_B = 0 <=> c_1*[u_1]_B + ... + c_k*[u_k]_B = 0. מאחר שלשתי המשוואות בדיוק אותם פתרונות (c_1, ..., c_k), לאחת יש רק פתרון טריוויאלי אם ורק אם גם לשנייה יש רק פתרון טריוויאלי — כלומר {u_i} בת״ל <=> {[u_i]_B} בת״ל."
             }
-          ]
+          ],
+          "difficultyLevel": "exam_level"
         }
       ]
     },
@@ -1196,7 +1327,8 @@
           "remediation": {
             "explanation": "דרך מהירה ומסודרת לחשב P^B_C ב-R^n היא לדרג את המטריצה המורחבת [C | B] לצורה [I_n | P^B_C] — או לחשב (P^C_E)^{-1} * P^B_E.",
             "example": "אם B = ((1, 0)^T, (1, 1)^T) ו-C = ((0, 1)^T, (1, 0)^T), אז [(1,0)^T]_C = (0, 1)^T ו-[(1,1)^T]_C = (1, 1)^T, ולכן P^B_C = [[0, 1], [1, 1]]."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l7_u4_q2",
@@ -1252,7 +1384,8 @@
           "remediation": {
             "explanation": "בנוסחה [A]_B = P^E_B * A * P^B_E חושבים על הדרך שהווקטור עובר מימין לשמאל: [v]_B עובר ל-E דרך P^B_E, מוכפל ב-A (בבסיס E), וחוזר לבסיס B דרך P^E_B.",
             "example": "עבור A = [[3, 1], [2, 4]] ו-B = ((1, 1)^T, (1, 2)^T): P^B_E = [[1, 1], [1, 2]], P^E_B = [[2, -1], [-1, 1]], ולכן [A]_B = [[2, -1], [-1, 1]] * [[3, 1], [2, 4]] * [[1, 1], [1, 2]] = [[2, 0], [2, 5]]."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6116_l07_u4_add_c1",
@@ -1322,7 +1455,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u4_add_c2",
@@ -1353,7 +1487,8 @@
               "label": "P^B_D = P^B_C + P^C_D"
             }
           ],
-          "correctOptionId": "a"
+          "correctOptionId": "a",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u4_add_c3",
@@ -1400,7 +1535,8 @@
               "label": "משפט 4 שגוי: עמודות P^E_B (ולא P^B_E) הן וקטורי הבסיס B עצמם."
             }
           ],
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6116_l07_u4_add_c4",
@@ -1447,7 +1583,79 @@
               ],
               "modelPoint": "מציבים v = b_j: מאחר ש-[b_j]_B = e_j, כפל המטריצה [A]_B ב-e_j שולף את העמודה ה-j שלה, ולכן העמודה ה-j של [A]_B שווה ל-[A]_B * e_j = [A]_B * [b_j]_B = [A*b_j]_B."
             }
-          ]
+          ],
+          "difficultyLevel": "exam_level"
+        },
+        {
+          "id": "c6116_l07_u4_exam1",
+          "type": "calculation",
+          "difficultyTag": "רמת מבחן — מטריצת מעבר P^B_C ושחזור A מתוך [A]_B",
+          "difficultyLevel": "exam_level",
+          "prompt": "ב-R^2 נתונים שני בסיסים סדורים:\nB = ( (1, 1)^T,  (1, 2)^T )   ו-   C = ( (2, 1)^T,  (3, 2)^T ).\nנתון וקטור v in R^2 שווקטור הקואורדינטות שלו לפי B הוא [v]_B = (5, -2)^T.\nבנוסף, נתונה מטריצה A in M_{2 x 2} שהצגתה בבסיס B היא [A]_B = [[3, -1], [2, 0]].\nחשבו לפי מוסכמת הסימון של קורס 6116 ([v]_C = P^B_C [v]_B ו-[A]_B = P^E_B A P^B_E):\n(1) האיבר [P^B_C]_{1,1}\n(2) הרכיב הראשון של [v]_C\n(3) הרכיב השני של [v]_C\n(4) האיבר [A]_{1,1} של המטריצה A (בבסיס הסטנדרטי E).",
+          "fields": [
+            {
+              "id": "pbc11",
+              "label": "האיבר [P^B_C]_{1,1}",
+              "expected": -1,
+              "tolerance": 0.01,
+              "unit": "איבר במטריצה",
+              "trapChecks": [
+                {
+                  "value": 3,
+                  "tolerance": 0.01,
+                  "message": "חישבתם את P^C_B במקום P^B_C! זכרו: P^B_C = (P^C_E)^{-1} * P^B_E (עמודותיה הן [b_i]_C)."
+                }
+              ]
+            },
+            {
+              "id": "vc1",
+              "label": "הרכיב הראשון של [v]_C",
+              "expected": 3,
+              "tolerance": 0.01,
+              "unit": "קואורדינטה",
+              "trapChecks": [
+                {
+                  "value": 7,
+                  "tolerance": 0.01,
+                  "message": "הכפלתם ב-P^C_B במקום ב-P^B_C! המעבר מ-B ל-C הוא [v]_C = P^B_C * [v]_B."
+                }
+              ]
+            },
+            {
+              "id": "vc2",
+              "label": "הרכיב השני של [v]_C",
+              "expected": -1,
+              "tolerance": 0.01,
+              "unit": "קואורדינטה",
+              "trapChecks": [
+                {
+                  "value": -3,
+                  "tolerance": 0.01,
+                  "message": "הכפלתם ב-P^C_B במקום ב-P^B_C."
+                }
+              ]
+            },
+            {
+              "id": "a11",
+              "label": "האיבר [A]_{1,1} של A בבסיס הסטנדרטי",
+              "expected": 11,
+              "tolerance": 0.01,
+              "unit": "איבר במטריצה",
+              "trapChecks": [
+                {
+                  "value": 2,
+                  "tolerance": 0.01,
+                  "message": "הפכתם את סדר המטריצות! מ-[A]_B = P^E_B * A * P^B_E מחלצים A = P^B_E * [A]_B * P^E_B (ולא P^E_B * [A]_B * P^B_E)."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "פנטסטי! P^B_E = [[1, 1], [1, 2]], P^C_E = [[2, 3], [1, 2]] => (P^C_E)^{-1} = [[2, -3], [-1, 2]], ולכן P^B_C = (P^C_E)^{-1} * P^B_E = [[-1, -4], [1, 3]]. מכאן [v]_C = P^B_C * (5, -2)^T = (3, -1)^T (בדיקה: v = 5(1,1) - 2(1,2) = (3, 1)^T = 3(2,1) - 1(3,2)!). לשחזור A: A = P^B_E * [A]_B * (P^B_E)^{-1} = [[1,1],[1,2]]*[[3,-1],[2,0]]*[[2,-1],[-1,1]] = [[11, -6], [15, -8]].",
+          "wrongFeedback": "היעזרו במעבר דרך הבסיס הסטנדרטי E: חשבו P^B_C = (P^C_E)^{-1} * P^B_E (או מצאו ישירות את v = P^B_E * [v]_B ואז פתרו P^C_E * [v]_C = v!). לבידוד A מתוך [A]_B = P^E_B * A * P^B_E הכפילו משמאל ב-P^B_E ומימין ב-P^E_B.",
+          "remediation": {
+            "explanation": "בדיקת שפיות זהובה לשאלות מעבר בסיס: תמיד אפשר לחשב את הווקטור v עצמו בבסיס הסטנדרטי משני הצדדים — P^B_E * [v]_B חייב להשתוות ל-P^C_E * [v]_C! ובאותו אופן, A = P^B_E * [A]_B * (P^B_E)^{-1}.",
+            "example": "אם [A]_B = D ו-P = P^B_E, אז A = P * D * P^{-1}, ומתקיים A * b_i = P * D * e_i — בדיקה מהירה לכל עמודה!"
+          }
         }
       ]
     }
@@ -1465,7 +1673,8 @@
       "remediation": {
         "explanation": "משפט 81 מבטיח רק שוויון ממדים dim(Row) = dim(Col), אך לא ששוויון במרחב העמודות גורר שוויון במרחב השורות!",
         "example": "עבור A = [[2, 0], [4, 0]] ו-B = [[1, 3], [2, 6]]: מרחב העמודות של שתיהן הוא Span{(1, 2)^T}, אך מרחב השורות של A הוא Span{(1, 0)^T} ושל B הוא Span{(1, 3)^T}."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l7_r2",
@@ -1497,7 +1706,8 @@
       "remediation": {
         "explanation": "מטענה 88: r(AB) <= min{r(A), r(B)}. שום מכפלה עם מטריצה מדרגה 2 אינה יכולה ליצור מטריצה מדרגה גדולה מ-2.",
         "example": "אם A מסדר 3 x 3 הפיכה (r(A) = 3) ו-B מסדר 3 x 5 עם r(B) = 1, אז לפי טענה 90 מתקיים r(AB) = r(B) = 1."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l7_r3",
@@ -1529,7 +1739,8 @@
       "remediation": {
         "explanation": "משפט 93 מבטיח ש-[a*u + b*w]_B = a*[u]_B + b*[w]_B בכל מרחב וקטורי ובכל בסיס סדור B.",
         "example": "אם [u]_B = (1, 3)^T ו-[w]_B = (2, -1)^T, אז [u + 3w]_B = (1 + 6, 3 - 3)^T = (7, 0)^T."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l7_r4",
@@ -1572,7 +1783,8 @@
       "remediation": {
         "explanation": "העמודה ה-j של [A]_B היא תמיד [A*b_j]_B — כלומר מפעילים את A על איבר הבסיס b_j ומייצגים את התוצאה לפי הבסיס B.",
         "example": "אם A*b_1 = 3*b_1 + b_2, אז העמודה הראשונה של [A]_B היא מיד (3, 1)^T!"
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6116_l07_u1_add_r1",
@@ -1604,7 +1816,8 @@
           "label": "{ (1, 3, 0)^T, (0, 0, 1)^T } (שורות R)"
         }
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "a",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6116_l07_u1_add_r2",
@@ -1618,7 +1831,8 @@
         "example": "עבור A = [[1, 2, 3], [4, 5, 6]]: עמודות A הן (1, 4)^T, (2, 5)^T, (3, 6)^T — שהן בדיוק שורות A^T."
       },
       "unitId": "u1",
-      "correctAnswer": "true"
+      "correctAnswer": "true",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l07_u2_add_r1",
@@ -1632,7 +1846,8 @@
         "example": "כך למשל עבור u (3 x 1) ו-v^T (1 x 3), המכפלה u*v^T (3 x 3) היא לכל היותר מדרגה 1 ולעולם לא הפיכה."
       },
       "unitId": "u2",
-      "correctAnswer": "false"
+      "correctAnswer": "false",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6116_l07_u2_add_r2",
@@ -1661,7 +1876,8 @@
             }
           ]
         }
-      ]
+      ],
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l07_u3_add_r1",
@@ -1718,7 +1934,8 @@
             }
           ]
         }
-      ]
+      ],
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l07_u3_add_r2",
@@ -1750,7 +1967,8 @@
           "label": "אי אפשר לדעת בלי לדעת את איברי B"
         }
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "a",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6116_l07_u4_add_r1",
@@ -1821,7 +2039,8 @@
             }
           ]
         }
-      ]
+      ],
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6116_l07_u4_add_r2",
@@ -1888,7 +2107,8 @@
           "type": "text",
           "value": "."
         }
-      ]
+      ],
+      "difficultyLevel": "standard"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

@@ -134,7 +134,8 @@
           "remediation": {
             "explanation": "בגישה דו-שלבית lst[i][j], תחילה שולפים את האיבר במקום i, ועל התוצאה מפעילים גישה לאינדקס j.",
             "example": "עבור data = ['sun', 'moon', 'star']: data[1][2] לוקח את 'moon' ואז את התו באינדקס 2, כלומר 'o'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l4_q2",
@@ -166,7 +167,8 @@
           "remediation": {
             "explanation": "אורך של רשימה ריקה הוא 0, אך מבנה הנתונים עצמו נשאר מטיפוס list (בדיוק כפי ש-'' היא עדיין מטיפוס str).",
             "example": "לאחר scores = [], מתקיים type(scores) == list וגם len(scores) == 0."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l04_u1_add_c1",
@@ -220,7 +222,8 @@
             "explanation": "רשימות הן mutable, ולכן ניתן לעדכן גם תאים פנימיים כמו grid[0][1] = 99. אורך רשימה מקוננת הוא מספר איבריה ברמה העליונה בלבד.",
             "example": "עבור m = [[1, 2], [3, 4], [5]]: len(m) == 3 ו-m[-1][-1] == 5."
           },
-          "codeBlock": "grid = [[10, 20], [30, 40, 50]]\ngrid[0][1] = 99\nprint(len(grid), grid[0][1], grid[-1][-1])"
+          "codeBlock": "grid = [[10, 20], [30, 40, 50]]\ngrid[0][1] = 99\nprint(len(grid), grid[0][1], grid[-1][-1])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u1_add_c2",
@@ -252,7 +255,8 @@
             "explanation": "בדיוק כמו במחרוזות, האינדקס האחרון ברשימה באורך N הוא N - 1 (או -1); פנייה ל-lst[N] תמיד זורקת IndexError.",
             "example": "כדי להדפיס את 'green' יש לכתוב colors[2] או colors[-1]."
           },
-          "codeBlock": "colors = ['red', 'blue', 'green']\nprint(colors[3])"
+          "codeBlock": "colors = ['red', 'blue', 'green']\nprint(colors[3])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u1_add_c3",
@@ -291,7 +295,8 @@
           "remediation": {
             "explanation": "רשימה היא אוסף סדור, הטרוגני ו-mutable, התומך בגישה חיובית (0..len-1) ושלילית (-len..-1).",
             "example": "הרשימה ['hi', 42, 3.5, [1, 2]] חוקית לחלוטין בפייתון."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u1_add_c4",
@@ -322,7 +327,8 @@
           "remediation": {
             "explanation": "בזכות היות רשימה mutable מותר לבצע lst[0], lst[-1] = lst[-1], lst[0] כדי להחליף קצוות במקום.",
             "example": "עבור [5, 8, 2]: לאחר ההחלפה הרשימה היא [2, 8, 5]."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -407,7 +413,8 @@
           "remediation": {
             "explanation": "בכל קריאה ל-range, מתחילים ב-start ומוסיפים step כל עוד לא הגענו אל stop או עברנו אותו. ב-range(10, 2, -3): 10 -> 7 -> 4 (הבא הוא 1, שכבר קטן מ-2 ולכן נעצרים).",
             "example": "list(range(8, 0, -2)) נותן [8, 6, 4, 2] (0 אינו כלול), ו-list(range(8, 0)) נותן []."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l4_q4",
@@ -461,7 +468,8 @@
           "remediation": {
             "explanation": "כיוון שערך הסיום stop ב-range לעולם אינו כלול, range(12, 3, -3) עוצר ב-6 ויוצר 3 איברים בלבד.",
             "example": "בדומה לכך, list(range(15, 5, -5)) הוא [15, 10] בלבד (אורך 2, אחרון 10)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u2_add_c1",
@@ -492,7 +500,8 @@
           "remediation": {
             "explanation": "ב-range(start, stop, step) עם צעד שלילי, האיברים יורדים כל עוד הערך גדול ממש מ-stop. לכן כדי ש-3 ייכלל, stop חייב להיות קטן מ-3.",
             "example": "list(range(10, -1, -2)) נותן [10, 8, 6, 4, 2, 0] כולל 0."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u2_add_c2",
@@ -546,7 +555,8 @@
             "explanation": "צעד חיובי דורש start < stop וצעד שלילי דורש start > stop כדי שהטווח יכיל איברים; אחרת הטווח ריק (ללא שגיאה).",
             "example": "list(range(1, 5, -1)) הוא [] ו-list(range(5, 1, 1)) הוא []."
           },
-          "codeBlock": "print(len(range(1, 10, 2)), list(range(6, 0, -2))[-1], len(list(range(3, 10, -1))))"
+          "codeBlock": "print(len(range(1, 10, 2)), list(range(6, 0, -2))[-1], len(list(range(3, 10, -1))))",
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l04_u2_add_c3",
@@ -582,7 +592,8 @@
           "remediation": {
             "explanation": "כדי לכלול את stop בספירה לאחור עם range(), מעבירים stop - 1 כגבול הסיום ו--step כצעד.",
             "example": "countdown_step(7, 1, 2) -> list(range(7, 0, -2)) -> [7, 5, 3, 1]."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u2_add_c4",
@@ -629,7 +640,8 @@
             "example": "list(range(1, 5)) == [1, 2, 3, 4] ו-type(range(1, 5)) == range."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -708,7 +720,8 @@
           "remediation": {
             "explanation": "בסיבוב 1: k=2, total=0+2=2; בסיבוב 2: k=4, total=2+4=6; בסיבוב 3: k=6, total=6+6=12; בסיבוב 4: k=8, total=12+8=20.",
             "example": "עבור range(1, 4): הסכומים המצטברים המודפסים הם 1, 3, 6."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l4_q6",
@@ -749,7 +762,8 @@
           "remediation": {
             "explanation": "הלולאה עוברת על כל 5 האיברים, אך רק 7, 10 ו-8 נכנסים לגוף ה-if, מעלים את cnt ב-1 כל פעם ומצטברים לתוך acc.",
             "example": "עבור [2, 6, 6, 1] עם תנאי >= 6: cnt יהיה 2 ו-acc יהיה 12."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l04_u3_add_c1",
@@ -781,7 +795,8 @@
             "explanation": "בפייתון ההזחה קובעת אילו הוראות חוזרות בכל סיבוב של הלולאה ואילו מתבצעות רק פעם אחת לאחר סיומה.",
             "example": "עבור range(4) (0, 1, 2, 3): גרסה א תדפיס 0, 1, 3, 6 בארבע שורות; גרסה ב תדפיס רק 6."
           },
-          "codeBlock": "# גרסה א:\nacc = 0\nfor k in range(4):\n    acc += k\n    print(acc)\n\n# גרסה ב:\nacc = 0\nfor k in range(4):\n    acc += k\nprint(acc)"
+          "codeBlock": "# גרסה א:\nacc = 0\nfor k in range(4):\n    acc += k\n    print(acc)\n\n# גרסה ב:\nacc = 0\nfor k in range(4):\n    acc += k\nprint(acc)",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l04_u3_add_c2",
@@ -817,7 +832,8 @@
           "remediation": {
             "explanation": "שילוב משתנה צובר (total = 0) עם לולאת for ותנאי if מאפשר לסכם באופן מבוקר רק איברים העומדים בקריטריון.",
             "example": "עבור [2, 4, 5, 8] ו-k=2: הסכום הוא 2 + 4 + 8 = 14."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u3_add_c3",
@@ -858,7 +874,8 @@
             "explanation": "הפונקציה המובנית sum() מקבלת כל אוסף מספרי בר-סריקה (כגון list או range) ומחזירה את סכום איבריו.",
             "example": "sum(range(5)) == 0+1+2+3+4 == 10."
           },
-          "codeBlock": "print(sum(range(1, 6)), sum([10, -3, 5]))"
+          "codeBlock": "print(sum(range(1, 6)), sum([10, -3, 5]))",
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l04_u3_add_c4",
@@ -947,6 +964,49 @@
           "remediation": {
             "explanation": "אתחול המצבר לפני הלולאה מבטיח שהסכום נצבר בין הסיבובים ולא מתאפס בכל סיבוב מחדש.",
             "example": "total = 0; for x in [2, 3, 5]: total += x שקול ל-total = sum([2, 3, 5])."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l04_u3_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — רצף עולה מקסימלי",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה longest_rising_streak(nums) המקבלת רשימת מספרים nums ומחזירה את אורך התת-רצף הרציף הארוך ביותר שבו כל איבר גדול ממש מקודמו (עולה ממש: nums[i] > nums[i - 1]). עבור רשימה ריקה החזירו 0, ועבור רשימה עם איבר יחיד החזירו 1.",
+          "starterCode": "def longest_rising_streak(nums):\n    # שמרו אורך רצף נוכחי (cur) ואורך מקסימלי (best) תוך מעבר בלולאת for\n    pass\n",
+          "testCases": [
+            {
+              "label": "רשימה ריקה",
+              "expr": "longest_rising_streak([])",
+              "expected": "0"
+            },
+            {
+              "label": "איבר יחיד",
+              "expr": "longest_rising_streak([7])",
+              "expected": "1"
+            },
+            {
+              "label": "רצף עם איברים שווים (עלייה ממש בלבד)",
+              "expr": "longest_rising_streak([1, 2, 2, 3, 4, 5, 1, 2])",
+              "expected": "4"
+            },
+            {
+              "label": "הרצף הארוך ביותר מסתיים בדיוק בסוף הרשימה",
+              "expr": "longest_rising_streak([10, 1, 2, 3, 4])",
+              "expected": "4"
+            },
+            {
+              "label": "רשימה יורדת ממש או קבועה",
+              "expr": "(longest_rising_streak([9, 7, 4, 1]), longest_rising_streak([3, 3, 3]))",
+              "expected": "(1, 1)"
+            }
+          ],
+          "solutionHint": "אם not nums החזירו 0. אתחלו cur = 1, best = 1. בלולאה for i in range(1, len(nums)): אם nums[i] > nums[i - 1] הגדילו cur += 1 ועדכנו best = max(best, cur); אחרת אפסו cur = 1.",
+          "correctFeedback": "מצוין! טיפלתם נכון בכל מקרי הקצה — רשימה ריקה, איברים שווים שמאפסים את הרצף ל-1 (לא ל-0!), ועדכון best גם כאשר הרצף הארוך ביותר נגמר באיבר האחרון.",
+          "wrongFeedback": "בדקו שלוש טעויות נפוצות: (1) איפוס cur ל-0 במקום ל-1 כשנשבר רצף; (2) עדכון best רק בענף ה-else (ואז רצף שמסתיים בסוף הרשימה לא נספר!); (3) שימוש ב->= במקום > (נדרשת עלייה ממש!).",
+          "remediation": {
+            "explanation": "באלגוריתמי רצפים (streaks), כל איבר בודד הוא התחלה של רצף באורך 1, לכן בעת שבירה מאפסים cur = 1, ומעדכנים best = max(best, cur) בכל איטרציה (או אחרי הלולאה).",
+            "example": "עבור [10, 1, 2, 3, 4]: ב-10 -> cur=1; ב-1 -> cur=1; ב-2 -> cur=2; ב-3 -> cur=3; ב-4 -> cur=4, best=4."
           }
         }
       ]
@@ -1012,7 +1072,8 @@
           "remediation": {
             "explanation": "בפייתון, מתודות שמשנות רשימה במקום (כגון sort ו-append) מתוכננות להחזיר None כדי להזכיר למתכנת שהשינוי בוצע על הרשימה המקורית עצמה.",
             "example": "אילו כתבנו res = sorted(nums), אז res היה [3, 6, 9] ו-nums היה נשאר [9, 3, 6]."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l4_q8",
@@ -1048,7 +1109,8 @@
           "remediation": {
             "explanation": "sorted(nums, reverse=True) מחזירה רשימה חדשה מהגדול לקטן לכל אוסף בר-סריקה (list, tuple, set). הוספת [:k] שולפת את k האיברים הראשונים בבטחה גם אם k גדול מאורך האוסף.",
             "example": "עבור 2 הערכים הקטנים ביותר: return sorted(nums)[:2]."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l4_q9",
@@ -1099,7 +1161,8 @@
           "remediation": {
             "explanation": "L.sort() מיועדת למצב שבו רוצים למיין רשימה קיימת במקום ולא זקוקים לסדר המקורי. sorted(x) מיועדת למצב שבו רוצים לשמור על x המקורי או למיין אוסף שאינו רשימה (כמו tuple או set).",
             "example": "sorted('cba') מחזיר ['a', 'b', 'c'], בעוד 'cba'.sort() זורק AttributeError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l4_u4_spot1",
@@ -1146,7 +1209,8 @@
           "remediation": {
             "explanation": "מתודות שמשנות רשימה במקום (כמו sort, append, reverse) מחזירות None. כדי לקבל רשימה חדשה משתמשים ב-sorted(lst).",
             "example": "nums = [3, 1, 2]; out = nums.sort() -> nums הופך ל-[1, 2, 3] ואילו out הוא None."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u4_add_c1",
@@ -1200,7 +1264,8 @@
             "explanation": "sorted(a) מחזירה רשימה חדשה ממוינת בסדר עולה ואינה קשורה ל-a. מיון a.sort(reverse=True) ממיין רק את a במקום מהגדול לקטן.",
             "example": "אחרי b = sorted(a), שינויים ב-a אינם משנים את b."
           },
-          "codeBlock": "a = [5, 1, 8, 3]\nb = sorted(a)\na.sort(reverse=True)\nprint(b[0], a[0], a[-1])"
+          "codeBlock": "a = [5, 1, 8, 3]\nb = sorted(a)\na.sort(reverse=True)\nprint(b[0], a[0], a[-1])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u4_add_c2",
@@ -1231,7 +1296,8 @@
           "remediation": {
             "explanation": "מחרוזת (str) היא immutable ואין לה מתודת sort(). לעומתה sorted('cba') סורקת את התווים ומחזירה רשימה ממוינת ['a', 'b', 'c'].",
             "example": "כדי לקבל מחרוזת ממוינת כותבים ''.join(sorted('cba')) -> 'abc'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l04_u4_add_c3",
@@ -1283,7 +1349,8 @@
           "remediation": {
             "explanation": "list.sort() משנה במקום ומחזירה None; sorted() אינה משנה את הקלט ומחזירה תמיד list חדש ממוין.",
             "example": "בכל מיון עם reverse=True הסדר מתהפך מהגדול לקטן."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l04_u4_add_c4",
@@ -1319,6 +1386,92 @@
           "remediation": {
             "explanation": "לאוסף באורך אי-זוגי N, האינדקס האמצעי לאחר מיון הוא תמיד N // 2 (למשל לאורך 5 האינדקס האמצעי הוא 2).",
             "example": "עבור [20, 5, 12]: s = [5, 12, 20], len(s)//2 == 1 -> s[1] == 12."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l04_u4_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב Aliasing, עותק רדוד ו-sort",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר קטע הקוד הבא הכולל הצבעה משותפת (aliasing), יצירת עותק רדוד באמצעות slicing, ומיון עם sort() מול sorted(). השלימו את חמשת הערכים המודפסים:",
+          "codeBlock": "a = [5, 2, 8]\nb = a\nc = a[:]\nres = b.sort()\na.append(1)\nc[1] = 99\nd = sorted(c)\nprint(res, b[-1], b[0], c[1], d[1])",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "res = "
+            },
+            {
+              "type": "select",
+              "id": "res",
+              "options": [
+                "בחרו ערך…",
+                "None",
+                "[2, 5, 8]",
+                "[2, 5, 8, 1]",
+                "[5, 2, 8]"
+              ],
+              "expected": "None",
+              "ariaLabel": "הערך של res"
+            },
+            {
+              "type": "text",
+              "value": " , b[-1] = "
+            },
+            {
+              "type": "input",
+              "id": "bm1",
+              "placeholder": "מספר",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "b[-1]"
+            },
+            {
+              "type": "text",
+              "value": " , b[0] = "
+            },
+            {
+              "type": "input",
+              "id": "b0",
+              "placeholder": "מספר",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "b[0]"
+            },
+            {
+              "type": "text",
+              "value": " , c[1] = "
+            },
+            {
+              "type": "input",
+              "id": "c1",
+              "placeholder": "מספר",
+              "expected": "99",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "c[1]"
+            },
+            {
+              "type": "text",
+              "value": " , d[1] = "
+            },
+            {
+              "type": "input",
+              "id": "d1",
+              "placeholder": "מספר",
+              "expected": "8",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "d[1]"
+            }
+          ],
+          "correctFeedback": "שליטה מצוינת ב-aliasing ובמיון! b.sort() ממיין את הרשימה המשותפת ל-a ול-b במקום ומחזיר None; לכן a.append(1) משנה גם את b ל-[2, 5, 8, 1]. לעומת זאת c = a[:] היא רשימה נפרדת שהפכה ל-[5, 99, 8], ו-d = sorted(c) יוצר רשימה ממוינת חדשה [5, 8, 99] בלי לשנות את c.",
+          "wrongFeedback": "הפרידו בין שני אובייקטי הרשימה בזיכרון: (1) a ו-b מצביעים לאותה רשימה: אחרי b.sort() (שמחזיר None!) ו-a.append(1), שניהם [2, 5, 8, 1]; (2) c נוצר כעותק [5, 2, 8] לפני המיון, הפך ל-[5, 99, 8], ו-sorted(c) מחזיר רשימה חדשה [5, 8, 99] בלי לגעת ב-c.",
+          "remediation": {
+            "explanation": "השמה b = a מעתיקה הפניה בלבד (alias), בעוד a[:] יוצרת רשימה חדשה. מתודת list.sort() משנה במקום ומחזירה None, בעוד sorted(lst) משאירה את lst ללא שינוי ומחזירה רשימה חדשה.",
+            "example": "אם x = [3, 1]; y = x; z = x[:]; x.sort() -> כעת x == y == [1, 3] אך z עדיין [3, 1]."
           }
         }
       ]
@@ -1356,7 +1509,8 @@
       "remediation": {
         "explanation": "רשימה פנימית נספרת כאיבר אחד בלבד באורך של הרשימה החיצונית. לכן len(data) == 3, ו-data[1][0] == 5.",
         "example": "עבור m = [[1, 2, 3], [4, 5]], האורך len(m) הוא 2, ו-m[0][2] הוא 3."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l4_r2",
@@ -1388,7 +1542,8 @@
       "remediation": {
         "explanation": "אובייקט range שומר את כללי הטווח ביעילות בזיכרון ואינו בונה רשימה מלאה אלא אם ממירים אותו במפורש עם list().",
         "example": "r = range(100); type(r) הוא <class 'range'>, ואילו type(list(r)) הוא <class 'list'>."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l4_r3",
@@ -1417,7 +1572,8 @@
       "remediation": {
         "explanation": "לולאת for על מחרוזת מקבלת בכל סיבוב תו אחד. התנאי ch in 'aeiou' מתקיים עבור 'o', 'u' ו-'e' בלבד.",
         "example": "עבור המילה 'python', רק האות 'o' נמצאת ב-'aeiou', ולכן המונה היה 1."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l4_r4",
@@ -1431,7 +1587,8 @@
       "remediation": {
         "explanation": "sorted() מקבלת כל אוסף שניתן להשוות בין איבריו (list, tuple, set, str) ומחזירה תמיד list חדש.",
         "example": "sorted({3, 1, 2}) מחזיר [1, 2, 3] (מטיפוס list, לא set)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u1_add_r1",
@@ -1473,7 +1630,8 @@
         "example": "עבור ['sun', 'moon']: lst[0][-1] הוא 'n'."
       },
       "codeBlock": "words = ['cat', 'tiger', 'bear']\nprint(words[1][0], words[-1][-1])",
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u1_add_r2",
@@ -1487,7 +1645,8 @@
         "explanation": "בפייתון כל תא ברשימה יכול להחזיק אובייקט מכל טיפוס ללא הגבלה לאחידות.",
         "example": "הרשימה [1, 'two', 3.0, [4]] חוקית לחלוטין."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u2_add_r1",
@@ -1501,7 +1660,8 @@
         "explanation": "לספירה לאחור חייבים לציין במפורש step שלילי (למשל range(10, 2, -1)).",
         "example": "list(range(10, 2)) -> [], ואילו list(range(10, 2, -2)) -> [10, 8, 6, 4]."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u2_add_r2",
@@ -1533,7 +1693,8 @@
         "explanation": "ב-range(3, 15, 4): 3 -> 7 -> 11 -> (15 >= stop, עוצרים). לכן האיבר האחרון הוא 11.",
         "example": "אילו רצינו לכלול גם את 15, היינו כותבים range(3, 16, 4)."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u3_add_r1",
@@ -1562,7 +1723,8 @@
         "example": "עבור 'x9y0' הלולאה הייתה מחזירה '90'."
       },
       "codeBlock": "res = ''\nfor ch in 'a1b2c3':\n    if ch in '0123456789':\n        res += ch\nprint(res)",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l04_u3_add_r2",
@@ -1595,7 +1757,8 @@
         "example": "העברת acc = 0 לשורה שלפני ה-for תתקן את הקוד להדפסת 15."
       },
       "codeBlock": "for x in [3, 5, 7]:\n    acc = 0\n    acc += x\nprint(acc)",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l04_u4_add_r1",
@@ -1609,7 +1772,8 @@
         "explanation": "רק nums.sort() ממיינת במקום; sorted(nums) בונה ומחזירה עותק ממוין חדש.",
         "example": "a = [3, 1]; b = sorted(a) -> a עדיין [3, 1], ו-b הוא [1, 3]."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l04_u4_add_r2",
@@ -1641,7 +1805,8 @@
         "explanation": "רשומה (tuple) היא immutable ולכן אין לה מתודת sort(). הפונקציה sorted(t) פותרת זאת ומחזירה רשימה חדשה [1, 3, 4].",
         "example": "sorted((4, 1, 3)) -> [1, 3, 4]."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

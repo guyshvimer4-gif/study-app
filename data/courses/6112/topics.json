@@ -1,0 +1,637 @@
+{
+  "courseId": "6112",
+  "topics": [
+    {
+      "id": "t_intro_diversity",
+      "title": "מבוא לחקר השפה וגיוון לשוני",
+      "description": "תת-מערכות השפה, בלשנות תיאורית מול פוסקנית, אוניברסלים וגיוון טיפולוגי.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 32
+        }
+      ],
+      "questionCount": 32,
+      "formulaIds": [
+        "f_6112_01"
+      ]
+    },
+    {
+      "id": "t_phonetics_phonology",
+      "title": "פונטיקה ופונולוגיה — הגאים, פונמות, אלופונים וכללים",
+      "description": "תכונות חיתוך (IPA), זוגות מינימליים, תפוצה מנוגדת מול משלימה, צורה תשתיתית וניסוח כלל פונולוגי פורמלי.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 43,
+      "formulaIds": [
+        "f_6112_02",
+        "f_6112_03"
+      ]
+    },
+    {
+      "id": "t_morphology",
+      "title": "מורפולוגיה — מורפמות, גזירה, נטייה ומורפולוגיה מסורגת",
+      "description": "מורפמות חופשיות וכבולות, גזירה מול נטייה, שורש ומשקל, אלומורפים ומודל המערכת הכפולה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 44
+        }
+      ],
+      "questionCount": 44,
+      "formulaIds": [
+        "f_6112_04"
+      ]
+    },
+    {
+      "id": "t_syntax",
+      "title": "תחביר — מבנה היררכי, מבחני רכיבוּת, עצים ודו-משמעות",
+      "description": "פרודוקטיביות ורקורסיה, מבחני צירוף (החלפה, הזזה, שאלה-תשובה, חיבור), עצי תחביר ודו-משמעות מבנית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 43,
+      "formulaIds": [
+        "f_6112_05"
+      ]
+    },
+    {
+      "id": "t_formal_semantics",
+      "title": "סמנטיקה פורמלית — קומפוזיציונליות ולוגיקה",
+      "description": "מובן והוראה, תנאי אמת, תחשיב פסוקים ופרדיקטים, כמתים, טיפוסים סמנטיים וקומפוזיציונליות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 43,
+      "formulaIds": [
+        "f_6112_06",
+        "f_6112_07"
+      ]
+    },
+    {
+      "id": "t_distributional_pragmatics",
+      "title": "סמנטיקה התפלגותית (PMI/וקטורים) ופרגמטיקה",
+      "description": "ההשערה ההתפלגותית, PMI/PPMI ודמיון קוסינוס; דאיקסיס, כללי גרייס והבחנה בין entailment, presupposition ו-implicature.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 43,
+      "formulaIds": [
+        "f_6112_08",
+        "f_6112_09",
+        "f_6112_10",
+        "f_6112_11"
+      ]
+    },
+    {
+      "id": "t_acquisition_stat",
+      "title": "רכישת שפה — אתגר הלמידות, למידה סטטיסטית ולמידת מילים",
+      "description": "טיעון דלות הגירוי, למידה סטטיסטית ופילוח דיבור, בעיית גוואגאי והטיות קוגניטיביות (אובייקט שלם, טקסונומית, ייחודיות הדדית), CDI.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        }
+      ],
+      "questionCount": 85,
+      "formulaIds": [
+        "f_6112_12",
+        "f_6112_13"
+      ]
+    },
+    {
+      "id": "t_input_processing",
+      "title": "קלט לשוני (CDS, CHILDES), עיבוד שפה ופרדיקציות",
+      "description": "דיבור מכוון-ילד, שונות בקלט ו-CHILDES; צוואר הבקבוק 'עכשיו או לעולם לא', עיבוד מנבא (Surprisal), ערוץ רועש ו-Good-Enough; וכן תרגול 10 — מדדי מעבדה (SPR, Eye Tracking, EEG/N400), מדידת פרדיקטביליות (Cloze, n-gram, LLM) והפעלה מדורגת.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4",
+            "u5"
+          ],
+          "questionCount": 53
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        },
+        {
+          "lessonId": "tutorial-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 27
+        }
+      ],
+      "questionCount": 122,
+      "formulaIds": [
+        "f_6112_14",
+        "f_6112_15",
+        "f_6112_16",
+        "f_6112_17"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_6112_01",
+      "section": "מבוא וגיוון לשוני",
+      "label": "שש תת־המערכות",
+      "formula": "פונטיקה → פונולוגיה → מורפולוגיה → תחביר → סמנטיקה → פרגמטיקה",
+      "note": "מהפקה פיזית של צליל ועד משמעות בהקשר תקשורתי",
+      "topicIds": [
+        "t_intro_diversity"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_02",
+      "section": "פונטיקה ופונולוגיה",
+      "label": "סימון פונמה מול אלופון",
+      "formula": "/x/ → [y] / סביבה ; [x] / elsewhere",
+      "note": "זוג מינימלי/תפוצה מבחינה = שתי פונמות; תפוצה משלימה = אלופונים של אותה פונמה",
+      "topicIds": [
+        "t_phonetics_phonology"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_03",
+      "section": "פונטיקה ופונולוגיה",
+      "label": "סימני סביבה",
+      "formula": "# גבול מילה | V תנועה | C עיצור | __ מיקום ההגה",
+      "note": "חובה לבדוק 100% מהמילים בנתונים ולכלול שורת elsewhere",
+      "topicIds": [
+        "t_phonetics_phonology"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_04",
+      "section": "מורפולוגיה",
+      "label": "סדר מוספיות והבדל גזירה/נטייה",
+      "formula": "גזע + מוספית גזירה + מוספית נטייה",
+      "note": "גזירה יוצרת ערך מילוני חדש (ועם חורים לקסיקליים); נטייה שיטתית ומותנית תחבירית",
+      "topicIds": [
+        "t_morphology"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_05",
+      "section": "תחביר",
+      "label": "מבחני רכיבוּת בקורס",
+      "formula": "החלפה | הזזה | שאלה (עמידה לבד) | 'עשה זאת גם' (VP בלבד)",
+      "note": "מאמתים רכיב באמצעות שני מבחנים לפחות; איחוי וביקוע הם הרחבה כללית",
+      "topicIds": [
+        "t_syntax"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_06",
+      "section": "סמנטיקה פורמלית",
+      "label": "מובן והוראה במשפט",
+      "formula": "מובן (Sense) = תנאי אמת | הוראה (Reference) = ערך אמת",
+      "note": "קונטינגנטי (תלוי עולם), טאוטולוגיה (תמיד אמת), סתירה (תמיד שקר)",
+      "topicIds": [
+        "t_formal_semantics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_07",
+      "section": "סמנטיקה פורמלית",
+      "label": "קשרי תחשיב הפסוקים",
+      "formula": "¬P (שלילה) | P ∧ Q (וגם) | P ∨ Q (או מכליל) | P → Q (גרירה) | P ↔ Q (שקילות)",
+      "note": "כמתים בתחשיב הפרדיקטים: ∀ (לכל) ו־∃ (קיים)",
+      "topicIds": [
+        "t_formal_semantics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_08",
+      "section": "סמנטיקה התפלגותית",
+      "label": "PMI ו־PPMI",
+      "formula": "PMI(w, c) = log₂ [P(w, c) / (P(w)·P(c))] | PPMI = max(0, PMI)",
+      "note": "מודד מידת משיכה בין מילה להקשר ביחידות ביטים",
+      "topicIds": [
+        "t_distributional_pragmatics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_09",
+      "section": "סמנטיקה התפלגותית",
+      "label": "דמיון קוסינוס",
+      "formula": "cos(u, v) = (u · v) / (||u|| · ||v||)",
+      "note": "מודד את הזווית בין וקטורי מילים (אינו מושפע מאורך הגולמי של הספירות)",
+      "topicIds": [
+        "t_distributional_pragmatics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_10",
+      "section": "פרגמטיקה",
+      "label": "כללי גרייס (עקרון השיתוף)",
+      "formula": "כמות | איכות | רלוונטיות | אופן",
+      "note": "חריגה מופגנת (Flouting) מייצרת אימפליקטורה שיחנית",
+      "topicIds": [
+        "t_distributional_pragmatics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_11",
+      "section": "פרגמטיקה",
+      "label": "מבחני גרירה / אימפליקטורה / הנחה מוקדמת",
+      "formula": "ביטול ללא סתירה → אימפליקטורה | סתירה → גרירה | שורדת שלילה → הנחה מוקדמת",
+      "note": "הנחה מוקדמת (Presupposition) מובאת בשיעור 6 כהרחבה השוואתית מסומנת",
+      "topicIds": [
+        "t_distributional_pragmatics"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_12",
+      "section": "רכישת שפה א׳",
+      "label": "הסתברות מעבר (TP)",
+      "formula": "TP(Y | X) = count(XY) / count(X)",
+      "note": "גבוהה בתוך מילים ונפילה בגבולות בין מילים (למידה סטטיסטית — Saffran et al.)",
+      "topicIds": [
+        "t_acquisition_stat"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_13",
+      "section": "רכישת שפה ב׳",
+      "label": "ארבע ההטיות הקוגניטיביות",
+      "formula": "אובייקט שלם | צורה | טקסונומית | ייחודיות הדדית",
+      "note": "מצמצמות את בעיית אי־היקבעות ההוראה בעת למידת מילים חדשות",
+      "topicIds": [
+        "t_acquisition_stat"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_14",
+      "section": "רכישת שפה ג׳ (CHILDES)",
+      "label": "MLU-w ו־TTR",
+      "formula": "MLU-w = Tokens / Utterances | TTR = Types / Tokens",
+      "note": "MLU-m מודד מורפמות (זהירות בהשוואה בין שפות); TTR רגיש לאורך הדגימה (0–1)",
+      "topicIds": [
+        "t_input_processing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_15",
+      "section": "עיבוד שפה בזמן אמת",
+      "label": "מדד ההפתעה (Surprisal)",
+      "formula": "surprisal(w) = -log₂ P(w | context)",
+      "note": "נמדד בביטים; גבוה יותר למילים פחות צפויות ומנבא עלייה בזמני קריאה בטקסטים טבעיים",
+      "topicIds": [
+        "t_input_processing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "tutorial-10",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "tutorial-10",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_16",
+      "section": "עיבוד שפה בזמן אמת",
+      "label": "צוואר הבקבוק וחילופי תורות",
+      "formula": "דעיכה: 50–100 ms | תור: ~200 ms | תכנון מילה: ~600 ms | זיכרון: 4±1 עד 7±2",
+      "note": "דורש עיבוד חמדן, קיבוץ למקבצים (Chunking) וחפיפה בין הבנה, ניבוי ותכנון",
+      "topicIds": [
+        "t_input_processing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6112_17",
+      "section": "עיבוד שפה ופרדיקציות (תרגול 10)",
+      "label": "הסתברות Cloze ומודלי n-gram",
+      "formula": "P_cloze(w|ctx) = count_completions(w)/N | P(w_i|w_{i-1}) = count(w_{i-1} w_i)/count(w_{i-1})",
+      "note": "Cloze אומד צפיות מנבדקים; n-gram סופר רצפים בקורפוס; LLMs תופסים ייצוג סמנטי-דקדוקי רחב",
+      "topicIds": [
+        "t_input_processing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "tutorial-10",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "tutorial-10",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "tutorial-10",
+          "unitId": "u3"
+        }
+      ]
+    }
+  ]
+}

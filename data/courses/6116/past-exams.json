@@ -1,0 +1,315 @@
+{
+  "courseId": "6116",
+  "hasPastExams": true,
+  "summaryNote": "אינדקס של 12 מבחני עבר מהדרייב (12 מעובדים וממופים לנושאי הקורס). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
+  "recurringTopics": [
+    {
+      "topicId": "t_linear_systems",
+      "topicTitle": "מערכות משוואות לינאריות, דירוג גאוס–ז׳ורדן ופרמטר",
+      "years": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 12
+    },
+    {
+      "topicId": "t_span_basis_dim",
+      "topicTitle": "ספאן (פרישה), אי-תלות לינארית, בסיסים וממד",
+      "years": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "examCount": 10
+    },
+    {
+      "topicId": "t_vector_spaces",
+      "topicTitle": "מרחבים וקטוריים ותתי-מרחבים",
+      "years": [
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "examCount": 8
+    },
+    {
+      "topicId": "t_matrix_subspaces",
+      "topicTitle": "מרחבי מטריצה (Null, Col, Row), דרגה ומעבר בסיס",
+      "years": [
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "examCount": 8
+    },
+    {
+      "topicId": "t_matrix_algebra",
+      "topicTitle": "אלגברה של מטריצות, שחלוף והפיכות",
+      "years": [
+        "2023",
+        "2024",
+        "2026"
+      ],
+      "examCount": 6
+    },
+    {
+      "topicId": "t_determinants",
+      "topicTitle": "דטרמיננטה ותכונותיה",
+      "years": [
+        "2024",
+        "2026"
+      ],
+      "examCount": 5
+    },
+    {
+      "topicId": "t_eigen_diag",
+      "topicTitle": "ערכים עצמיים, וקטורים עצמיים ולכסון מטריצות",
+      "years": [
+        "2024",
+        "2026"
+      ],
+      "examCount": 5
+    },
+    {
+      "topicId": "t_inner_product",
+      "topicTitle": "מכפלה פנימית, גרם-שמידט, משלים אורתוגונלי והמשפט הספקטרלי",
+      "years": [
+        "2024",
+        "2026"
+      ],
+      "examCount": 5
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex_6116_12",
+      "fileName": "מועד מיוחד 25-26.pdf",
+      "driveFileId": "1JBy5_uT618lq88TXB5uU-mO8JA1Uo01C",
+      "year": "2026",
+      "moed": "מועד מיוחד",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces",
+        "t_determinants",
+        "t_eigen_diag",
+        "t_inner_product"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_11",
+      "fileName": "מועד ב 25-26.pdf",
+      "driveFileId": "13MmLgjEc-WIc8755LKhG9rAmHkLPFsxT",
+      "year": "2026",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces",
+        "t_determinants",
+        "t_eigen_diag",
+        "t_inner_product"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_08",
+      "fileName": "מועד א 25-26.pdf",
+      "driveFileId": "1GBEjENf1QxikfWOz8u8yFSLovfRpHJBo",
+      "year": "2026",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces",
+        "t_determinants",
+        "t_eigen_diag",
+        "t_inner_product"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_05",
+      "fileName": "בוחן 29.11.26.pdf",
+      "driveFileId": "12eRBTi56Skpzg0zE6OrgYUxbe3XCzCYJ",
+      "year": "2026",
+      "moed": "בוחן 2",
+      "examType": "בוחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_span_basis_dim"
+      ],
+      "structureNote": "בוחן 45 דקות · 10 שאלות אמריקאיות (10 נק׳ כ״א)."
+    },
+    {
+      "id": "ex_6116_02",
+      "fileName": "בוחן 2 - 25-26.pdf",
+      "driveFileId": "1IhfwNBGTz0LatGY0_O2khjdP1__8Qdpq",
+      "year": "2026",
+      "moed": "בוחן 2",
+      "examType": "בוחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces"
+      ],
+      "structureNote": "בוחן 45 דקות · 10 שאלות אמריקאיות (10 נק׳ כ״א)."
+    },
+    {
+      "id": "ex_6116_01",
+      "fileName": "בוחן 1 - 25-26.pdf",
+      "driveFileId": "1aCdRnb0sVf8rVSbQwH5JssVcOgYOiGKR",
+      "year": "2026",
+      "moed": "בוחן 1",
+      "examType": "בוחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems"
+      ],
+      "structureNote": "בוחן 45 דקות · 10 שאלות אמריקאיות (10 נק׳ כ״א)."
+    },
+    {
+      "id": "ex_6116_04",
+      "fileName": "בוחן 24-25.pdf",
+      "driveFileId": "1j9cyp7ZSd_ZkAGcOFQthxNg4-u3xLyLM",
+      "year": "2025",
+      "moed": "בוחן 2",
+      "examType": "בוחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_span_basis_dim"
+      ],
+      "structureNote": "בוחן 45 דקות · 10 שאלות אמריקאיות (10 נק׳ כ״א)."
+    },
+    {
+      "id": "ex_6116_10",
+      "fileName": "מועד ב 2024-2025.pdf",
+      "driveFileId": "1xKoy9bWaZ6tt3es0Z3Sb2NcXGyakyom5",
+      "year": "2024",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces",
+        "t_determinants",
+        "t_eigen_diag",
+        "t_inner_product"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_07",
+      "fileName": "מועד א 2024-2025.pdf",
+      "driveFileId": "1G7YYhIG6oy9JYBUW53MMskZwXTKmeNLl",
+      "year": "2024",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces",
+        "t_determinants",
+        "t_eigen_diag",
+        "t_inner_product"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_03",
+      "fileName": "בוחן 23-24.pdf",
+      "driveFileId": "16Pnyhd0kjYNMa8dP5ONy2GYfJfA1ZMnH",
+      "year": "2024",
+      "moed": "בוחן 2",
+      "examType": "בוחן",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems"
+      ],
+      "structureNote": "בוחן 45 דקות · 10 שאלות אמריקאיות (10 נק׳ כ״א)."
+    },
+    {
+      "id": "ex_6116_09",
+      "fileName": "מועד ב 2023-2024.pdf",
+      "driveFileId": "1bD1bTIdP2YEjqMqDpuGJTJYv81fB-ZgD",
+      "year": "2023",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_matrix_algebra",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    },
+    {
+      "id": "ex_6116_06",
+      "fileName": "מועד א 2023-2024.pdf",
+      "driveFileId": "1IZJqlzhw-k6mPKNrauWIxbMVfA0Jdw_Y",
+      "year": "2023",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_linear_systems",
+        "t_vector_spaces",
+        "t_span_basis_dim",
+        "t_matrix_subspaces"
+      ],
+      "structureNote": "משך 2.5 שעות · 3 חלקים: חלק א׳ הוכחה (20 נק׳), חלק ב׳ חישוב/דרך (40 נק׳), חלק ג׳ אמריקאיות (40 נק׳)."
+    }
+  ]
+}

@@ -5,18 +5,19 @@
   "semester": "סמסטר א׳ תשפ״ז",
   "folderItemCount": 33,
   "readingKeyNote": "מפתח הקריאה מפרט קטעי חובה ורשות מאומתים בלבד (דקארט הגיון שישי, רייל פרק 1, בלוק 1981 ו-2007, חומסקי 1959, פודור 1974, פודור ופילישין 1988, ואן גלדר 1995, דרצקי 'Representational Systems', ניאנדר פרק 1 כקריאת רשות, מאר פרק 1, קאמינס 2000, וורד 2025 וקולומבו ואח׳ 2020/2021). אין להעתיק קטעים מילוליים מהטקסטים.",
-  "courseCaveat": "מכסה את כל 12 שיעורי הסילבוס: שיעורים 1–9 נבנו מהמצגות הרשמיות, ושיעורים 10–12 (Cummins 2000, Ward 2025, Colombo et al. 2020/2021) נבנו בסינתזה מקורית ממאמרי הקריאה הרשמיים שבתיקיית הדרייב (בהיעדר מצגות הרצאה לשיעורים 10–12). ללא העתקת קטעים מהטקסטים.",
+  "courseCaveat": "מכסה את כל 12 שיעורי הסילבוס: שיעורים 1–10 מאומתים מול המצגות הרשמיות (כולל מצגת האורח בשיעור 5 'מטורינג ואילך' והמצגת הרשמית החדשה בשיעור 10 'הסברים במדעי הקוגניציה', 70 שקופיות), ושיעורים 11–12 (Ward 2025, Colombo et al. 2020/2021) נבנו בסינתזה מקורית ממאמרי הקריאה הרשמיים שבדרייב (בהיעדר מצגות הרצאה לשיעורים 11–12). ללא העתקת קטעים מהטקסטים.",
   "varianceConventionNote": "מוסכמות סימון לוגי בקורס: חץ (->) מציין גרירה מותנית ('אם... אז...'), הסימן |- מציין נביעה לוגית תקפה, <-> מציין שקילות או חוק גשר דו-כיווני, ו-dx/dt = f(x) מציין משוואה דיפרנציאלית במערכות דינמיות.",
   "referenceTitle": "דף עזר ומושגי יסוד — היסודות הפילוסופיים של מדעי הקוגניציה (6110)",
-  "referenceFootnote": "ריכוז מקורי על בסיס מצגות שיעורים 1–9 ומאמרי הקריאה הרשמיים של שיעורים 10–12 בקורס 6110. לא הועתקו שאלות או קטעים מקוריים מהטקסטים; questionCount מציין שאלות ליבה בלבד.",
+  "referenceFootnote": "ריכוז מקורי על בסיס מצגות שיעורים 1–10 (כולל מצגת האורח של שיעור 5), ומאמרי הקריאה הרשמיים של שיעורים 11–12 בקורס 6110. לא הועתקו שאלות או קטעים מקוריים מהטקסטים; questionCount מציין שאלות ליבה בלבד.",
   "promptGuidance": "בעת פתרון שאלות בקורס 6110: (1) פרקו כל טיעון להנחות מפורשות, הנחות סמויות ומסקנה; (2) הפרידו בין שאלה אונטולוגית לאפיסטמולוגית ובין תקפות לנכונות; (3) בחנו כל עמדה בפילוסופיה של הנפש אל מול ההתנגדויות המרכזיות שלה; (4) הבחינו בין שלוש הארכיטקטורות החישוביות (קלאסית/LOT, דינמית, קונקשניסטית); (5) יישמו את שני תנאי הייצוג של דרטסקה ואת שלוש רמות ההסבר של מאר.",
   "sourcePolicyNotes": [
     "הוחרג לחלוטין הקובץ Reading_report2_Fodor_1974_with_answers.pdf וכן כל גיליונות/תיקיות דוחות הקריאה (Reading_report1–6), ההגשות וציוני הסטודנטים (שמירה על פרטיות, מניעת חשיפת מספרי ת״ז והימנעות מפתרונות מוכנים).",
     "מאמרי המקור Block (1981) (Block-PsychologismBehaviorism-1981_clean_file.pdf, עמ׳ 5–43) ו-Chomsky (1959) (Chomsky_1959_A Review of B  F  Skinners Verbal Behavior_easier_read.pdf, עמ׳ 26–58) מאומתים וקיימים בתיקיית הדרייב של הקורס וקושרים כמקורות עזר מאומתים לשיעור 3.",
+    "שבוע 12 — נוספו ואומתו שתי מצגות רשמיות: מצגת הרצאת אורח לשיעור 5 ('מצגת שיעור 5 - מטורינג ואילך -  1-44.pdf', 44 שקופיות) והמצגת הרשמית המלאה לשיעור 10 ('שיעור 10 - הסברים במדעי הקוגניציה.pdf', 70 שקופיות); יחידות ותרגילים מקוריים שולבו בשיעורים 5 ו-10.",
     "בעותק של Fodor & Pylyshyn (1988) הנמצא בדרייב (Fodor_Pylyshyn_1988_ConnectionistArchitecture.pdf, 56 עמ׳) קיימת הפניה בעמ׳ 33 לתרשים 3 ('Insert Figure 3 about here'), אך בעמ׳ 56 מופיעים תרשים 1 ותרשים 2 בלבד ללא תרשים 3. האתר אינו מייחס לעותק זה תרשים חסר ואינו מציג איור משוחזר כמקור.",
-    "שיעורים 10–12 (Cummins 2000, Ward 2025, Colombo et al. 2020/2021) נבנו בסינתזה מקורית בעברית מתוך מאמרי הקריאה הרשמיים שבדרייב (בהיעדר מצגות הרצאה לשיעורים אלה), ללא העתקת קטעים מילוליים מהטקסטים.",
-    "לא הועתקו קטעים מקוריים, דוגמאות מצגת או שאלות ממאמרי הקריאה; כלל התרגילים, הניסויים והדוגמאות מקוריים לחלוטין.",
-    "פערי טקסט טכניים שצוינו בשקיפות: Descartes_4pg_meditations.pdf הוא סריקה ללא שכבת טקסט; שיעורים 5–6 סופקו במצגת משולבת אחת ופוצלו לשני שיעורים רציפים; במספר שקופיות איור/הדמיה בשיעורים 2, 4, 7, 8 ו-9 אין שכבת טקסט חילוצית מלאה; לשיעורים 10–12 לא הועלו מצגות הרצאה."
+    "שיעורים 11–12 (Ward 2025, Colombo et al. 2020/2021) נבנו בסינתזה מקורית בעברית מתוך מאמרי הקריאה הרשמיים שבדרייב (בהיעדר מצגות הרצאה לשיעורים אלה), ללא העתקת קטעים מילוליים מהטקסטים.",
+    "לא הועתקו קטעים מקוריים, דוגמאות מצגת או שאלות ממאמרי הקריאה או ממבחני העבר; כלל התרגילים, הניסויים והדוגמאות מקוריים לחלוטין.",
+    "פערי טקסט טכניים שצוינו בשקיפות: Descartes_4pg_meditations.pdf הוא סריקה ללא שכבת טקסט; שיעורים 5–6 סופקו במצגת משולבת אחת ופוצלו לשני שיעורים רציפים (וכעת שיעור 5 כולל גם את מצגת האורח על טורינג); במספר שקופיות איור/הדמיה בשיעורים 2, 4, 5 (מצגת אורח), 7, 8, 9 ו-10 אין שכבת טקסט חילוצית מלאה; לשיעורים 11–12 לא הועלו מצגות הרצאה."
   ],
   "courseFormulas": [
     {
@@ -174,6 +175,30 @@
       "label": "בייס, 5 חלופות ובדיוניות (Fictionalism)",
       "formula": "חלופות (DS / לא-מדויקת / אפשרות / דירוג / קוונטית) => אגנוסטיות כלפי ריאליזם בייסיאני",
       "note": "עיבוד מנבא מוערך ככלי ארגון אסתטי-מחקרי, לא כטענה מילולית ש'המוח הוא מכונה בייסיאנית'."
+    },
+    {
+      "section": "מצגת אורח: טורינג וחישוב אפקטיבי (שיעור 5)",
+      "label": "חמשה של מכונת טורינג (UTM)",
+      "formula": "(מצב נוכחי, קלט, תזוזה, פלט, מצב חדש) — למשל Q0BLBQ1",
+      "note": "קידוד כל מכונה כמחרוזת מאפשר למכונה אוניברסלית (ומחשבים מודרניים) לדמות כל מכונה אחרת."
+    },
+    {
+      "section": "מצגת אורח: טורינג וחישוב אפקטיבי (שיעור 5)",
+      "label": "בעיית העצירה וטיעון האלכסון",
+      "formula": "X(<M>) עוצרת <-> M(<M>) לא עוצרת => סתירה ב-X(<X>)",
+      "note": "פוסל את קיום H(M, w) עקרונית-לוגית; הוביל גם לפתרון השלילי של הבעיה העשירית של הילברט (1970)."
+    },
+    {
+      "section": "הסבר סיבתי ומכניסטי (שיעור 10 — מצגת רשמית)",
+      "label": "התערבות סיבתית (Woodward & Hitchcock)",
+      "formula": "C סיבה של E <-> התערבות ממוקדת המשנה רק את C משנה במקרים מסוימים את E",
+      "note": "הסבר עונה על שאלות 'מה היה קורה אילו?' (Counterfactuals) ומזוהה בניסויים מבוקרים."
+    },
+    {
+      "section": "הסבר סיבתי ומכניסטי (שיעור 10 — מצגת רשמית)",
+      "label": "מכניזם (Craver) מול אנליזה פונקציונלית (Cummins)",
+      "formula": "מכניסטי = חלק-שלם סינכרוני + knobs & levers | פונקציונלי = ארגון אבסטרקטי של תת-יכולות",
+      "note": "שתי הגישות משלימות; במכניזם קיים מיפוי לישויות פיזיות ובפונקציונלי לא בהכרח."
     }
   ],
   "lessons": [
@@ -185,7 +210,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "שיעור 1 - הקדמה ובעיית הגוף נפש.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -209,7 +234,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "שיעור 2 - דואליזם וביהביוריזם.pdf",
       "practiceFile": null,
       "auxiliaryFile": "חומר קריאה רייל.pdf",
@@ -233,7 +258,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "שיעור 3 - ביקורות על ביהביוריזם ותיאוריות זהות.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סוף שיעור 3.pdf, Block-PsychologismBehaviorism-1981_clean_file.pdf, Chomsky_1959_A Review of B  F  Skinners Verbal Behavior_easier_read.pdf",
@@ -254,7 +279,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "שיעור 4 - תורת זהות וריבוי מימושים.pdf",
       "practiceFile": null,
       "auxiliaryFile": "fodor_1974_clean_version.pdf",
@@ -272,25 +297,26 @@
     {
       "id": "lesson-05",
       "number": 5,
-      "title": "פונקציונליזם, תפקידים סיבתיים והתנגדויות מרכזיות",
+      "title": "פונקציונליזם, תפקידים סיבתיים ומצגת אורח: מכונות טורינג וחישוב אפקטיבי",
       "status": "ready",
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-05.json",
-      "unitCount": 3,
-      "questionCount": 22,
+      "unitCount": 4,
+      "questionCount": 31,
       "officialFile": "שיעור 5 ו6 משולב - פונקציונליזם וחישוב.pdf",
       "practiceFile": null,
-      "auxiliaryFile": "Block_2007_what_is_functionalism.pdf",
+      "auxiliaryFile": "מצגת שיעור 5 - מטורינג ואילך -  1-44.pdf, Block_2007_what_is_functionalism.pdf",
       "verificationNotice": null,
       "excludedFiles": [
         "Reading_report2_Fodor_1974_with_answers.pdf",
         "דוחות קריאה ונתוני סטודנטים"
       ],
       "gaps": [
-        "שיעורים 5–6 סופקו במצגת משולבת רשמית אחת; מצגת תרגול נפרדת למכונות טורינג אינה בתיקיית המקורות."
+        "שיעורים 5–6 סופקו במצגת משולבת רשמית אחת; מצגת האורח על מכונות טורינג ('מצגת שיעור 5 - מטורינג ואילך -  1-44.pdf', שקופיות 1–43) שולבה במלואה כיחידה 4 בשיעור זה.",
+        "שקופית 24 (המחשה גרפית) ושקופית 34 (הפניה לסרטון) במצגת האורח חסרות שכבת טקסט מלאה; שקופית 44 היא שקופית שער לשיעור 6."
       ],
       "sourceVerificationStatus": "verified_exact",
-      "reinforcementCount": 9
+      "reinforcementCount": 12
     },
     {
       "id": "lesson-06",
@@ -300,7 +326,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "שיעור 5 ו6 משולב - פונקציונליזם וחישוב.pdf",
       "practiceFile": null,
       "auxiliaryFile": "Fodor_Pylyshyn_1988_ConnectionistArchitecture.pdf",
@@ -324,7 +350,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 29,
       "officialFile": "שיעור 7 - גישות חישוביות שונות לקוגניציה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf, Fodor_Pylyshyn_1988_ConnectionistArchitecture.pdf",
@@ -348,7 +374,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 29,
       "officialFile": "שיעור 8 - ייצוגים במדעי הקוגניציה.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -372,7 +398,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 29,
       "officialFile": "שיעור 9 - מאר ורמות הסבר.pdf",
       "practiceFile": null,
       "auxiliaryFile": "syllabus_6110.pdf",
@@ -383,7 +409,7 @@
       ],
       "gaps": [
         "שקופיות 7–9, 20, 33, 38, 44 ו-55 מכילות תרשימים ואיורים ללא שכבת טקסט מלאה.",
-        "מצגת שיעור 9 נעצרת בדוגמת הנגד הראשונה (אי-רלוונטיות) למודל המפל; ההמשך על הסבר פונקציונלי מופיע כעת בשיעור 10."
+        "מצגת שיעור 9 נעצרת בדוגמת הנגד הראשונה (אי-רלוונטיות) למודל המפל; ההמשך על DN, הסבר סיבתי, מכניסטי ואנליזה פונקציונלית מופיע כעת במצגת הרשמית של שיעור 10."
       ],
       "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
@@ -391,26 +417,26 @@
     {
       "id": "lesson-10",
       "number": 10,
-      "title": "״איך זה עובד?״ מול ״מהם החוקים?״ — הסבר פונקציונלי (קאמינס, 2000)",
+      "title": "גישות להסבר במדעי הקוגניציה — DN, סיבתיות, מכניזם ואנליזה פונקציונלית (קאמינס)",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6110/lessons/lesson-10.json",
-      "unitCount": 4,
-      "questionCount": 26,
-      "officialFile": "FrankC.KeilRobe_2000_5“HowDoesItWork”versu_ExplanationandCogniti.pdf",
+      "unitCount": 5,
+      "questionCount": 34,
+      "officialFile": "שיעור 10 - הסברים במדעי הקוגניציה.pdf",
       "practiceFile": null,
-      "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
-      "verificationNotice": "שיעור זה נבנה על בסיס מאמר הקריאה הרשמי שבדרייב (Cummins 2000) לפי הסילבוס, בהיעדר מצגת הרצאה שהועלתה לשיעור 10. ההסברים והשאלות מקוריים לחלוטין בעברית ללא העתקת קטעים מהמקור.",
+      "auxiliaryFile": "FrankC.KeilRobe_2000_5“HowDoesItWork”versu_ExplanationandCogniti.pdf, סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
+      "verificationNotice": null,
       "excludedFiles": [
         "Reading_report5_Cummins_2000.pdf",
         "Reading_report6_colombo_2021.pdf",
         "דוחות קריאה ונתוני סטודנטים"
       ],
       "gaps": [
-        "מצגת הרצאה של המרצה לשיעור 10 לא הועלתה לדרייב; השיעור נבנה בסינתזה מקורית ממאמר הקריאה הרשמי בלבד."
+        "שקופיות 28, 33–34, 43 ו-65 במצגת הרשמית כוללות איורים/סרטונים ללא שכבת טקסט חילוצית מלאה; המושגים מוסברים בטקסט מקורי."
       ],
-      "sourceVerificationStatus": "reading_only_slides_missing",
-      "reinforcementCount": 12
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 15
     },
     {
       "id": "lesson-11",
@@ -420,7 +446,7 @@
       "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
       "dataPath": "data/courses/6110/lessons/lesson-11.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "Ward (2025) Natural Kinds and Machine Learning The Case of Male and Female Brains.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",
@@ -444,7 +470,7 @@
       "statusLabel": "מוכן ללמידה (ממאמר קריאה)",
       "dataPath": "data/courses/6110/lessons/lesson-12.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "colombo-et-al-2020-being-realist-about-bayes-and-the-predictive-processing-theory-of-mind.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סילבוס_עם_חומרי_קריאה_יסודות_פילוסופיים_מדעי_הקוגניציה_מעודכן_בעקבות_ביטול_שיעור_20267.pdf",

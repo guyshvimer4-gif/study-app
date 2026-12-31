@@ -130,7 +130,8 @@
           "remediation": {
             "explanation": "האופרטור * קודם ל-+, לכן 'ha' * 2 יוצר 'haha', ואז מצורפים רווח ו-'ok' ליצירת 'haha ok' שאורכה 7.",
             "example": "במחרוזת 'go' * 3 + '!' נקבל 'gogogo!' שאורכה 7 תווים (6 אותיות וסימן קריאה)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l2_q2",
@@ -143,7 +144,8 @@
           "remediation": {
             "explanation": "בדיקת שייכות עם in משווה תווים בדיוק כולל רישיות (אות גדולה שונה מאות קטנה). במחרוזת 'Carton' מופיעה 'Car', לא 'CAR'.",
             "example": "'sun' in 'Sunrise' מחזיר False, ואילו 'Sun' in 'Sunrise' מחזיר True."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l02_u1_add_c1",
@@ -214,7 +216,8 @@
             "explanation": "תו בריחה (escape sequence) כגון \\n או \\t תופס תו אחד בלבד באורך המחרוזת. בנוסף, in ו-not in רגישים לאותיות גדולות וקטנות.",
             "example": "len('x\\ty') == 3, ו-'A' not in 'apple' מחזיר True."
           },
-          "codeBlock": "print(len('a\\nb'), 'hi' * 3, 'sky' in 'sky', 'Py' not in 'python')"
+          "codeBlock": "print(len('a\\nb'), 'hi' * 3, 'sky' in 'sky', 'Py' not in 'python')",
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l02_u1_add_c2",
@@ -245,7 +248,8 @@
           "remediation": {
             "explanation": "חיבור מחרוזת ומספר ב-+ זורק TypeError. כדי לשרשר מספר למחרוזת יש להמירו מפורשות עם str().",
             "example": "'Lab ' + str(205) מחזיר 'Lab 205'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u1_add_c3",
@@ -284,7 +288,8 @@
           "remediation": {
             "explanation": "אין בפייתון טיפוס נפרד לתו בודד, \\t הוא תו יחיד באורך 1, רווח נספר באורך, ו-in בודק התאמה מדויקת כולל אות גדולה/קטנה.",
             "example": "len('') == 0, len(' ') == 1, len('\\t') == 1."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u1_add_c4",
@@ -315,7 +320,8 @@
           "remediation": {
             "explanation": "האופרטור * משכפל מחרוזת מספר שלם של פעמים (עבור 0 מתקבלת מחרוזת ריקה ''), והאופרטור + מחבר בין החלקים.",
             "example": "build_header('Lab', 2) מחזיר '** Lab **'."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -400,7 +406,8 @@
           "remediation": {
             "explanation": "במחרוזת 'Haifa Bay' האינדקסים החיוביים הם 0..8 (אורך 9, כי הרווח הוא באינדקס 5). מימין לשמאל: y=-1, a=-2, B=-3.",
             "example": "במחרוזת 'Tel Aviv' (אורך 8): האינדקס 2 הוא 'l', והאינדקס -4 הוא 'A'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l2_q4",
@@ -432,7 +439,8 @@
           "remediation": {
             "explanation": "למחרוזת באורך N יש אינדקסים חיוביים מ-0 עד N-1. גישה ישירה באמצעות סוגריים מרובעים לאינדקס N תמיד נכשלת ב-IndexError.",
             "example": "במחרוזת 'Mars' (אורך 4) האינדקס האחרון הוא 3 ('s'), ו-word[4] גורם ל-IndexError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u2_add_c1",
@@ -484,7 +492,8 @@
           "remediation": {
             "explanation": "הקשר בין שתי מערכות האינדקסים במחרוזת באורך N הוא: s[i] == s[i - N]. לכן האינדקס החיובי והערך המוחלט של השלילי מסתכמים ל-N.",
             "example": "במחרוזת 'CODE' (אורך 4): אינדקס 1 ('O') שקול ל--3 כי 1 + 3 = 4."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l02_u2_add_c2",
@@ -515,7 +524,8 @@
           "remediation": {
             "explanation": "למחרוזת באורך N האינדקסים החוקיים הם 0 עד N-1, ו--N עד -1. גם s[N] וגם s[-N - 1] גורמים ל-IndexError.",
             "example": "עבור 'Sun' (אורך 3): האינדקסים החוקיים הם 0,1,2 ו--3,-2,-1; פנייה ל-s[3] או s[-4] זורקת IndexError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u2_add_c3",
@@ -546,7 +556,8 @@
           "remediation": {
             "explanation": "האינדקס 0 תמיד שולף את התו הראשון והאינדקס -1 תמיד שולף את התו האחרון — גם במחרוזת באורך 1 שבה שניהם מצביעים לאותו תו.",
             "example": "עבור 'Haifa': s[0] + s[-1] מחזיר 'Ha'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u2_add_c4",
@@ -600,7 +611,8 @@
             "explanation": "הביטוי s[-len(s)] שקול תמיד ל-s[0] (התו הראשון), ו-s[len(s) - 1] שקול ל-s[-1] (התו האחרון).",
             "example": "עבור 'Room9' (אורך 5): [-5] הוא 'R', [4] הוא '9', ו--2 הוא 'm'."
           },
-          "codeBlock": "term = 'Campus12'\nprint(term[-len(term)], term[len(term) - 1], term[-4])"
+          "codeBlock": "term = 'Campus12'\nprint(term[-len(term)], term[len(term) - 1], term[-4])",
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -704,7 +716,8 @@
           "remediation": {
             "explanation": "ב-s[start:stop:step] מתחילים מ-start, מוסיפים step בכל צעד ועוצרים לפני שמגיעים ל-stop. לכן [1:6:2] בוחר את אינדקסים 1, 3, 5 ('P', 'C', 'R').",
             "example": "עבור w = 'ALGORITHM': w[:4] הוא 'ALGO', w[-3:] הוא 'THM', ו-w[0:5:2] הוא 'AGO'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l2_q6",
@@ -755,7 +768,8 @@
           "remediation": {
             "explanation": "בפייתון מותר להפנות משתנה למחרוזת חדשה לגמרי, אך אסור לשנות חלק פנימי של מחרוזת קיימת.",
             "example": "כדי להחליף את התו האחרון של word = 'cat' ב-'r' נכתוב word = word[:-1] + 'r', ולא word[-1] = 'r'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l2_u3_cloze1",
@@ -844,7 +858,8 @@
           "remediation": {
             "explanation": "כל מתודת מחרוזת (כמו replace או lower) מחזירה מחרוזת חדשה ואינה משנה את המחרוזת המקורית.",
             "example": "במחרוזת s = 'python': החיתוך s[0:2] מחזיר 'py' בלבד (אינדקסים 0 ו-1), ו-' '.join(['a', 'b']) מחזיר 'a b'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u3_add_c1",
@@ -885,7 +900,8 @@
           "remediation": {
             "explanation": "חיתוך עם צעד -1 ללא גבולות (s[::-1]) סורק מהסוף להתחלה ויוצר מחרוזת הפוכה — שימוש קלאסי לבדיקת פלינדרום.",
             "example": "'level'[::-1] == 'level' מחזיר True, ואילו 'lever'[::-1] == 'revel' מחזיר False."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u3_add_c2",
@@ -916,7 +932,8 @@
           "remediation": {
             "explanation": "ב-slicing פייתון קוטמת אוטומטית את הגבול לאורך המחרוזת בלי שגיאה; בגישה ישירה לתו בודד אינדקס חורג תמיד זורק IndexError.",
             "example": "עבור s = 'hi': s[0:99] מחזיר 'hi', אך s[99] זורק IndexError."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u3_add_c3",
@@ -970,7 +987,8 @@
             "explanation": "כשבונים מחרוזת חדשה משלבים slicing עם שרשור ('b' + w[1:]). בצעד שלילי הגבול stop עדיין בלעדי (exclusive).",
             "example": "עבור '012345'[5:0:-2] מתקבל '531' (אינדקסים 5, 3, 1)."
           },
-          "codeBlock": "w = 'cat'\nw = 'b' + w[1:]\nprint(w, 'abcdef'[5:1:-2], 'abc'[1:50])"
+          "codeBlock": "w = 'cat'\nw = 'b' + w[1:]\nprint(w, 'abcdef'[5:1:-2], 'abc'[1:50])",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u3_add_c4",
@@ -1017,7 +1035,41 @@
             "example": "'code'[0:100] מחזיר 'code' ללא שגיאה."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l02_u3_exam1",
+          "type": "single_choice",
+          "difficultyTag": "חיתוך מורכב ומלכודת צעד שלילי",
+          "difficultyLevel": "exam_level",
+          "prompt": "מה יהיה הפלט המדויק של קטע הקוד הבא המשלב חיתוכים (slicing) עם צעד שלילי וגבולות חיוביים ושליליים?",
+          "codeBlock": "s = \"COMPUTER\"\na = s[6:1:-2]\nb = s[-2:-7:-3]\nc = s[1:5:-1]\nd = s[::-3]\nprint(a + \"|\" + b + \"|\" + str(len(c)) + \"|\" + d)",
+          "options": [
+            {
+              "id": "o1",
+              "label": "EUM|EP|0|RUO"
+            },
+            {
+              "id": "o2",
+              "label": "EUMO|EP|0|RUO"
+            },
+            {
+              "id": "o3",
+              "label": "EUM|EP|4|RUO"
+            },
+            {
+              "id": "o4",
+              "label": "EUM|EP|0|CPE"
+            }
+          ],
+          "correctOptionId": "o1",
+          "correctFeedback": "מצוין! s[6:1:-2] לוקח אינדקסים 6, 4, 2 -> 'EUM' (אינדקס 1 אינו נכלל); s[-2:-7:-3] לוקח אינדקסים -2, -5 -> 'EP'; s[1:5:-1] ריקה (אורך 0) כי עם צעד שלילי חייבים start > stop; ו-s[::-3] מתחיל מהסוף (אינדקס 7 -> 4 -> 1) ומחזיר 'RUO'.",
+          "wrongFeedback": "עקבו אחר כל חיתוך עם אינדקסי המחרוזת 'COMPUTER' (0:C, 1:O, 2:M, 3:P, 4:U, 5:T, 6:E, 7:R): (1) stop תמיד לא נכלל; (2) כאשר step שלילי ו-start < stop מתקבלת מחרוזת ריקה ''; (3) כאשר start ו-stop מושמטים עם step שלילי, הסריקה מתחילה מהסוף (-1).",
+          "remediation": {
+            "explanation": "בחיתוך s[start:stop:step] עם step < 0, כיוון התנועה הוא מימין לשמאל: אם start אינו גדול מ-stop (לאחר המרה לאינדקסים חיוביים), התוצאה היא מחרוזת ריקה '' (ולא שגיאה ולא היפוך של s[start:stop]!).",
+            "example": "עבור t = 'ABCDEF': t[1:4:-1] == '' (אורך 0), בעוד t[4:1:-1] == 'EDC' ו-t[::-2] == 'FDB'."
+          }
         }
       ]
     },
@@ -1111,7 +1163,8 @@
           "remediation": {
             "explanation": "ההבדל היחיד בין find ל-index הוא התגובה לאי-מציאה (-1 לעומת ValueError). כמו כן, split ו-join הן פעולות הפוכות זו לזו.",
             "example": "'a:b:c'.split(':') מחזיר ['a', 'b', 'c'], ו-':'.join(['a', 'b', 'c']) מחזיר בחזרה 'a:b:c'."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l2_q8",
@@ -1151,7 +1204,8 @@
           "remediation": {
             "explanation": "בשרשור מתודות כל מתודה פועלת על התוצאה של קודמתה משמאל לימין. ב-count(), לאחר שנמצא מופע אחד החיפוש ממשיך אחרי סיומו ולכן תתי-מחרוזות חופפות אינן נספרות.",
             "example": "'aaaa'.count('aa') מחזיר 2 (אינדקסים 0–1 ו-2–3), ולא 3."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l2_q9",
@@ -1187,7 +1241,8 @@
           "remediation": {
             "explanation": "הקריאה s.split() ללא מפריד מסירה רווחים מובילים, סוגרים ורווחים כפולים בין מילים בבת אחת, ומחזירה רק את רשימת המילים עצמן.",
             "example": "עבור '  A   B  ': '  A   B  '.lower().split() נותן ['a', 'b'], ו-'-'.join(['a', 'b']) נותן 'a-b'."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l02_u4_add_c1",
@@ -1241,7 +1296,8 @@
             "explanation": "find() מוצאת את המופע הראשון משמאל, rfind() את המופע האחרון (חיפוש מימין לשמאל), והפרמטר השלישי ב-replace(old, new, count) מגביל את כמות ההחלפות.",
             "example": "'aaa'.replace('a', 'b', 1) מחזיר 'baa'."
           },
-          "codeBlock": "t = 'banana'\nprint(t.find('na'), t.rfind('na'), t.replace('a', 'o', 2))"
+          "codeBlock": "t = 'banana'\nprint(t.find('na'), t.rfind('na'), t.replace('a', 'o', 2))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u4_add_c2",
@@ -1272,7 +1328,8 @@
           "remediation": {
             "explanation": "מתודות find/rfind בטוחות ומחזירות -1 כשתת-המחרוזת אינה קיימת, ואילו index/rindex זורקות ValueError.",
             "example": "'ocean'.rfind('x') -> -1, בעוד 'ocean'.rindex('x') -> ValueError."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l02_u4_add_c3",
@@ -1303,7 +1360,8 @@
           "remediation": {
             "explanation": "בשרשור מתודות כל מתודה פועלת על המחרוזת החדשה שהחזירה קודמתה, ופרמטר count ב-replace מגביל את מספר ההחלפות.",
             "example": "'Banana'.lower().replace('a', '*', 2) מחזיר 'b*n*na'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l02_u4_add_c4",
@@ -1350,7 +1408,50 @@
             "example": "באופן דומה 'ababa'.count('aba') מחזיר 1 בלבד."
           },
           "errorSegmentId": "s2",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l02_u4_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — עיבוד מחרוזות מתקדם",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה extract_tag_code(record) המקבלת מחרוזת בפורמט \"[Tag-Sub] :: word1   word2  ...\" (עם רווחים מיותרים אפשריים). הפונקציה תבצע ללא צורך בלולאה:\n1. תפצל לפי '::' (לכל היותר פעם אחת) לחלק שמאלי (כותרת) וחלק ימני (תוכן).\n2. מהכותרת: תסיר רווחים וסוגריים מרובעים משני הקצוות, תיקח רק את החלק שלפני המקף '-' הראשון (או את כולה אם אין מקף), ותמיר לאותיות גדולות.\n3. מהתוכן: תמיר לאותיות קטנות, תפצל למילים (ללא רווחים ריקים), תהפוך את סדר המילים (לא את האותיות!), ותחבר אותן בקו תחתון '_'.\n4. תחזיר \"CODE:reversed_words\".",
+          "starterCode": "def extract_tag_code(record):\n    # השתמשו ב-split('::', 1), strip(' []'), split('-')[0], lower(), split(), slicing [::-1] ו-join\n    pass\n",
+          "testCases": [
+            {
+              "label": "רשומה רגילה עם ריווח לא אחיד ואותיות מעורבות",
+              "expr": "extract_tag_code('  [Bio-2025] ::   Alpha   Beta   Gamma  ')",
+              "expected": "'BIO:gamma_beta_alpha'"
+            },
+            {
+              "label": "מילה יחידה ללא רווחים סביב ::",
+              "expr": "extract_tag_code('[CS-101]::Single')",
+              "expected": "'CS:single'"
+            },
+            {
+              "label": "כותרת ללא מקף",
+              "expr": "extract_tag_code('  [Chem] ::  A   B  ')",
+              "expected": "'CHEM:b_a'"
+            },
+            {
+              "label": "ריבוי מקפים בכותרת",
+              "expr": "extract_tag_code('[Data-2025-A] :: x  y')",
+              "expected": "'DATA:y_x'"
+            },
+            {
+              "label": "תוכן ריק (רווחים בלבד אחרי ::)",
+              "expr": "extract_tag_code('[Lab-9] ::   ')",
+              "expected": "'LAB:'"
+            }
+          ],
+          "solutionHint": "פצלו left, right = record.split('::', 1). עבור הכותרת: code = left.strip(' []').split('-')[0].strip().upper(). עבור התוכן: words = right.lower().split()[::-1], ואז return code + ':' + '_'.join(words).",
+          "correctFeedback": "עבודה נקייה ומדויקת! שילבתם split('::', 1), strip(' []'), split('-')[0], פיצול מילים ללא ארגומנט (שמתעלם מרצפי רווחים) והיפוך רשימת המילים עם [::-1].",
+          "wrongFeedback": "בדקו שני פרטים חשובים: (1) right.lower().split() ללא ארגומנט מטפל גם בריבוי רווחים וגם במחרוזת רווחים בלבד (מחזיר [] ואז '_'.join([]) == ''); (2) היפוך [::-1] על הרשימה הופך את סדר המילים ולא את תווי כל מילה.",
+          "remediation": {
+            "explanation": "ההבדל בין s.split() (ללא ארגומנט) לבין s.split(' ') קריטי בבחינות: s.split() מאחד רצפי רווחים ומחזיר [] למחרוזת ריקה, ואילו '   '.split(' ') מחזיר רשימה של מחרוזות ריקות!",
+            "example": "עבור '  Hi   All ': '  Hi   All '.lower().split()[::-1] נותן ['all', 'hi'], ואז '_'.join(...) נותן 'all_hi'."
+          }
         }
       ]
     }
@@ -1386,7 +1487,8 @@
       "remediation": {
         "explanation": "len('') == 0 כי אין אף תו בין הגרשיים. לעומת זאת, בין הגרשיים ב-' ' יש תו רווח אחד, ולכן len(' ') == 1.",
         "example": "בדומה לכך, len('   ') (שלושה רווחים) שווה ל-3."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l2_r2",
@@ -1426,7 +1528,8 @@
       "remediation": {
         "explanation": "len('dolphin') הוא 7, לכן len(animal) - 4 הוא 3 (האות 'p'). מימין לשמאל התו האחרון הוא -1 ('n') והתו שלפניו הוא -2 ('i').",
         "example": "במחרוזת 'penguin' (אורך 7), [-2] הוא 'i' ו-[len-5] הוא אינדקס 2, כלומר 'n'."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l2_r3",
@@ -1458,7 +1561,8 @@
       "remediation": {
         "explanation": "חיתוך עם צעד חיובי דורש start < stop כדי להכיל תווים. אם start >= stop מתקבלת מחרוזת ריקה '' (בניגוד ל-'bridge'[4:1:-1] שמחזיר 'gdi').",
         "example": "'rocket'[5:2] מחזיר '', ואילו 'rocket'[5:2:-1] מחזיר 'tek'."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l2_r4",
@@ -1491,7 +1595,8 @@
       "remediation": {
         "explanation": "מתודות מחרוזת אינן משנות את המחרוזת המקורית במקום, אלא מחזירות מחרוזת חדשה. כדי לעדכן את המשתנה חובה לכתוב word = word.replace('l', 'm').",
         "example": "בדומה לכך, אם s = 'sky' ונריץ s.upper() ללא השמה, s עדיין תהיה 'sky'."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u1_add_r1",
@@ -1505,7 +1610,8 @@
         "explanation": "שלא כמו בשפות אחרות, בפייתון גם 'a' וגם 'apple' שייכים לטיפוס str.",
         "example": "type('k') == str ו-len('k') == 1."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u1_add_r2",
@@ -1537,7 +1643,8 @@
         "explanation": "הפונקציה len() סופרת את התווים האמיתיים במחרוזת; כל רצף בריחה כמו \\n או \\t נספר כתו יחיד.",
         "example": "len('1\\n2') == 3."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u2_add_r1",
@@ -1551,7 +1658,8 @@
         "explanation": "שתי מערכות האינדקסים (חיובית 0..len-1 ושלילית -len..-1) מכסות בדיוק את אותם תווים משני הכיוונים.",
         "example": "עבור 'cat' (אורך 3): s[0]==s[-3]=='c', ו-s[-1]==s[2]=='t'."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u2_add_r2",
@@ -1583,7 +1691,8 @@
         "explanation": "האינדקס len(s) - 3 שווה תמיד ל-s[-3], שהוא התו השלישי מהסוף.",
         "example": "ב-'DataLab': s[-1]='b', s[-2]='a', s[-3]='L' == s[4]."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u3_add_r1",
@@ -1615,7 +1724,8 @@
         "explanation": "בחיתוך עם צעד שלילי -1 מתחילים מ-start וצועדים לאחור עד לפני stop (כלומר עד stop + 1).",
         "example": "'CODING'[4:1:-1] שולף אינדקסים 4, 3, 2 -> 'NID'."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u3_add_r2",
@@ -1629,7 +1739,8 @@
         "explanation": "אי-שינוי (immutability) אוסר על השמה לאינדקס פנימי, אך מאפשר לבנות מחרוזת חדשה עם slicing ו-+ ולהפנות אליה את המשתנה.",
         "example": "s = 'cat'; s = s[:-1] + 'r' משנה את s ל-'car' בלי שגיאה."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u4_add_r1",
@@ -1671,7 +1782,8 @@
         "example": "'-'.join(['2026', '05', '12']) מחזיר '2026-05-12'."
       },
       "codeBlock": "print(len('  a   b  '.split()), ':'.join(['x', 'y', 'z']))",
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l02_u4_add_r2",
@@ -1711,7 +1823,8 @@
         "explanation": "כל מתודת מחרוזת יוצרת מחרוזת חדשה, find/index נבדלות בהתנהגות באי-מציאה, ו-count() סופרת מופעים לא-חופפים.",
         "example": "כדי לשמור המרה לאותיות גדולות חייבים לכתוב s = s.upper()."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

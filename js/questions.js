@@ -1,5 +1,44 @@
 import { escapeHtml, formatRtlSafeHtml, isolateLtrPlain } from './bidi.js';
 
+// Unbiased Fisher-Yates shuffle (automatic on every render — no toggle button)
+export function shuffleArray(items) {
+  const arr = Array.isArray(items) ? [...items] : [];
+  if (arr.length <= 1) return arr;
+  for (let i = arr.length - 1; i > 0; i--) {
+    let j;
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      j = buf[0] % (i + 1);
+    } else {
+      j = Math.floor(Math.random() * (i + 1));
+    }
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function shuffleOrdering(ids, correctOrder) {
+  const base = Array.isArray(ids) ? [...ids] : [];
+  if (base.length <= 1) return base;
+  const target = Array.isArray(correctOrder) && correctOrder.length === base.length ? correctOrder : base;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const candidate = shuffleArray(base);
+    if (candidate.some((v, idx) => v !== target[idx])) {
+      return candidate;
+    }
+  }
+  const rotated = [...base];
+  rotated.push(rotated.shift());
+  return rotated;
+}
+
+function shuffleSelectOptions(options) {
+  if (!Array.isArray(options) || options.length <= 2) return Array.isArray(options) ? [...options] : [];
+  const [placeholder, ...rest] = options;
+  return [placeholder, ...shuffleArray(rest)];
+}
+
 function normalizeNumericString(raw) {
   return String(raw || '')
     .trim()
@@ -44,24 +83,35 @@ function formatFeedbackHtml(isCorrect, mainText, remediation, trapMessages = [],
 }
 
 export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt, options = {}) {
+  const examMode = Boolean(options.examMode);
+  const onExamChange = typeof options.onExamChange === 'function' ? options.onExamChange : null;
+
   const card = document.createElement('article');
-  card.className = 'question-card';
+  card.className = 'question-card' + (examMode ? ' is-exam-mode' : '');
   card.id = `q-card-${question.id}`;
-  if (savedRecord) {
+  if (!examMode && savedRecord) {
     card.classList.add(savedRecord.isCorrect ? 'is-correct' : 'is-wrong');
   }
 
   const meta = document.createElement('div');
   meta.className = 'question-meta';
-  const statusBadge = savedRecord
-    ? (savedRecord.isCorrect
-        ? '<span class="badge badge-active">✓ הושלם בהצלחה</span>'
-        : '<span class="badge badge-err">נדרש תיקון</span>')
-    : '<span class="badge badge-pending">טרם נפתר</span>';
+  const statusBadge = examMode
+    ? (options.pointsLabel ? `<span class="badge badge-accent">${escapeHtml(options.pointsLabel)}</span>` : '')
+    : (savedRecord
+      ? (savedRecord.isCorrect
+          ? '<span class="badge badge-active">✓ הושלם בהצלחה</span>'
+          : '<span class="badge badge-err">נדרש תיקון</span>')
+      : '<span class="badge badge-pending">טרם נפתר</span>');
+
+  const diffChip = !examMode && question.difficultyLevel === 'exam_level'
+    ? '<span class="badge badge-warn">רמת מבחן</span>'
+    : (!examMode && question.difficultyLevel === 'advanced'
+      ? '<span class="badge badge-accent">מאתגר</span>'
+      : '');
 
   meta.innerHTML = `
-    <span class="question-index">${formatRtlSafeHtml(indexLabel)} · ${formatRtlSafeHtml(question.difficultyTag || '')}</span>
-    ${statusBadge}
+    <span class="question-index">${formatRtlSafeHtml(indexLabel)}${!examMode && question.difficultyTag ? ` · ${formatRtlSafeHtml(question.difficultyTag)}` : ''}</span>
+    <span style="display:inline-flex;gap:0.35rem;align-items:center;">${diffChip}${statusBadge}</span>
   `;
   card.appendChild(meta);
 
@@ -127,9 +177,10 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
   feedbackSlot.className = 'feedback-slot';
 
   function updateCardStatus(isCorrect, feedbackText, trapMessages = []) {
+    if (examMode) return;
     card.classList.toggle('is-correct', isCorrect);
     card.classList.toggle('is-wrong', !isCorrect);
-    const badge = meta.querySelector('.badge');
+    const badge = meta.querySelector('.badge:last-child');
     if (badge) {
       badge.className = isCorrect ? 'badge badge-active' : 'badge badge-err';
       badge.textContent = isCorrect ? '✓ הושלם בהצלחה' : 'נדרש תיקון';
@@ -138,6 +189,7 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
   }
 
   function showValidationMessage(msg) {
+    if (examMode) return;
     feedbackSlot.innerHTML = `
       <div class="feedback-banner is-err" role="status" aria-live="polite">
         <p class="feedback-title">חסרה תשובה</p>
@@ -146,107 +198,121 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
     `;
   }
 
+  const mountOpts = { examMode, onExamChange };
+
   // Dispatch by question type
   switch (question.type) {
     case 'fill_blank':
       mountFillBlank(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback);
-      });
+      }, mountOpts);
       break;
 
     case 'tf_unknown':
       mountTfUnknown(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback);
-      });
+      }, mountOpts);
       break;
 
     case 'true_false':
       mountTrueFalse(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback);
-      });
+      }, mountOpts);
       break;
 
     case 'ordering':
       mountOrdering(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'code_runner':
       mountCodeRunner(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'cloze_paragraph':
       mountClozeParagraph(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'spot_error':
       mountSpotError(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'single_choice':
       mountSingleChoice(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback);
-      });
+      }, mountOpts);
       break;
 
     case 'multi_choice':
       mountMultiChoice(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'matching':
       mountMatching(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'calculation':
       mountCalculation(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback, res.trapMessages);
-      });
+      }, mountOpts);
       break;
 
     case 'self_explain':
       mountSelfExplain(body, question, savedRecord, (res) => {
+        if (examMode) { if (onExamChange) onExamChange(question.id, res); return; }
         if (res.validationError) { showValidationMessage(res.validationError); return; }
         onAttempt(question.id, res);
         updateCardStatus(res.isCorrect, res.isCorrect ? question.correctFeedback : question.wrongFeedback);
-      });
+      }, mountOpts);
       break;
   }
 
-  // Restore saved feedback on initial render
-  if (savedRecord && typeof savedRecord.isCorrect === 'boolean') {
+  // Restore saved feedback on initial render (NEVER in examMode!)
+  if (!examMode && savedRecord && typeof savedRecord.isCorrect === 'boolean') {
     feedbackSlot.innerHTML = formatFeedbackHtml(
       savedRecord.isCorrect,
       savedRecord.isCorrect ? question.correctFeedback : question.wrongFeedback,
@@ -255,68 +321,34 @@ export function renderQuestionCard(question, indexLabel, savedRecord, onAttempt,
     );
   }
 
-  card.appendChild(feedbackSlot);
+  if (!examMode) {
+    card.appendChild(feedbackSlot);
+  }
   if (options.onAfterMount) options.onAfterMount(card);
   return card;
 }
 
-function mountFillBlank(body, q, saved, submit) {
+function mountFillBlank(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedVal = (saved && saved.value) || {};
   const wrap = document.createElement('div');
   wrap.className = 'fill-blank-sentence';
 
   const inputs = [];
-  for (const part of q.templateParts) {
-    if (part.type === 'text') {
-      const span = document.createElement('span');
-      span.innerHTML = formatRtlSafeHtml(part.value);
-      wrap.appendChild(span);
-    } else if (part.type === 'input') {
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.className = 'inline-input';
-      inp.id = `${q.id}-${part.id}`;
-      inp.placeholder = part.placeholder || '';
-      inp.setAttribute('aria-label', part.ariaLabel || part.id);
-      inp.setAttribute('inputmode', part.numeric ? 'decimal' : 'text');
-      if (savedVal[part.id] !== undefined) inp.value = savedVal[part.id];
-      inputs.push({ def: part, el: inp });
-      wrap.appendChild(inp);
-    } else if (part.type === 'select') {
-      const sel = document.createElement('select');
-      sel.className = 'inline-select';
-      sel.id = `${q.id}-${part.id}`;
-      sel.setAttribute('aria-label', part.ariaLabel || part.id);
-      part.options.forEach((opt, i) => {
-        const o = document.createElement('option');
-        o.value = i === 0 ? '' : opt;
-        o.textContent = i === 0 ? opt : isolateLtrPlain(opt);
-        if (savedVal[part.id] === opt) o.selected = true;
-        sel.appendChild(o);
-      });
-      inputs.push({ def: part, el: sel });
-      wrap.appendChild(sel);
-    }
-  }
-  body.appendChild(wrap);
-
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת תשובה';
-  btn.addEventListener('click', () => {
+  function evaluateFillBlank(requireAll) {
     const valMap = {};
     let allCorrect = true;
+    let filledCount = 0;
     for (const item of inputs) {
       const raw = item.el.value.trim();
-      if (raw === '') {
-        submit({ validationError: 'אנא מלאו את כל השדות במשפט לפני הבדיקה.' });
-        return;
+      if (raw !== '') filledCount += 1;
+      if (requireAll && raw === '') {
+        return { validationError: 'אנא מלאו את כל השדות במשפט לפני הבדיקה.' };
       }
       valMap[item.def.id] = raw;
-      if (item.def.numeric) {
+      if (raw === '') {
+        allCorrect = false;
+      } else if (item.def.numeric) {
         const n = parseNumeric(raw);
         const exp = Number(item.def.expected);
         const tol = Number(item.def.tolerance || 0);
@@ -331,13 +363,61 @@ function mountFillBlank(body, q, saved, submit) {
         if (!ok) allCorrect = false;
       }
     }
-    submit({ value: valMap, isCorrect: allCorrect, trapMessages: [] });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+    return { value: valMap, isCorrect: allCorrect, answered: filledCount === inputs.length, trapMessages: [] };
+  }
+
+  for (const part of q.templateParts) {
+    if (part.type === 'text') {
+      const span = document.createElement('span');
+      span.innerHTML = formatRtlSafeHtml(part.value);
+      wrap.appendChild(span);
+    } else if (part.type === 'input') {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'inline-input';
+      inp.id = `${q.id}-${part.id}`;
+      inp.placeholder = part.placeholder || '';
+      inp.setAttribute('aria-label', part.ariaLabel || part.id);
+      inp.setAttribute('inputmode', part.numeric ? 'decimal' : 'text');
+      if (savedVal[part.id] !== undefined) inp.value = savedVal[part.id];
+      if (examMode) inp.addEventListener('input', () => submit(evaluateFillBlank(false)));
+      inputs.push({ def: part, el: inp });
+      wrap.appendChild(inp);
+    } else if (part.type === 'select') {
+      const sel = document.createElement('select');
+      sel.className = 'inline-select';
+      sel.id = `${q.id}-${part.id}`;
+      sel.setAttribute('aria-label', part.ariaLabel || part.id);
+      const shuffledOpts = shuffleSelectOptions(part.options);
+      shuffledOpts.forEach((opt, i) => {
+        const o = document.createElement('option');
+        o.value = i === 0 ? '' : opt;
+        o.textContent = i === 0 ? opt : isolateLtrPlain(opt);
+        if (savedVal[part.id] === opt) o.selected = true;
+        sel.appendChild(o);
+      });
+      if (examMode) sel.addEventListener('change', () => submit(evaluateFillBlank(false)));
+      inputs.push({ def: part, el: sel });
+      wrap.appendChild(sel);
+    }
+  }
+  body.appendChild(wrap);
+
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת תשובה';
+    btn.addEventListener('click', () => submit(evaluateFillBlank(true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountTfUnknown(body, q, saved, submit) {
+function mountTfUnknown(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const choices = [
     { id: 'true', label: 'נכון' },
     { id: 'false', label: 'לא נכון' },
@@ -362,6 +442,7 @@ function mountTfUnknown(body, q, saved, submit) {
     radio.addEventListener('change', () => {
       selected = ch.id;
       labels.forEach((l) => l.classList.toggle('is-selected', l === lbl));
+      if (examMode) submit({ value: selected, isCorrect: selected === q.correctAnswer, answered: true, trapMessages: [] });
     });
     lbl.appendChild(radio);
     const span = document.createElement('span');
@@ -372,31 +453,34 @@ function mountTfUnknown(body, q, saved, submit) {
   }
   body.appendChild(group);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת תשובה';
-  btn.addEventListener('click', () => {
-    if (!selected) {
-      submit({ validationError: 'בחרו נכון, לא נכון או אי אפשר לדעת.' });
-      return;
-    }
-    submit({ value: selected, isCorrect: selected === q.correctAnswer, trapMessages: [] });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת תשובה';
+    btn.addEventListener('click', () => {
+      if (!selected) {
+        submit({ validationError: 'בחרו נכון, לא נכון או אי אפשר לדעת.' });
+        return;
+      }
+      submit({ value: selected, isCorrect: selected === q.correctAnswer, trapMessages: [] });
+    });
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountSingleChoice(body, q, saved, submit) {
+function mountSingleChoice(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const list = document.createElement('div');
   list.className = 'options-list';
   list.setAttribute('role', 'radiogroup');
   let selected = saved ? saved.value : '';
   const labels = [];
 
-  for (const opt of q.options) {
+  for (const opt of shuffleArray(q.options || [])) {
     const lbl = document.createElement('label');
     lbl.className = 'choice-option' + (selected === opt.id ? ' is-selected' : '');
     const inp = document.createElement('input');
@@ -407,6 +491,7 @@ function mountSingleChoice(body, q, saved, submit) {
     inp.addEventListener('change', () => {
       selected = opt.id;
       labels.forEach((l) => l.classList.toggle('is-selected', l === lbl));
+      if (examMode) submit({ value: selected, isCorrect: selected === q.correctOptionId, answered: true, trapMessages: [] });
     });
     const span = document.createElement('span');
     span.innerHTML = formatRtlSafeHtml(opt.label);
@@ -417,24 +502,27 @@ function mountSingleChoice(body, q, saved, submit) {
   }
   body.appendChild(list);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת תשובה';
-  btn.addEventListener('click', () => {
-    if (!selected) {
-      submit({ validationError: 'בחרו תשובה אחת לפני הבדיקה.' });
-      return;
-    }
-    submit({ value: selected, isCorrect: selected === q.correctOptionId, trapMessages: [] });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת תשובה';
+    btn.addEventListener('click', () => {
+      if (!selected) {
+        submit({ validationError: 'בחרו תשובה אחת לפני הבדיקה.' });
+        return;
+      }
+      submit({ value: selected, isCorrect: selected === q.correctOptionId, trapMessages: [] });
+    });
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountMultiChoice(body, q, saved, submit) {
+function mountMultiChoice(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedSet = new Set(Array.isArray(saved && saved.value) ? saved.value : []);
   const hint = document.createElement('p');
   hint.className = 'matching-helper';
@@ -445,7 +533,25 @@ function mountMultiChoice(body, q, saved, submit) {
   list.className = 'options-list';
   const checkboxes = [];
 
-  for (const opt of q.options) {
+  function evaluateMulti(requireOne) {
+    const chosen = checkboxes.filter((c) => c.inp.checked).map((c) => c.opt.id);
+    if (requireOne && chosen.length === 0) {
+      return { validationError: 'סמנו לפחות היגד אחד לפני הבדיקה.' };
+    }
+    const correctIds = (q.options || []).filter((o) => o.correct).map((o) => o.id);
+    const chosenSet = new Set(chosen);
+    const missed = correctIds.filter((id) => !chosenSet.has(id)).length;
+    const extra = chosen.filter((id) => !correctIds.includes(id)).length;
+    const isCorrect = chosen.length > 0 && missed === 0 && extra === 0;
+    const trapMessages = [];
+    if (!isCorrect && chosen.length > 0) {
+      if (missed > 0) trapMessages.push(`חסרים ${missed} היגדים נכונים.`);
+      if (extra > 0) trapMessages.push(`סומנו ${extra} היגדים שאינם נכונים בהכרח.`);
+    }
+    return { value: chosen, isCorrect, answered: chosen.length > 0, trapMessages };
+  }
+
+  for (const opt of shuffleArray(q.options || [])) {
     const lbl = document.createElement('label');
     lbl.className = 'choice-option' + (savedSet.has(opt.id) ? ' is-selected' : '');
     const inp = document.createElement('input');
@@ -454,6 +560,7 @@ function mountMultiChoice(body, q, saved, submit) {
     inp.checked = savedSet.has(opt.id);
     inp.addEventListener('change', () => {
       lbl.classList.toggle('is-selected', inp.checked);
+      if (examMode) submit(evaluateMulti(false));
     });
     const span = document.createElement('span');
     span.innerHTML = formatRtlSafeHtml(opt.label);
@@ -464,37 +571,26 @@ function mountMultiChoice(body, q, saved, submit) {
   }
   body.appendChild(list);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת תשובה';
-  btn.addEventListener('click', () => {
-    const chosen = checkboxes.filter((c) => c.inp.checked).map((c) => c.opt.id);
-    if (chosen.length === 0) {
-      submit({ validationError: 'סמנו לפחות היגד אחד לפני הבדיקה.' });
-      return;
-    }
-    const correctIds = q.options.filter((o) => o.correct).map((o) => o.id);
-    const chosenSet = new Set(chosen);
-    const missed = correctIds.filter((id) => !chosenSet.has(id)).length;
-    const extra = chosen.filter((id) => !correctIds.includes(id)).length;
-    const isCorrect = missed === 0 && extra === 0;
-    const trapMessages = [];
-    if (!isCorrect) {
-      if (missed > 0) trapMessages.push(`חסרים ${missed} היגדים נכונים.`);
-      if (extra > 0) trapMessages.push(`סומנו ${extra} היגדים שאינם נכונים בהכרח.`);
-    }
-    submit({ value: chosen, isCorrect, trapMessages });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת תשובה';
+    btn.addEventListener('click', () => submit(evaluateMulti(true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountMatching(body, q, saved, submit) {
+function mountMatching(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedMap = (saved && saved.value) || {};
   let pickedTargetId = null;
+
+  const shuffledTargets = shuffleArray(q.rightTargets || []);
+  const shuffledLefts = shuffleArray(q.leftItems || []);
 
   const helper = document.createElement('p');
   helper.className = 'matching-helper';
@@ -508,13 +604,35 @@ function mountMatching(body, q, saved, submit) {
   const chipEls = new Map();
   const selectEls = new Map();
 
+  function evaluateMatching(requireAll) {
+    const valMap = {};
+    let wrongCount = 0;
+    let filledCount = 0;
+    const wrongLabels = [];
+    for (const left of shuffledLefts) {
+      const v = selectEls.get(left.id).value;
+      if (v) filledCount += 1;
+      if (requireAll && !v) {
+        return { validationError: 'אנא התאימו אפשרות לכל אחת מהשורות.' };
+      }
+      valMap[left.id] = v;
+      if (v !== left.correctTargetId) {
+        wrongCount += 1;
+        wrongLabels.push(left.label);
+      }
+    }
+    const isCorrect = filledCount === shuffledLefts.length && wrongCount === 0;
+    const trapMessages = isCorrect ? [] : [`כדאי לבדוק שוב את ההתאמה עבור: ${wrongLabels.join(', ')}.`];
+    return { value: valMap, isCorrect, answered: filledCount === shuffledLefts.length, trapMessages };
+  }
+
   function refreshChips() {
     for (const [tid, chip] of chipEls.entries()) {
       chip.classList.toggle('is-picked', pickedTargetId === tid);
     }
   }
 
-  for (const t of q.rightTargets) {
+  for (const t of shuffledTargets) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'drag-chip';
@@ -544,7 +662,7 @@ function mountMatching(body, q, saved, submit) {
   const grid = document.createElement('div');
   grid.className = 'matching-grid';
 
-  for (const left of q.leftItems) {
+  for (const left of shuffledLefts) {
     const row = document.createElement('div');
     row.className = 'match-row';
     row.dataset.leftId = left.id;
@@ -563,7 +681,7 @@ function mountMatching(body, q, saved, submit) {
     emptyOpt.textContent = 'בחרו התאמה…';
     sel.appendChild(emptyOpt);
 
-    for (const t of q.rightTargets) {
+    for (const t of shuffledTargets) {
       const opt = document.createElement('option');
       opt.value = t.id;
       opt.textContent = isolateLtrPlain(t.label);
@@ -571,7 +689,10 @@ function mountMatching(body, q, saved, submit) {
       sel.appendChild(opt);
     }
 
-    // Drag & drop target on row
+    sel.addEventListener('change', () => {
+      if (examMode) submit(evaluateMatching(false));
+    });
+
     row.addEventListener('dragover', (e) => {
       e.preventDefault();
       row.classList.add('is-drag-over');
@@ -585,15 +706,16 @@ function mountMatching(body, q, saved, submit) {
         sel.value = tid;
         pickedTargetId = null;
         refreshChips();
+        if (examMode) submit(evaluateMatching(false));
       }
     });
 
-    // Click-to-assign keyboard/touch shortcut when a chip is picked
     row.addEventListener('click', (e) => {
       if (pickedTargetId && e.target !== sel) {
         sel.value = pickedTargetId;
         pickedTargetId = null;
         refreshChips();
+        if (examMode) submit(evaluateMatching(false));
       }
     });
 
@@ -604,42 +726,83 @@ function mountMatching(body, q, saved, submit) {
   }
   body.appendChild(grid);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת התאמות';
-  btn.addEventListener('click', () => {
-    const valMap = {};
-    let wrongCount = 0;
-    const wrongLabels = [];
-    for (const left of q.leftItems) {
-      const v = selectEls.get(left.id).value;
-      if (!v) {
-        submit({ validationError: 'אנא התאימו אפשרות לכל אחת מהשורות.' });
-        return;
-      }
-      valMap[left.id] = v;
-      if (v !== left.correctTargetId) {
-        wrongCount += 1;
-        wrongLabels.push(left.label);
-      }
-    }
-    const isCorrect = wrongCount === 0;
-    const trapMessages = isCorrect ? [] : [`כדאי לבדוק שוב את ההתאמה עבור: ${wrongLabels.join(', ')}.`];
-    submit({ value: valMap, isCorrect, trapMessages });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת התאמות';
+    btn.addEventListener('click', () => submit(evaluateMatching(true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountCalculation(body, q, saved, submit) {
+function mountCalculation(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedVals = (saved && saved.value) || {};
   const wrap = document.createElement('div');
   wrap.className = 'calc-fields';
 
   const fieldRefs = [];
+  let choiceSelectVal = savedVals.__choice || '';
+
+  function evaluateCalc(requireAll) {
+    const valMap = {};
+    let allCorrect = true;
+    let filledCount = 0;
+    const trapMessages = [];
+
+    for (const ref of fieldRefs) {
+      const raw = ref.inp.value.trim();
+      if (raw !== '') filledCount += 1;
+      if (requireAll && raw === '') {
+        return { validationError: 'אנא הזינו ערך מספרי בכל השדות.' };
+      }
+      valMap[ref.def.id] = raw;
+      if (raw === '') {
+        allCorrect = false;
+        continue;
+      }
+      const n = parseNumeric(raw);
+      if (!Number.isFinite(n)) {
+        if (requireAll) return { validationError: `הערך "${raw}" אינו מספר תקין.` };
+        allCorrect = false;
+        continue;
+      }
+      if (Math.abs(n - ref.def.expected) > ref.def.tolerance) {
+        allCorrect = false;
+        let matchedTrap = false;
+        for (const trap of ref.def.trapChecks || []) {
+          if (Math.abs(n - trap.value) <= trap.tolerance) {
+            trapMessages.push(`${ref.def.label}: ${trap.message}`);
+            matchedTrap = true;
+            break;
+          }
+        }
+        if (!matchedTrap) {
+          trapMessages.push(`${ref.def.label}: הערך שהזנתם מחוץ לטווח המותר (±${ref.def.tolerance}).`);
+        }
+      }
+    }
+
+    let choiceFilled = true;
+    if (q.choiceSupplement) {
+      if (requireAll && !choiceSelectVal) {
+        return { validationError: 'בחרו תשובה גם בשאלת ההשוואה שבתחתית.' };
+      }
+      choiceFilled = Boolean(choiceSelectVal);
+      valMap.__choice = choiceSelectVal;
+      if (choiceSelectVal !== q.choiceSupplement.correctId) {
+        allCorrect = false;
+        trapMessages.push('שאלת ההשוואה: בחרו את האפשרות המתאימה בהתאם לחישוב.');
+      }
+    }
+
+    return { value: valMap, isCorrect: allCorrect, answered: filledCount === fieldRefs.length && choiceFilled, trapMessages };
+  }
+
   for (const f of q.fields) {
     const box = document.createElement('div');
     box.className = 'calc-field';
@@ -659,6 +822,7 @@ function mountCalculation(body, q, saved, submit) {
     inp.className = 'calc-input';
     inp.placeholder = 'הקלידו מספר';
     if (savedVals[f.id] !== undefined) inp.value = savedVals[f.id];
+    if (examMode) inp.addEventListener('input', () => submit(evaluateCalc(false)));
 
     const unit = document.createElement('span');
     unit.className = 'unit-tag';
@@ -676,7 +840,6 @@ function mountCalculation(body, q, saved, submit) {
     fieldRefs.push({ def: f, inp });
   }
 
-  let choiceSelectVal = savedVals.__choice || '';
   if (q.choiceSupplement) {
     const cBox = document.createElement('div');
     cBox.className = 'calc-field';
@@ -696,78 +859,38 @@ function mountCalculation(body, q, saved, submit) {
     empty.textContent = 'בחרו תשובה…';
     cSel.appendChild(empty);
 
-    for (const o of q.choiceSupplement.options) {
+    for (const o of shuffleArray(q.choiceSupplement.options || [])) {
       const opt = document.createElement('option');
       opt.value = o.id;
       opt.textContent = isolateLtrPlain(o.label);
       if (choiceSelectVal === o.id) opt.selected = true;
       cSel.appendChild(opt);
     }
-    cSel.addEventListener('change', () => { choiceSelectVal = cSel.value; });
+    cSel.addEventListener('change', () => {
+      choiceSelectVal = cSel.value;
+      if (examMode) submit(evaluateCalc(false));
+    });
     cBox.appendChild(cSel);
     wrap.appendChild(cBox);
   }
 
   body.appendChild(wrap);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת חישוב';
-  btn.addEventListener('click', () => {
-    const valMap = {};
-    let allCorrect = true;
-    const trapMessages = [];
-
-    for (const ref of fieldRefs) {
-      const raw = ref.inp.value.trim();
-      if (raw === '') {
-        submit({ validationError: 'אנא הזינו ערך מספרי בכל השדות.' });
-        return;
-      }
-      const n = parseNumeric(raw);
-      if (!Number.isFinite(n)) {
-        submit({ validationError: `הערך "${raw}" אינו מספר תקין.` });
-        return;
-      }
-      valMap[ref.def.id] = raw;
-      if (Math.abs(n - ref.def.expected) > ref.def.tolerance) {
-        allCorrect = false;
-        let matchedTrap = false;
-        for (const trap of ref.def.trapChecks || []) {
-          if (Math.abs(n - trap.value) <= trap.tolerance) {
-            trapMessages.push(`${ref.def.label}: ${trap.message}`);
-            matchedTrap = true;
-            break;
-          }
-        }
-        if (!matchedTrap) {
-          trapMessages.push(`${ref.def.label}: הערך שהזנתם מחוץ לטווח המותר (±${ref.def.tolerance}).`);
-        }
-      }
-    }
-
-    if (q.choiceSupplement) {
-      if (!choiceSelectVal) {
-        submit({ validationError: 'בחרו תשובה גם בשאלת ההשוואה שבתחתית.' });
-        return;
-      }
-      valMap.__choice = choiceSelectVal;
-      if (choiceSelectVal !== q.choiceSupplement.correctId) {
-        allCorrect = false;
-        trapMessages.push('שאלת ההשוואה: בחרו את המבחן עם ציון ה-Z הגבוה יותר.');
-      }
-    }
-
-    submit({ value: valMap, isCorrect: allCorrect, trapMessages });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת חישוב';
+    btn.addEventListener('click', () => submit(evaluateCalc(true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountSelfExplain(body, q, saved, submit) {
+function mountSelfExplain(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedDraft = (saved && saved.draftText) || '';
   const savedRatings = (saved && saved.rubricRatings) || {};
 
@@ -783,6 +906,18 @@ function mountSelfExplain(body, q, saved, submit) {
   ta.placeholder = q.placeholder || 'כתבו כאן במילים שלכם…';
   ta.value = savedDraft;
   body.appendChild(ta);
+
+  if (examMode) {
+    const examHint = document.createElement('p');
+    examHint.className = 'matching-helper';
+    examHint.textContent = 'בסימולציית מבחן התשובה נשמרת אוטומטית; מחוון הניקוד ייפתח רק לאחר הגשת המבחן.';
+    body.appendChild(examHint);
+    ta.addEventListener('input', () => {
+      const draft = ta.value.trim();
+      submit({ value: draft, draftText: draft, isCorrect: null, answered: draft.length >= 4, needsSelfGrade: true, trapMessages: [] });
+    });
+    return;
+  }
 
   const openRubricBtn = document.createElement('button');
   openRubricBtn.type = 'button';
@@ -836,12 +971,12 @@ function mountSelfExplain(body, q, saved, submit) {
 
       const radios = document.createElement('div');
       radios.className = 'rubric-radios';
-      const opts = [
+      const optsList = [
         { v: 'full', label: 'כיסיתי במלואו' },
         { v: 'partial', label: 'חלקית' },
         { v: 'missing', label: 'חסר' }
       ];
-      for (const o of opts) {
+      for (const o of optsList) {
         const lbl = document.createElement('label');
         const inp = document.createElement('input');
         inp.type = 'radio';
@@ -900,7 +1035,8 @@ function mountSelfExplain(body, q, saved, submit) {
   }
 }
 
-function mountTrueFalse(body, q, saved, submit) {
+function mountTrueFalse(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const choices = [
     { id: 'true', label: 'נכון' },
     { id: 'false', label: 'לא נכון' }
@@ -924,6 +1060,7 @@ function mountTrueFalse(body, q, saved, submit) {
     radio.addEventListener('change', () => {
       selected = ch.id;
       labels.forEach((l) => l.classList.toggle('is-selected', l === lbl));
+      if (examMode) submit({ value: selected, isCorrect: selected === q.correctAnswer, answered: true, trapMessages: [] });
     });
     lbl.appendChild(radio);
     const span = document.createElement('span');
@@ -934,44 +1071,48 @@ function mountTrueFalse(body, q, saved, submit) {
   }
   body.appendChild(group);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת תשובה';
-  btn.addEventListener('click', () => {
-    if (!selected) {
-      submit({ validationError: 'בחרו נכון או לא נכון לפני הבדיקה.' });
-      return;
-    }
-    submit({ value: selected, isCorrect: selected === q.correctAnswer, trapMessages: [] });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת תשובה';
+    btn.addEventListener('click', () => {
+      if (!selected) {
+        submit({ validationError: 'בחרו נכון או לא נכון לפני הבדיקה.' });
+        return;
+      }
+      submit({ value: selected, isCorrect: selected === q.correctAnswer, trapMessages: [] });
+    });
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function deterministicShuffle(ids, correctOrder) {
-  const arr = [...ids];
-  if (arr.length <= 1) return arr;
-  // Deterministic rotation/swap so initial order is never identical to correctOrder
-  arr.reverse();
-  if (arr.length >= 3) {
-    [arr[0], arr[1]] = [arr[1], arr[0]];
-  }
-  if (arr.every((v, i) => v === correctOrder[i])) {
-    const first = arr.shift();
-    arr.push(first);
-  }
-  return arr;
-}
-
-function mountOrdering(body, q, saved, submit) {
+function mountOrdering(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const itemById = new Map((q.items || []).map((it) => [it.id, it]));
   const allIds = (q.items || []).map((it) => it.id);
   let order = Array.isArray(saved && saved.value) && saved.value.length === allIds.length
     ? [...saved.value]
-    : deterministicShuffle(allIds, q.correctOrder || allIds);
+    : shuffleOrdering(allIds, q.correctOrder || allIds);
+  let userMoved = Boolean(saved && Array.isArray(saved.value));
+
+  function evaluateOrdering() {
+    const target = q.correctOrder || [];
+    let mismatches = 0;
+    const wrongPos = [];
+    for (let i = 0; i < target.length; i++) {
+      if (order[i] !== target[i]) {
+        mismatches += 1;
+        wrongPos.push(i + 1);
+      }
+    }
+    const isCorrect = mismatches === 0;
+    const trapMessages = isCorrect ? [] : [`שימו לב למיקומים הבאים שאינם במקומם הנכון: שלבים ${wrongPos.join(', ')}.`];
+    return { value: [...order], isCorrect, answered: userMoved, trapMessages };
+  }
 
   const helper = document.createElement('p');
   helper.className = 'matching-helper';
@@ -983,6 +1124,12 @@ function mountOrdering(body, q, saved, submit) {
   body.appendChild(list);
 
   let dragFromIdx = null;
+
+  function commitMove() {
+    userMoved = true;
+    renderList();
+    if (examMode) submit(evaluateOrdering());
+  }
 
   function renderList() {
     list.innerHTML = '';
@@ -1016,7 +1163,7 @@ function mountOrdering(body, q, saved, submit) {
         if (Number.isInteger(from) && from !== idx && from >= 0 && from < order.length) {
           const [moved] = order.splice(from, 1);
           order.splice(idx, 0, moved);
-          renderList();
+          commitMove();
         }
       });
 
@@ -1035,7 +1182,7 @@ function mountOrdering(body, q, saved, submit) {
         if (nextIdx !== idx) {
           const [moved] = order.splice(idx, 1);
           order.splice(nextIdx, 0, moved);
-          renderList();
+          commitMove();
         }
       });
 
@@ -1055,7 +1202,7 @@ function mountOrdering(body, q, saved, submit) {
       upBtn.addEventListener('click', () => {
         if (idx > 0) {
           [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
-          renderList();
+          commitMove();
         }
       });
 
@@ -1068,7 +1215,7 @@ function mountOrdering(body, q, saved, submit) {
       downBtn.addEventListener('click', () => {
         if (idx < order.length - 1) {
           [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]];
-          renderList();
+          commitMove();
         }
       });
 
@@ -1083,28 +1230,20 @@ function mountOrdering(body, q, saved, submit) {
 
   renderList();
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת סדר השלבים';
-  btn.addEventListener('click', () => {
-    const target = q.correctOrder || [];
-    let mismatches = 0;
-    const wrongPos = [];
-    for (let i = 0; i < target.length; i++) {
-      if (order[i] !== target[i]) {
-        mismatches += 1;
-        wrongPos.push(i + 1);
-      }
-    }
-    const isCorrect = mismatches === 0;
-    const trapMessages = isCorrect ? [] : [`שימו לב למיקומים הבאים שאינם במקומם הנכון: שלבים ${wrongPos.join(', ')}.`];
-    submit({ value: [...order], isCorrect, trapMessages });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת סדר השלבים';
+    btn.addEventListener('click', () => {
+      userMoved = true;
+      submit(evaluateOrdering());
+    });
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
 // Isolated Python worker manager (shared worker, terminated immediately on timeout)
@@ -1179,12 +1318,15 @@ function runInPythonSandbox(code, testCases, virtualFiles, onStatus) {
   });
 }
 
-function mountCodeRunner(body, q, saved, submit) {
+function mountCodeRunner(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedCode = (saved && typeof saved.value === 'string') ? saved.value : (q.starterCode || '');
 
   const note = document.createElement('p');
   note.className = 'matching-helper';
-  note.textContent = '🔒 הרצת קוד מבודדת בדפדפן (WebAssembly Worker) — ללא גישה לקבצי המחשב וללא גישה לרשת.';
+  note.textContent = examMode
+    ? '🔒 בסימולציית מבחן הקוד נשמר אוטומטית; בדיקת הקוד והמשוב יוצגו רק לאחר הגשת המבחן.'
+    : '🔒 הרצת קוד מבודדת בדפדפן (WebAssembly Worker) — ללא גישה לקבצי המחשב וללא גישה לרשת.';
   body.appendChild(note);
 
   if (q.virtualFiles && Object.keys(q.virtualFiles).length > 0) {
@@ -1201,7 +1343,6 @@ function mountCodeRunner(body, q, saved, submit) {
     body.appendChild(vfBox);
   }
 
-  // Visible test cases preview
   if (Array.isArray(q.testCases) && q.testCases.length > 0) {
     const tcWrap = document.createElement('div');
     tcWrap.className = 'data-table-wrap';
@@ -1246,6 +1387,15 @@ function mountCodeRunner(body, q, saved, submit) {
     }
   });
   body.appendChild(ta);
+
+  if (examMode) {
+    ta.addEventListener('input', () => {
+      const code = ta.value;
+      const modified = code.trim() !== (q.starterCode || '').trim() && code.trim().length > 0;
+      submit({ value: code, isCorrect: null, answered: modified, needsCodeEval: true, trapMessages: [] });
+    });
+    return;
+  }
 
   const actions = document.createElement('div');
   actions.className = 'question-actions';
@@ -1361,15 +1511,17 @@ function mountCodeRunner(body, q, saved, submit) {
   });
 }
 
+export { runInPythonSandbox };
 
-function mountClozeParagraph(body, q, saved, submit) {
+function mountClozeParagraph(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedVal = (saved && saved.value) || {};
 
   if (Array.isArray(q.wordBank) && q.wordBank.length > 0) {
     const bank = document.createElement('div');
     bank.className = 'cloze-word-bank';
     bank.innerHTML = `<span class="cloze-bank-label">בנק מונחים אפשריים:</span> ` +
-      q.wordBank.map((w) => `<span class="cloze-bank-chip">${formatRtlSafeHtml(w)}</span>`).join(' ');
+      shuffleArray(q.wordBank).map((w) => `<span class="cloze-bank-chip">${formatRtlSafeHtml(w)}</span>`).join(' ');
     body.appendChild(bank);
   }
 
@@ -1377,6 +1529,51 @@ function mountClozeParagraph(body, q, saved, submit) {
   para.className = 'cloze-paragraph-box';
 
   const blanks = [];
+  function evaluateCloze(requireAll, paintClasses) {
+    const valMap = {};
+    let wrongCount = 0;
+    let filledCount = 0;
+    const wrongDetails = [];
+
+    for (let i = 0; i < blanks.length; i++) {
+      const item = blanks[i];
+      const raw = item.el.value.trim();
+      if (raw !== '') filledCount += 1;
+      if (requireAll && raw === '') {
+        return { validationError: 'אנא השלימו את כל המילים החסרות בפסקה לפני הבדיקה.' };
+      }
+      valMap[item.def.id] = raw;
+      let ok = false;
+      if (raw !== '') {
+        if (item.def.numeric) {
+          const n = parseNumeric(raw);
+          const exp = Number(item.def.expected);
+          const tol = Number(item.def.tolerance || 0);
+          ok = Number.isFinite(n) && Math.abs(n - exp) <= tol;
+        } else {
+          const norm = (s) => {
+            let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/\s*([=(),])\s*/g, '$1');
+            return item.def.caseInsensitive !== false ? t.toLowerCase() : t;
+          };
+          const expectedList = Array.isArray(item.def.expected) ? item.def.expected : [item.def.expected];
+          ok = expectedList.some((cand) => raw === cand || norm(raw) === norm(cand));
+        }
+      }
+      if (paintClasses) {
+        item.el.classList.toggle('is-blank-ok', ok);
+        item.el.classList.toggle('is-blank-err', !ok);
+      }
+      if (!ok) {
+        wrongCount += 1;
+        wrongDetails.push(`השלמה #${i + 1} (${item.def.ariaLabel || item.def.id})`);
+      }
+    }
+
+    const isCorrect = filledCount === blanks.length && wrongCount === 0;
+    const trapMessages = isCorrect ? [] : [`כדאי לתקן את: ${wrongDetails.join(', ')}.`];
+    return { value: valMap, isCorrect, answered: filledCount === blanks.length, trapMessages };
+  }
+
   for (const part of q.templateParts || []) {
     if (part.type === 'text') {
       const span = document.createElement('span');
@@ -1387,13 +1584,14 @@ function mountClozeParagraph(body, q, saved, submit) {
       sel.className = 'inline-select cloze-control';
       sel.id = `cloze-${q.id}-${part.id}`;
       sel.setAttribute('aria-label', part.ariaLabel || `השלמה ${part.id}`);
-      (part.options || []).forEach((opt, i) => {
+      shuffleSelectOptions(part.options || []).forEach((opt, i) => {
         const o = document.createElement('option');
         o.value = i === 0 ? '' : opt;
         o.textContent = i === 0 ? opt : isolateLtrPlain(opt);
         if (savedVal[part.id] === opt) o.selected = true;
         sel.appendChild(o);
       });
+      if (examMode) sel.addEventListener('change', () => submit(evaluateCloze(false, false)));
       blanks.push({ def: part, el: sel });
       para.appendChild(sel);
     } else if (part.type === 'input') {
@@ -1405,68 +1603,74 @@ function mountClozeParagraph(body, q, saved, submit) {
       inp.setAttribute('aria-label', part.ariaLabel || `השלמה ${part.id}`);
       if (part.numeric) inp.setAttribute('inputmode', 'decimal');
       if (savedVal[part.id] !== undefined) inp.value = savedVal[part.id];
+      if (examMode) inp.addEventListener('input', () => submit(evaluateCloze(false, false)));
       blanks.push({ def: part, el: inp });
       para.appendChild(inp);
     }
   }
   body.appendChild(para);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת השלמת הפסקה';
-  btn.addEventListener('click', () => {
-    const valMap = {};
-    let wrongCount = 0;
-    const wrongDetails = [];
-
-    for (let i = 0; i < blanks.length; i++) {
-      const item = blanks[i];
-      const raw = item.el.value.trim();
-      if (raw === '') {
-        submit({ validationError: 'אנא השלימו את כל המילים החסרות בפסקה לפני הבדיקה.' });
-        return;
-      }
-      valMap[item.def.id] = raw;
-      let ok = false;
-      if (item.def.numeric) {
-        const n = parseNumeric(raw);
-        const exp = Number(item.def.expected);
-        const tol = Number(item.def.tolerance || 0);
-        ok = Number.isFinite(n) && Math.abs(n - exp) <= tol;
-      } else {
-        const norm = (s) => {
-          let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/\s*([=(),])\s*/g, '$1');
-          return item.def.caseInsensitive !== false ? t.toLowerCase() : t;
-        };
-        const expectedList = Array.isArray(item.def.expected) ? item.def.expected : [item.def.expected];
-        ok = expectedList.some((cand) => raw === cand || norm(raw) === norm(cand));
-      }
-      item.el.classList.toggle('is-blank-ok', ok);
-      item.el.classList.toggle('is-blank-err', !ok);
-      if (!ok) {
-        wrongCount += 1;
-        wrongDetails.push(`השלמה #${i + 1} (${item.def.ariaLabel || item.def.id})`);
-      }
-    }
-
-    const isCorrect = wrongCount === 0;
-    const trapMessages = isCorrect ? [] : [`כדאי לתקן את: ${wrongDetails.join(', ')}.`];
-    submit({ value: valMap, isCorrect, trapMessages });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת השלמת הפסקה';
+    btn.addEventListener('click', () => submit(evaluateCloze(true, true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }
 
-function mountSpotError(body, q, saved, submit) {
+function mountSpotError(body, q, saved, submit, opts = {}) {
+  const examMode = Boolean(opts.examMode);
   const savedVal = (saved && saved.value) || {};
-  let verdict = savedVal.verdict || ''; // 'clean' | 'has_error'
+  let verdict = savedVal.verdict || '';
   let pickedSeg = savedVal.segmentId || '';
   let pickedFix = savedVal.fixId || '';
 
   const segList = q.segments || [];
+  const shuffledFixOptions = shuffleArray(q.fixOptions || []);
+
+  function evaluateSpotError(requireComplete) {
+    if (requireComplete && !verdict) {
+      return { validationError: 'קבעו תחילה בשלב 1 אם הפסקה נכונה או שיש בה טעות.' };
+    }
+    if (requireComplete && verdict === 'has_error' && (!pickedSeg || !pickedFix)) {
+      return { validationError: 'מאחר שסימנתם שיש טעות, בחרו גם את המשפט השגוי וגם את התיקון הנכון.' };
+    }
+    const answered = verdict === 'clean' || (verdict === 'has_error' && Boolean(pickedSeg) && Boolean(pickedFix));
+    const trapMessages = [];
+    let isCorrect = false;
+    if (answered) {
+      if (!q.hasError) {
+        isCorrect = verdict === 'clean';
+        if (!isCorrect) {
+          trapMessages.push('למעשה הפסקה הזו מדויקת לחלוטין ואין בה טעות! קראו שוב כל משפט וודאו מדוע כל הקביעות תקפות.');
+        }
+      } else if (verdict === 'clean') {
+        trapMessages.push('יש בפסקה טעות מהותית! עברו משפט-משפט וחפשו היכן הקביעה סותרת את העיקרון שנלמד.');
+      } else {
+        const segOk = pickedSeg === q.errorSegmentId;
+        const fixOk = pickedFix === q.correctFixId;
+        isCorrect = segOk && fixOk;
+        if (!segOk) {
+          const pickedIdx = segList.findIndex((s) => s.id === pickedSeg) + 1;
+          trapMessages.push(`זיהיתם נכון שיש טעות בפסקה, אך משפט ${pickedIdx} תקין — הטעות נמצאת במשפט אחר.`);
+        }
+        if (segOk && !fixOk) {
+          trapMessages.push('איתרתם בדיוק את המשפט שבו הטעות! כעת בדקו שוב איזה תיקון באמת פותר את השגיאה.');
+        }
+      }
+    }
+    return {
+      value: { verdict, segmentId: pickedSeg, fixId: pickedFix },
+      isCorrect,
+      answered,
+      trapMessages
+    };
+  }
 
   const paraCard = document.createElement('div');
   paraCard.className = 'spot-error-paragraph';
@@ -1483,7 +1687,7 @@ function mountSpotError(body, q, saved, submit) {
     segBtn.addEventListener('click', () => {
       verdict = 'has_error';
       pickedSeg = seg.id;
-      syncUi();
+      syncUi(true);
     });
     segButtons.set(seg.id, segBtn);
     paraCard.appendChild(segBtn);
@@ -1518,7 +1722,7 @@ function mountSpotError(body, q, saved, submit) {
         pickedSeg = '';
         pickedFix = '';
       }
-      syncUi();
+      syncUi(true);
     });
     lbl.appendChild(inp);
     const sp = document.createElement('span');
@@ -1559,7 +1763,7 @@ function mountSpotError(body, q, saved, submit) {
   });
   segSel.addEventListener('change', () => {
     pickedSeg = segSel.value;
-    syncUi();
+    syncUi(true);
   });
   step2.appendChild(segSel);
 
@@ -1574,7 +1778,7 @@ function mountSpotError(body, q, saved, submit) {
   const fixLabels = {};
   const fixRadios = {};
 
-  for (const fo of q.fixOptions || []) {
+  for (const fo of shuffledFixOptions) {
     const lbl = document.createElement('label');
     lbl.className = 'choice-option';
     const inp = document.createElement('input');
@@ -1583,7 +1787,7 @@ function mountSpotError(body, q, saved, submit) {
     inp.value = fo.id;
     inp.addEventListener('change', () => {
       pickedFix = fo.id;
-      syncUi();
+      syncUi(true);
     });
     const sp = document.createElement('span');
     sp.innerHTML = formatRtlSafeHtml(fo.label);
@@ -1596,7 +1800,7 @@ function mountSpotError(body, q, saved, submit) {
   step2.appendChild(fixList);
   body.appendChild(step2);
 
-  function syncUi() {
+  function syncUi(notifyExam = false) {
     for (const vc of verdictChoices) {
       vRadios[vc.id].checked = verdict === vc.id;
       vLabels[vc.id].classList.toggle('is-selected', verdict === vc.id);
@@ -1608,60 +1812,23 @@ function mountSpotError(body, q, saved, submit) {
       btn.classList.toggle('is-picked', isP);
       btn.setAttribute('aria-pressed', String(isP));
     }
-    for (const fo of q.fixOptions || []) {
+    for (const fo of shuffledFixOptions) {
       fixRadios[fo.id].checked = pickedFix === fo.id;
       fixLabels[fo.id].classList.toggle('is-selected', pickedFix === fo.id);
     }
+    if (notifyExam && examMode) submit(evaluateSpotError(false));
   }
-  syncUi();
+  syncUi(false);
 
-  const actions = document.createElement('div');
-  actions.className = 'question-actions';
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-primary';
-  btn.textContent = 'בדיקת הפסקה';
-  btn.addEventListener('click', () => {
-    if (!verdict) {
-      submit({ validationError: 'קבעו תחילה בשלב 1 אם הפסקה נכונה או שיש בה טעות.' });
-      return;
-    }
-    if (verdict === 'has_error' && (!pickedSeg || !pickedFix)) {
-      submit({ validationError: 'מאחר שסימנתם שיש טעות, בחרו גם את המשפט השגוי וגם את התיקון הנכון.' });
-      return;
-    }
-
-    const trapMessages = [];
-    let isCorrect = false;
-
-    if (!q.hasError) {
-      isCorrect = verdict === 'clean';
-      if (!isCorrect) {
-        trapMessages.push('למעשה הפסקה הזו מדויקת לחלוטין ואין בה טעות! קראו שוב כל משפט וודאו מדוע כל הקביעות תקפות.');
-      }
-    } else {
-      if (verdict === 'clean') {
-        trapMessages.push('יש בפסקה טעות מהותית! עברו משפט-משפט וחפשו היכן הקביעה סותרת את העיקרון שנלמד.');
-      } else {
-        const segOk = pickedSeg === q.errorSegmentId;
-        const fixOk = pickedFix === q.correctFixId;
-        isCorrect = segOk && fixOk;
-        if (!segOk) {
-          const pickedIdx = segList.findIndex((s) => s.id === pickedSeg) + 1;
-          trapMessages.push(`זיהיתם נכון שיש טעות בפסקה, אך משפט ${pickedIdx} תקין — הטעות נמצאת במשפט אחר.`);
-        }
-        if (segOk && !fixOk) {
-          trapMessages.push('איתרתם בדיוק את המשפט שבו הטעות! כעת בדקו שוב איזה תיקון באמת פותר את השגיאה.');
-        }
-      }
-    }
-
-    submit({
-      value: { verdict, segmentId: pickedSeg, fixId: pickedFix },
-      isCorrect,
-      trapMessages
-    });
-  });
-  actions.appendChild(btn);
-  body.appendChild(actions);
+  if (!examMode) {
+    const actions = document.createElement('div');
+    actions.className = 'question-actions';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = 'בדיקת הפסקה';
+    btn.addEventListener('click', () => submit(evaluateSpotError(true)));
+    actions.appendChild(btn);
+    body.appendChild(actions);
+  }
 }

@@ -1,0 +1,179 @@
+{
+  "courseId": "6112",
+  "hasPastExams": true,
+  "summaryNote": "אינדקס של 8 מבחני עבר מהדרייב (3 מעובדים וממופים לנושאי הקורס, 5 מסומנים לא מעובדים עם סיבה). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
+  "recurringTopics": [
+    {
+      "topicId": "t_phonetics_phonology",
+      "topicTitle": "פונטיקה ופונולוגיה — הגאים, פונמות, אלופונים וכללים",
+      "years": [
+        "2014",
+        "2019",
+        "2021"
+      ],
+      "examCount": 3
+    },
+    {
+      "topicId": "t_syntax",
+      "topicTitle": "תחביר — מבנה היררכי, מבחני רכיבוּת, עצים ודו-משמעות",
+      "years": [
+        "2014",
+        "2019",
+        "2021"
+      ],
+      "examCount": 3
+    },
+    {
+      "topicId": "t_formal_semantics",
+      "topicTitle": "סמנטיקה פורמלית — קומפוזיציונליות ולוגיקה",
+      "years": [
+        "2014",
+        "2019",
+        "2021"
+      ],
+      "examCount": 3
+    },
+    {
+      "topicId": "t_distributional_pragmatics",
+      "topicTitle": "סמנטיקה התפלגותית (PMI/וקטורים) ופרגמטיקה",
+      "years": [
+        "2019",
+        "2021"
+      ],
+      "examCount": 2
+    },
+    {
+      "topicId": "t_acquisition_stat",
+      "topicTitle": "רכישת שפה — אתגר הלמידות, למידה סטטיסטית ולמידת מילים",
+      "years": [
+        "2019",
+        "2021"
+      ],
+      "examCount": 2
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex_6112_07",
+      "fileName": "מבחן מבוא לחקר השפה - 2021.pdf",
+      "driveFileId": "1U4Nf20kXKOKyKjX-zxcPdr2d28JIglsf",
+      "year": "2021",
+      "moed": "לא צוין",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_phonetics_phonology",
+        "t_syntax",
+        "t_formal_semantics",
+        "t_distributional_pragmatics",
+        "t_acquisition_stat"
+      ],
+      "structureNote": "מבחן בית · 8 שאלות: פונולוגיה (20), תחביר (20), פרגמטיקה (6), סמנטיקה (25), רכישת שפה (18), בלשנות חישובית (11)."
+    },
+    {
+      "id": "ex_6112_08",
+      "fileName": "מועד א ללא פתרון 2019.pdf",
+      "driveFileId": "1PD9fEeVvwB9oTDf6_UR5uBYqNBDlW4p1",
+      "year": "2019",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_phonetics_phonology",
+        "t_syntax",
+        "t_formal_semantics",
+        "t_distributional_pragmatics",
+        "t_acquisition_stat",
+        "t_input_processing"
+      ],
+      "structureNote": "משך 3 שעות · פונולוגיה, בלשנות חישובית, תחביר, סמנטיקה, פרגמטיקה ורכישת שפה."
+    },
+    {
+      "id": "ex_6112_05",
+      "fileName": "2018_b.pdf",
+      "driveFileId": "1d_ehUc5Dmvaf1XvwSD5fSQx52Pq_t7iy",
+      "year": "2018",
+      "moed": "מועד ב׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "unprocessed",
+      "unprocessedReason": "קובץ PDF סרוק כתמונה או ללא שכבת טקסט ניתנת לחילוץ (נמצאו פחות מ-80 תווים).",
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": ""
+    },
+    {
+      "id": "ex_6112_04",
+      "fileName": "2018_a.pdf",
+      "driveFileId": "1PMKh-P7XwNg5TPm6b1uB-qFmFHj1vRQd",
+      "year": "2018",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "unprocessed",
+      "unprocessedReason": "קובץ PDF סרוק כתמונה או ללא שכבת טקסט ניתנת לחילוץ (נמצאו פחות מ-80 תווים).",
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": ""
+    },
+    {
+      "id": "ex_6112_03",
+      "fileName": "2017_a.pdf",
+      "driveFileId": "1n8TsANIZbr3lH4tuEOzMeJm_LLO-D1Lf",
+      "year": "2017",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "unprocessed",
+      "unprocessedReason": "קובץ PDF סרוק כתמונה או ללא שכבת טקסט ניתנת לחילוץ (נמצאו פחות מ-80 תווים).",
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": ""
+    },
+    {
+      "id": "ex_6112_02",
+      "fileName": "2016.pdf",
+      "driveFileId": "1TChp5bIqf-I1K-eEHrlmWvFlUz9_rr-g",
+      "year": "2016",
+      "moed": "לא צוין",
+      "examType": "מבחן סמסטר א׳",
+      "status": "unprocessed",
+      "unprocessedReason": "קובץ PDF סרוק כתמונה או ללא שכבת טקסט ניתנת לחילוץ (נמצאו פחות מ-80 תווים).",
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": ""
+    },
+    {
+      "id": "ex_6112_01",
+      "fileName": "2014_a.pdf",
+      "driveFileId": "1DB7D6eFA6AIM9eTZQXtXE1epDx1MPcUj",
+      "year": "2014",
+      "moed": "מועד א׳",
+      "examType": "מבחן סמסטר א׳",
+      "status": "processed",
+      "unprocessedReason": null,
+      "containsSolutionsNote": false,
+      "topicIds": [
+        "t_phonetics_phonology",
+        "t_morphology",
+        "t_syntax",
+        "t_formal_semantics"
+      ],
+      "structureNote": "מבחן תחביר, סמנטיקה, מורפולוגיה ופונולוגיה."
+    },
+    {
+      "id": "ex_6112_06",
+      "fileName": "40085.pdf",
+      "driveFileId": "1I1sY6J3pw9-5zz7ueE2tWU1lGmxq243a",
+      "year": "לא צוין",
+      "moed": "לא צוין",
+      "examType": "מבחן סמסטר א׳",
+      "status": "unprocessed",
+      "unprocessedReason": "קובץ PDF סרוק כתמונה או ללא שכבת טקסט ניתנת לחילוץ (נמצאו פחות מ-80 תווים).",
+      "containsSolutionsNote": false,
+      "topicIds": [],
+      "structureNote": ""
+    }
+  ]
+}

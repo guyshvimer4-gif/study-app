@@ -3,781 +3,268 @@
   "courseName": "יישום ותכנות ב-R",
   "lessonId": "lesson-05",
   "lessonNumber": 5,
-  "title": "שיעור 5: קיבוץ וסיכום, ערכים חסרים (NA), שינוי צורת טבלה וצירוף טבלאות",
-  "subtitle": "חישוב סיכומים לפי קבוצות (group_by, summarise, n()), התמודדות נכונה עם NA (na.rm, drop_na, replace_na), המרה בין ארוך לרחב (pivot_longer, pivot_wider) וצירוף טבלאות (*_join, bind_*).",
+  "displayLabel": "Lesson05",
+  "title": "Lesson 05: עיבוד נתונים — dplyr + tidyr",
+  "subtitle": "ארגז הכלים המרכזי לעיבוד טבלאות ב-R: פקד ההעברה (%>%), select/contains/pull, filter/%in%/drop_na/replace_na/distinct, rename/arrange/mutate/ifelse, group_by/summarise/n()/ungroup, צירוף טבלאות (bind_rows, bind_cols, *_join) ושינוי צורה (pivot_wider, pivot_longer).",
   "courseCaveat": null,
-  "verificationNotice": "מצגות ולומדת יחידה 5 אינן בדרייב; יחידות השיעור מבוססות על רשימת הפונקציות הרשמית של יחידה 5 (dplyr + tidyr) ועל תבנית סיכום ושינוי צורת הנתונים בקורס.",
-  "promptGuidance": "בדוק תמיד האם יש ערכי NA וציין את ההבדל בין drop_na ל-replace_na(0), הצג איך group_by+summarise מקטינים את מספר השורות, וצייר בבירור מעבר בין פורמט ארוך לרחב.",
+  "verificationNotice": null,
+  "promptGuidance": "זכרו כי פונקציות dplyr/tidyr אינן משנות את הטבלה המקורית ללא השמה, כי select מחזירה טבלה ואילו pull מחזירה וקטור, כי יש להשוות מול רשימה ב-%in% (ולא ==), כי group_by משפיעה גם על mutate עד להרצת ungroup(), וכי ב-pivot_longer עוטפים שמות עמודות חדשים במירכאות.",
   "officialSources": [
     {
-      "file": "רשימת פונקציות לפי יחידה.pdf",
-      "role": "מקור ראשי רשמי",
-      "coverage": "יחידה 5, עמ׳ 2 (group_by, summarise, n(), drop_na, replace_na, bind_rows, bind_cols, left_join, right_join, full_join, inner_join, pivot_longer, pivot_wider)"
-    },
-    {
-      "file": "final_exercise_sem_a_template.txt",
-      "role": "תבנית סגנון רשמית",
-      "coverage": "שימוש ב-group_by, summarise, n(), pivot_wider וצירוף טבלאות סיכום ללא החזרת נבדקים שנפסלו (ללא נתוני התרגיל)"
+      "file": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
+      "role": "לומדת הקורס הרשמית (מקור ראשי)",
+      "coverage": "מבוא ופקד ההעברה (%>%), בחירת עמודות (select, contains, pull), סינון שורות (slice, filter, %in%, drop_na, replace_na, distinct), שינוי שמות וסידור (rename, arrange, desc), עריכת נתונים (mutate, ifelse), סיכום וקבוצות (summarise, n(), sum(is.na()), group_by, ungroup), צירוף טבלאות (bind_rows, bind_cols, left/right/full/inner_join, צירוף לפי כמה עמודות) ושינוי צורה (pivot_wider, pivot_longer)."
     }
   ],
   "excludedAndGaps": [
-    "מצגות ולומדת יחידה 5 המלאות לא נמצאו בדרייב; התוכן נבנה ישירות לפי כלל הפונקציות הרשמיות של יחידה 5 ותבנית העבודה של הקורס.",
-    "כל הטבלאות בשיעור (sleep_reading, clinic_visits, bakery_wide, volunteers, shift_hours) הן סינתטיות ומקוריות לחלוטין."
+    "כל הטבלאות והתרגילים בשיעור (memo_df, cafe_shifts, visits_df, lab_scores, botany_wide) הם סינתטיים ומקוריים לחלוטין — ללא שימוש בנתוני הלומדה."
   ],
   "learningObjectives": [
-    "לקבץ תצפיות לפי משתנה אחד או יותר (group_by) ולהפיק מדדי סיכום וספירת תצפיות (summarise, n(), mean(..., na.rm = TRUE)).",
-    "להבחין בין חישוב פרופורציה (0 עד 1) לבין אחוז (0 עד 100) ובין mutate() (שמירת כל השורות) ל-summarise() (כיווץ לשורה לכל קבוצה).",
-    "לזהות ולטפל בערכים חסרים (NA) באמצעות is.na(), na.rm = TRUE, tidyr::drop_na() ו-tidyr::replace_na() תוך הבנת ההשפעה על הממוצע.",
-    "להמיר טבלאות בין פורמט ארוך לרחב באמצעות pivot_longer() ו-pivot_wider() (כולל לחישוב הפרשים תוך-נבדקיים).",
-    "לצרף טבלאות לפי מפתח באמצעות left_join, right_join, inner_join ו-full_join ולהבחין ביניהן לבין bind_rows / bind_cols."
+    "לשרשר שלבי עיבוד קריאים באמצעות פקד ההעברה %>% תוך הבנה שרק התוצאה הסופית המושמת למשתנה נשמרת.",
+    "לבחור ולשלוף עמודות (select, -col, contains, pull), לסנן שורות (slice, filter, %in%), לטפל בערכים חסרים (drop_na, replace_na) ולהסיר כפילויות (distinct).",
+    "לשנות שמות עמודות (rename(new = old)), למיין טבלאות (arrange, desc) ולחשב עמודות חדשות ומותנות (mutate, ifelse).",
+    "לקבץ ולסכם נתונים לפי משתנה אחד או יותר (group_by, summarise, n(), sum(is.na()), mean()*100) ולהשתמש ב-ungroup() לפני חישובים כלליים.",
+    "לצרף טבלאות באמצעות bind_rows, bind_cols ו-left/right/full/inner_join (כולל לפי מספר עמודות מפתח), ולהמיר טבלאות בין פורמט ארוך לרחב עם pivot_wider ו-pivot_longer."
   ],
   "formulaReference": [
     {
+      "label": "צינור, בחירה, שליפה וניקוי",
+      "formula": "df %>% select(id, contains(\"q_\")) | pull(col) | filter(x %in% vec) | distinct()",
+      "note": "select מחזירה טבלה; pull מחזירה וקטור; מול רשימת ערכים כותבים %in% ולא =="
+    },
+    {
+      "label": "טיפול ב-NA (tidyr)",
+      "formula": "drop_na(c1, c2)  |  drop_na()  |  replace_na(list(col = \"Unknown\"))",
+      "note": "drop_na() ללא ארגומנט מוחקת שורות עם NA בכל עמודה; replace_na מקבלת list()"
+    },
+    {
+      "label": "שינוי שמות, מיון וחישוב עמודות",
+      "formula": "rename(new = old) | arrange(grp, desc(score)) | mutate(y = ifelse(cond, a, b))",
+      "note": "ב-rename השם החדש תמיד משמאל; בתוך mutate ניתן להשתמש בעמודה שזה עתה נוצרה"
+    },
+    {
       "label": "קיבוץ וסיכום",
-      "formula": "df %>% group_by(g) %>% summarise(n = n(), m = mean(x, na.rm = TRUE))",
-      "note": "n() סופרת שורות בכל קבוצה ואינה מקבלת ארגומנט"
+      "formula": "group_by(g1, g2) %>% summarise(n = n(), n_na = sum(is.na(x)), m = mean(x, na.rm = TRUE)) %>% ungroup()",
+      "note": "group_by שומרת NA כקבוצה ומשפיעה גם על mutate עד להרצת ungroup()"
     },
     {
-      "label": "טיפול ב-NA (tidyr / Base R)",
-      "formula": "is.na(x) | drop_na(col) | replace_na(list(col = 0))",
-      "note": "לעולם לא בודקים x == NA; החלפה ב-0 מקטינה את הממוצע!"
+      "label": "צירוף טבלאות (הדבקה לעומת הצלבה)",
+      "formula": "bind_rows(a, b) | bind_cols(a, b) | left_join / right_join / inner_join / full_join(x, y, by = c(\"id\", \"day\"))",
+      "note": "עמודות המפתח ב-by חייבות להיות מאותו טיפוס בשתי הטבלאות"
     },
     {
-      "label": "מרחב לארוך",
-      "formula": "pivot_longer(cols = ..., names_to = \"...\", values_to = \"...\")",
-      "note": "מכפילה שורות ומאחדת עמודות מדידה לשתי עמודות: שם וערך"
-    },
-    {
-      "label": "מארוך לרחב",
-      "formula": "pivot_wider(names_from = cond, values_from = avg)",
-      "note": "מייצרת עמודה נפרדת לכל תנאי — אידיאלי לחישוב הפרש בין תנאים"
-    },
-    {
-      "label": "צירוף טבלאות לפי מפתח",
-      "formula": "left_join | right_join | inner_join | full_join (x, y, by = \"id\")",
-      "note": "left_join שומרת את כל מפתחות הטבלה השמאלית; inner_join רק משותפים"
-    },
-    {
-      "label": "הדבקה ללא מפתח",
-      "formula": "bind_rows(df1, df2)  |  bind_cols(df1, df2)",
-      "note": "bind_rows מדביקה שורות מתחת; bind_cols מדביקה עמודות לפי סדר בלבד"
+      "label": "שינוי צורה (tidyr)",
+      "formula": "pivot_wider(names_from = cond, values_from = val) | pivot_longer(cols = c(t1, t2), names_to = \"time\", values_to = \"val\")",
+      "note": "ב-pivot_longer שמות העמודות החדשות (names_to, values_to) נכתבים במירכאות"
     }
   ],
   "units": [
     {
       "id": "u1",
       "number": 1,
-      "title": "קיבוץ וסיכום נתונים (group_by, summarise, n())",
-      "englishTitle": "Grouping & Summarizing with group_by, summarise & n()",
-      "summary": "פיצול טבלה לקבוצות, כיווץ כל קבוצה לשורת סיכום עם מדדים מספריים, ספירת תצפיות עם n() והבחנה בין פרופורציה לאחוז.",
+      "title": "פקד ההעברה (`%>%`), בחירת עמודות וסינון שורות וערכים חסרים",
+      "englishTitle": "Piping, Column Selection, Row Filtering & NA Handling",
+      "summary": "שרשור פונקציות עם %>%, בחירת והשמטת עמודות (select, contains, pull), סינון שורות (slice, filter, %in%), שלוש האסטרטגיות לטיפול ב-NA (drop_na, replace_na) והסרת כפילויות (distinct).",
       "provenance": {
         "course": "יישום ותכנות ב-R (51033)",
-        "lesson": "שיעור 5",
-        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
-        "slides": "יחידה 5, עמ׳ 2",
-        "auxiliaryFile": "final_exercise_sem_a_template.txt",
-        "gaps": [
-          "מצגות יחידה 5 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית ותבנית סיכום הנתונים."
-        ]
+        "lesson": "Lesson05",
+        "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
+        "slides": "סעיפי הלומדה: מבוא ופקד ההעברה, בחירת עמודות (select, contains, pull), סינון שורות (slice, filter, %in%, ערכים חסרים, drop_na, replace_na, distinct)"
       },
       "explanationBlocks": [
         {
-          "heading": "זוג הפעולות group_by() + summarise()",
-          "body": "בעבודת מחקר נרצה כמעט תמיד לעבור מטבלת סבבים גולמית לטבלת סיכום לפי נבדק או לפי קבוצה. השילוב group_by() ואחריו summarise() (או summarize) מחלק את הטבלה לקבוצות ומכווץ כל קבוצה לשורה אחת של מדדים מסכמים:",
+          "heading": "פקד ההעברה (`%>%`), `select()`, `contains()` ו-`pull()`",
+          "body": "החבילות dplyr ו-tidyr (שיש לטעון בכל פתיחת סביבה באמצעות library(dplyr); library(tidyr)) הופכות עיבוד טבלאות לקריא ושיטתי. פקד ההעברה %>% ('צינור') מעביר את הפלט משמאלו כקלט ראשון לפונקציה שמימינו — במקום לקנן סוגריים כמו round(mean(as.numeric(v)), 2) כותבים שרשרת ברורה מלמעלה למטה. חשוב לזכור: תוצרי ביניים אינם נשמרים אוטומטית; רק האובייקט שאליו מבצעים השמה נשמר, וכל פונקציות dplyr מחזירות עותק חדש בלי לשנות את הטבלה המקורית.",
           "bullets": [
-            "n() — פונקציה ייעודית בתוך summarise() הסופרת כמה שורות (תצפיות) יש בכל קבוצה. שימו לב: הסוגריים של n() נשארים ריקים!",
-            "קיבוץ לפי שני משתנים: group_by(reader_id, condition) יוצר שורה אחת עבור כל צירוף ייחודי של נבדק ותנאי (למשל 30 נבדקים × 2 תנאים = 60 שורות).",
-            "חישוב דיוק: כאשר עמודה בינארית (accurate) מכילה 1 לתשובה נכונה ו-0 לשגויה (או TRUE/FALSE), אז mean(accurate) נותן פרופורציה (0 עד 1), ואילו mean(accurate) * 100 נותן אחוז (0 עד 100)!"
+            "select(col1, col2) שומרת עמודות; select(-col3) משמיטה עמודות. אם דורסים את הטבלה המקורית (df <- df %>% select(-age)) ומריצים שוב את אותה שורה — מקבלים שגיאה כי age כבר הוסרה!",
+            "contains(\"q_\") בתוך select() בוחרת את כל העמודות ששמן מכיל את רצף התווים \"q_\" (אידיאלי לאיסוף כל פריטי שאלון).",
+            "הבחנה קריטית בין select() ל-pull(): גם כשבוחרים עמודה אחת בלבד, select(df, city) מחזירה טבלה (בת עמודה אחת), בעוד pull(df, city) (או df$city) מחזירה וקטור — הנדרש לפונקציות וקטור כמו unique() או %in%."
           ],
-          "codeBlock": "sleep_summary <- sleep_reading %>%\n  group_by(sleep_group) %>%\n  summarise(\n    n_obs    = n(),\n    mean_wpm = mean(words_per_min, na.rm = TRUE),\n    acc_pct  = mean(accurate, na.rm = TRUE) * 100\n  )"
+          "codeBlock": "library(dplyr)\nlibrary(tidyr)\n\n# שרשרת %>% במקום סוגריים מקוננים\nclean_mean <- c(\"12\", \"18\", \"24\") %>%\n  as.numeric() %>%\n  mean() %>%\n  round(digits = 1)\n\n# select מחזירה טבלה; pull מחזירה וקטור\nsub_tbl <- memo_df %>% select(reader_id, contains(\"mem_\"))\nbranches <- memo_df %>% pull(branch) %>% unique()"
+        },
+        {
+          "heading": "סינון שורות (`slice`, `filter`, `%in%`), טיפול ב-`NA` ו-`distinct()`",
+          "body": "בעוד slice(1:50) חותכת לפי מספרי שורות סידוריים, filter() שומרת שורות לפי תנאים לוגיים על תוכן העמודות. במקביל, בעבודה עם נתונים אמיתיים חייבים לבחור אסטרטגיה מודעת לערכים חסרים (NA) ולבדוק כפילויות.",
+          "bullets": [
+            "אופרטור השייכות %in%: כדי לשמור נבדקים מרשימת מזהים או סניפים כותבים filter(branch %in% c(\"North\", \"South\")). לעולם לא משתמשים ב-== מול וקטור מרובה ערכים (בגלל מיחזור שקט ושגוי!).",
+            "שלוש דרכים לטפל ב-NA: (1) להשאיר את השורות ולהשתמש ב-na.rm = TRUE בחישובים; (2) לסנן שורות בעייתיות באמצעות tidyr::drop_na(col1, col2) (מוחקת שורה אם יש NA באחת מהעמודות שצוינו) או drop_na() ללא ארגומנט (מוחקת שורה עם NA בכל עמודה שהיא!); (3) להחליף ערכים חסרים באמצעות tidyr::replace_na(list(branch = \"Unknown\")).",
+            "הסרת שורות כפולות: distinct() עוברת על הטבלה ומוחקת שורות זהות לחלוטין שמופיעות יותר מפעם אחת (שכיח לאחר איחוד קבצים)."
+          ],
+          "codeBlock": "# סינון מורכב עם %in% וניקוי NA + כפילויות\nclean_memo <- memo_df %>%\n  filter(branch %in% c(\"North\", \"Center\") & (age >= 18 & age <= 35)) %>%\n  drop_na(mem_01, mem_02) %>%\n  replace_na(list(notes = \"None\")) %>%\n  distinct()"
         }
       ],
       "pitfallBox": {
-        "title": "שימו לב — mutate() לעומת summarise(), ופרופורציה לעומת אחוז!",
-        "text": "summarise() מכווצת את הטבלה לשורה אחת לכל קבוצה, בעוד mutate() אחרי group_by() משאירה את כל השורות המקוריות וחוזרת על הממוצע בכל שורה. בנוסף, שימו לב תמיד האם עמודת הדיוק שלכם בסולם 0–1 (פרופורציה) או 0–100 (אחוז) לפני שתסננו לפי סף!"
+        "title": "שלוש מלכודות קלאסיות ביחידה 1: דריסה כפולה, == מול %in%, ו-drop_na() ריקה!",
+        "text": "(1) הרצה שנייה של df <- df %>% select(-temp) נכשלת כי temp כבר איננה! (2) filter(city == c(\"Haifa\", \"Eilat\")) מבצעת מיחזור ומפספסת כחצי מהתצפיות בלי אזהרה — חובה %in%. (3) drop_na() בלי שמות עמודות מוחקת שורה גם אם ה-NA נמצא בעמודת הערות זניחה שאינה קשורה לניתוח!"
       },
       "questions": [
         {
           "id": "q51033_l5_u1_1",
-          "type": "calculation",
-          "difficultyTag": "יישום",
-          "prompt": "התבוננו בטבלת sleep_reading (6 קוראים במחקר מהירות קריאה) ובקוד הסיכום. חשבו את שלושת הערכים שיופיעו בשורת הקבוצה \"rested\" בטבלת sleep_summary:",
-          "dataTable": {
-            "caption": "טבלת sleep_reading (קצב קריאה במילים לדקה ודיוק 0/1)",
-            "headers": [
-              "reader_id",
-              "sleep_group",
-              "words_per_min",
-              "accurate"
-            ],
-            "rows": [
-              [
-                "R01",
-                "rested",
-                "240",
-                "1"
-              ],
-              [
-                "R02",
-                "rested",
-                "260",
-                "1"
-              ],
-              [
-                "R03",
-                "rested",
-                "220",
-                "0"
-              ],
-              [
-                "R04",
-                "rested",
-                "280",
-                "1"
-              ],
-              [
-                "R05",
-                "tired",
-                "180",
-                "1"
-              ],
-              [
-                "R06",
-                "tired",
-                "200",
-                "0"
-              ]
-            ]
-          },
-          "codeBlock": "sleep_summary <- sleep_reading %>%\n  group_by(sleep_group) %>%\n  summarise(\n    n_obs    = n(),\n    mean_wpm = mean(words_per_min),\n    acc_pct  = mean(accurate) * 100\n  )",
-          "fields": [
+          "type": "single_choice",
+          "difficultyTag": "אבחון באגים ב-dplyr",
+          "difficultyLevel": "exam_level",
+          "prompt": "סטודנטית כתבה שני קטעי קוד נפרדים על הטבלה visits_df (המכילה עמודות id, dept, wait_min):\nקטע א׳: visits_df <- visits_df %>% select(-wait_min)  — היא הריצה אותו פעמיים ברציפות.\nקטע ב׳: unique(visits_df %>% select(dept)) לעומת unique(visits_df %>% pull(dept)).\nמה ההסבר המדויק למה שקורה בשני הקטעים?",
+          "options": [
             {
-              "id": "n_obs",
-              "label": "מספר תצפיות בקבוצת rested (n_obs)",
-              "expected": 4,
-              "tolerance": 0.01,
-              "unit": "תצפיות",
-              "trapChecks": [
-                {
-                  "value": 6,
-                  "tolerance": 0.01,
-                  "message": "6 הוא מספר השורות הכולל בטבלה, אך group_by(sleep_group) סופרת בנפרד את קבוצת rested (4 שורות)."
-                },
-                {
-                  "value": 2,
-                  "tolerance": 0.01,
-                  "message": "2 הוא מספר התצפיות בקבוצת tired, ואילו בשאלה התבקשתם לחשב עבור קבוצת rested."
-                }
-              ]
+              "id": "a",
+              "label": "בקטע א׳ ההרצה השנייה זורקת שגיאה כי wait_min כבר הוסרה מ-visits_df בהרצה הראשונה; בקטע ב׳ select(dept) מחזירה טבלה בת עמודה אחת ואילו pull(dept) מחזירה וקטור."
             },
             {
-              "id": "mean_wpm",
-              "label": "ממוצע מילים לדקה ב-rested (mean_wpm)",
-              "expected": 250,
-              "tolerance": 0.01,
-              "unit": "מילים/דקה",
-              "trapChecks": [
-                {
-                  "value": 230,
-                  "tolerance": 0.01,
-                  "message": "230 הוא הממוצע הכללי של כל 6 הקוראים יחד — שכחתם להפריד לפי group_by(sleep_group)."
-                },
-                {
-                  "value": 190,
-                  "tolerance": 0.01,
-                  "message": "190 הוא הממוצע של קבוצת tired, ולא של קבוצת rested."
-                }
-              ]
+              "id": "b",
+              "label": "בקטע א׳ ההרצה השנייה מחזירה את העמודה wait_min חזרה לטבלה; בקטע ב׳ select(dept) ו-pull(dept) מחזירות אותו וקטור בדיוק."
             },
             {
-              "id": "acc_pct",
-              "label": "אחוז הדיוק ב-rested (acc_pct)",
-              "expected": 75,
-              "tolerance": 0.1,
-              "unit": "%",
-              "trapChecks": [
-                {
-                  "value": 0.75,
-                  "tolerance": 0.01,
-                  "message": "0.75 היא הפרופורציה — שכחתם לכפול ב-100 כפי שכתוב בקוד (mean(accurate) * 100)."
-                },
-                {
-                  "value": 3,
-                  "tolerance": 0.01,
-                  "message": "3 הוא מספר התשובות הנכונות (sum), ולא הממוצע באחוזים (3/4 * 100 = 75)."
-                },
-                {
-                  "value": 66.67,
-                  "tolerance": 0.1,
-                  "message": "66.67% הוא אחוז הדיוק הכללי של כל 6 הקוראים יחד במקום קבוצת rested בלבד."
-                }
-              ]
+              "id": "c",
+              "label": "בקטע א׳ אין שגיאה כי select() מתעלמת מעמודות חסרות; בקטע ב׳ pull() מוחקת את העמודה מהטבלה."
+            },
+            {
+              "id": "d",
+              "label": "בקטע א׳ ההרצה הראשונה כלל לא שינתה את visits_df כי חסר dplyr::; בקטע ב׳ unique() אינה עובדת על וקטור."
             }
           ],
-          "correctFeedback": "מצוין! בקבוצת rested יש 4 קוראים (R01–R04), ממוצע הקריאה הוא (240+260+220+280)/4 = 250, ו-3 מתוך 4 דייקו ולכן 0.75 * 100 = 75%.",
-          "wrongFeedback": "הפרידו תחילה רק את 4 שורות קבוצת rested, ואז חשבו עבורן n(), ממוצע words_per_min ו-mean(accurate) * 100.",
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! דריסת הטבלה עם select(-wait_min) מוחקת את העמודה מהאובייקט, ולכן ניסיון שני להשמיט אותה נכשל; ו-pull() הוא הכלי לשליפת עמודה כוקטור.",
+          "wrongFeedback": "חשבו מה יש בתוך visits_df אחרי ההרצה הראשונה של קטע א׳, ומה סוג האובייקט ש-select() מחזירה לעומת pull().",
           "remediation": {
-            "explanation": "group_by() מפצלת את החישוב כך שכל פונקציה בתוך summarise() רצה בנפרד על תת-הטבלה של כל קבוצה.",
-            "example": "בקבוצת tired (שתי שורות: R05 ו-R06): n_obs = 2, mean_wpm = (180+200)/2 = 190, ו-acc_pct = (1+0)/2 * 100 = 50."
+            "explanation": "עדיף לשמור טבלאות מסוננות בשם חדש (או להריץ סקריפט מהתחלה) כדי להימנע משגיאות בהרצה חוזרת של select(-col). וכשפונקציה דורשת וקטור (כמו mean, length, %in%), משתמשים ב-pull().",
+            "example": "ids <- visits_df %>% filter(wait_min > 30) %>% pull(id)  # מחזיר וקטור מזהים."
           }
         },
         {
           "id": "q51033_l5_u1_2",
-          "type": "fill_blank",
-          "difficultyTag": "יישום",
-          "prompt": "השלימו את צינור הסיכום כך שיקבץ לפי sleep_group ויחשב את מספר התצפיות ואת ממוצע words_per_min תוך התעלמות מ-NA:",
-          "codeBlock": "sleep_reading %>%\n  ________(sleep_group) %>%\n  _________(n_obs = _(), avg_wpm = mean(words_per_min, _____ = TRUE))",
-          "templateParts": [
+          "type": "multi_choice",
+          "difficultyTag": "ניתוח השפעת NA",
+          "difficultyLevel": "exam_level",
+          "prompt": "בטבלת cafe_shifts (4 שורות) קיימים הנתונים הבאים:\n• שורה 1: score = 8, comment = \"ok\"\n• שורה 2: score = 10, comment = NA\n• שורה 3: score = NA, comment = \"late\"\n• שורה 4: score = 6, comment = \"good\"\nאילו מהטענות הבאות נכונות לגבי תוצאות עיבוד הטבלה? (בחרו את כל התשובות הנכונות)",
+          "options": [
             {
-              "type": "text",
-              "value": "קיבוץ: "
+              "id": "a",
+              "label": "drop_na(cafe_shifts) (ללא ארגומנט) תשאיר 2 שורות בלבד (שורות 1 ו-4) וממוצע score בה יהיה 7.",
+              "correct": true
             },
             {
-              "type": "input",
-              "id": "b1",
-              "placeholder": "קיבוץ",
-              "expected": "group_by",
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציית הקיבוץ"
+              "id": "b",
+              "label": "drop_na(cafe_shifts, score) תשאיר 3 שורות (1, 2 ו-4) וממוצע score בה יהיה 8.",
+              "correct": true
             },
             {
-              "type": "text",
-              "value": "(sleep_group) %>% "
+              "id": "c",
+              "label": "replace_na(cafe_shifts, list(score = 0)) תשאיר 4 שורות וממוצע score בה ירד ל-6.",
+              "correct": true
             },
             {
-              "type": "input",
-              "id": "b2",
-              "placeholder": "סיכום",
-              "expected": "summarise",
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציית הסיכום"
+              "id": "d",
+              "label": "drop_na(cafe_shifts, score) ו-replace_na(cafe_shifts, list(score = 0)) מפיקות אותו ממוצע בדיוק עבור score.",
+              "correct": false,
+              "trapMessage": "החלפת NA ב-0 הופכת את הסכום 24 לחלוקה ב-4 (= 6) במקום ב-3 (= 8) — היא מטה את הממוצע כלפי מטה!"
             },
             {
-              "type": "text",
-              "value": "(n_obs = "
-            },
-            {
-              "type": "input",
-              "id": "b3",
-              "placeholder": "ספירה",
-              "expected": "n",
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציית ספירת תצפיות בקבוצה"
-            },
-            {
-              "type": "text",
-              "value": "(), avg_wpm = mean(words_per_min, "
-            },
-            {
-              "type": "input",
-              "id": "b4",
-              "placeholder": "הסרת NA",
-              "expected": "na.rm",
-              "caseInsensitive": true,
-              "ariaLabel": "ארגומנט התעלמות מ-NA"
-            },
-            {
-              "type": "text",
-              "value": " = TRUE))"
+              "id": "e",
+              "label": "drop_na(cafe_shifts, comment) תמחק את שורה 3 שבה score הוא NA.",
+              "correct": false,
+              "trapMessage": "drop_na(cafe_shifts, comment) בודקת NA רק בעמודת comment (ולכן תמחק רק את שורה 2, לא את שורה 3)."
             }
           ],
-          "correctFeedback": "מדויק! זוהי תבנית הזהב של dplyr לסיכום לפי קבוצות: group_by -> summarise עם n() ו-na.rm = TRUE.",
-          "wrongFeedback": "בדקו איות מדויק מרשימת הפונקציות: group_by, summarise, n(), ו-na.rm.",
+          "correctFeedback": "שליטה מדהימה! ראיתם בדיוק איך drop_na() גורפת פוסלת גם את שורה 2 (למרות ש-score שלה תקין!), ואיך replace_na(0) מקטינה את הממוצע מ-8 ל-6!",
+          "wrongFeedback": "חשבו לכל פקודה אילו שורות נשארות ומהו הממוצע של עמודת score בשורות שנותרו.",
           "remediation": {
-            "explanation": "שימו לב לשתי נקודות: לפונקציה n() אין שום ארגומנט בתוך הסוגריים, והארגומנט na.rm = TRUE יושב בתוך mean(...) ולא מחוץ לה.",
-            "example": "orders %>% group_by(branch) %>% summarise(n_orders = n(), avg_price = mean(price_nis, na.rm = TRUE))."
+            "explanation": "drop_na() ללא שם עמודה זורקת שורה עם NA בכל עמודה (כך שורה 2 אובדת בגלל comment=NA). לעומתה drop_na(score) ממוקדת בעמודת היעד בלבד, ואילו replace_na(list(score = 0)) מוסיפה אפס אמיתי לחישוב הממוצע.",
+            "example": "ממוצע (8, 10, 6) = 8; ממוצע (8, 10, 0, 6) = 6; ממוצע (8, 6) = 7."
           }
         },
         {
           "id": "q51033_l5_u1_3",
-          "type": "single_choice",
-          "difficultyTag": "העמקה",
-          "prompt": "בטבלת ניסוי יש 30 קוראים שונים, וכל קורא ביצע 20 סבבים בתנאי \"quiet\" ו-20 סבבים בתנאי \"music\" (סה״כ 1,200 שורות). כמה שורות יהיו בטבלה שמחזיר הקוד הבא?",
-          "codeBlock": "reader_cond_summary <- reading_trials %>%\n  group_by(reader_id, condition) %>%\n  summarise(avg_wpm = mean(words_per_min, na.rm = TRUE))",
-          "options": [
-            {
-              "id": "a",
-              "label": "60 שורות (שורה אחת לכל צירוף של קורא × תנאי)"
-            },
-            {
-              "id": "b",
-              "label": "30 שורות (שורה אחת לכל קורא)"
-            },
-            {
-              "id": "c",
-              "label": "2 שורות (שורה אחת לכל תנאי)"
-            },
-            {
-              "id": "d",
-              "label": "1,200 שורות (מספר השורות אינו משתנה)"
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "מצוין! כאשר מקבצים לפי שני משתנים (reader_id, condition), כל צירוף ייחודי הופך לשורה אחת: 30 קוראים × 2 תנאים = 60 שורות. זהו בדיוק השלב המקדים להפיכת הטבלה לפורמט רחב עם pivot_wider!",
-          "wrongFeedback": "חשבו כמה צירופים ייחודיים קיימים כשמקבצים לפי שני עמודות יחד: לכל אחד מ-30 הקוראים יש 2 תנאים.",
-          "remediation": {
-            "explanation": "מספר השורות אחרי group_by(A, B) %>% summarise(...) שווה למספר הצירופים הייחודיים של (A, B) המופיעים בנתונים.",
-            "example": "אם יש 15 בתי קפה ו-4 עונות שנה, אז group_by(branch, season) %>% summarise(...) תחזיר 15 * 4 = 60 שורות."
-          }
-        },
-        {
-          "id": "c51033_l05_u1_add_c1",
-          "type": "single_choice",
-          "difficultyTag": "הבחנה קריטית — summarise() מול mutate() אחרי group_by()",
-          "prompt": "בטבלת ניסוי יש 60 שורות (3 קבוצות, 20 נבדקים בכל קבוצה). מה ההבדל בין הפלט של group_by(grp) %>% summarise(m = mean(rt)) לבין group_by(grp) %>% mutate(m = mean(rt))?",
-          "options": [
-            {
-              "id": "a",
-              "label": "summarise() תחזיר 3 שורות (שורה לכל קבוצה), ואילו mutate() תחזיר 60 שורות עם עמודת הממוצע הקבוצתי חוזרת בכל שורה."
-            },
-            {
-              "id": "b",
-              "label": "שתיהן יחזירו 3 שורות בדיוק."
-            },
-            {
-              "id": "c",
-              "label": "mutate() תזרוק שגיאה כי אסור להריץ אותה אחרי group_by()."
-            },
-            {
-              "id": "d",
-              "label": "summarise() תחזיר 60 שורות ו-mutate() תחזיר 3 שורות."
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "מדויק! summarise() מכווצת כל קבוצה לשורה אחת, בעוד mutate() שומרת על כל 60 השורות ומוסיפה לכל נבדק את ממוצע קבוצתו.",
-          "wrongFeedback": "רמז: איזו משתי הפונקציות מכווצת את הטבלה לשורה אחת לקבוצה ואיזו שומרת את כל השורות?",
-          "remediation": {
-            "explanation": "group_by() + summarise() יוצרת טבלת סיכום (שורה לקבוצה); group_by() + mutate() מצמידה מדד קבוצתי לכל שורה מקורית.",
-            "example": "mutate() מקובצת שימושית למשל כשרוצים לחשב לכל נבדק את הפער שלו מממוצע הקבוצה שלו."
-          }
-        },
-        {
-          "id": "c51033_l05_u1_add_c2",
-          "type": "single_choice",
-          "difficultyTag": "יישום — פרופורציה (0–1) מול אחוז (0–100)",
-          "prompt": "בעמודת is_correct שמורים 0 (שגיאה) ו-1 (נכון). נבדק ענה נכון ב-15 מתוך 20 סבבים. מה יחזירו mean(is_correct) ו-mean(is_correct) * 100?",
-          "options": [
-            {
-              "id": "a",
-              "label": "mean(is_correct) תחזיר 0.75 (פרופורציה), ו-mean(is_correct) * 100 תחזיר 75 (אחוז)."
-            },
-            {
-              "id": "b",
-              "label": "mean(is_correct) תחזיר 75, ו-mean(is_correct) * 100 תחזיר 7500."
-            },
-            {
-              "id": "c",
-              "label": "mean(is_correct) תחזיר 15 (מספר התשובות הנכונות)."
-            },
-            {
-              "id": "d",
-              "label": "אי אפשר להפעיל mean() על עמודה של 0 ו-1."
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "נכון! ממוצע של עמודת 0/1 הוא תמיד פרופורציה בטווח 0 עד 1 (15/20 = 0.75); כדי לעבור לאחוזים (0–100) כופלים ב-100.",
-          "wrongFeedback": "רמז: מה הממוצע של 15 אחדות ו-5 אפסים? (15 / 20).",
-          "remediation": {
-            "explanation": "בדקו תמיד אם עמודת הדיוק שלכם היא פרופורציה (0–1) או אחוז (0–100) לפני שמסננים לפי סף כמו 0.6 לעומת 60!",
-            "example": "סינון acc < 60 על פרופורציה 0.75 יפסול בטעות את כל הנבדקים."
-          }
-        },
-        {
-          "id": "c51033_l05_u1_add_c3",
           "type": "fill_blank",
-          "difficultyTag": "כתיבת קוד — קיבוץ כפול, n() וממוצע ללא NA",
-          "prompt": "השלימו את הקוד לקיבוץ לפי pid ו-cond, ספירת מספר השורות בכל תא וחישוב ממוצע rt_ms תוך התעלמות מ-NA:",
+          "difficultyTag": "בניית צינור ניקוי",
+          "difficultyLevel": "advanced",
+          "prompt": "השלימו את צינור ה-dplyr כך שישמור רק שורות מהסניפים \"North\" או \"East\", יסיר שורות שבהן חסר הערך ב-score, יסיר כפילויות זהות, וישלוף את עמודת id כוקטור:",
           "templateParts": [
             {
               "type": "text",
-              "value": "summary_tbl <- trials %>%\n  "
+              "value": "valid_ids <- cafe_shifts %>% filter(branch "
             },
             {
               "type": "select",
               "id": "b1",
               "options": [
-                "בחרו...",
-                "group_by",
-                "filter",
-                "pivot_wider"
+                "בחרו…",
+                "%in%",
+                "==",
+                "="
               ],
-              "expected": "group_by",
-              "ariaLabel": "קיבוץ"
+              "expected": "%in%",
+              "ariaLabel": "אופרטור שייכות לרשימת סניפים"
             },
             {
               "type": "text",
-              "value": "(pid, cond) %>%\n  "
+              "value": " c(\"North\", \"East\")) %>% "
             },
             {
-              "type": "select",
+              "type": "input",
               "id": "b2",
-              "options": [
-                "בחרו...",
-                "summarise",
-                "mutate",
-                "select"
-              ],
-              "expected": "summarise",
-              "ariaLabel": "סיכום"
+              "placeholder": "פונקציה",
+              "expected": "drop_na",
+              "caseInsensitive": false,
+              "ariaLabel": "פונקציית הסרת NA מעמודה"
             },
             {
               "type": "text",
-              "value": "(\n    n_trials = "
+              "value": "(score) %>% "
             },
             {
-              "type": "select",
+              "type": "input",
               "id": "b3",
-              "options": [
-                "בחרו...",
-                "n()",
-                "nrow()",
-                "length()"
-              ],
-              "expected": "n()",
-              "ariaLabel": "ספירת שורות בקבוצה"
+              "placeholder": "פונקציה",
+              "expected": "distinct",
+              "caseInsensitive": false,
+              "ariaLabel": "פונקציית הסרת כפילויות"
             },
             {
               "type": "text",
-              "value": ",\n    mean_rt = mean(rt_ms, "
+              "value": "() %>% "
             },
             {
-              "type": "select",
+              "type": "input",
               "id": "b4",
-              "options": [
-                "בחרו...",
-                "na.rm = TRUE",
-                "na.rm = FALSE",
-                "drop_na"
-              ],
-              "expected": "na.rm = TRUE",
-              "ariaLabel": "התעלמות מ-NA"
+              "placeholder": "פונקציה",
+              "expected": "pull",
+              "caseInsensitive": false,
+              "ariaLabel": "שליפת עמודה כוקטור"
             },
             {
               "type": "text",
-              "value": ")\n  )"
+              "value": "(id)"
             }
           ],
-          "correctFeedback": "מצוין! n() בתוך summarise() אינה מקבלת ארגומנט וסופרת את השורות בכל קבוצה, ו-na.rm = TRUE מונע תוצאת NA.",
-          "wrongFeedback": "רמז: ספירת תצפיות בקבוצה בתוך summarise() מתבצעת עם n() ללא ארגומנטים.",
+          "correctFeedback": "מושלם! filter(branch %in% ...) %>% drop_na(score) %>% distinct() %>% pull(id) — צינור נקי שמחזיר וקטור מזהים.",
+          "wrongFeedback": "בדקו: שייכות לרשימה -> %in%, סינון NA -> drop_na, הסרת כפילויות -> distinct, שליפת וקטור -> pull.",
           "remediation": {
-            "explanation": "בתוך summarise() משתמשים ב-n() (ולא ב-nrow) כדי לספור כמה שורות יש בכל קבוצה.",
-            "example": "אם יש 10 נבדקים × 2 תנאים, group_by(pid, cond) %>% summarise(...) תחזיר 20 שורות."
+            "explanation": "כל פונקציה בצינור מקבלת את הטבלה המסוננת מהשלב הקודם, ו-pull(id) בסוף ממירה את העמודה לוקטור.",
+            "example": "df %>% filter(site %in% c(\"A\", \"B\")) %>% drop_na(rt) %>% distinct() %>% pull(id)."
           }
         },
         {
-          "id": "c51033_l05_u1_add_c4",
-          "type": "true_false",
-          "difficultyTag": "דיוק תחבירי — ארגומנטים של n()",
-          "prompt": "כדי לספור כמה שורות יש בכל קבוצה בתוך summarise(), חובה להעביר לפונקציה n() את שם הטבלה כארגומנט, למשל n(df).",
-          "correctAnswer": "false",
-          "correctFeedback": "נכון — הטענה שגויה! n() אינה מקבלת שום ארגומנטים — כותבים n() בלבד בתוך summarise() או mutate().",
-          "wrongFeedback": "רמז: בדקו בדף הנוסחאות של שיעור 5 איך קוראים ל-n().",
-          "remediation": {
-            "explanation": "n() שואבת אוטומטית את הקבוצה הנוכחית מהצינור ואינה מקבלת ארגומנטים; העברת ארגומנט כמו n(df) זורקת שגיאה.",
-            "example": "תחביר נכון: df %>% group_by(group) %>% summarise(count = n())."
-          }
-        }
-      ]
-    },
-    {
-      "id": "u2",
-      "number": 2,
-      "title": "טיפול בערכים חסרים (NA, na.rm, drop_na, replace_na)",
-      "englishTitle": "Handling Missing Values (NA)",
-      "summary": "איתור ערכים חסרים עם is.na(), הסרת שורות עם drop_na(), החלפת NA בערך עם replace_na() והבנת ההשפעה הקריטית על ממוצעים.",
-      "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
-        "lesson": "שיעור 5",
-        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
-        "slides": "יחידה 5, עמ׳ 2",
-        "auxiliaryFile": null,
-        "gaps": [
-          "מצגות יחידה 5 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית של יחידה 5 (חבילת tidyr)."
-        ]
-      },
-      "explanationBlocks": [
-        {
-          "heading": "למה x == NA לא עובד, ואיך מאתרים NA?",
-          "body": "NA מייצג ערך לא ידוע (Not Available). אם נשאל את R האם ערך לא ידוע שווה לערך לא ידוע (NA == NA), התשובה היא שוב NA (לא ידוע), ולא TRUE! לכן לעולם לא כותבים filter(col != NA). במקום זאת משתמשים בשלוש דרכים נכונות:",
-          "bullets": [
-            "is.na(x) / !is.na(x) — בודקות האם תא הוא חסר (או לא חסר), למשל filter(!is.na(wait_min)).",
-            "tidyr::drop_na(df, col) — מסירה מהטבלה את כל השורות שבהן קיים NA בעמודה col (ואם לא מציינים עמודה — מסירה כל שורה שיש בה NA באיזושהי עמודה!).",
-            "tidyr::replace_na(df, list(col = 0)) — משאירה את השורה בטבלה ומחליפה בה את ה-NA בערך מוגדר (למשל 0 בספירת אירועים שלא התרחשו)."
-          ],
-          "codeBlock": "library(tidyr)\n\n# הסרת שורות עם NA בעמודת wait_min בלבד\nclinic_visits %>% drop_na(wait_min)\n\n# החלפת NA ב-0 (מתאים רק כשחסר משמעו באמת אפס!)\nclinic_visits %>% replace_na(list(wait_min = 0))"
-        }
-      ],
-      "pitfallBox": {
-        "title": "שימו לב — replace_na(0) שונה לחלוטין מ-drop_na()!",
-        "text": "החלפת ערך חסר (NA) באפס אינה \"התעלמות\" ממנו — היא מוסיפה תצפית בעלת ערך 0 שמגדילה את המכנה ומורידה מלאכותית את הממוצע! מותר להחליף NA ב-0 רק כאשר תא ריק באמת מייצג 0 (למשל 0 הארכות ספר), ולא כאשר המדידה אבדה (כמו זמן המתנה או זמן תגובה שלא נרשם)."
-      },
-      "questions": [
-        {
-          "id": "q51033_l5_u2_1",
-          "type": "single_choice",
-          "difficultyTag": "יישום",
-          "prompt": "חוקרת הריצה clinic_visits %>% filter(wait_min != NA) כדי להסיר שורות חסרות, אך הופתעה שקיבלה טבלה ריקה (0 שורות)! מדוע זה קרה ומה הפקודה הנכונה?",
-          "options": [
-            {
-              "id": "a",
-              "label": "כי כל השוואה עם == NA או != NA מחזירה NA (לא TRUE); יש לכתוב filter(!is.na(wait_min)) או drop_na(wait_min)"
-            },
-            {
-              "id": "b",
-              "label": "כי צריך לכתוב \"NA\" בתוך מירכאות"
-            },
-            {
-              "id": "c",
-              "label": "כי filter() אינה מסוגלת לסנן עמודות מספריות"
-            },
-            {
-              "id": "d",
-              "label": "כי חייבים קודם להריץ replace_na(list(wait_min = 0))"
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "מדויק! הביטוי wait_min != NA מחזיר NA לכל שורה (גם לשורות תקינות!), ו-filter() שומרת רק שורות עם TRUE ולכן מוחקת הכול. הפתרון הנכון הוא !is.na(wait_min) או drop_na(wait_min).",
-          "wrongFeedback": "זכרו ש-NA הוא ערך מיוחד (לא מחרוזת \"NA\"), והשוואה שלו עם != או == תמיד מחזירה NA. בודקים אותו רק עם is.na() או drop_na().",
-          "remediation": {
-            "explanation": "10 != NA מחזיר NA (ולא TRUE!), כי R אינה יכולה לדעת אם הערך החסר הוא במקרה 10. רק is.na(10) מחזיר FALSE ו-!is.na(10) מחזיר TRUE.",
-            "example": "כדי לשמור רק שורות עם גובה תקין: plants %>% filter(!is.na(height_cm)) או plants %>% drop_na(height_cm)."
-          }
-        },
-        {
-          "id": "q51033_l5_u2_2",
-          "type": "calculation",
-          "difficultyTag": "יישום",
-          "prompt": "התבוננו בטבלת זמני ההמתנה במרפאה clinic_visits ובשתי שיטות הטיפול ב-NA. חשבו את הממוצע המתקבל בכל שיטה (m_drop ו-m_zero):",
-          "dataTable": {
-            "caption": "טבלת clinic_visits (זמני המתנה בדקות)",
-            "headers": [
-              "visit_id",
-              "shift",
-              "wait_min"
-            ],
-            "rows": [
-              [
-                "V1",
-                "Morning",
-                "10"
-              ],
-              [
-                "V2",
-                "Morning",
-                "20"
-              ],
-              [
-                "V3",
-                "Afternoon",
-                "NA"
-              ],
-              [
-                "V4",
-                "Afternoon",
-                "30"
-              ]
-            ]
-          },
-          "codeBlock": "# שיטה א׳: הסרת שורת ה-NA\nm_drop <- clinic_visits %>% drop_na(wait_min) %>% pull(wait_min) %>% mean()\n\n# שיטה ב׳: החלפת NA באפס\nm_zero <- clinic_visits %>% replace_na(list(wait_min = 0)) %>% pull(wait_min) %>% mean()",
-          "fields": [
-            {
-              "id": "m_drop",
-              "label": "ממוצע אחרי drop_na (m_drop)",
-              "expected": 20,
-              "tolerance": 0.01,
-              "unit": "דקות",
-              "trapChecks": [
-                {
-                  "value": 15,
-                  "tolerance": 0.01,
-                  "message": "15 מתקבל כשמחלקים ב-4 (כמו ב-replace_na באפס), ואילו drop_na משאירה רק 3 שורות."
-                },
-                {
-                  "value": 60,
-                  "tolerance": 0.01,
-                  "message": "60 הוא הסכום (10+20+30), יש לחלק ב-3 לקבלת הממוצע."
-                }
-              ]
-            },
-            {
-              "id": "m_zero",
-              "label": "ממוצע אחרי replace_na ב-0 (m_zero)",
-              "expected": 15,
-              "tolerance": 0.01,
-              "unit": "דקות",
-              "trapChecks": [
-                {
-                  "value": 20,
-                  "tolerance": 0.01,
-                  "message": "לאחר replace_na(0) השורה V3 נשארת עם ערך 0, ולכן מחלקים ב-4 (60/4 = 15) ולא ב-3."
-                },
-                {
-                  "value": 60,
-                  "tolerance": 0.01,
-                  "message": "60 הוא הסכום — יש לחלק ב-4 תצפיות."
-                }
-              ]
-            }
-          ],
-          "correctFeedback": "מצוין! לאחר drop_na נותרות 3 תצפיות ולכן (10+20+30)/3 = 20 דקות. לאחר replace_na ב-0 נותרות 4 תצפיות ולכן (10+20+0+30)/4 = 15 דקות — פער משמעותי!",
-          "wrongFeedback": "השוו את מספר השורות בשתי השיטות: drop_na משאירה 3 שורות (חלוקה ב-3), ואילו replace_na(0) משאירה 4 שורות (חלוקה ב-4).",
-          "remediation": {
-            "explanation": "החלפת מדידה חסרה באפס מתייחסת למטופל V3 כאילו חיכה 0 דקות בפועל, וכך מטה מטה את הממוצע מ-20 ל-15.",
-            "example": "עבור c(8, 12, NA): ממוצע עם drop_na / na.rm = TRUE הוא 20/2 = 10; ממוצע עם החלפה באפס הוא 20/3 = 6.67."
-          }
-        },
-        {
-          "id": "q51033_l5_u2_3",
-          "type": "multi_choice",
-          "difficultyTag": "העמקה",
-          "prompt": "סמנו את כל ההיגדים הנכונים לגבי טיפול ב-NA ב-R וב-tidyr:",
-          "options": [
-            {
-              "id": "o1",
-              "label": "הפעלת drop_na() ללא ציון שם עמודה מסירה כל שורה שבה קיים NA לפחות באחת העמודות",
-              "correct": true
-            },
-            {
-              "id": "o2",
-              "label": "na.rm = TRUE בתוך summarise(m = mean(x, na.rm = TRUE)) מתעלמת מ-NA בחישוב הממוצע בלי למחוק את השורה מהטבלה המקורית",
-              "correct": true
-            },
-            {
-              "id": "o3",
-              "label": "n() בתוך summarise() מתעלמת אוטומטית משורות שבהן יש NA באחת העמודות",
-              "correct": false
-            },
-            {
-              "id": "o4",
-              "label": "replace_na() מוחקת שורות שיש בהן ערך חסר",
-              "correct": false
-            }
-          ],
-          "correctFeedback": "מעולה! שימו לב במיוחד להבחנה השלישית: n() סופרת את כל השורות בקבוצה (כולל כאלה עם NA), ולכן אם רוצים לספור רק ערכים לא-חסרים בעמודה x כותבים sum(!is.na(x)).",
-          "wrongFeedback": "בדקו: n() סופרת את כל שורות הקבוצה (כולל שורות עם NA), ו-replace_na() מחליפה את ה-NA בערך אחר במקום למחוק את השורה.",
-          "remediation": {
-            "explanation": "drop_na() מוחקת שורות, replace_na() משמרת שורות ומחליפה ערכים, ו-na.rm = TRUE פועלת נקודתית בתוך פונקציית חישוב כמו mean או sd.",
-            "example": "בטבלה שבה יש 4 שורות בקבוצה ובאחת מהן x הוא NA: n() תחזיר 4, ואילו sum(!is.na(x)) תחזיר 3."
-          }
-        },
-        {
-          "id": "c51033_l05_u2_add_c1",
-          "type": "calculation",
-          "difficultyTag": "חישוב — השפעת drop_na() מול replace_na(0) על הממוצע",
-          "prompt": "בטבלת זמני המתנה במעבדה נמדדו 4 מבקרים: wait_min = c(12, 18, NA, 30). חשבו את הממוצע אחרי drop_na(wait_min) לעומת הממוצע אחרי replace_na(list(wait_min = 0)):",
-          "fields": [
-            {
-              "id": "m_drop",
-              "label": "ממוצע אחרי drop_na()",
-              "expected": 20,
-              "tolerance": 0.01,
-              "unit": "דקות"
-            },
-            {
-              "id": "m_zero",
-              "label": "ממוצע אחרי replace_na(0)",
-              "expected": 15,
-              "tolerance": 0.01,
-              "unit": "דקות",
-              "trapChecks": [
-                {
-                  "value": 20,
-                  "tolerance": 0.01,
-                  "message": "החלפת NA ב-0 אינה התעלמות ממנו — היא מוסיפה תצפית רביעית בערך 0, ולכן 60 / 4 = 15!"
-                }
-              ]
-            }
-          ],
-          "correctFeedback": "מדויק! אחרי drop_na() הממוצע הוא 60/3 = 20 דקות; אחרי replace_na(0) נוסף 0 למכנה והממוצע צונח ל-60/4 = 15 דקות!",
-          "wrongFeedback": "רמז: סכום הערכים הידועים הוא 12 + 18 + 30 = 60. בכמה מחלקים בכל אחת משתי השיטות?",
-          "remediation": {
-            "explanation": "replace_na(0) מגדילה את המכנה ומורידה מלאכותית את הממוצע. משתמשים בה רק כשערך חסר באמת מייצג 0 (למשל 0 קנסות), לא כשמדידה אבדה.",
-            "example": "במדידת זמן המתנה אבוד, drop_na() או na.rm = TRUE מייצגים את הנתונים האמיתיים בלי להמציא המתנה של 0 דקות."
-          }
-        },
-        {
-          "id": "c51033_l05_u2_add_c2",
-          "type": "single_choice",
-          "difficultyTag": "איתור שגיאה — בדיקת NA עם is.na() ולא ==",
-          "prompt": "איזו פקודה שומרת מטבלת clinic_visits רק את השורות שבהן עמודת wait_min אינה חסרה (אינה NA)?",
-          "options": [
-            {
-              "id": "a",
-              "label": "clinic_visits %>% filter(!is.na(wait_min))"
-            },
-            {
-              "id": "b",
-              "label": "clinic_visits %>% filter(wait_min != NA)"
-            },
-            {
-              "id": "c",
-              "label": "clinic_visits %>% filter(wait_min == !NA)"
-            },
-            {
-              "id": "d",
-              "label": "clinic_visits %>% filter(is.na(wait_min))"
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "מדויק! is.na() מחזירה TRUE לערכים חסרים, ולכן !is.na(wait_min) שומרת בדיוק את השורות התקינות (או tidyr::drop_na(wait_min)).",
-          "wrongFeedback": "רמז: השוואה x != NA מחזירה תמיד NA וגורמת ל-filter() להחזיר 0 שורות! השתמשו ב-is.na() עם שלילה.",
-          "remediation": {
-            "explanation": "ב-R כל השוואה ישירה ל-NA (עם == או !=) מחזירה NA. בודקים חוסר רק בעזרת is.na() ו-!is.na().",
-            "example": "אפשרות שקולה ונוחה מ-tidyr היא: clinic_visits %>% drop_na(wait_min)."
-          }
-        },
-        {
-          "id": "c51033_l05_u2_add_c3",
-          "type": "single_choice",
-          "difficultyTag": "יישום מתודולוגי — מתי מותר replace_na(0)?",
-          "prompt": "באיזה מהתרחישים הבאים החלפת ערך חסר (NA) ב-0 בעזרת replace_na() היא מוצדקת מדעית?",
-          "options": [
-            {
-              "id": "a",
-              "label": "טבלת ספרייה שבה נרשם מספר הארכות רק למי שביקש הארכה, ותא ריק (NA) משמעו שהשואל ביצע 0 הארכות."
-            },
-            {
-              "id": "b",
-              "label": "מדידת לחץ דם שבה המכשיר התקלקל אצל 4 נבדקים ולא תועדה קריאה."
-            },
-            {
-              "id": "c",
-              "label": "שאלון גיל שבו נבדק דילג על השאלה והשאיר אותה ריקה."
-            },
-            {
-              "id": "d",
-              "label": "ניסוי זמני תגובה שבו המחשב קפא ולא הקליט את זמן התגובה."
-            }
-          ],
-          "correctOptionId": "a",
-          "correctFeedback": "נכון מאוד! מותר להחליף NA ב-0 רק כשהריק מייצג באמת כמות 0, ולא כשמדידה אמיתית (גיל, לחץ דם, זמן תגובה) חסרה.",
-          "wrongFeedback": "רמז: שאלו את עצמכם — באיזה מקרה הערך האמיתי במציאות הוא באמת אפס?",
-          "remediation": {
-            "explanation": "הפיכת מדידה אבודה (כמו גיל או לחץ דם) ל-0 מעוותת קשות את הממוצע והשונות.",
-            "example": "לעומת זאת, בספירת אירועים שבה אי-דיווח פירושו 0 אירועים, replace_na(list(extensions = 0)) מוצדקת."
-          }
-        },
-        {
-          "id": "c51033_l05_u2_add_c4",
+          "id": "q51033_l5_u1_4",
           "type": "spot_error",
-          "difficultyTag": "ביקורת — טיפול ב-NA ב-R",
-          "prompt": "קראו את הפסקה הבאה על ערכים חסרים (NA) ב-R. האם הפסקה נכונה כולה, או שיש בה טעות?",
+          "difficultyTag": "איתור ותיקון שגיאה",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקר כתב הסבר על סינון טבלאות באמצעות dplyr. בדקו האם כל ארבעת המשפטים מדויקים, או שיש משפט שגוי שצריך לאתר ולתקן:",
           "segments": [
             {
               "id": "s1",
-              "text": "ב-R הערך NA מציין מידע חסר (Not Available), ולכן הביטוי NA == NA מחזיר NA ולא TRUE."
+              "text": "כאשר משרשרים מספר פונקציות עם %>%, תוצרי הביניים אינם נשמרים אוטומטית ורק התוצאה הסופית נשמרת במשתנה שאליו מבצעים השמה."
             },
             {
               "id": "s2",
-              "text": "כדי לאתר ערכים חסרים בודקים is.na(x), וכדי לשמור רק שורות מלאות בעמודה מסוימת אפשר להשתמש ב-filter(!is.na(col)) או ב-drop_na(col)."
+              "text": "הפונקציה select(df, id, contains(\"item\")) מחזירה טבלה המכילה את העמודה id ואת כל העמודות ששמן מכיל את המחרוזת \"item\"."
             },
             {
               "id": "s3",
-              "text": "החלפת ערכי NA באפס באמצעות replace_na(list(col = 0)) שקולה מתמטית להוספת na.rm = TRUE בתוך mean()."
+              "text": "כדי לסנן טבלה כך שתישארנה רק שורות של שלוש ערים מסוימות, כותבים df %>% filter(city == c(\"Haifa\", \"Eilat\", \"Acre\")), והשינוי מתעדכן מיד בתוך df ללא צורך בהשמה."
             },
             {
               "id": "s4",
-              "text": "לפני שמחליפים NA בערך קבוע, יש לוודא שתא ריק אכן מייצג את אותו ערך במציאות המחקרית."
+              "text": "הפונקציה replace_na(list(city = \"Unknown\")) מחליפה ערכי NA בעמודת city במחרוזת \"Unknown\" מבלי למחוק שורות מהטבלה."
             }
           ],
           "hasError": true,
@@ -785,23 +272,327 @@
           "fixOptions": [
             {
               "id": "f1",
-              "label": "replace_na(0) אינה שקולה ל-na.rm = TRUE: היא מוסיפה תצפית בעלת ערך 0, מגדילה את המכנה ומורידה את הממוצע."
+              "label": "יש שתי טעויות במשפט 3: מול וקטור ערים חייבים להשתמש ב-%in% (ולא ב-== שגורמת למיחזור שגוי), ופונקציות dplyr אינן משנות את df ללא השמה (df <- df %>% filter(...))."
             },
             {
               "id": "f2",
-              "label": "NA == NA מחזיר TRUE ב-R ולכן מותר להשתמש ב-filter(x != NA)."
+              "label": "הפונקציה contains(\"item\") מחפשת את המילה \"item\" בתוך ערכי השורות ולא בתוך שמות העמודות."
             },
             {
               "id": "f3",
-              "label": "drop_na() מחליפה ערכים חסרים בממוצע העמודה."
+              "label": "replace_na() מקבלת וקטור c() ולא list(), ומוחקת אוטומטית שורות שבהן הערך חסר."
             }
           ],
           "correctFixId": "f1",
-          "correctFeedback": "כל הכבוד! זיהיתם בדיוק את הטעות הקריטית בין replace_na(0) לבין na.rm = TRUE.",
-          "wrongFeedback": "רמז: חפשו משפט שמשווה בין החלפת NA ב-0 לבין התעלמות מ-NA בחישוב ממוצע.",
+          "correctFeedback": "בול! תפסתם גם את מוקש == מול %in% וגם את העובדה ש-filter() אינה משנה את df בלי השמה מפורשת!",
+          "wrongFeedback": "קראו שוב את משפט 3 — בדקו את אופרטור ההשוואה מול וקטור בן 3 ערים ואת ההנחה ש-df מתעדכנת בלי השמה.",
           "remediation": {
-            "explanation": "na.rm = TRUE משמיטה את ה-NA מהמונה ומהמכנה, בעוד replace_na(0) מוסיפה 0 למונה ומגדילה את המכנה.",
-            "example": "ב-c(10, 20, NA): עם na.rm = TRUE הממוצע 15; עם replace_na(0) הממוצע 10."
+            "explanation": "נכון לכתוב: df_sub <- df %>% filter(city %in% c(\"Haifa\", \"Eilat\", \"Acre\")). בלי %in% מתרחש מיחזור, ובלי השמה התוצאה רק מודפסת.",
+            "example": "df <- df %>% filter(dept %in% c(\"Bio\", \"Chem\"))."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "שינוי שמות (`rename`), מיון (`arrange`) וחישוב עמודות (`mutate`, `ifelse`)",
+      "englishTitle": "Renaming, Arranging & Mutating Columns",
+      "summary": "שינוי כותרות עמודות (rename(new = old)), סידור טבלה בסדר עולה/יורד לפי עמודה אחת או יותר (arrange, desc), ויצירה/עריכה מרוכזת של עמודות (mutate, המרות טיפוסים ו-ifelse).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson05",
+        "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
+        "slides": "סעיפי הלומדה: שינוי שמות וסידור לפי ערכים (rename, arrange, desc), עריכת נתונים (mutate, המרות טיפוסים, ifelse)"
+      },
+      "explanationBlocks": [
+        {
+          "heading": "שינוי שמות עמודות (`rename`) ומיון טבלאות (`arrange`, `desc`)",
+          "body": "שתי פונקציות שימושיות במיוחד לניקוי וארגון טבלאות לפני ניתוח או בדיקה ויזואלית הן rename() ו-arrange(). כמו שאר פונקציות dplyr, הן מחזירות טבלה חדשה ואינן משנות את המקור ללא השמה.",
+          "bullets": [
+            "rename(new_name = old_name): השם החדש מופיע תמיד משמאל לסימן = והשם הישן מימין! ניתן לשנות כמה עמודות יחד מופרדות בפסיקים.",
+            "arrange(col): ממיינת את הטבלה בסדר עולה (מספרים מהקטן לגדול, מחרוזות לפי א״ב). ניתן למיין לפי שתי עמודות ויותר: arrange(branch, wait_min) תמיין קודם לפי branch ובתוך כל branch לפי wait_min.",
+            "מיון בסדר יורד: עוטפים את שם העמודה ב-desc() — למשל arrange(branch, desc(score)) ממיינת לפי branch (א״ב עולה) ובתוך כל סניף מהציון הגבוה לנמוך."
+          ],
+          "codeBlock": "sorted_visits <- visits_df %>%\n  rename(participant = visit_id, clinic = branch) %>%\n  arrange(clinic, desc(wait_min))"
+        },
+        {
+          "heading": "יצירה ועריכת עמודות עם `mutate()` ו-`ifelse()`",
+          "body": "mutate() היא פונקציית הליבה של עיבוד הנתונים ב-dplyr: היא מאפשרת לחשב מספר עמודות חדשות או לעדכן עמודות קיימות בתוך קריאה אחת (מופרדות בפסיק), בלי לכתוב df$ בכל פעם. יתרון אדיר של mutate(): ניתן להשתמש מיד באותה קריאת mutate() בעמודה שזה עתה יצרנו שורה אחת מעליה!",
+          "bullets": [
+            "חישובים סדרתיים: הופכים פריט הפוך (q2 = 6 - q2_r) ומיד בשורה הבאה בתוך אותה mutate() מחשבים את הממוצע (avg = (q1 + q2) / 2).",
+            "המרת טיפוסים: mutate(group = factor(group), age_txt = as.character(age)).",
+            "קידוד מותנה עם ifelse(condition, value_if_true, value_if_false): למשל status = ifelse(score >= 70, \"Pass\", \"Fail\"), או דריסת עמודת 0/1 בתוויות קריאות \"Pass\" / \"Fail\"."
+          ],
+          "codeBlock": "clean_lab <- lab_scores %>%\n  mutate(\n    item2 = 6 - item2_r,\n    total = item1 + item2,\n    group = factor(group),\n    level = ifelse(total >= 8, \"High\", \"Low\")\n  )"
+        }
+      ],
+      "pitfallBox": {
+        "title": "מלכודת הכיוון ב-rename(): תמיד new_name = old_name!",
+        "text": "סטודנטים רבים כותבים בטעות rename(session_id = subject) כשהם רוצים לשנות את session_id ל-subject. זכרו: ב-R שם חדש תמיד עומד משמאל לסימן השווה (כמו בהשמה subject = session_id), והעמודה הקיימת מימין!"
+      },
+      "questions": [
+        {
+          "id": "q51033_l5_u2_1",
+          "type": "calculation",
+          "difficultyTag": "מעקב mutate סדרתי",
+          "difficultyLevel": "exam_level",
+          "prompt": "הריצו בעל-פה את קטע ה-mutate() על הטבלה lab_scores (סולם 1–5; item2_r הפוך). חשבו את הערכים המתקבלים בסיום:",
+          "dataTable": {
+            "caption": "טבלת lab_scores (לפני mutate)",
+            "headers": [
+              "id",
+              "item1",
+              "item2_r",
+              "passed_num"
+            ],
+            "rows": [
+              [
+                "P1",
+                "5",
+                "1",
+                "1"
+              ],
+              [
+                "P2",
+                "2",
+                "4",
+                "0"
+              ],
+              [
+                "P3",
+                "4",
+                "2",
+                "1"
+              ],
+              [
+                "P4",
+                "3",
+                "5",
+                "1"
+              ]
+            ]
+          },
+          "codeBlock": "res_df <- lab_scores %>%\n  mutate(\n    item2  = 6 - item2_r,\n    avg_q  = (item1 + item2) / 2,\n    status = ifelse(avg_q >= 4 & passed_num == 1, \"ValidHigh\", \"Other\")\n  )",
+          "fields": [
+            {
+              "id": "avg1",
+              "label": "avg_q עבור P1",
+              "expected": 5,
+              "tolerance": 0.01,
+              "unit": "נקודות",
+              "trapChecks": [
+                {
+                  "value": 3,
+                  "tolerance": 0.01,
+                  "message": "3 הוא (5 + 1)/2 ללא היפוך item2_r! לאחר item2 = 6 - 1 = 5 מתקבל (5 + 5)/2 = 5."
+                }
+              ]
+            },
+            {
+              "id": "avg4",
+              "label": "avg_q עבור P4",
+              "expected": 2,
+              "tolerance": 0.01,
+              "unit": "נקודות",
+              "trapChecks": [
+                {
+                  "value": 4,
+                  "tolerance": 0.01,
+                  "message": "4 הוא (3 + 5)/2 ללא היפוך; לאחר 6 - 5 = 1 מתקבל (3 + 1)/2 = 2."
+                }
+              ]
+            },
+            {
+              "id": "cnt_vh",
+              "label": "כמה נבדקים יקבלו status == \"ValidHigh\"?",
+              "expected": 2,
+              "tolerance": 0,
+              "unit": "נבדקים",
+              "trapChecks": [
+                {
+                  "value": 3,
+                  "tolerance": 0,
+                  "message": "3 מתקבל אם לא הפכתם את item2_r של P4 (שציונו המתוקן 2, לא 4). רק P1 (5, passed=1) ו-P3 (4, passed=1) מקיימים avg_q >= 4 & passed_num == 1!"
+                },
+                {
+                  "value": 1,
+                  "tolerance": 0,
+                  "message": "בדקו את P3: item2 = 6 - 2 = 4 -> avg_q = (4 + 4)/2 = 4, והתנאי הוא >= 4 (כולל 4!), כך שגם P3 נכלל."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מצוין! P1 (avg=5, pass=1) ו-P3 (avg=4, pass=1) מקבלים \"ValidHigh\", בעוד P2 (avg=2) ו-P4 (avg=2) מקבלים \"Other\".",
+          "wrongFeedback": "חשבו לכל נבדק את item2 = 6 - item2_r, אחר כך avg_q = (item1 + item2)/2, ושימו לב שהתנאי הוא >= 4 (כולל 4).",
+          "remediation": {
+            "explanation": "בתוך אותה mutate(), avg_q יכולה להשתמש ב-item2 שנוצרה שורה מעליה, ו-status יכולה להשתמש ב-avg_q שנוצרה שורה מעליה.",
+            "example": "P3: item1=4, item2=6-2=4 -> avg_q=4 -> 4>=4 & 1==1 -> \"ValidHigh\"."
+          }
+        },
+        {
+          "id": "q51033_l5_u2_2",
+          "type": "single_choice",
+          "difficultyTag": "ניתוח rename ו-arrange",
+          "difficultyLevel": "advanced",
+          "prompt": "בטבלה cafe_df יש עמודות branch (ערכים \"A\", \"B\") ו-sales (מספרים). סטודנט רוצה לשנות את שם העמודה sales ל-daily_sales ואז למיין לפי branch בסדר א״ב עולה ובתוך כל סניף מהמכירה הגבוהה לנמוכה. איזה קוד יבצע זאת במדויק?",
+          "options": [
+            {
+              "id": "a",
+              "label": "cafe_df %>% rename(daily_sales = sales) %>% arrange(branch, desc(daily_sales))"
+            },
+            {
+              "id": "b",
+              "label": "cafe_df %>% rename(sales = daily_sales) %>% arrange(branch, desc(daily_sales))"
+            },
+            {
+              "id": "c",
+              "label": "cafe_df %>% rename(daily_sales = sales) %>% arrange(desc(branch, daily_sales))"
+            },
+            {
+              "id": "d",
+              "label": "cafe_df %>% rename(daily_sales = sales) %>% arrange(branch, desc(sales))"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! rename(daily_sales = sales) שמה את השם החדש משמאל, ו-arrange(branch, desc(daily_sales)) משתמשת בשם החדש וממיינת רק את daily_sales בסדר יורד.",
+          "wrongFeedback": "בדקו שלושה פרטים: כיוון rename(new = old), העובדה שאחרי rename השם הישן sales כבר לא קיים, והשימוש ב-desc() על העמודה השנייה בלבד.",
+          "remediation": {
+            "explanation": "ברגע ששיניתם את שם העמודה בצינור עם rename(new = old), כל שלב המשך בצינור חייב לפנות אל new (ולא אל old שכבר הוחלף).",
+            "example": "df %>% rename(rt_ms = rt) %>% arrange(cond, desc(rt_ms))."
+          }
+        },
+        {
+          "id": "q51033_l5_u2_3",
+          "type": "cloze_paragraph",
+          "difficultyTag": "השלמת mutate, rename ו-arrange",
+          "difficultyLevel": "advanced",
+          "prompt": "השלימו את הפסקה המתארת שינוי שם, המרת טיפוס, קידוד מותנה ומיון ב-dplyr:",
+          "wordBank": [
+            "rename",
+            "mutate",
+            "ifelse",
+            "desc",
+            "arrange",
+            "filter"
+          ],
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "כדי לשנות את שם העמודה raw_id ל-subj_id נכתוב "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו…",
+                "rename",
+                "mutate",
+                "select"
+              ],
+              "expected": "rename",
+              "ariaLabel": "פונקציית שינוי שם עמודה"
+            },
+            {
+              "type": "text",
+              "value": "(subj_id = raw_id). ליצירת עמודה חדשה שמסווגת נבדקים מעל גיל 25 כ-\"25+\" ואחרת כ-\"Under25\" נשתמש בתוך "
+            },
+            {
+              "type": "select",
+              "id": "b2",
+              "options": [
+                "בחרו…",
+                "mutate",
+                "summarise",
+                "rename"
+              ],
+              "expected": "mutate",
+              "ariaLabel": "פונקציית הוספת עמודה"
+            },
+            {
+              "type": "text",
+              "value": " בפונקציה "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו…",
+                "ifelse",
+                "is.na",
+                "unique"
+              ],
+              "expected": "ifelse",
+              "ariaLabel": "פונקציית תנאי דו-ערכי"
+            },
+            {
+              "type": "text",
+              "value": "(age > 25, \"25+\", \"Under25\"). ולבסוף, כדי למיין מהציון הגבוה לנמוך נכתוב arrange("
+            },
+            {
+              "type": "select",
+              "id": "b4",
+              "options": [
+                "בחרו…",
+                "desc",
+                "max",
+                "sort"
+              ],
+              "expected": "desc",
+              "ariaLabel": "עטיפת מיון יורד"
+            },
+            {
+              "type": "text",
+              "value": "(score))."
+            }
+          ],
+          "correctFeedback": "מצוין! rename -> mutate + ifelse -> arrange(desc(...)) הוא דפוס עבודה מרכזי בכל סקריפט R.",
+          "wrongFeedback": "הבחינו בין שינוי שם בלבד (rename), יצירת/עדכון ערכי עמודה (mutate + ifelse), ומיון יורד (arrange(desc(...))).",
+          "remediation": {
+            "explanation": "ifelse(test, yes, no) רצה תמיד בתוך mutate() כדי ליצור או לעדכן עמודה שלמה שורה-אחר-שורה.",
+            "example": "df %>% mutate(flag = ifelse(err == 0, \"Clean\", \"Error\")) %>% arrange(desc(score))."
+          }
+        },
+        {
+          "id": "q51033_l5_u2_4",
+          "type": "ordering",
+          "difficultyTag": "בניית צינור עיבוד",
+          "difficultyLevel": "exam_level",
+          "prompt": "סדרו את שלבי צינור ה-dplyr הבא בסדר היחיד שייצר ללא שגיאה טבלה נקייה של 5 הנבדקים האיטיים ביותר בקבוצת \"Drug\" (שימו לב לשמות העמודות שמשתנים לאורך הצינור!):",
+          "items": [
+            {
+              "id": "i1",
+              "label": "raw_exp %>% filter(group == \"Drug\" & !is.na(rt_sec))"
+            },
+            {
+              "id": "i2",
+              "label": "rename(subj = participant_code)"
+            },
+            {
+              "id": "i3",
+              "label": "mutate(rt_ms = rt_sec * 1000, speed = ifelse(rt_ms < 500, \"Fast\", \"Slow\"))"
+            },
+            {
+              "id": "i4",
+              "label": "arrange(desc(rt_ms))"
+            },
+            {
+              "id": "i5",
+              "label": "select(subj, rt_ms, speed) %>% head(5)"
+            }
+          ],
+          "correctOrder": [
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5"
+          ],
+          "correctFeedback": "מדויק! מסננים תחילה, משנים שם ל-subj, מחשבים rt_ms ו-speed (לפני שממיינים לפי rt_ms!), ממיינים ביורד לפי rt_ms, ורק בסוף חותכים את העמודות (כולל subj ו-speed) ולוקחים 5 ראשונים.",
+          "wrongFeedback": "בדקו תלויות בין שלבים: אי אפשר למיין לפי rt_ms לפני ש-mutate יצר אותה, ואי אפשר לבחור subj לפני rename או לסנן לפי group אחרי ש-select השמיטה אותה!",
+          "remediation": {
+            "explanation": "כאשר select() משמיטה עמודות (כמו group או rt_sec), היא צריכה להופיע אחרי שכל שלבי filter/mutate/arrange סיימו להשתמש בהן.",
+            "example": "filter -> rename -> mutate -> arrange -> select."
           }
         }
       ]
@@ -809,554 +600,527 @@
     {
       "id": "u3",
       "number": 3,
-      "title": "שינוי צורת טבלה (pivot_longer, pivot_wider) וצירוף טבלאות",
-      "englishTitle": "Reshaping Tables (pivot) & Joining Tables",
-      "summary": "המרת טבלה מפורמט רחב לארוך ולהפך עם pivot_longer / pivot_wider, ואיחוד טבלאות באמצעות *_join ו-bind_*.",
+      "title": "קיבוץ וסיכום נתונים (`group_by`, `summarise`, `n()`, `ungroup`)",
+      "englishTitle": "Grouping & Summarizing Data",
+      "summary": "כיווץ טבלאות למדדי סיכום קבוצתיים (summarise, n(), sum(is.na())), קיבוץ לפי משתנה אחד או יותר (group_by), טיפול ב-NA כקבוצה, חישוב אחוזים מול פרופורציות וביטול קיבוץ עם ungroup().",
       "provenance": {
         "course": "יישום ותכנות ב-R (51033)",
-        "lesson": "שיעור 5",
-        "officialFile": "רשימת פונקציות לפי יחידה.pdf",
-        "slides": "יחידה 5, עמ׳ 2",
-        "auxiliaryFile": "final_exercise_sem_a_template.txt",
-        "gaps": [
-          "מצגות יחידה 5 אינן בדרייב; היחידה מבוססת על רשימת הפונקציות הרשמית ותבנית חישוב ההפרשים והצירוף בקורס."
-        ]
+        "lesson": "Lesson05",
+        "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
+        "slides": "סעיפי הלומדה: סיכום נתונים (summarise, n(), sum(is.na())), סיכום לפי קבוצות (group_by, מספר עמודות, השפעת group_by על mutate ו-ungroup)"
       },
       "explanationBlocks": [
         {
-          "heading": "פורמט ארוך (Long) לעומת פורמט רחב (Wide) ב-tidyr",
-          "body": "לעיתים צריך לשנות את צורת הטבלה בלי לשנות את המידע שבתוכה — למשל להמיר טבלה רחבה (עמודה לכל חודש) לארוכה עבור ggplot2, או להמיר טבלה ארוכה (שורה לכל נבדק×תנאי) לרחבה כדי לחשב הפרש פשוט בין תנאים:",
+          "heading": "סיכום טבלה עם `summarise()`, `n()` ו-`sum(is.na())`",
+          "body": "בעוד mutate() שומרת על כל השורות המקוריות ומוסיפה עמודות, הפונקציה summarise() (או summarize) מכווצת את הטבלה למדדי סיכום — שורה אחת לטבלה כולה, או שורה אחת לכל קבוצה כאשר מקדימים לה group_by().",
           "bullets": [
-            "pivot_longer(cols, names_to, values_to) — הופכת כמה עמודות מדידה לשתי עמודות (שם הקטגוריה והערך). מספר השורות גדל ומספר העמודות קטן.",
-            "pivot_wider(names_from, values_from) — פורשת קטגוריות מעמודה אחת לעמודות נפרדות. מאפשרת מיד לחשב mutate(diff = cond_A - cond_B)!"
+            "n() — סופרת כמה שורות (תצפיות) נכנסו לסיכום, כולל שורות עם NA! הסוגריים של n() נשארים תמיד ריקים.",
+            "sum(is.na(col)) — טריק מרכזי לספירת ערכים חסרים: is.na(col) מחזירה וקטור לוגי (TRUE היכן שחסר, FALSE אחרת), ו-sum() ממירה TRUE ל-1 ו-FALSE ל-0 וסוכמת כמה ערכים חסרים יש.",
+            "חישוב אחוזים: כאשר עמודת הצלחה passed מקודדת כ-1 (עבר) ו-0 (נכשל) או TRUE/FALSE, אז mean(passed, na.rm = TRUE) נותן פרופורציה (0 עד 1) ואילו mean(passed, na.rm = TRUE) * 100 נותן אחוז (0 עד 100)."
           ],
-          "codeBlock": "library(tidyr)\n\n# מרחב לארוך: 4 סניפים × 3 חודשים -> 12 שורות\nbakery_long <- bakery_wide %>%\n  pivot_longer(cols = c(jan, feb, mar), names_to = \"month\", values_to = \"sales\")\n\n# מארוך לרחב לצורך חישוב הפרש בין תנאים לכל נבדק\nreader_wide <- reader_cond_summary %>%\n  pivot_wider(names_from = condition, values_from = avg_wpm) %>%\n  mutate(music_diff = quiet - music)"
+          "codeBlock": "shift_summary <- cafe_shifts %>%\n  group_by(branch, shift_type) %>%\n  summarise(\n    n_obs     = n(),\n    n_na_cups = sum(is.na(cups_sold)),\n    mean_cups = mean(cups_sold, na.rm = TRUE),\n    pct_goal  = mean(met_goal, na.rm = TRUE) * 100\n  )"
         },
         {
-          "heading": "חיבור טבלאות: bind_* לעומת משפחת *_join",
-          "body": "כאשר הנתונים מפוצלים בין שתי טבלאות, בוחרים בין הדבקה פשוטה לבין צירוף חכם לפי עמודת מפתח (כמו id):",
+          "heading": "התנהגות `NA` ב-`group_by()`, והשפעת קיבוץ מתמשך על `mutate()` (`ungroup()`)",
+          "body": "שני פרטים עדינים ב-group_by() מפתיעים לא מעט חוקרים אם אינם מודעים אליהם:",
           "bullets": [
-            "bind_rows(df1, df2) — מדביקה שורות של שתי טבלאות זו מתחת לזו (כשלשתיהן אותן עמודות). bind_cols() מדביקה עמודות זו לצד זו לפי סדר השורות בלבד (מסוכן אם סדר הנבדקים שונה!).",
-            "left_join(x, y, by = \"id\") — שומרת את כל השורות של הטבלה השמאלית x ומוסיפה התאמות מ-y (ו-NA אם אין התאמה).",
-            "right_join(x, y, by = \"id\") — שומרת את כל השורות של הטבלה הימנית y.",
-            "inner_join(x, y, by = \"id\") — שומרת רק מזהים שמופיעים בשתי הטבלאות יחד.",
-            "full_join(x, y, by = \"id\") — שומרת את כל המזהים משתי הטבלאות (איחוד מלא, עם NA במקומות החסרים)."
-          ]
+            "ערכי NA בעמודת הקיבוץ: אם בעמודת branch יש ערכים חסרים, group_by(branch) אינה משמיטה אותם אלא יוצרת עבורם שורה נפרדת כקבוצת NA ומחשבת גם לה מדדי סיכום!",
+            "קיבוץ משפיע גם על mutate()!: אם הטבלה מקובצת לפי branch ומריצים mutate(diff = cups - mean(cups)), החישוב מפחית מכל שורה את ממוצע הסניף שלה (ולא את הממוצע הכללי!). כדי לחזור לחישובים על הטבלה כולה חייבים להריץ ungroup()!"
+          ],
+          "codeBlock": "# השפעת group_by() על mutate() לעומת ungroup()\ncafe_shifts %>%\n  group_by(branch) %>%\n  mutate(dev_from_branch = cups_sold - mean(cups_sold, na.rm = TRUE)) %>%\n  ungroup() %>%\n  mutate(dev_from_grand  = cups_sold - mean(cups_sold, na.rm = TRUE))"
         }
       ],
       "pitfallBox": {
-        "title": "שימו לב — היזהרו מ-full_join ומ-bind_cols אחרי סינון נבדקים!",
-        "text": "אם סיננתם נבדקים בעייתיים מטבלת ההפרשים (valid_summary) ואתם רוצים לצרף אליה עמודת דיוק מתוך טבלה ראשונית שעדיין כוללת את כולם (initial_summary), שימוש ב-full_join או ב-right_join יחזיר פנימה את הנבדקים שפסלתם! השתמשו ב-left_join(valid_summary, initial_summary, by = \"id\") או ב-inner_join."
+        "title": "שימו לב — לשכוח ungroup() אחרי group_by() עלול לשנות חישובים בהמשך הסקריפט!",
+        "text": "אם ביצעתם group_by(branch) ולאחר מכן הפעלתם mutate() (או summarise() לאחר קיבוץ לפי שתי עמודות, שמשאירה קיבוץ לפי העמודה הראשונה!), כל פונקציית mean(), sd() או n() בהמשך תפעל בתוך קבוצות במקום על כל הטבלה. הפעילו ungroup() מיד כשאינכם זקוקים יותר לקיבוץ."
       },
       "widget": {
         "type": "r_pipeline_sim",
-        "title": "סימולטור שינוי צורה (pivot) וקיבוץ נתונים",
-        "description": "התנסו במעבר מפורמט ארוך לרחב, בחישוב ממוצעים לפי קבוצות ובצפייה בשינוי ממדי הטבלה."
+        "title": "סימולטור אינטראקטיבי לצינור dplyr + tidyr",
+        "description": "עברו שלב אחר שלב דרך filter(!is.na()), mutate(), group_by() + summarise() ו-pivot_longer() וצפו כיצד שורות ועמודות הטבלה משתנות בזמן אמת."
       },
       "questions": [
         {
           "id": "q51033_l5_u3_1",
-          "type": "matching",
-          "difficultyTag": "יישום",
-          "prompt": "טבלת volunteers מכילה את המזהים vol_id = 1, 2, 3, וטבלת shift_hours מכילה את המזהים vol_id = 2, 3, 4. התאימו בין כל פקודת join לבין רשימת המזהים (vol_id) שתופיע בטבלה המאוחדת:",
+          "type": "calculation",
+          "difficultyTag": "חישוב group_by + summarise",
+          "difficultyLevel": "exam_level",
+          "prompt": "התבוננו בטבלת cafe_shifts (6 משמרות) ובצינור הסיכום. חשבו את שלושת הערכים בשורת הסניף \"North\" בטבלה summ_df:",
           "dataTable": {
-            "caption": "מזהי המתנדבים בשתי הטבלאות",
+            "caption": "טבלת cafe_shifts",
             "headers": [
-              "טבלה",
-              "vol_id קיימים"
+              "shift_id",
+              "branch",
+              "cups",
+              "met_goal"
             ],
             "rows": [
               [
-                "volunteers (שמאלית)",
-                "1, 2, 3"
+                "S1",
+                "North",
+                "60",
+                "1"
               ],
               [
-                "shift_hours (ימנית)",
-                "2, 3, 4"
+                "S2",
+                "North",
+                "NA",
+                "0"
+              ],
+              [
+                "S3",
+                "North",
+                "80",
+                "1"
+              ],
+              [
+                "S4",
+                "North",
+                "100",
+                "1"
+              ],
+              [
+                "S5",
+                "South",
+                "40",
+                "0"
+              ],
+              [
+                "S6",
+                "South",
+                "50",
+                "1"
               ]
             ]
           },
-          "leftItems": [
+          "codeBlock": "summ_df <- cafe_shifts %>%\n  group_by(branch) %>%\n  summarise(\n    n_obs     = n(),\n    n_na_cups = sum(is.na(cups)),\n    mean_cups = mean(cups, na.rm = TRUE),\n    pct_goal  = mean(met_goal) * 100\n  )",
+          "fields": [
             {
-              "id": "l1",
-              "label": "left_join(volunteers, shift_hours, by = \"vol_id\")",
-              "correctTargetId": "t1"
+              "id": "n_obs",
+              "label": "n_obs עבור North",
+              "expected": 4,
+              "tolerance": 0,
+              "unit": "משמרות",
+              "trapChecks": [
+                {
+                  "value": 3,
+                  "tolerance": 0,
+                  "message": "3 הוא מספר המשמרות בלי NA ב-cups, אבל n() סופרת את כל השורות בקבוצה כולל שורה S2 (ולכן 4)!"
+                },
+                {
+                  "value": 6,
+                  "tolerance": 0,
+                  "message": "6 הוא מספר השורות בטבלה כולה לפני ההפרדה ב-group_by(branch)."
+                }
+              ]
             },
             {
-              "id": "l2",
-              "label": "right_join(volunteers, shift_hours, by = \"vol_id\")",
-              "correctTargetId": "t2"
+              "id": "mean_cups",
+              "label": "mean_cups עבור North",
+              "expected": 80,
+              "tolerance": 0.01,
+              "unit": "כוסות",
+              "trapChecks": [
+                {
+                  "value": 60,
+                  "tolerance": 0.01,
+                  "message": "60 הוא 240 / 4 (כאילו NA היה 0); עם na.rm = TRUE מחלקים רק ב-3 תצפיות תקינות: (60+80+100)/3 = 80!"
+                },
+                {
+                  "value": 66,
+                  "tolerance": 0.1,
+                  "message": "66 הוא הממוצע הכללי של כל 5 התצפיות התקינות בשני הסניפים יחד."
+                }
+              ]
             },
             {
-              "id": "l3",
-              "label": "inner_join(volunteers, shift_hours, by = \"vol_id\")",
-              "correctTargetId": "t3"
-            },
-            {
-              "id": "l4",
-              "label": "full_join(volunteers, shift_hours, by = \"vol_id\")",
-              "correctTargetId": "t4"
+              "id": "pct_goal",
+              "label": "pct_goal עבור North (באחוזים 0–100)",
+              "expected": 75,
+              "tolerance": 0.1,
+              "unit": "%",
+              "trapChecks": [
+                {
+                  "value": 0.75,
+                  "tolerance": 0.01,
+                  "message": "0.75 היא הפרופורציה — שכחתם להכפיל ב-100 כפי שכתוב בקוד (mean(met_goal) * 100)."
+                },
+                {
+                  "value": 100,
+                  "tolerance": 0.1,
+                  "message": "100% מתקבל אם השמטתם את שורה S2 (שבה cups=NA אבל met_goal=0!); שורה S2 לא הוסרה מהטבלה ולכן 3 מתוך 4 = 75%!"
+                }
+              ]
             }
           ],
-          "rightTargets": [
-            {
-              "id": "t3",
-              "label": "2, 3 (רק המזהים המשותפים לשתי הטבלאות)"
-            },
-            {
-              "id": "t4",
-              "label": "1, 2, 3, 4 (כל המזהים משתי הטבלאות)"
-            },
-            {
-              "id": "t1",
-              "label": "1, 2, 3 (כל מזהי הטבלה השמאלית)"
-            },
-            {
-              "id": "t2",
-              "label": "2, 3, 4 (כל מזהי הטבלה הימנית)"
-            }
-          ],
-          "correctFeedback": "מצוין! שלטתם לחלוטין בהבדל בין ארבעת סוגי ה-join לפי מפתח.",
-          "wrongFeedback": "זכרו: left שומרת על הטבלה הראשונה, right על השנייה, inner רק על החיתוך המשותף, ו-full על האיחוד המלא.",
+          "correctFeedback": "מצוין! ב-North יש 4 שורות (n_obs=4), ערך NA אחד ב-cups (לכן mean_cups = 240/3 = 80), ו-3 מתוך 4 עמדו ביעד (pct_goal = 75%)!",
+          "wrongFeedback": "זכרו ש-na.rm = TRUE בתוך mean(cups) אינו מוחק את שורה S2 משאר החישובים (n() ו-met_goal עדיין כוללים את S2!).",
           "remediation": {
-            "explanation": "בכל join שמותירה מזהה שלא קיים בטבלה השנייה (כמו מזהה 1 ב-left_join), R ממלאת NA בעמודות שהגיעו מהטבלה השנייה.",
-            "example": "אם x מכילה {A, B} ו-y מכילה {B, C}: inner_join תחזיר רק {B}, ו-left_join(x, y) תחזיר {A, B}."
+            "explanation": "na.rm = TRUE פועל מקומית על העמודה שבתוך אותה פונקציה בלבד, ואינו משמיט את השורה מ-n() או מחישובים על עמודות אחרות.",
+            "example": "ב-North: cups=(60, NA, 80, 100) -> ממוצע 80; met_goal=(1, 0, 1, 1) -> ממוצע*100 = 75."
           }
         },
         {
           "id": "q51033_l5_u3_2",
-          "type": "fill_blank",
-          "difficultyTag": "יישום",
-          "prompt": "טבלת reader_long מכילה שורה לכל קורא בכל תנאי (quiet ו-music). השלימו את הקוד כדי לפרוס אותה לפורמט רחב (עמודה לכל תנאי) ולחשב את ההפרש diff_wpm = quiet - music:",
-          "dataTable": {
-            "caption": "דוגמה מתוך reader_long (פורמט ארוך)",
-            "headers": [
-              "reader_id",
-              "condition",
-              "avg_wpm"
-            ],
-            "rows": [
-              [
-                "R01",
-                "quiet",
-                "250"
-              ],
-              [
-                "R01",
-                "music",
-                "220"
-              ],
-              [
-                "R02",
-                "quiet",
-                "240"
-              ],
-              [
-                "R02",
-                "music",
-                "230"
-              ]
-            ]
-          },
-          "codeBlock": "reader_diff <- reader_long %>%\n  ___________(names_from = _________, values_from = _______) %>%\n  ______(diff_wpm = quiet - music)",
-          "templateParts": [
+          "type": "single_choice",
+          "difficultyTag": "קיבוץ מתמשך ו-ungroup",
+          "difficultyLevel": "exam_level",
+          "prompt": "בטבלה בת 4 שורות: קבוצה A עם ערכים (10, 20) וקבוצה B עם ערכים (30, 50).\nהריצו:\nres <- df %>% group_by(grp) %>% mutate(d1 = x - mean(x)) %>% ungroup() %>% mutate(d2 = x - mean(x))\nמה יהיו הערכים של d1 ו-d2 בשורה הראשונה (קבוצה A, x = 10)?",
+          "codeBlock": "res <- df %>%\n  group_by(grp) %>%\n  mutate(d1 = x - mean(x)) %>%\n  ungroup() %>%\n  mutate(d2 = x - mean(x))",
+          "options": [
             {
-              "type": "text",
-              "value": "שינוי צורה: "
+              "id": "a",
+              "label": "d1 = -5 (כי ממוצע קבוצה A הוא 15), ו-d2 = -17.5 (כי הממוצע הכללי של כל 4 הערכים הוא 27.5)."
             },
             {
-              "type": "input",
-              "id": "b1",
-              "placeholder": "פונקציית pivot",
-              "expected": "pivot_wider",
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציה להפיכת טבלה מארוכה לרחבה"
+              "id": "b",
+              "label": "d1 = -17.5 וגם d2 = -17.5 כי group_by() משפיעה רק על summarise() ולא על mutate()."
             },
             {
-              "type": "text",
-              "value": "(names_from = "
+              "id": "c",
+              "label": "d1 = -5 וגם d2 = -5 כי ungroup() אינה משנה חישובים של mean()."
             },
             {
-              "type": "input",
-              "id": "b2",
-              "placeholder": "עמודת שמות",
-              "expected": "condition",
-              "caseInsensitive": true,
-              "ariaLabel": "שם העמודה שממנה יילקחו שמות העמודות החדשות"
-            },
-            {
-              "type": "text",
-              "value": ", values_from = "
-            },
-            {
-              "type": "input",
-              "id": "b3",
-              "placeholder": "עמודת ערכים",
-              "expected": "avg_wpm",
-              "caseInsensitive": true,
-              "ariaLabel": "שם העמודה שממנה יילקחו הערכים"
-            },
-            {
-              "type": "text",
-              "value": ") %>% "
-            },
-            {
-              "type": "input",
-              "id": "b4",
-              "placeholder": "עמודה נגזרת",
-              "expected": "mutate",
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציה לחישוב העמודה החדשה diff_wpm"
-            },
-            {
-              "type": "text",
-              "value": "(diff_wpm = quiet - music)"
+              "id": "d",
+              "label": "הקוד יזרוק שגיאה כי אי אפשר להפעיל mutate() מיד אחרי group_by() בלי summarise()."
             }
           ],
-          "correctFeedback": "מעולה! pivot_wider() לוקחת את שמות העמודות החדשות מ-condition (נוצרות עמודות quiet ו-music) ואת הערכים מ-avg_wpm, ואז mutate() מחסרת ביניהן שורה-אחר-שורה.",
-          "wrongFeedback": "בדקו: מעבר מארוך לרחב הוא pivot_wider; names_from היא העמודה הקטגוריאלית (condition), values_from היא עמודת המספרים (avg_wpm), וההפרש מחושב עם mutate.",
+          "correctOptionId": "a",
+          "correctFeedback": "בול! זהו בדיוק ההבדל הקריטי בין mutate() על טבלה מקובצת (ממוצע קבוצה = 15) לבין mutate() אחרי ungroup() (ממוצע כללי = 110/4 = 27.5).",
+          "wrongFeedback": "חשבו את ממוצע קבוצה A בנפרד (10, 20 -> 15) ואת הממוצע הכללי של כל 4 השורות (10, 20, 30, 50 -> 27.5).",
           "remediation": {
-            "explanation": "כדי לחסר תנאי אחד מתנאי אחר עבור כל נבדק, שני המספרים חייבים לשבת באותה שורה בשתי עמודות נפרדות — וזה בדיוק מה ש-pivot_wider() עושה.",
-            "example": "אחרי pivot_wider, שורת R01 תיראה כך: reader_id=\"R01\", quiet=250, music=220, ו-mutate תוסיף diff_wpm=30."
+            "explanation": "group_by() מגדירה את ההקשר לכל פעולת dplyr שתבוא אחריה, כולל mutate() ו-filter(). רק ungroup() מחזירה את הטבלה לחישוב גלובלי.",
+            "example": "לקבוצה A: 10 - 15 = -5; לכלל הטבלה: 10 - 27.5 = -17.5."
           }
         },
         {
           "id": "q51033_l5_u3_3",
-          "type": "calculation",
-          "difficultyTag": "יישום",
-          "prompt": "הטבלה הרחבה bakery_wide מכילה 4 שורות (4 סניפים) ו-4 עמודות (branch, jan, feb, mar). חשבו כמה שורות וכמה עמודות יהיו בטבלה הארוכה bakery_long לאחר הרצת הקוד:",
-          "dataTable": {
-            "caption": "טבלת bakery_wide (4 סניפים × 3 חודשי מכירה)",
-            "headers": [
-              "branch",
-              "jan",
-              "feb",
-              "mar"
-            ],
-            "rows": [
-              [
-                "North",
-                "120",
-                "135",
-                "150"
-              ],
-              [
-                "Center",
-                "200",
-                "190",
-                "210"
-              ],
-              [
-                "South",
-                "95",
-                "110",
-                "105"
-              ],
-              [
-                "East",
-                "140",
-                "145",
-                "160"
+          "type": "true_false",
+          "difficultyTag": "התנהגות NA ב-group_by",
+          "difficultyLevel": "advanced",
+          "prompt": "קבעו האם הטענה הבאה נכונה או לא נכון:\nאם בעמודת המגדר (gender) קיימים 15 נבדקים בעלי ערך NA, הפעלת df %>% group_by(gender) %>% summarise(n = n()) תשמיט אותם אוטומטית ולא תציג שורת סיכום עבור NA.",
+          "correctAnswer": "false",
+          "correctFeedback": "נכון — הטענה שגויה! group_by(gender) מתייחסת ל-NA כקבוצה בפני עצמה ותציג שורת סיכום עם gender = NA ו-n = 15 (כדי להסירם נדרש drop_na(gender) או filter(!is.na(gender)) לפני הסיכום).",
+          "wrongFeedback": "זכרו מה שקורה כשמקבצים לפי עמודה שיש בה ערכים חסרים: R אינה מוחקת אותם מאחורי הגב — היא יוצרת להם קבוצה משלהם!",
+          "remediation": {
+            "explanation": "התנהגות זו שימושית מאוד בבקרת איכות (כי היא מראה מיד כמה נבדקים לא דיווחו מגדר), ואם אינכם רוצים קבוצת NA — מסננים אותה מפורשות קודם.",
+            "example": "df %>% drop_na(gender) %>% group_by(gender) %>% summarise(n = n())."
+          }
+        },
+        {
+          "id": "q51033_l5_u3_4",
+          "type": "self_explain",
+          "difficultyTag": "הבנה מעמיקה של סיכומים",
+          "difficultyLevel": "exam_level",
+          "prompt": "הסבירו במילים שלכם שלוש נקודות מהותיות בסיכום נתונים ב-dplyr:\n(1) כיצד ולמה הביטוי sum(is.na(x)) סופר בדיוק את מספר הערכים החסרים בעמודה x?\n(2) מה ההבדל המבני בין group_by(g) %>% summarise(m = mean(x)) לבין group_by(g) %>% mutate(m = mean(x))?\n(3) מדוע החלפת ערכי NA ב-0 (replace_na) לפני mean(x) שונה מהותית מ-mean(x, na.rm = TRUE)?",
+          "placeholder": "כתבו הסבר בהיר לכל שלוש הנקודות…",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "מנגנון ההמרה הלוגית של sum(is.na(x))",
+              "modelPoint": "is.na(x) מחזירה וקטור לוגי של TRUE בכל תא חסר ו-FALSE בכל תא תקין; הפונקציה sum() ממירה TRUE ל-1 ו-FALSE ל-0 וכך סוכמת בדיוק כמה NA קיימים.",
+              "hintKeywords": [
+                "TRUE",
+                "1",
+                "0",
+                "לוגי"
               ]
-            ]
-          },
-          "codeBlock": "bakery_long <- bakery_wide %>%\n  pivot_longer(\n    cols = c(jan, feb, mar),\n    names_to = \"month\",\n    values_to = \"sales\"\n  )",
+            },
+            {
+              "id": "r2",
+              "label": "כיווץ שורות ב-summarise() לעומת שמירת שורות ב-mutate()",
+              "modelPoint": "summarise() מכווצת את הטבלה לשורה אחת לכל קבוצה, בעוד mutate() שומרת על כל השורות המקוריות ומוסיפה עמודה שבה ממוצע הקבוצה חוזר על עצמו בכל שורה של אותה קבוצה.",
+              "hintKeywords": [
+                "מכווצ",
+                "שורה אחת",
+                "שומרת",
+                "מקוריות"
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "הטיית הממוצע בהחלפה ב-0 מול השמטה ב-na.rm = TRUE",
+              "modelPoint": "mean(x, na.rm = TRUE) מתעלמת מהערכים החסרים גם במונה וגם במכנה, ואילו replace_na(0) מגדילה את המכנה ומוסיפה ערכי 0 אמיתיים שמטים את הממוצע כלפי מטה (בערכים חיוביים).",
+              "hintKeywords": [
+                "מכנה",
+                "מטה",
+                "מקטינ",
+                "0"
+              ]
+            }
+          ],
+          "correctFeedback": "הסבר מעולה! שלוש ההבחנות האלה הן ההבדל בין ניתוח סטטיסטי תקין לבין שגיאה שקטה במחקר.",
+          "wrongFeedback": "ודאו שפירטתם איך TRUE/FALSE הופכים ל-1/0 ב-sum(is.na()), איך מספר השורות שונה בין summarise ל-mutate, ואיך 0 משנה את המכנה של הממוצע.",
+          "remediation": {
+            "explanation": "הבחנה מדויקת בין כיווץ לשמירת שורות ובין השמטת NA להחלפתו ב-0 קריטית בכל צינור עיבוד נתונים.",
+            "example": "עבור c(10, 20, NA): sum(is.na(x)) = 1; mean(x, na.rm = TRUE) = 15; לאחר replace_na(0) הממוצע יורד ל-10."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "צירוף טבלאות (`bind_*`, `*_join`) ושינוי צורת טבלה (`pivot_*`)",
+      "englishTitle": "Combining Tables & Reshaping Wide/Long",
+      "summary": "הדבקה ישירה (bind_rows, bind_cols), הצלבה חכמה לפי מפתח אחד או יותר (left_join, right_join, inner_join, full_join) ודרישת התאמת טיפוסים, והמרה בין ארוך לרחב (pivot_wider, pivot_longer).",
+      "provenance": {
+        "course": "יישום ותכנות ב-R (51033)",
+        "lesson": "Lesson05",
+        "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
+        "slides": "סעיפי הלומדה: צירוף נתונים (bind_rows, bind_cols, הצלבת תצפיות *_join, צירוף על סמך מספר עמודות), שינויי צורה (pivot_wider, pivot_longer), תרגיל מסכם"
+      },
+      "explanationBlocks": [
+        {
+          "heading": "צירוף 'טיפש' (`bind_rows`, `bind_cols`) לעומת הצלבה לפי מפתח (`*_join`)",
+          "body": "בעבודת מחקר נתוני הנבדקים מפוצלים לעיתים בין קבצים נפרדים (למשל טבלת שאלונים וטבלת מטלה קוגניטיבית, או איסוף נתונים משתי מעבדות). יש להבחין היטב בין הדבקה עיוורת (ללא מפתח) לבין הצלבה לפי מפתח מזהה:",
+          "bullets": [
+            "bind_rows(df1, df2): מדביקה שורות של df2 מתחת לשורות של df1. אם עמודה קיימת רק באחת הטבלאות, היא מתמלאת ב-NA בשורות הטבלה השנייה.",
+            "bind_cols(df1, df2): מדביקה עמודות זו לצד זו לפי מיקום השורות בלבד — מחייבת מספר שורות זהה וסידור זהה לחלוטין! מסוכן מאוד אם שורה אחת חסרה או ממוינת אחרת.",
+            "הצלבה חכמה (*_join) לפי מפתח (by = \"id\" או מספר מפתחות by = c(\"id\", \"day\")): left_join שומרת את כל שורות הטבלה השמאלית ומצרפת התאמות מהימנית; right_join להפך; full_join שומרת את כל השורות משתי הטבלאות (וממלאת NA כשאין התאמה); inner_join שומרת אך ורק מפתחות המופיעים בשתי הטבלאות.",
+            "שני כללי זהב ל-join: (1) עמודות המפתח חייבות להיות מאותו טיפוס בשתי הטבלאות (numeric מול character זורק שגיאה — יש להמיר קודם ב-mutate!); (2) תמיד כדאי לציין מפורשות by = ... כדי לא להסתמך על ניחוש אוטומטי."
+          ],
+          "codeBlock": "# צירוף לפי מפתח כפול (נבדק + יום) בלי להחזיר נבדקים שנפסלו\nmerged_df <- left_join(valid_tasks, daily_conditions, by = c(\"subj_id\", \"day\"))\n\n# הדבקת שני גלי איסוף מאותו ניסוי\nall_waves <- bind_rows(wave1_df, wave2_df)",
+          "images": [
+            {
+              "src": "data/courses/51033/assets/lesson-05/images/rbind.JPG",
+              "alt": "תרשים bind_rows — הדבקת שורות של שתי טבלאות זו מתחת לזו",
+              "caption": "bind_rows(): איחוד שורות של שתי טבלאות (עמודות חסרות באחת מהן מתמלאות ב-NA)."
+            },
+            {
+              "src": "data/courses/51033/assets/lesson-05/images/cbind.JPG",
+              "alt": "תרשים bind_cols — הדבקת עמודות של שתי טבלאות זו לצד זו",
+              "caption": "bind_cols(): הדבקת עמודות זו לצד זו — דורשת אורך וסדר שורות זהים לחלוטין!"
+            },
+            {
+              "src": "data/courses/51033/assets/lesson-05/images/join.JPG",
+              "alt": "השוואה ויזואלית בין left_join, right_join, inner_join ו-full_join",
+              "caption": "ארבעת סוגי ההצלבה (*_join): ההבדל באילו מפתחות נשמרים ומתי נוצרים ערכי NA."
+            }
+          ]
+        },
+        {
+          "heading": "שינוי צורת טבלה: פורמט ארוך מול רחב (`pivot_wider`, `pivot_longer`)",
+          "body": "אותם נתונים בדיוק יכולים להיות מאורגנים בפורמט רחב (Wide — עמודה נפרדת לכל מדידה/תנאי, נוח מאוד לחישוב הפרשים כמו T2 - T1 עבור כל נבדק) או בפורמט ארוך (Long — עמודת מפתחות אחת המציינת את שם המדידה ועמודת ערכים אחת, נוח מאוד ל-group_by ול-ggplot2).",
+          "bullets": [
+            "pivot_wider(names_from = key_col, values_from = val_col): הופכת טבלה מארוך לרחב. שמות העמודות החדשות נלקחים מהערכים של names_from, והתוכן מ-values_from. אם צירוף מסוים חסר לאחד הנבדקים, התא מקבל NA.",
+            "pivot_longer(cols = c(T1, T2, T3), names_to = \"time\", values_to = \"score\"): הופכת טבלה מרחב לארוך. שימו לב: (1) השאירו את עמודת המזהה (id) מחוץ ל-cols! (2) את names_to ו-values_to חייבים לכתוב במירכאות כי אלו שמות עמודות חדשות שטרם קיימות בטבלה."
+          ],
+          "codeBlock": "# דפוס מחקרי קלאסי: ארוך -> רחב לחישוב הפרש -> ארוך לסיכום!\nwide_botany <- botany_long %>%\n  pivot_wider(names_from = week, values_from = height_cm) %>%\n  mutate(gain_1_2 = W2 - W1, gain_2_3 = W3 - W2)\n\nlong_gains <- wide_botany %>%\n  select(plant_id, gain_1_2, gain_2_3) %>%\n  pivot_longer(cols = c(gain_1_2, gain_2_3),\n               names_to = \"interval\",\n               values_to = \"growth_cm\")"
+        }
+      ],
+      "pitfallBox": {
+        "title": "שתי טעויות קלאסיות ב-pivot_longer וב-join!",
+        "text": "(1) ב-pivot_longer: אם שכחתם להוציא את עמודת המזהה (id) מ-cols, או ששכחתם מירכאות סביב names_to = \"metric\" / values_to = \"val\" — הטבלה משתבשת או הקוד נכשל! (2) בצרוף טבלאות: אם בטבלת valid_df כבר פסלתם נבדקים בעייתיים ואתם מצרפים אליה טבלת raw_info המכילה את כולם, שימוש ב-full_join או ב-right_join יחזיר את הנבדקים שנפסלו חזרה פנימה!"
+      },
+      "questions": [
+        {
+          "id": "q51033_l5_u4_1",
+          "type": "matching",
+          "difficultyTag": "מיפוי פעולות צירוף",
+          "difficultyLevel": "advanced",
+          "prompt": "התאימו כל פונקציית צירוף טבלאות ב-dplyr לתיאור ההתנהגות המדויק שלה:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "left_join(valid_df, all_info, by = \"id\")",
+              "correctTargetId": "r1"
+            },
+            {
+              "id": "l2",
+              "label": "inner_join(df1, df2, by = \"id\")",
+              "correctTargetId": "r2"
+            },
+            {
+              "id": "l3",
+              "label": "full_join(df1, df2, by = \"id\")",
+              "correctTargetId": "r3"
+            },
+            {
+              "id": "l4",
+              "label": "bind_rows(wave1, wave2)",
+              "correctTargetId": "r4"
+            },
+            {
+              "id": "l5",
+              "label": "bind_cols(partA, partB)",
+              "correctTargetId": "r5"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "r1",
+              "label": "שומרת בדיוק את מפתחות הטבלה השמאלית (לא מחזירה נבדקים שנפסלו מ-valid_df)"
+            },
+            {
+              "id": "r2",
+              "label": "שומרת רק מפתחות המופיעים בשתי הטבלאות (חיתוך ללא הוספת NA בגלל מפתח חסר)"
+            },
+            {
+              "id": "r3",
+              "label": "שומרת את כל המפתחות משתי הטבלאות וממלאת NA במקום שבו אין התאמה"
+            },
+            {
+              "id": "r4",
+              "label": "מדביקה שורות של טבלה אחת מתחת לשנייה (וממלאת NA בעמודות לא חופפות)"
+            },
+            {
+              "id": "r5",
+              "label": "מדביקה עמודות זו לצד זו לפי מיקום שורה בלבד ללא בדיקת מפתח מזהה"
+            }
+          ],
+          "correctFeedback": "כל חמש ההתאמות מדויקות לחלוטין!",
+          "wrongFeedback": "הבחינו בין הדבקה ללא מפתח (bind_rows/bind_cols) לבין הצלבה לפי מפתח (left/inner/full_join).",
+          "remediation": {
+            "explanation": "left_join שומרת על נאמנות לטבלה השמאלית, inner_join לוקחת רק את החיתוך, full_join לוקחת את האיחוד, ו-bind_* מדביקות ישירות שורות או עמודות.",
+            "example": "אם df1={1,2,3} ו-df2={2,3,4}: left->1,2,3; inner->2,3; full->1,2,3,4."
+          }
+        },
+        {
+          "id": "q51033_l5_u4_2",
+          "type": "calculation",
+          "difficultyTag": "חישוב ממדים ב-pivot ו-join",
+          "difficultyLevel": "exam_level",
+          "prompt": "נתונות שתי משימות מבנה טבלה:\n1. טבלת botany_wide מכילה 5 צמחים (עמודה plant_id) ו-4 עמודות מדידה (W1, W2, W3, W4). מריצים עליה:\nbotany_long <- botany_wide %>% pivot_longer(cols = c(W1, W2, W3, W4), names_to = \"week\", values_to = \"cm\")\n2. לטבלה A יש מזהי נבדקים (1, 2, 3, 4) ולטבלה B יש מזהי נבדקים (3, 4, 5, 6, 7), ללא כפילויות.\nחשבו את מספר השורות ב-botany_long, מספר העמודות ב-botany_long, ומספר השורות ב-full_join(A, B, by = \"id\"):",
           "fields": [
             {
               "id": "long_rows",
-              "label": "מספר השורות ב-bakery_long (nrow)",
-              "expected": 12,
-              "tolerance": 0.01,
+              "label": "מספר השורות ב-botany_long",
+              "expected": 20,
+              "tolerance": 0,
               "unit": "שורות",
               "trapChecks": [
                 {
-                  "value": 4,
-                  "tolerance": 0.01,
-                  "message": "4 הוא מספר השורות המקורי. כל סניף מתפצל ל-3 שורות (אחת לכל חודש), ולכן 4 × 3 = 12."
+                  "value": 25,
+                  "tolerance": 0,
+                  "message": "25 מתקבל אם הכנסתם בטעות גם את plant_id לתוך cols (5*5); כיוון ש-plant_id בחוץ יש 5 צמחים × 4 שבועות = 20 שורות!"
                 },
                 {
-                  "value": 7,
-                  "tolerance": 0.01,
-                  "message": "חיברתם 4 + 3 במקום להכפיל 4 × 3 = 12."
-                },
-                {
-                  "value": 3,
-                  "tolerance": 0.01,
-                  "message": "3 הוא מספר החודשים בלבד, לא מספר השורות הכולל."
+                  "value": 5,
+                  "tolerance": 0,
+                  "message": "5 הוא מספר השורות בפורמט הרחב לפני ההמרה ל-pivot_longer."
                 }
               ]
             },
             {
               "id": "long_cols",
-              "label": "מספר העמודות ב-bakery_long (ncol)",
+              "label": "מספר העמודות ב-botany_long",
               "expected": 3,
-              "tolerance": 0.01,
+              "tolerance": 0,
               "unit": "עמודות",
               "trapChecks": [
                 {
-                  "value": 4,
-                  "tolerance": 0.01,
-                  "message": "שלוש עמודות החודשים התאחדו ל-2 עמודות (month, sales), יחד עם branch מתקבלות 3 עמודות."
+                  "value": 5,
+                  "tolerance": 0,
+                  "message": "5 הוא מספר העמודות לפני ההמרה; לאחר pivot_longer נשארות 3 עמודות בלבד: plant_id, week, cm."
                 },
                 {
                   "value": 2,
-                  "tolerance": 0.01,
-                  "message": "שכחתם שעמודת המזהה branch נשארת גם היא בטבלה: branch, month, sales = 3 עמודות."
+                  "tolerance": 0,
+                  "message": "אל תשכחו את עמודת המזהה plant_id שנשארת לצד week ו-cm (סה\"כ 3 עמודות)."
+                }
+              ]
+            },
+            {
+              "id": "fj_rows",
+              "label": "מספר השורות ב-full_join(A, B, by = \"id\")",
+              "expected": 7,
+              "tolerance": 0,
+              "unit": "שורות",
+              "trapChecks": [
+                {
+                  "value": 9,
+                  "tolerance": 0,
+                  "message": "9 הוא 4 + 5 (כמו bind_rows), אך ב-full_join המזהים המשותפים 3 ו-4 מתאחדים לשורה אחת כל אחד: {1,2,3,4,5,6,7} = 7 שורות!"
+                },
+                {
+                  "value": 2,
+                  "tolerance": 0,
+                  "message": "2 הוא מספר השורות ב-inner_join (רק 3 ו-4), לא ב-full_join."
                 }
               ]
             }
           ],
-          "correctFeedback": "מדויק! 4 סניפים × 3 חודשים = 12 שורות, והעמודות הן בדיוק 3: branch (נשמרת), month (names_to) ו-sales (values_to).",
-          "wrongFeedback": "בדקו: ב-pivot_longer, מספר השורות מוכפל במספר העמודות שאוחדו (4 × 3 = 12), ואותן 3 עמודות מוחלפות בשתי עמודות (names_to ו-values_to) לצד עמודת branch.",
+          "correctFeedback": "מדויק! 5 צמחים × 4 שבועות = 20 שורות ו-3 עמודות (plant_id, week, cm); ואיחוד {1,2,3,4} עם {3,4,5,6,7} נותן 7 שורות.",
+          "wrongFeedback": "ב-pivot_longer: שורות = (שורות מקור) × (מספר עמודות ב-cols), ועמודות = (עמודות שנשארו) + 2. ב-full_join: סופרים מזהים ייחודיים משתי הטבלאות.",
           "remediation": {
-            "explanation": "נוסחה שימושית לבקרת איכות על pivot_longer: אם איחדנו k עמודות בטבלה בת n שורות ו-p עמודות, נקבל n*k שורות ו-(p - k + 2) עמודות.",
-            "example": "בטבלה בת 5 תלמידים ו-2 מבחנים (3 עמודות: student, exam1, exam2): pivot_longer על exam1:exam2 תיצור 5×2 = 10 שורות ו-3 עמודות (student, exam, score)."
+            "explanation": "חישוב ממדים צפויים מראש הוא דרך מצוינת לזהות טעויות ב-pivot ו-join מיד לאחר ההרצה (בעזרת dim()).",
+            "example": "pivot_longer של 4 עמודות על 5 שורות -> 20×3; full_join של {1..4} ו-{3..7} -> 7 שורות."
           }
         },
         {
-          "id": "q51033_l5_u3_4",
-          "type": "cloze_paragraph",
-          "difficultyTag": "פסקת השלמה",
-          "prompt": "השלימו את המונחים החסרים בפסקה המתארת מעבר מטבלת סבבים גולמית לחישוב הפרש בין תנאים ולצירוף בטוח של טבלאות סיכום:",
-          "wordBank": [
-            "group_by",
-            "summarise",
-            "pivot_wider",
-            "pivot_longer",
-            "left_join",
-            "full_join"
-          ],
-          "templateParts": [
-            {
-              "type": "text",
-              "value": "כדי לחשב ממוצע זמן קריאה לכל קורא בכל תנאי בנפרד, מפצלים תחילה את הטבלה באמצעות "
-            },
-            {
-              "type": "select",
-              "id": "b1",
-              "options": [
-                "בחרו...",
-                "group_by",
-                "pivot_longer",
-                "full_join"
-              ],
-              "expected": "group_by",
-              "ariaLabel": "פונקציית הקיבוץ לפי נבדק ותנאי"
-            },
-            {
-              "type": "text",
-              "value": "(reader_id, condition) ואז מכווצים כל צירוף לשורת סיכום אחת בעזרת "
-            },
-            {
-              "type": "input",
-              "id": "b2",
-              "placeholder": "פונקציית סיכום",
-              "expected": [
-                "summarise",
-                "summarize",
-                "summarise()",
-                "summarize()"
-              ],
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציית כיווץ הקבוצה למדד סיכום"
-            },
-            {
-              "type": "text",
-              "value": ". לאחר מכן, כדי לחשב בקלות הפרש בין תנאי quiet לתנאי music באותה שורה, פורסים את התנאים לעמודות נפרדות בעזרת "
-            },
-            {
-              "type": "input",
-              "id": "b3",
-              "placeholder": "שינוי צורה לרחב",
-              "expected": [
-                "pivot_wider",
-                "pivot_wider()"
-              ],
-              "caseInsensitive": true,
-              "ariaLabel": "פונקציית המרה מפורמט ארוך לרחב"
-            },
-            {
-              "type": "text",
-              "value": ". לבסוף, כדי לצרף אל טבלת הנבדקים התקינים עמודת דיוק מתוך טבלה ראשונית הכוללת גם נבדקים שפסלנו — בלי להחזיר את הפסולים — בוחרים ב-"
-            },
-            {
-              "type": "select",
-              "id": "b4",
-              "options": [
-                "בחרו...",
-                "left_join",
-                "full_join",
-                "pivot_longer"
-              ],
-              "expected": "left_join",
-              "ariaLabel": "פונקציית הצירוף השומרת רק את מפתחות הטבלה השמאלית"
-            },
-            {
-              "type": "text",
-              "value": " (כשהטבלה המסוננת משמאל)."
-            }
-          ],
-          "correctFeedback": "מצוין! חיברתם נכונה את כל ארבעת אבני היסוד של יחידה 5: group_by -> summarise -> pivot_wider -> left_join.",
-          "wrongFeedback": "בדקו: מארוך לרחב עוברים עם pivot_wider (לא pivot_longer), ולצירוף שאינו מחזיר נבדקים פסולים מהטבלה הימנית משתמשים ב-left_join (ולא full_join).",
-          "remediation": {
-            "explanation": "כל שלב משנה את מבנה הטבלה למטרה ברורה: group_by + summarise מסכמות סבבים לתאים, pivot_wider מציבה שני תנאים באותה שורה לחיסור, ו-left_join מצמידה מידע משלים בלי להגדיל את רשימת הנבדקים.",
-            "example": "במחקר אימונים: group_by(athlete, timepoint) %>% summarise(avg_sec = mean(sec, na.rm = TRUE)) %>% pivot_wider(names_from = timepoint, values_from = avg_sec) %>% left_join(age_tbl, by = \"athlete\")."
-          }
-        },
-        {
-          "id": "c51033_l05_u3_add_c1",
-          "type": "calculation",
-          "difficultyTag": "יישום — חישוב ממדים ב-pivot_wider()",
-          "prompt": "הטבלה הארוכה exp_long מכילה 40 שורות ו-3 עמודות (pid, cond, mean_rt) עבור 20 נבדקים, כשלכל נבדק יש בדיוק שורה אחת ב-\"easy\" ושורה אחת ב-\"hard\". לאחר הרצת pivot_wider(names_from = cond, values_from = mean_rt), כמה שורות וכמה עמודות יהיו בטבלה הרחבה?",
-          "fields": [
-            {
-              "id": "rows",
-              "label": "מספר שורות",
-              "expected": 20,
-              "tolerance": 0,
-              "unit": "שורות"
-            },
-            {
-              "id": "cols",
-              "label": "מספר עמודות",
-              "expected": 3,
-              "tolerance": 0,
-              "unit": "עמודות"
-            }
-          ],
-          "correctFeedback": "מדויק! בטבלה הרחבה יש שורה אחת לכל נבדק (20 שורות) ו-3 עמודות: pid, easy ו-hard.",
-          "wrongFeedback": "רמז: כמה נבדקים יש, ומה יהיו שמות העמודות אחרי ש-cond תתפצל ל-easy ול-hard?",
-          "remediation": {
-            "explanation": "pivot_wider() מפחיתה את מספר השורות לשורה אחת לכל מזהה (pid) ויוצרת עמודה נפרדת לכל רמה של names_from.",
-            "example": "עכשיו אפשר לחשב בקלות mutate(diff = hard - easy)."
-          }
-        },
-        {
-          "id": "c51033_l05_u3_add_c2",
+          "id": "q51033_l5_u4_3",
           "type": "single_choice",
-          "difficultyTag": "יישום — בחירת join שמונע החזרת נבדקים פסולים",
-          "prompt": "בטבלת valid_rt נשארו רק 35 נבדקים שעברו סינון איכות. רוצים לצרף אליה עמודת age מתוך טבלת demographics הכוללת את כל 50 הנבדקים המקוריים, מבלי להחזיר את 15 הנבדקים שנפסלו. איזו פקודה מתאימה?",
+          "difficultyTag": "פתרון תקלת join ומפתח כפול",
+          "difficultyLevel": "exam_level",
+          "prompt": "לטבלת trials (המכילה רק נבדקים תקינים) יש עמודות subj (טיפוס numeric) ו-day (טיפוס numeric). לטבלת diary (המכילה את כל הנבדקים כולל כאלו שנפסלו) יש עמודות subj (טיפוס character!) ו-day (טיפוס numeric). חוקר ניסה להריץ:\nleft_join(trials, diary, by = c(\"subj\", \"day\"))\nוקיבל שגיאה. מה סיבת השגיאה וכיצד לתקן אותה מבלי להחזיר נבדקים שנפסלו?",
           "options": [
             {
               "id": "a",
-              "label": "left_join(valid_rt, demographics, by = \"pid\")"
+              "label": "עמודת המפתח subj אינה מאותו טיפוס בשתי הטבלאות; יש להמיר את diary באמצעות mutate(subj = as.numeric(subj)) (או את trials ל-character) ואז להריץ left_join(trials, diary, by = c(\"subj\", \"day\"))."
             },
             {
               "id": "b",
-              "label": "full_join(valid_rt, demographics, by = \"pid\")"
+              "label": "לא ניתן להשתמש ב-left_join עם שתי עמודות ב-by; יש לעבור ל-bind_cols(trials, diary)."
             },
             {
               "id": "c",
-              "label": "right_join(valid_rt, demographics, by = \"pid\")"
+              "label": "יש להחליף את left_join ב-full_join כדי ש-R תתעלם מהבדלי טיפוסים ותשמור את כל השורות."
             },
             {
               "id": "d",
-              "label": "bind_cols(valid_rt, demographics)"
+              "label": "השגיאה נובעת מכך ש-diary מכילה יותר נבדקים מ-trials; left_join מחייבת מספר שורות זהה בשתי הטבלאות."
             }
           ],
           "correctOptionId": "a",
-          "correctFeedback": "מדויק! left_join(valid_rt, demographics, by = \"pid\") שומרת אך ורק את 35 הנבדקים שבטבלה השמאלית ומצמידה להם את הגיל לפי המפתח pid.",
-          "wrongFeedback": "רמז: full_join ו-right_join יחזירו את כל 50 הנבדקים מ-demographics, ו-bind_cols תקרוס כי מספר השורות שונה!",
+          "correctFeedback": "מצוין! זוהי שגיאה קלאסית ב-dplyr: כל עמודת מפתח ב-by חייבת להיות מאותו טיפוס בדיוק בשתי הטבלאות, ו-left_join(trials, ...) מבטיחה שהנבדקים הפסולים מ-diary לא ייכנסו.",
+          "wrongFeedback": "השוו את הטיפוס של subj בשתי הטבלאות (numeric מול character), וודאו שהפתרון שומר על left_join כדי לא להחזיר נבדקים פסולים.",
           "remediation": {
-            "explanation": "כאשר מצרפים מידע רקע לטבלה מסוננת, משתמשים ב-left_join(filtered, background, by = \"id\") או ב-inner_join().",
-            "example": "בנוסף, bind_cols מדביקה עמודות לפי סדר עיוור בלבד ואינה מתאימה לפי מפתח."
+            "explanation": "dplyr אינה ממירה אוטומטית בין numeric ל-character בעמודת המפתח ב-join כדי למנוע שגיאות שקטות; יש להשוות טיפוסים מראש ב-mutate().",
+            "example": "diary <- diary %>% mutate(subj = as.numeric(subj)); left_join(trials, diary, by = c(\"subj\", \"day\"))."
           }
         },
         {
-          "id": "c51033_l05_u3_add_c3",
-          "type": "fill_blank",
-          "difficultyTag": "כתיבת קוד — pivot_longer() מטבלה רחבה לארוכה",
-          "prompt": "לטבלה wide_scores יש עמודות pid, pre ו-post. השלימו את הקוד להמרתה לטבלה ארוכה עם עמודת time ועמודת score:",
-          "templateParts": [
-            {
-              "type": "text",
-              "value": "long_scores <- wide_scores %>%\n  "
-            },
-            {
-              "type": "select",
-              "id": "b1",
-              "options": [
-                "בחרו...",
-                "pivot_longer",
-                "pivot_wider",
-                "left_join"
-              ],
-              "expected": "pivot_longer",
-              "ariaLabel": "המרה לארוך"
-            },
-            {
-              "type": "text",
-              "value": "(\n    cols = c(pre, post),\n    "
-            },
-            {
-              "type": "select",
-              "id": "b2",
-              "options": [
-                "בחרו...",
-                "names_to",
-                "names_from",
-                "by"
-              ],
-              "expected": "names_to",
-              "ariaLabel": "שם עמודת התנאי"
-            },
-            {
-              "type": "text",
-              "value": " = \"time\",\n    "
-            },
-            {
-              "type": "select",
-              "id": "b3",
-              "options": [
-                "בחרו...",
-                "values_to",
-                "values_from",
-                "sep"
-              ],
-              "expected": "values_to",
-              "ariaLabel": "שם עמודת הערכים"
-            },
-            {
-              "type": "text",
-              "value": " = \"score\"\n  )"
-            }
-          ],
-          "correctFeedback": "מצוין! ב-pivot_longer() שמות הארגומנטים הם names_to ו-values_to (בשונה מ-names_from ו-values_from ב-pivot_wider()).",
-          "wrongFeedback": "רמז: כשממירים מרחב לארוך יוצרים עמודות חדשות ('אל תוך' -> _to), וכשממירים מארוך לרחב שואבים מעמודות קיימות ('מתוך' -> _from).",
-          "remediation": {
-            "explanation": "pivot_longer() משתמשת ב-names_to ו-values_to; pivot_wider() משתמשת ב-names_from ו-values_from.",
-            "example": "פורמט ארוך נדרש כמעט תמיד לציור קבוצות ב-ggplot2 ולחישובי group_by()."
-          }
-        },
-        {
-          "id": "c51033_l05_u3_add_c4",
-          "type": "single_choice",
-          "difficultyTag": "הבחנה — bind_rows() / bind_cols() לעומת *_join()",
-          "prompt": "בידינו שתי טבלאות בעלות אותן 4 עמודות בדיוק: cohort_2025 (נבדקים 1–30) ו-cohort_2026 (נבדקים 31–60). רוצים לערום אותן זו מתחת לזו לטבלה אחת של 60 שורות. איזו פקודה מתאימה?",
+          "id": "q51033_l5_u4_4",
+          "type": "multi_choice",
+          "difficultyTag": "בדיקת תחביר pivot",
+          "difficultyLevel": "advanced",
+          "prompt": "נתונה הטבלה רחבה scores_wide בעלת העמודות student, math, bio, hist. אילו מהפקודות הבאות תקינות ויהפכו את scores_wide לפורמט ארוך בן 3 עמודות (student, subject, grade)? (בחרו את כל התשובות הנכונות)",
           "options": [
             {
               "id": "a",
-              "label": "bind_rows(cohort_2025, cohort_2026)"
+              "label": "scores_wide %>% pivot_longer(cols = c(math, bio, hist), names_to = \"subject\", values_to = \"grade\")",
+              "correct": true
             },
             {
               "id": "b",
-              "label": "bind_cols(cohort_2025, cohort_2026)"
+              "label": "scores_wide %>% pivot_longer(cols = -student, names_to = \"subject\", values_to = \"grade\")",
+              "correct": true
             },
             {
               "id": "c",
-              "label": "inner_join(cohort_2025, cohort_2026, by = \"pid\")"
+              "label": "scores_wide %>% pivot_longer(cols = c(math, bio, hist), names_to = subject, values_to = grade)",
+              "correct": false,
+              "trapMessage": "שכחתם מירכאות סביב \"subject\" ו-\"grade\"! אלו שמות של עמודות חדשות שחייבים להיות מחרוזות."
             },
             {
               "id": "d",
-              "label": "pivot_wider(cohort_2025, cohort_2026)"
+              "label": "scores_wide %>% pivot_longer(cols = c(student, math, bio, hist), names_to = \"subject\", values_to = \"grade\")",
+              "correct": false,
+              "trapMessage": "הכנסת student לתוך cols מקפלת גם את שם הסטודנט לתוך עמודת המקצועות (וגם עלולה להיכשל בגלל ערבוב טקסט ומספרים)!"
+            },
+            {
+              "id": "e",
+              "label": "scores_wide %>% pivot_wider(names_from = \"subject\", values_from = \"grade\")",
+              "correct": false,
+              "trapMessage": "pivot_wider הופכת מארוך לרחב, לא מרחב לארוך!"
             }
           ],
-          "correctOptionId": "a",
-          "correctFeedback": "מדויק! bind_rows() מדביקה שורות של שתי טבלאות בעלות מבנה עמודות תואם זו מתחת לזו.",
-          "wrongFeedback": "רמז: אין כאן מפתחות משותפים לצירוף (1–30 מול 31–60) — רוצים פשוט להדביק שורות זו מתחת לזו.",
+          "correctFeedback": "מצוין! גם פירוט מפורש c(math, bio, hist) וגם השמטת המזהה -student תקינים — כל עוד names_to ו-values_to מוקפים במירכאות!",
+          "wrongFeedback": "בדקו שלושה דברים: הכיוון (pivot_longer), הוצאת עמודת המזהה student מ-cols, ומירכאות סביב שמות העמודות החדשות.",
           "remediation": {
-            "explanation": "bind_rows() מאחדת שורות (ערימה אנכית); *_join() משדכת עמודות משתי טבלאות לפי ערכי מפתח משותפים.",
-            "example": "שימו לב: inner_join() על מזהים זרים הייתה מחזירה 0 שורות!"
+            "explanation": "ב-pivot_longer, cols מציינות את עמודות המדידה בלבד (אפשר בפירוט או ב--id), ו-names_to/values_to תמיד נכתבות כמחרוזות במירכאות.",
+            "example": "wide_df %>% pivot_longer(cols = -id, names_to = \"cond\", values_to = \"val\")."
           }
         }
       ]
@@ -1367,314 +1131,258 @@
       "id": "q51033_l5_r1",
       "unitId": "u1",
       "type": "single_choice",
-      "difficultyTag": "חיזוק",
-      "prompt": "טבלת teams_df מכילה 12 שורות (4 שחקנים בכל אחת מ-3 קבוצות). מה יהיה מספר השורות בטבלת הפלט של פקודה א׳ לעומת פקודה ב׳?",
-      "codeBlock": "# פקודה א׳\ndf_a <- teams_df %>% group_by(team) %>% mutate(team_avg = mean(points))\n\n# פקודה ב׳\ndf_b <- teams_df %>% group_by(team) %>% summarise(team_avg = mean(points))",
+      "difficultyTag": "חיזוק צינור %>%",
+      "difficultyLevel": "standard",
+      "prompt": "מהו הכתיב השקול באמצעות פקד ההעברה %>% לביטוי המקונן:\nlength(unique(tolower(words)))",
       "options": [
         {
           "id": "a",
-          "label": "ב-df_a יישארו 12 שורות (עם ממוצע הקבוצה מוצמד לכל שחקן), וב-df_b יהיו 3 שורות (שורה לכל קבוצה)"
+          "label": "words %>% tolower() %>% unique() %>% length()"
         },
         {
           "id": "b",
-          "label": "בשתי הטבלאות יהיו 3 שורות"
+          "label": "words %>% length() %>% unique() %>% tolower()"
         },
         {
           "id": "c",
-          "label": "ב-df_a יהיו 3 שורות, וב-df_b יישארו 12 שורות"
+          "label": "length() %>% unique() %>% tolower() %>% words"
         },
         {
           "id": "d",
-          "label": "בשתי הטבלאות יישארו 12 שורות"
+          "label": "words %>% unique() %>% length() %>% tolower()"
         }
       ],
       "correctOptionId": "a",
-      "correctFeedback": "נכון מאוד! mutate() שומרת על כל השורות המקוריות ורק מוסיפה עמודה (שימושי למשל לחישוב סטיית כל שחקן מממוצע קבוצתו), ואילו summarise() מכווצת כל קבוצה לשורת סיכום אחת.",
-      "wrongFeedback": "הבחינו בין הפועל mutate (מוסיף עמודה, שומר על כל השורות) לבין הפועל summarise (מכווץ לשורה אחת לכל קבוצה).",
+      "correctFeedback": "מדויק! סדר ההרצה הוא מבפנים החוצה: קודם tolower(), אחר כך unique(), ולבסוף length().",
+      "wrongFeedback": "קראו את הביטוי המקונן מהפונקציה הפנימית ביותר (הקרובה ל-words) אל החיצונית ביותר.",
       "remediation": {
-        "explanation": "כלל פשוט: אם אתם רוצים טבלת סיכום קצרה (שורה לכל קבוצה) בחרו ב-summarise(); אם אתם רוצים להוסיף עמודת ממוצע קבוצתי לצד כל תצפית גולמית בחרו ב-mutate().",
-        "example": "ב-df_a נוכל מיד להוסיף diff_from_team = points - team_avg עבור כל שחקן בנפרד."
+        "explanation": "בצינור %>%, השלבים נכתבים בסדר הביצוע הכרונולוגי: קלט -> שלב 1 -> שלב 2 -> שלב 3.",
+        "example": "round(mean(sqrt(x)), 1) שקול ל-x %>% sqrt() %>% mean() %>% round(1)."
       }
     },
     {
       "id": "q51033_l5_r2",
-      "unitId": "u2",
-      "type": "self_explain",
-      "difficultyTag": "חיזוק",
-      "prompt": "במחקר מדידת זמני תגובה (במילישניות), ב-5% מהסבבים המחשב לא קלט תגובה ונרשם NA. סטודנט הפעיל replace_na(list(rt_ms = 0)) לפני שחישב את זמן התגובה הממוצע. הסבירו מדוע זו טעות מתודולוגית חמורה, לאיזה כיוון היא תטה את הממוצע, ומהי הדרך הנכונה לטפל ב-NA במקרה זה.",
-      "placeholder": "הסבירו מה משמעות 0 מילישניות, כיצד ההחלפה משפיעה על הממוצע ומה הפקודה הנכונה...",
-      "rubric": [
+      "unitId": "u1",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק slice ו-distinct",
+      "difficultyLevel": "standard",
+      "prompt": "לטבלת log_df יש 50 שורות ייחודיות. חוקר יצר טבלה חדשה: dup_df <- log_df %>% slice(c(1:50, 5, 12)) ואז הריץ clean_df <- dup_df %>% distinct(). כמה שורות יהיו ב-dup_df וב-clean_df?",
+      "options": [
         {
-          "id": "r1",
-          "label": "זיהוי ש-NA כאן מייצג מדידה חסרה ולא זמן 0 אמיתי",
-          "hintKeywords": [
-            "חסר",
-            "לא נקלט",
-            "לא אפס",
-            "מדידה",
-            "בלתי אפשרי",
-            "0"
-          ],
-          "modelPoint": "זמן תגובה של 0 מילישניות אינו אפשרי פיזיולוגית; ה-NA מייצג סבב ללא מדידה ולא תגובה מהירה במיוחד."
+          "id": "a",
+          "label": "ב-dup_df יהיו 52 שורות וב-clean_df יישארו 50 שורות."
         },
         {
-          "id": "r2",
-          "label": "הסבר כיוון ההטיה בממוצע (הורדה מלאכותית)",
-          "hintKeywords": [
-            "מוריד",
-            "מקטין",
-            "נמוך",
-            "מטה",
-            "מכנה",
-            "ממוצע"
-          ],
-          "modelPoint": "החלפת NA ב-0 משאירה את התצפיות במכנה עם ערך 0 ומורידה (מקטינה) באופן מלאכותי את הממוצע (וגם מגדילה את סטיית התקן)."
+          "id": "b",
+          "label": "ב-dup_df יהיו 52 שורות וב-clean_df יישארו 48 שורות (כי שורות 5 ו-12 נמחקות לגמרי)."
         },
         {
-          "id": "r3",
-          "label": "הצעת פתרון נכון (na.rm = TRUE או drop_na)",
-          "hintKeywords": [
-            "na.rm",
-            "drop_na",
-            "is.na",
-            "להסיר",
-            "להתעלם"
-          ],
-          "modelPoint": "יש להשתמש ב-mean(rt_ms, na.rm = TRUE) או להסיר מראש את הסבבים החסרים באמצעות drop_na(rt_ms) / filter(!is.na(rt_ms))."
+          "id": "c",
+          "label": "ב-dup_df יהיו 50 שורות כי slice() אינה מאפשרת לחזור על אותו אינדקס פעמיים."
+        },
+        {
+          "id": "d",
+          "label": "ב-dup_df יהיו 2 שורות וב-clean_df יישארו 2 שורות."
         }
       ],
-      "correctFeedback": "תשובה מצוינת! הבחנתם בין נתון חסר לבין ערך 0 אמיתי, הסברתם את ההטיה כלפי מטה והצעתם את הכלים הנכונים ב-R.",
-      "wrongFeedback": "ודאו שהסברכם כולל שלושה רכיבים: מדוע 0 אינו מייצג מדידה חסרה, איך הממוצע מוטה כלפי מטה, ומה הפקודה הנכונה (na.rm = TRUE או drop_na).",
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! slice(c(1:50, 5, 12)) יוצרת 52 שורות (עם כפילות לשורות 5 ו-12), ו-distinct() מוחקת רק את העותק הכפול ומשאירה 50 שורות ייחודיות.",
+      "wrongFeedback": "זכרו ש-distinct() משאירה מופע אחד מכל שורה כפולה — היא אינה מוחקת גם את המקור!",
       "remediation": {
-        "explanation": "כלל זהב בניתוח נתונים: replace_na(0) מתאים רק למשתני ספירה שבהם ריק פירושו אפס אירועים; במדידות רציפות כמו זמן, משקל או ציון משתמשים ב-na.rm = TRUE או drop_na().",
-        "example": "אם זמני תגובה הם c(500, 600, NA), ממוצע אמיתי הוא 550 ms, ואילו אחרי החלפה ב-0 נקבל 366.7 ms — עיוות עצום."
+        "explanation": "distinct() שומרת את ההופעה הראשונה של כל שורה ייחודית ומסירה רק עותקים חוזרים.",
+        "example": "50 שורות ייחודיות + 2 שכפולים = 52 -> distinct() מחזיר 50."
       }
     },
     {
       "id": "q51033_l5_r3",
-      "unitId": "u3",
+      "unitId": "u2",
       "type": "single_choice",
-      "difficultyTag": "חיזוק",
-      "prompt": "בידינו שתי טבלאות: valid_diff (כוללת רק 40 נבדקים שעברו סינון איכות) ו-all_accuracy (כוללת את כל 50 הנבדקים המקוריים, כולל 10 שנפסלו). רוצים לצרף לכל נבדק תקין את אחוז הדיוק שלו בלי להחזיר את 10 הנבדקים שנפסלו. איזו פקודה נכונה?",
+      "difficultyTag": "חיזוק ifelse",
+      "difficultyLevel": "standard",
+      "prompt": "בטבלת exam_df קיימת עמודה pass_flag (ערכים 1 או 0). איזו פקודה תחליף את pass_flag בעצמה במחרוזות \"Pass\" (ל-1) ו-\"Fail\" (ל-0)?",
       "options": [
         {
           "id": "a",
-          "label": "left_join(valid_diff, all_accuracy, by = \"participant_id\")"
+          "label": "exam_df <- exam_df %>% mutate(pass_flag = ifelse(pass_flag == 1, \"Pass\", \"Fail\"))"
         },
         {
           "id": "b",
-          "label": "full_join(valid_diff, all_accuracy, by = \"participant_id\")"
+          "label": "exam_df <- exam_df %>% mutate(pass_flag = ifelse(pass_flag = 1, \"Pass\", \"Fail\"))"
         },
         {
           "id": "c",
-          "label": "right_join(valid_diff, all_accuracy, by = \"participant_id\")"
+          "label": "exam_df <- exam_df %>% filter(pass_flag == 1, \"Pass\", \"Fail\")"
         },
         {
           "id": "d",
-          "label": "bind_cols(valid_diff, all_accuracy)"
+          "label": "exam_df %>% rename(pass_flag = \"Pass\")"
         }
       ],
       "correctOptionId": "a",
-      "correctFeedback": "מדויק! left_join(valid_diff, all_accuracy, by = \"participant_id\") שומרת אך ורק את 40 הנבדקים מהטבלה השמאלית (valid_diff) ומוסיפה להם את עמודות הדיוק התואמות. גם inner_join הייתה משיגה זאת, ואילו full_join ו-right_join היו מחזירות את 10 הפסולים!",
-      "wrongFeedback": "בדקו איזו טבלה קובעת אילו נבדקים נשמרים: full_join ו-right_join משאירות את כל 50 הנבדקים של all_accuracy, ו-bind_cols בכלל תיכשל כי מספר השורות שונה (40 לעומת 50)!",
+      "correctFeedback": "נכון מאוד! mutate() עם אותו שם עמודה דורסת את pass_flag, והתנאי בתוך ifelse משתמש ב-== (השוואה).",
+      "wrongFeedback": "שימו לב ל-== בתוך התנאי של ifelse ולשמירה בחזרה ל-exam_df.",
       "remediation": {
-        "explanation": "כשמצרפים טבלת מדדים מסוננת לטבלה ראשונית מלאה, תמיד שמים את הטבלה המסוננת משמאל ומשתמשים ב-left_join (או ב-inner_join), ואז מוודאים באמצעות nrow() שמספר הנבדקים נשאר 40.",
-        "example": "final_tbl <- left_join(valid_diff, all_accuracy, by = \"participant_id\"); nrow(final_tbl)  # 40"
+        "explanation": "ב-ifelse(cond, yes, no) הארגומנט הראשון הוא תנאי לוגי (עם ==, <, > וכו׳).",
+        "example": "df <- df %>% mutate(ok = ifelse(ok == 1, \"Yes\", \"No\"))."
       }
     },
     {
-      "id": "c51033_l05_u1_add_r1",
-      "unitId": "u1",
-      "type": "single_choice",
-      "difficultyTag": "חיזוק — מספר שורות אחרי קיבוץ כפול",
-      "prompt": "בטבלת מדידות יש 4 סניפים, ובכל סניף נמדדו 3 משמרות (בוקר, צהריים, ערב), 10 ימים בכל משמרת (סה״כ 120 שורות). כמה שורות יהיו בפלט של df %>% group_by(branch, shift) %>% summarise(m = mean(sales))?",
-      "options": [
-        {
-          "id": "a",
-          "label": "12 שורות (4 סניפים × 3 משמרות)."
-        },
-        {
-          "id": "b",
-          "label": "4 שורות."
-        },
-        {
-          "id": "c",
-          "label": "120 שורות."
-        },
-        {
-          "id": "d",
-          "label": "7 שורות (4 + 3)."
-        }
-      ],
-      "correctOptionId": "a",
-      "correctFeedback": "נכון! group_by(branch, shift) יוצרת קבוצה לכל צירוף סניף×משמרת (4 × 3 = 12), ו-summarise() מפיקה שורה אחת לכל צירוף.",
-      "wrongFeedback": "רמז: כמה צירופים ייחודיים קיימים בין 4 סניפים ל-3 משמרות?",
-      "remediation": {
-        "explanation": "מספר השורות ב-summarise() הוא מספר הצירופים הייחודיים של משתני ה-group_by().",
-        "example": "4 × 3 = 12 צירופים -> 12 שורות סיכום."
-      }
-    },
-    {
-      "id": "c51033_l05_u1_add_r2",
-      "unitId": "u1",
+      "id": "q51033_l5_r4",
+      "unitId": "u2",
       "type": "true_false",
-      "difficultyTag": "חיזוק — ממוצע בעמודת 0/1",
-      "prompt": "אם בעמודת correct יש רק ערכי 0 ו-1 (ללא NA), אז mean(correct) * 100 מחשב את אחוז התשובות הנכונות בטווח 0 עד 100.",
+      "difficultyTag": "חיזוק arrange",
+      "difficultyLevel": "standard",
+      "prompt": "קבעו האם הטענה הבאה נכונה או לא נכון:\nהפעלת df %>% arrange(city) על עמודת מחרוזות city מסדרת את השורות לפי סדר האלף-בית (A עד Z), והוספת desc(city) הופכת לסדר אלף-בית הפוך (Z עד A).",
       "correctAnswer": "true",
-      "correctFeedback": "מדויק! ממוצע של 0/1 הוא הפרופורציה (0–1), וכפל ב-100 ממיר לאחוז (0–100).",
-      "wrongFeedback": "רמז: בדקו על דוגמה קטנה: c(1, 1, 0, 0) — הממוצע הוא 0.5, וכפול 100 הוא 50%.",
+      "correctFeedback": "נכון! arrange() ממיינת עמודות מספריות מהקטן לגדול ועמודות טקסט לפי א״ב, ו-desc() הופכת את הסדר בשני המקרים.",
+      "wrongFeedback": "arrange() פועלת גם על מספרים וגם על מחרוזות (סדר מילוני / אלף-בית).",
       "remediation": {
-        "explanation": "זוהי השיטה הסטנדרטית ב-R לחישוב אחוז דיוק לפי נבדק בתוך summarise().",
-        "example": "summarise(acc_pct = mean(is_correct, na.rm = TRUE) * 100)"
+        "explanation": "למיון רב-רמתי כותבים arrange(city, desc(score)) — קודם א״ב לפי עיר ואז מהציון הגבוה לנמוך.",
+        "example": "arrange(df, desc(name)) מציב שמות המתחילים ב-Z בראש הטבלה."
       }
     },
     {
-      "id": "c51033_l05_u2_add_r1",
-      "unitId": "u2",
-      "type": "single_choice",
-      "difficultyTag": "חיזוק — מה מחזיר x == NA?",
-      "prompt": "מה מחזיר הביטוי NA == NA בקונסול של R?",
-      "options": [
-        {
-          "id": "a",
-          "label": "NA"
-        },
-        {
-          "id": "b",
-          "label": "TRUE"
-        },
-        {
-          "id": "c",
-          "label": "FALSE"
-        },
-        {
-          "id": "d",
-          "label": "0"
-        }
-      ],
-      "correctOptionId": "a",
-      "correctFeedback": "נכון! שני ערכים לא ידועים עשויים להיות שונים במציאות, ולכן R משיבה NA ('לא ידוע').",
-      "wrongFeedback": "רמז: אם גיל של שני אנשים לא ידוע, האם אפשר לדעת אם הם באותו גיל?",
-      "remediation": {
-        "explanation": "לעולם לא בודקים NA עם == או !=; משתמשים תמיד בפונקציה is.na().",
-        "example": "is.na(NA) מחזירה TRUE."
-      }
-    },
-    {
-      "id": "c51033_l05_u2_add_r2",
-      "unitId": "u2",
-      "type": "fill_blank",
-      "difficultyTag": "חיזוק — הסרת NA לעומת החלפה ב-tidyr",
-      "prompt": "השלימו: שורה 1 מסירה שורות שבהן rt_ms חסר, ושורה 2 מחליפה NA בעמודת late_fees באפס:",
-      "templateParts": [
-        {
-          "type": "text",
-          "value": "clean1 <- df %>% "
-        },
-        {
-          "type": "select",
-          "id": "b1",
-          "options": [
-            "בחרו...",
-            "drop_na",
-            "replace_na",
-            "is.na"
-          ],
-          "expected": "drop_na",
-          "ariaLabel": "הסרת שורות עם NA"
-        },
-        {
-          "type": "text",
-          "value": "(rt_ms)\nclean2 <- df %>% "
-        },
-        {
-          "type": "select",
-          "id": "b2",
-          "options": [
-            "בחרו...",
-            "replace_na",
-            "drop_na",
-            "na.rm"
-          ],
-          "expected": "replace_na",
-          "ariaLabel": "החלפת NA"
-        },
-        {
-          "type": "text",
-          "value": "(list(late_fees = 0))"
-        }
-      ],
-      "correctFeedback": "מדויק! drop_na(col) מסירה שורות עם NA באותה עמודה, ו-replace_na(list(col = 0)) מחליפה בה את ה-NA ב-0.",
-      "wrongFeedback": "רמז: drop = להסיר שורה, replace = להחליף ערך.",
-      "remediation": {
-        "explanation": "drop_na() משמשת למדידות שאבדו; replace_na() משמשת רק כשחסר משמעו ערך קבוע אמיתי (כמו 0).",
-        "example": "שימו לב ש-replace_na() מקבלת list(col_name = value) כאשר עובדים על טבלה."
-      }
-    },
-    {
-      "id": "c51033_l05_u3_add_r1",
+      "id": "q51033_l5_r5",
       "unitId": "u3",
       "type": "single_choice",
-      "difficultyTag": "חיזוק — inner_join לעומת full_join",
-      "prompt": "בטבלה A מופיעים המזהים 1, 2, 3 ובטבלה B מופיעים המזהים 2, 3, 4. אילו מזהים יופיעו בתוצאה של inner_join(A, B, by = \"id\")?",
+      "difficultyTag": "חיזוק n() ו-group_by",
+      "difficultyLevel": "advanced",
+      "prompt": "בטבלת מחקר יש 30 נבדקים, וכל נבדק ביצע 40 סבבים תחת 2 תנאים (20 תואמים, 20 לא תואמים). כמה שורות יהיו בטבלה שתיווצר מהקוד:\ndf %>% group_by(subj_id, condition) %>% summarise(n_trials = n(), avg_rt = mean(rt))",
       "options": [
         {
           "id": "a",
-          "label": "רק המזהים המשותפים לשתי הטבלאות: 2 ו-3."
+          "label": "60 שורות (שורה אחת לכל צירוף של נבדק × תנאי, ובכל שורה n_trials = 20)"
         },
         {
           "id": "b",
-          "label": "כל המזהים משתי הטבלאות: 1, 2, 3 ו-4."
+          "label": "30 שורות (שורה אחת לכל נבדק, ובכל שורה n_trials = 40)"
         },
         {
           "id": "c",
-          "label": "המזהים של A בלבד: 1, 2 ו-3."
+          "label": "1,200 שורות (אותו מספר שורות כמו בטבלה המקורית)"
         },
         {
           "id": "d",
-          "label": "רק המזהים הייחודיים: 1 ו-4."
+          "label": "2 שורות (שורה אחת לכל תנאי בלבד)"
         }
       ],
       "correctOptionId": "a",
-      "correctFeedback": "נכון! inner_join() שומרת אך ורק את החיתוך — מזהים הקיימים בשתי הטבלאות יחד.",
-      "wrongFeedback": "רמז: inner = פנימי (חיתוך משותף); full = מלא (איחוד הכול); left = כל המזהים מהשמאלית.",
+      "correctFeedback": "מדויק! קיבוץ לפי שני משתנים יוצר שורה לכל צירוף ייחודי: 30 נבדקים × 2 תנאים = 60 שורות, ו-n() בכל צירוף היא 20 סבבים.",
+      "wrongFeedback": "הכפילו את מספר הרמות של משתנה הקיבוץ הראשון (30) במספר הרמות של השני (2).",
       "remediation": {
-        "explanation": "inner_join -> חיתוך (2, 3); left_join -> כל A (1, 2, 3); right_join -> כל B (2, 3, 4); full_join -> איחוד (1, 2, 3, 4).",
-        "example": "ב-left/right/full_join, מזהים ללא התאמה מקבלים NA בעמודות הטבלה השנייה."
+        "explanation": "group_by(a, b) %>% summarise(...) יוצרת בדיוק שורה אחת לכל זוג (a, b) המופיע בנתונים.",
+        "example": "20 נבדקים × 3 מועדי מדידה = 60 שורות בטבלת הסיכום."
       }
     },
     {
-      "id": "c51033_l05_u3_add_r2",
+      "id": "q51033_l5_r6",
       "unitId": "u3",
+      "type": "calculation",
+      "difficultyTag": "חיזוק sum(is.na())",
+      "difficultyLevel": "advanced",
+      "prompt": "בוקטור הקליניקה waits <- c(12, NA, 18, NA, 15, NA) של 6 מטופלים, מה יחזירו שלושת הביטויים הבאים:\n1. sum(is.na(waits))\n2. sum(!is.na(waits))\n3. mean(is.na(waits)) * 100",
+      "fields": [
+        {
+          "id": "na_cnt",
+          "label": "sum(is.na(waits))",
+          "expected": 3,
+          "tolerance": 0,
+          "unit": "ערכים חסרים"
+        },
+        {
+          "id": "ok_cnt",
+          "label": "sum(!is.na(waits))",
+          "expected": 3,
+          "tolerance": 0,
+          "unit": "ערכים תקינים"
+        },
+        {
+          "id": "na_pct",
+          "label": "mean(is.na(waits)) * 100 (אחוז הערכים החסרים)",
+          "expected": 50,
+          "tolerance": 0.1,
+          "unit": "%",
+          "trapChecks": [
+            {
+              "value": 0.5,
+              "tolerance": 0.01,
+              "message": "0.5 היא הפרופורציה — שכחתם לכפול ב-100 כדי לקבל 50%."
+            }
+          ]
+        }
+      ],
+      "correctFeedback": "מעולה! 3 מתוך 6 הם NA, 3 תקינים, ואחוז ה-NA הוא 3/6 * 100 = 50%.",
+      "wrongFeedback": "ספרו כמה NA קיימים מתוך 6 איברים, וכמה אינם NA (!is.na), ואז חלקו ב-6 וכפלו ב-100.",
+      "remediation": {
+        "explanation": "is.na() מחזירה TRUE/FALSE; sum() סופרת את מספר ה-TRUE ו-mean()*100 מחשבת את אחוז ה-TRUE.",
+        "example": "עבור c(1, NA, 3, 4): sum(is.na) = 1, mean(is.na)*100 = 25%."
+      }
+    },
+    {
+      "id": "q51033_l5_r7",
+      "unitId": "u4",
       "type": "single_choice",
-      "difficultyTag": "חיזוק — מטרת pivot_wider() בחישוב הפרש תוך-נבדקי",
-      "prompt": "מדוע ממירים טבלת סיכום ארוכה (עמודות: pid, cond, mean_rt) לפורמט רחב עם pivot_wider() לפני חישוב הפרש בין שני תנאים לכל נבדק?",
+      "difficultyTag": "חיזוק pivot_wider ו-NA",
+      "difficultyLevel": "advanced",
+      "prompt": "בטבלה ארוכה יש ציוני מבחנים ב-2 מועדים (T1 ו-T2) עבור 3 נבדקים, אך לנבדק 2 קיימת שורה רק ל-T1 (אין לו שורה ל-T2). מה יקרה כשנריץ pivot_wider(names_from = time, values_from = score)?",
       "options": [
         {
           "id": "a",
-          "label": "כדי שערכי שני התנאים של אותו נבדק ישבו בשתי עמודות באותה שורה, ואז אפשר לחשב mutate(diff = condB - condA)."
+          "label": "תיווצר טבלה בת 3 שורות ועמודות T1, T2, ובשורה של נבדק 2 תחת העמודה T2 יופיע הערך NA."
         },
         {
           "id": "b",
-          "label": "כי ggplot2 אינה תומכת בשום טבלה בפורמט ארוך."
+          "label": "pivot_wider() תזרוק שגיאה כי לא כל הנבדקים מכילים את שני המועדים."
         },
         {
           "id": "c",
-          "label": "כי pivot_wider() מסירה אוטומטית את כל הנבדקים שדיוקם נמוך."
+          "label": "נבדק 2 יימחק אוטומטית מהטבלה הרחבה."
         },
         {
           "id": "d",
-          "label": "כי mutate() אינה יכולה לעבוד על טבלאות עם פחות מ-10 עמודות."
+          "label": "במקום T2 של נבדק 2 יופיע אוטומטית הערך 0."
         }
       ],
       "correctOptionId": "a",
-      "correctFeedback": "מדויק! כשלכל תנאי יש עמודה משלו באותה שורה, חישוב ההפרש בין התנאים הופך לשורת mutate() פשוטה וברורה.",
-      "wrongFeedback": "רמז: איך מחסרים בין תנאי B לתנאי A עבור אותו נבדק באמצעות mutate()?",
+      "correctFeedback": "מדויק! pivot_wider() משמרת את כל הנבדקים וממלאת NA בכל צירוף (נבדק × קטגוריה) שחסר בטבלה הארוכה.",
+      "wrongFeedback": "חשבו מה קורה כשעמודה חדשה (T2) נוצרת אבל לנבדק אחד אין עבורה מדידה בטבלה הארוכה — R מסמנת חסר ב-NA (לעולם לא ב-0 בלי הוראה מפורשת!).",
       "remediation": {
-        "explanation": "בפורמט ארוך שני התנאים יושבים בשתי שורות נפרדות; pivot_wider() מעבירה אותם לשתי עמודות באותה שורה.",
-        "example": "זוהי אבן יסוד בניתוח מערכים תוך-נבדקיים ב-R."
+        "explanation": "ערכי NA שנוצרים ב-pivot_wider משקפים במדויק מדידות חסרות — ובהמשך יש לזכור להשתמש ב-na.rm = TRUE כשמסכמים הפרשים.",
+        "example": "נבדק 2: T1 = 80, T2 = NA -> T2 - T1 = NA."
+      }
+    },
+    {
+      "id": "q51033_l5_r8",
+      "unitId": "u4",
+      "type": "single_choice",
+      "difficultyTag": "חיזוק bind_rows לעומת bind_cols",
+      "difficultyLevel": "standard",
+      "prompt": "חוקרת אספה נתונים של 20 נבדקים במעבדה בירושלים (df_jlm עם 4 עמודות) ועוד 25 נבדקים מאותו ניסוי במעבדה בחיפה (df_hfa עם אותן 4 עמודות בדיוק). כיצד עליה לאחד את שתי הטבלאות לטבלה אחת בת 45 שורות ו-4 עמודות?",
+      "options": [
+        {
+          "id": "a",
+          "label": "bind_rows(df_jlm, df_hfa)"
+        },
+        {
+          "id": "b",
+          "label": "bind_cols(df_jlm, df_hfa)"
+        },
+        {
+          "id": "c",
+          "label": "inner_join(df_jlm, df_hfa, by = \"id\")"
+        },
+        {
+          "id": "d",
+          "label": "pivot_longer(df_jlm, df_hfa)"
+        }
+      ],
+      "correctOptionId": "a",
+      "correctFeedback": "נכון! כאשר יש אותן עמודות ותצפיות (נבדקים) שונות, מדביקים שורות זו מתחת לזו עם bind_rows().",
+      "wrongFeedback": "bind_cols() מדביקה עמודות זו לצד זו (ודורשת מספר שורות זהה!), ואילו כאן רוצים להוסיף 25 שורות מתחת ל-20 שורות.",
+      "remediation": {
+        "explanation": "bind_rows() מאחדת טבלאות אנכית (מגדילה את מספר השורות); bind_cols() מאחדת אופקית (מגדילה את מספר העמודות).",
+        "example": "20 שורות + 25 שורות עם bind_rows() -> טבלה בת 45 שורות."
       }
     }
-  ],
-  "sourceVerificationStatus": "local_or_synthetic"
+  ]
 }

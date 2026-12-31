@@ -112,7 +112,8 @@
           "remediation": {
             "explanation": "בפייתון, {1, 2} הוא set, {'a': 1} הוא dict, ו-{} ללא איברים מוגדר תמיד כ-dict ריק. ליצירת set ריק כותבים set().",
             "example": "אם ננסה {}.add(1) נקבל שגיאה, בעוד s = set(); s.add(1) יצליח וייצור {1}."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l7_q2",
@@ -155,7 +156,8 @@
           "remediation": {
             "explanation": "המרה ל-set שומרת מופע אחד בלבד מכל איבר. מ-7 התווים של 'balloon' נותרים 5 תווים ייחודיים: {'b', 'a', 'l', 'o', 'n'}.",
             "example": "למילה 'coffee' (6 תווים) יש 4 תווים ייחודיים: set('coffee') == {'c', 'o', 'f', 'e'}."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u1_add_c1",
@@ -191,7 +193,8 @@
           "remediation": {
             "explanation": "אחד השימושים הנפוצים ביותר ב-set הוא ספירת איברים ייחודיים באוסף בשורה אחת: len(set(items)).",
             "example": "עבור 'balloon': set('balloon') היא {'b','a','l','o','n'} ואורכה 5."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u1_add_c2",
@@ -222,7 +225,8 @@
           "remediation": {
             "explanation": "ליצירת קבוצה ריקה חובה לכתוב s = set(); סוגריים מסולסלים ריקים {} מוגדרים בפייתון כמילון ריק.",
             "example": "s = set(); s.add(10) עובד תקין ויוצר {10}."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u1_add_c3",
@@ -278,7 +282,8 @@
             "explanation": "המרת רשימה ל-set אינה משנה את הרשימה המקורית nums, ושומרת בקבוצה u רק ערך אחד מכל כפילות.",
             "example": "בדיקת 7 in u פועלת על קבוצה במהירות רבה ומחזירה True."
           },
-          "codeBlock": "nums = [4, 2, 4, 7, 2, 9, 7]\nu = set(nums)\nprint(len(nums), len(u), 7 in u)"
+          "codeBlock": "nums = [4, 2, 4, 7, 2, 9, 7]\nu = set(nums)\nprint(len(nums), len(u), 7 in u)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u1_add_c4",
@@ -325,7 +330,8 @@
             "example": "כדי לגשת לאיברים לפי אינדקס ממירים קודם לרשימה: list(s) או sorted(s)."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -402,7 +408,8 @@
           "remediation": {
             "explanation": "איבר בקבוצה חייב להיות בלתי ניתן לשינוי באופן מלא (hashable). לכן int, float, str ו-tuple של immutables מותרים, בעוד list, set, dict ו-tuple המכיל list אסורים.",
             "example": "s.add((3, 'a')) מצליח, אך s.add(([3], 'a')) זורק TypeError: unhashable type: 'list'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l7_q4",
@@ -452,7 +459,8 @@
           "remediation": {
             "explanation": "נבחר ב-discard כשרוצים 'לוודא שאיבר איננו בקבוצה' בלי לחשוש מקריסה, וב-remove כשאי-המצאות האיבר מעידה על באג שרוצים לתפוס. לגבי איברים: קבוצות מאחסנות איברים לפי ערך קבוע (hash), ולכן רק אובייקטים immutable מותרים.",
             "example": "במקום להוסיף [1, 2] לקבוצה, ממירים קודם לרשומה: s.add(tuple([1, 2]))."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u2_add_c1",
@@ -510,7 +518,8 @@
             "explanation": "לאחר כל הפעולות הקבוצה s היא {20, 30}: אורכה 2, 10 כבר אינו בה, ו-30 נמצא בה.",
             "example": "אילו כתבנו s.remove(99) במקום s.discard(99), הייתה נזרקת KeyError."
           },
-          "codeBlock": "s = {10, 20}\ns.add(20)\ns.add(30)\ns.discard(99)\ns.remove(10)\nprint(len(s), 10 in s, 30 in s)"
+          "codeBlock": "s = {10, 20}\ns.add(20)\ns.add(30)\ns.discard(99)\ns.remove(10)\nprint(len(s), 10 in s, 30 in s)",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l07_u2_add_c2",
@@ -541,7 +550,8 @@
           "remediation": {
             "explanation": "s.remove(x) זורקת KeyError כאשר x לא קיים בקבוצה. s.add(x) זורקת TypeError כאשר x הוא אובייקט mutable (כגון list, set או dict).",
             "example": "כדי למחוק בלי סיכון לשגיאה משתמשים ב-discard(), וכדי להוסיף רצף ממירים ל-tuple."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u2_add_c3",
@@ -572,7 +582,8 @@
           "remediation": {
             "explanation": "discard(x) אידיאלית כשמוחקים סדרת מועמדים שעשויים שלא להיות בקבוצה.",
             "example": "אפשר גם לכתוב sorted(set(items) - set(to_remove)) — שקול ונקי!"
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u2_add_c4",
@@ -661,7 +672,8 @@
           "remediation": {
             "explanation": "הבחנה זו מסבירה מדוע s.add(5) חוקית אך s.add([5]) זורקת TypeError.",
             "example": "רשומה טהורה כמו (1, 2) מותרת כאיבר בקבוצה, אך ([1], 2) אסורה."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -747,7 +759,8 @@
           "remediation": {
             "explanation": "איחוד | מחבר הכול, חיתוך & שומר רק משותפים ({3}), הפרש A - B מוריד מ-A את איברי B ({1, 2}), והפרש סימטרי ^ שומר הכול פרט למשותפים ({1, 2, 4, 5}).",
             "example": "עבור X = {'a', 'b'} ו-Y = {'b', 'c'}: X&Y={'b'}, X|Y={'a','b','c'}, X-Y={'a'}, X^Y={'a','c'}."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l7_q6",
@@ -801,7 +814,8 @@
           "remediation": {
             "explanation": "לשתי מילים שהן אנגרמות (אותן אותיות בסדר שונה) יש קבוצות אותיות זהות ולכן הפרשן הוא קבוצה ריקה (אורך 0). ב-'orange' חסרה 'd' ובמקומה יש 'o', לכן 5 משותפות ו-1 בהפרש.",
             "example": "למילים 'listen' ו-'silent' יש set זהה, ולכן len(set('listen') - set('silent')) == 0."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u3_add_c1",
@@ -832,7 +846,8 @@
           "remediation": {
             "explanation": "מתודות הקבוצה (כגון A.union(seq) ו-A.difference(seq)) ממירות את הארגומנט אוטומטית ומקבלות גם list, tuple או str, בניגוד לאופרטורים.",
             "example": "{'a', 'b', 'c'}.difference('bd') מחזיר {'a', 'c'}, אך {'a', 'b', 'c'} - 'bd' זורק TypeError."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l07_u3_add_c2",
@@ -886,7 +901,8 @@
             "explanation": "הפרש A - B מכיל את איברי A שאינם ב-B; B - A מכיל את איברי B שאינם ב-A. שתי הפעולות משאירות את A ו-B ללא שינוי.",
             "example": "עבור {1, 2} ו-{2, 3, 4}: A - B הוא {1} (אורך 1), ו-B - A הוא {3, 4} (אורך 2)."
           },
-          "codeBlock": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6, 7}\nC = A - B\nD = B - A\nprint(len(C), len(D), len(A))"
+          "codeBlock": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6, 7}\nC = A - B\nD = B - A\nprint(len(C), len(D), len(A))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u3_add_c3",
@@ -922,7 +938,8 @@
           "remediation": {
             "explanation": "ההפרש הסימטרי A ^ B מחזיר בדיוק את האיברים ששייכים ל-A או ל-B אך לא לחיתוך A & B.",
             "example": "עבור 'cat' ו-'car': {'c','a','t'} ^ {'c','a','r'} == {'r', 't'}."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u3_add_c4",
@@ -966,6 +983,74 @@
           "remediation": {
             "explanation": "הפרש סימטרי X ^ Y שקול מתמטית הן ל-(X | Y) - (X & Y) והן ל-(X - Y) | (Y - X).",
             "example": "האיבר המשותף 3 מוסר בשלושתם, ונותרים רק האיברים הייחודיים לכל קבוצה: {1, 2, 4}."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l07_u3_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב פעולות קבוצות ומלכודת bool/int",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר פעולות הקבוצות (הפרש, הפרש סימטרי) ואחר קבוצת הערכים המעורבים (int, float, bool, str) בקטע הקוד הבא. השלימו את ארבעת הערכים המודפסים:",
+          "codeBlock": "s1 = set(\"abracadabra\")\ns2 = set(\"alacazam\")\ndiff = s1 - s2\nsym = s1 ^ s2\nmixed = {1, True, 1.0, 0, False, \"1\"}\nprint(len(diff), len(sym), len(mixed), \"\".join(sorted(diff)))",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "len(diff) = "
+            },
+            {
+              "type": "input",
+              "id": "ld",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(diff)"
+            },
+            {
+              "type": "text",
+              "value": " , len(sym) = "
+            },
+            {
+              "type": "input",
+              "id": "ls",
+              "placeholder": "מספר",
+              "expected": "6",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(sym)"
+            },
+            {
+              "type": "text",
+              "value": " , len(mixed) = "
+            },
+            {
+              "type": "input",
+              "id": "lm",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "len(mixed)"
+            },
+            {
+              "type": "text",
+              "value": " , \"\".join(sorted(diff)) = "
+            },
+            {
+              "type": "input",
+              "id": "sd",
+              "placeholder": "מחרוזת ללא מירכאות",
+              "expected": "bdr",
+              "numeric": false,
+              "ariaLabel": "מחרוזת diff ממוינת"
+            }
+          ],
+          "correctFeedback": "מצוין! s1={'a','b','r','c','d'} ו-s2={'a','l','c','z','m'}, לכן diff=s1-s2={'b','d','r'} (אורך 3, ממוין 'bdr'), ו-sym=s1^s2={'b','d','r','l','m','z'} (אורך 6). וב-mixed: מאחר ש-1 == True == 1.0 וגם 0 == False בפייתון, נותרים רק 3 איברים ייחודיים ({1, 0, '1'})!",
+          "wrongFeedback": "בדקו שתי נקודות מפתח: (1) ההפרש הסימטרי s1 ^ s2 כולל איברים הנמצאים בדיוק באחת משתי הקבוצות (ללא 'a' ו-'c' המשותפות -> 6 איברים); (2) בקבוצה בפייתון איברים השווים ב-== ובעלי אותו hash מתאחדים לאיבר אחד: 1 == True == 1.0, ו-0 == False, אך '1' (מחרוזת) שונה מ-1!",
+          "remediation": {
+            "explanation": "בפייתון bool היא תת-מחלקה של int כך ש-True == 1 ו-False == 0 (וגם hash(True) == hash(1) == hash(1.0)), ולכן בקבוצה {1, True, 1.0} נשמר איבר אחד בלבד. לעומת זאת '1' == 1 הוא False.",
+            "example": "len({0, False, 0.0, '0'}) == 2 כי 0, False ו-0.0 שווים זה לזה ו-'0' שונה מהם."
           }
         }
       ]
@@ -1030,7 +1115,8 @@
           "remediation": {
             "explanation": "A < B דורש שכל איבר ב-A נמצא ב-B וגם שב-B יש לפחות איבר אחד נוסף שאינו ב-A. לכן קבוצה לעולם אינה חלקית ממש לעצמה.",
             "example": "{1, 2} < {1, 2} הוא False, בעוד {1, 2} <= {1, 2} הוא True."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l7_q8",
@@ -1066,7 +1152,8 @@
           "remediation": {
             "explanation": "req <= w_set בודק שכל האותיות ב-req מופיעות במילה w (כולל מקרה של שוויון או req ריקה). התנאי len(w_set & forb) == 0 (או not (w_set & forb)) מבטיח שאף אות אסורה אינה מופיעה ב-w.",
             "example": "עבור w='stone', req={'s','t'}, forb={'a','m'}: {'s','t'} <= {'s','t','o','n','e'} הוא True, ו-{'s','t','o','n','e'} & {'a','m'} היא קבוצה ריקה."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l7_q9",
@@ -1098,7 +1185,8 @@
           "remediation": {
             "explanation": "string.ascii_lowercase מכיל את כל 26 אותיות ה-a..z. החסרת 6 אותיות ייחודיות (a..f) משאירה 26 - 6 = 20 אותיות.",
             "example": "אילו היינו משתמשים ב-string.ascii_letters (52 אותיות), ההפרש היה באורך 52 - 6 = 46."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u4_add_c1",
@@ -1129,7 +1217,8 @@
           "remediation": {
             "explanation": "A < B מחזיר True רק אם כל איברי A נמצאים ב-B וגם ל-B יש לפחות איבר נוסף. כיוון ש-9 אינו ב-{1, 2, 3}, התוצאה היא False.",
             "example": "לעומת זאת {2} < {1, 2, 3} מחזיר True כי 2 אכן נמצא ב-{1, 2, 3}."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u4_add_c2",
@@ -1204,7 +1293,8 @@
             "explanation": "שתי קבוצות שוות אם יש להן בדיוק אותם איברים בלי קשר לסדר, ובמודול string הקבוע ascii_lowercase כולל רק a..z ואילו ascii_letters כולל גם A..Z.",
             "example": "'a' in string.ascii_lowercase הוא True, ו-'A' in string.ascii_lowercase הוא False."
           },
-          "codeBlock": "import string\nprint({3, 1} == {1, 3}, {1, 2} <= {1, 2, 3}, 'M' in string.ascii_lowercase, 'M' in string.ascii_letters)"
+          "codeBlock": "import string\nprint({3, 1} == {1, 3}, {1, 2} <= {1, 2, 3}, 'M' in string.ascii_lowercase, 'M' in string.ascii_letters)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u4_add_c3",
@@ -1240,7 +1330,8 @@
           "remediation": {
             "explanation": "הפרש קבוצות מסיר אוטומטית כל אות שמופיעה ב-text.lower() (ומתעלם מרווחים, ספרות וסימנים שאינם ב-ascii_lowercase).",
             "example": "עבור 'a'..'w': ההפרש הוא {'x', 'y', 'z'}, ו-''.join(sorted(...)) מחזיר 'xyz'."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l07_u4_add_c4",
@@ -1292,6 +1383,49 @@
           "remediation": {
             "explanation": "הכלה (<=) מאשרת גם שוויון קבוצות (כמו אנגרמות או מילה שכל אותיותיה כבר ידועות), בעוד הכלה ממש (<) פוסלת מקרה זה.",
             "example": "עבור word='stop' ו-required=set('pots'): required <= set(word) הוא True, אך required < set(word) הוא False."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l07_u4_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — פנגרמה וקבוצות",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה missing_alphabet_letters(text) המקבלת מחרוזת text, ומחזירה מחרוזת ממוינת אלפביתית של כל האותיות האנגליות הקטנות (a–z) שחסרות ב-text (ללא רגישות לרישיות; יש להתעלם מספרות, רווחים וסימני פיסוק). אם כל 26 האותיות מופיעות (פנגרמה), החזירו מחרוזת ריקה \"\".",
+          "starterCode": "import string\n\ndef missing_alphabet_letters(text):\n    # השתמשו ב-set(string.ascii_lowercase) ובהפרש קבוצות מול אותיות text.lower()\n    pass\n",
+          "testCases": [
+            {
+              "label": "פנגרמה מלאה עם אותיות גדולות ופיסוק",
+              "expr": "missing_alphabet_letters('The Quick Brown Fox Jumps Over The Lazy Dog!')",
+              "expected": "''"
+            },
+            {
+              "label": "חסרות שתי אותיות בלבד (m ו-q)",
+              "expr": "missing_alphabet_letters('ABCDEFGHIJKLNOPRSTUVWXYZ 12345')",
+              "expected": "'mq'"
+            },
+            {
+              "label": "מחרוזת רגילה עם ספרות ופיסוק",
+              "expr": "missing_alphabet_letters('Hello, World! 2025')",
+              "expected": "'abcfgijkmnpqstuvxyz'"
+            },
+            {
+              "label": "מחרוזת ריקה (חסרות כל 26 האותיות)",
+              "expr": "missing_alphabet_letters('')",
+              "expected": "'abcdefghijklmnopqrstuvwxyz'"
+            },
+            {
+              "label": "תווים לא-אלפביתיים בלבד",
+              "expr": "missing_alphabet_letters('12345 !@#$%')",
+              "expected": "'abcdefghijklmnopqrstuvwxyz'"
+            }
+          ],
+          "solutionHint": "חשבו missing = set(string.ascii_lowercase) - set(text.lower()). מאחר שמחסירים מתוך ascii_lowercase, ספרות ופיסוק שב-text מתבטלים אוטומטית! לסיום החזירו ''.join(sorted(missing)).",
+          "correctFeedback": "אלגנטי וחד! הפרש הקבוצות set(string.ascii_lowercase) - set(text.lower()) מתעלם אוטומטית מתווים שאינם אותיות ומטפל בכל מקרי הקצה בשורה אחת.",
+          "wrongFeedback": "שימו לב לכיוון ההפרש: צריך alphabet - present (ולא present - alphabet!). בנוסף, קבוצה אינה ממוינת ולכן חובה להפעיל sorted(...) לפני ''.join(...).",
+          "remediation": {
+            "explanation": "הפרש הקבוצות A - B משאיר רק איברים שנמצאים ב-A ואינם ב-B; איברים מיותרים ב-B שאינם ב-A (כמו פיסוק או ספרות) אינם משפיעים על התוצאה כלל.",
+            "example": "set('abc') - set('a1!B'.lower()) == {'c'} -> ''.join(sorted(...)) == 'c'."
           }
         }
       ]
@@ -1328,7 +1462,8 @@
       "remediation": {
         "explanation": "כיוון שאין סדר אינדקסים מוגדר בקבוצה, האופרטור [] אינו מוגדר עליה כלל (ולכן זו TypeError, לא IndexError).",
         "example": "כדי לעבור על איברי קבוצה משתמשים בלולאת for x in s: או ממירים לרשימה list(s)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l7_r2",
@@ -1342,7 +1477,8 @@
       "remediation": {
         "explanation": "בשונה מרשימה (שבה remove(5) מוחק רק את המופע הראשון), בקבוצה אין כפילויות כלל, לכן לאחר remove(5) מובטח ש-5 not in s.",
         "example": "אם s = {5, 8} ונקרא s.remove(5), נקבל {8}, וקריאה נוספת s.remove(5) תזרוק KeyError."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l7_r3",
@@ -1397,7 +1533,8 @@
       "remediation": {
         "explanation": "מתקיים תמיד: |A ^ B| = |A | B| - |A & B|. כאן 5 - 2 = 3 איברים ({1, 2, 5}).",
         "example": "עבור {10, 20} ו-{20, 30}: איחוד באורך 3, חיתוך באורך 1, והפרש סימטרי באורך 2."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l7_r4",
@@ -1429,7 +1566,8 @@
       "remediation": {
         "explanation": "string.ascii_letters הוא שרשור של ascii_lowercase ('a'..'z') ו-ascii_uppercase ('A'..'Z'), ולכן אורכו 26 + 26 = 52.",
         "example": "'a' in string.ascii_letters וגם 'Z' in string.ascii_letters מחזירים True, אך '5' in string.ascii_letters מחזיר False."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u1_add_r1",
@@ -1443,7 +1581,8 @@
         "explanation": "אפשר לסרוק קבוצה בלולאת for, לבדוק שייכות עם in ולחשב את גודלה עם len(s), אך לא לגשת לפי מיקום s[i].",
         "example": "for ch in set('abc'): print(ch) מדפיס את שלוש האותיות."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u1_add_r2",
@@ -1475,7 +1614,8 @@
         "explanation": "קבוצה מסירה רק כפילויות של ערכים שווים. שלושת המופעים של 1 מצטמצמים לאחד, אך '1' הוא ערך נפרד -> אורך 2.",
         "example": "1 == '1' הוא False, ולכן len({1, '1'}) == 2."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u2_add_r1",
@@ -1489,7 +1629,8 @@
         "explanation": "s.discard(x) מוחקת את x אם קיים, ואם אינו קיים היא מסיימת בשקט ללא שגיאה.",
         "example": "s = {'a'}; s.discard('z') משאיר את s שווה {'a'} ללא שגיאה."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u2_add_r2",
@@ -1521,7 +1662,8 @@
         "explanation": "רשימות (pair, [tuple(pair)]) וקבוצות ({3, 4}) הן mutable וזורקות TypeError בהוספה ל-set; tuple של מספרים (3, 4) חוקי.",
         "example": "s = set(); s.add(tuple([3, 4])) -> {(3, 4)}."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u3_add_r1",
@@ -1535,7 +1677,8 @@
         "explanation": "רק אם A == B אז A - B == B - A == set(). בכל מקרה אחר הקבוצות שונות (לעומת |, & ו-^ שהם סימטריים!).",
         "example": "{1, 2} - {2, 3} == {1}, בעוד {2, 3} - {1, 2} == {3}."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u3_add_r2",
@@ -1567,7 +1710,8 @@
         "explanation": "המתודות union, intersection ו-difference גמישות יותר מהאופרטורים ויכולות לקבל list, tuple או str ישירות.",
         "example": "{'x', 'y'}.union(['y', 'z']) מחזיר {'x', 'y', 'z'}."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u4_add_r1",
@@ -1581,7 +1725,8 @@
         "explanation": "להשוואת גודל כותבים len(A) < len(B); הכתיבה A < B בודקת האם A היא תת-קבוצה ממש של B.",
         "example": "{7} < {1, 2, 3, 4} הוא False, בעוד len({7}) < len({1, 2, 3, 4}) הוא True."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l07_u4_add_r2",
@@ -1613,7 +1758,8 @@
         "explanation": "לכל שתי קבוצות שוות (A == B), מתקיים A < B == False ו-A <= B == True.",
         "example": "לכן בסינון מילים עם אותיות חובה משתמשים תמיד ב-req <= set(word)."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

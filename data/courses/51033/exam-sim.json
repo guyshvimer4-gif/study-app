@@ -1,0 +1,1059 @@
+{
+  "courseId": "51033",
+  "structureSource": "no_past_exams_fallback",
+  "durationMinutes": 90,
+  "totalPoints": 100,
+  "structureSummary": "לקורס 51033 (יישום ותכנות ב-R) אין תיקיית מבחני עבר רשמית בדרייב; לכן סימולציה זו בנויה כבחינה מסכמת מקורית המכסה את כל 11 נושאי הלומדות (Lesson02–Lesson14) באמצעות 20 שאלות יישומיות ברמת מבחן (5 נקודות לכל שאלה = 100 נקודות, משך מומלץ 90 דקות), עם משוב מסכם וציון בסיום בלבד וללא משוב תוך כדי המבחן.",
+  "structureNote": "לקורס 51033 (יישום ותכנות ב-R) אין מבנה מבחן עבר רשמי בדרייב; לכן סימולציה זו בוחנת את כל 11 נושאי לומדות ה-learnr (Lesson02–Lesson14) ב-20 שאלות יישומיות חדשות ברמת מבחן (5 נקודות לכל שאלה = 100 נקודות, 90 דקות) עם משוב מסכם בסוף בלבד וללא משוב ביניים.",
+  "sections": [
+    {
+      "id": "sec_1",
+      "title": "חלק א׳ — יסודות R, טבלאות, dplyr + tidyr, ggplot2 וזרימת עבודה (Lessons 02–08)",
+      "instructions": "10 שאלות יישומיות (5 נקודות כל אחת, סה״כ 50 נקודות): וקטורים, מיחזור ו-NA, טבלאות וייבוא/ייצוא CSV, עיבוד נתונים ב-dplyr/tidyr, הצגה גרפית ב-ggplot2, ותכנון צינור ניקוי שחזורי לניסוי.",
+      "pointsPerQuestion": 5,
+      "questions": [
+        {
+          "id": "exam_51033_q01",
+          "topicId": "t_r_vars_ops",
+          "points": 5,
+          "type": "calculation",
+          "difficultyTag": "וקטורים, Recycling והתפשטות NA",
+          "difficultyLevel": "exam_level",
+          "prompt": "במעבדת אקוסטיקה נמדדו עוצמות קול (בדציבלים) של 6 מיקרופונים והורצו פקודות R שלהלן. עקבו במדויק אחר פעולת המחזוריות (Recycling) והתנהגות NA, וחשבו את שלושת הערכים שיוחזרו:",
+          "codeBlock": "mic_db <- c(42, 50, NA, 58, 46, 54)\nadj <- c(2, -2)\nshifted <- mic_db + adj",
+          "fields": [
+            {
+              "id": "mean_shifted",
+              "label": "mean(shifted, na.rm = TRUE)",
+              "unit": "דציבלים",
+              "expected": 49.6,
+              "tolerance": 0.05,
+              "trapChecks": [
+                {
+                  "value": 50,
+                  "tolerance": 0.05,
+                  "message": "50 הוא הממוצע של mic_db המקורי! מאחר שהאיבר ה-3 הוא NA (שקיבל +2), חמשת המספרים התקפים קיבלו שתי תוספות של +2 ושלוש הפחתות של -2 (נטו -2), ולכן 248 / 5 = 49.6."
+                },
+                {
+                  "value": 41.33,
+                  "tolerance": 0.1,
+                  "message": "חילקתם את הסכום 248 ב-length(shifted) = 6 במקום ב-5 תצפיות תקפות! mean(..., na.rm = TRUE) מחלקת רק במספר הערכים שאינם NA."
+                }
+              ]
+            },
+            {
+              "id": "count_gt_48",
+              "label": "sum(shifted > 48, na.rm = TRUE)",
+              "unit": "איברים",
+              "expected": 2,
+              "tolerance": 0.01,
+              "trapChecks": [
+                {
+                  "value": 4,
+                  "tolerance": 0.01,
+                  "message": "כללתם את שני האיברים שערכם 48! התנאי הוא גדול ממש (> 48), ולכן רק 56 ו-52 מקיימים TRUE."
+                }
+              ]
+            },
+            {
+              "id": "len_shifted",
+              "label": "length(shifted)",
+              "unit": "איברים",
+              "expected": 6,
+              "tolerance": 0.01,
+              "trapChecks": [
+                {
+                  "value": 5,
+                  "tolerance": 0.01,
+                  "message": "הפונקציה length() סופרת את כל איברי הוקטור כולל תאי NA, ולכן אורכו של shifted נשאר 6."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מדויק! הוקטור adj = c(2, -2) ממוחזר שלוש פעמים ללא אזהרה (כי 6 מתחלק ב-2) ומפיק shifted = c(44, 48, NA, 56, 48, 52). הממוצע ללא NA הוא (44 + 48 + 56 + 48 + 52) / 5 = 248 / 5 = 49.6; רק שני איברים גדולים ממש מ-48 (56 ו-52); ו-length(shifted) = 6 כי NA נספר כאיבר.",
+          "wrongFeedback": "רשמו תחילה איבר-איבר את shifted = c(42+2, 50-2, NA+2, 58-2, 46+2, 54-2) = c(44, 48, NA, 56, 48, 52), ואז חשבו ממוצע על 5 הערכים התקפים (248/5), ספרו כמה גדולים ממש מ-48 (לא >=), וזכרו ש-length() סופר גם NA.",
+          "remediation": {
+            "explanation": "כאשר איבר מסוים בוקטור הוא NA, פעולת המיחזור עדיין צורכת את התא התואם מהוקטור הקצר ומחזירה NA — מה שיכול לשבור סימטריה של +2/-2. בנוסף, length() תמיד מחזיר את האורך הכולל כולל NA.",
+            "example": "עבור v <- c(10, NA, 20, 30) + c(1, -1) מתקבל c(11, NA, 21, 29): הממוצע ללא NA הוא (11 + 21 + 29) / 3 = 20.33, ולא 20."
+          }
+        },
+        {
+          "id": "exam_51033_q02",
+          "topicId": "t_r_vars_ops",
+          "points": 5,
+          "type": "multi_choice",
+          "difficultyTag": "קדימות אופרטורים, Coercion, טקסט ופקטורים",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת חממות בוטניות מריצה ב-R כמה ביטויים על נתוני טמפרטורה ואזורי השקיה. סמנו את כל ההיגדים הנכונים לגבי אופן פעולת R:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "בביטוי temp_c > 28 & zone == \"North\" | zone == \"South\" ללא סוגריים, R מחשבת קודם את ה-& ואז את ה-|, ולכן תצפית מאזור \"South\" עם temp_c = 15 תחזיר TRUE.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "הגדרת vec <- c(FALSE, 4, \"12\") מפיקה וקטור מטיפוס character שבו כל האיברים הומרו למחרוזות (\"FALSE\", \"4\", \"12\").",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "אם status_fac הוא factor בעל הרמות c(\"Dry\", \"Wet\"), השמת status_fac[1] <- \"Flood\" לפני עדכון levels(status_fac) הופכת את האיבר הראשון ל-NA עם אזהרה.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "הקריאה paste(c(\"GH\", \"04\", \"East\"), sep = \"-\") מחזירה מחרוזת אחת בדיוק: \"GH-04-East\".",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "אם מגדירים base_t <- 20; readings <- c(base_t, 25) ואז משנים base_t <- 30, הערך הראשון ב-readings מתעדכן אוטומטית ל-30.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "שליטה מעולה בכללי הליבה של R! (1) ל-& קדימות על | ולכן חסרים סוגריים סביב ביטוי ה-|; (2) נוכחות מחרוזת ב-c() כופה המרה ל-character; (3) השמת רמה לא-קיימת לפקטור יוצרת NA. לעומת זאת, לאיחוד וקטור למחרוזת אחת נדרש collapse = \"-\" (ולא sep), והשמה ב-R יוצרת עותק ערך עצמאי.",
+          "wrongFeedback": "בדקו שני מוקשים קלאסיים: (א) מה ההבדל בין sep ל-collapse ב-paste() כשמעבירים וקטור יחיד? (ב) האם שינוי משתנה מאוחר יותר משנה וקטור שכבר הוגדר קודם לכן?",
+          "remediation": {
+            "explanation": "ב-R: (1) קדימות & גבוהה מ-|; (2) היררכיית Coercion היא logical -> numeric -> character; (3) פקטורים מקבלים רק ערכים המופיעים ב-levels(); (4) paste(vec, collapse = \"-\") מאחד וקטור למחרוזת יחידה; (5) השמה שומרת עותק ערך.",
+            "example": "paste(c(\"A\", \"B\"), sep = \"-\") מחזיר וקטור באורך 2: c(\"A\", \"B\"), ואילו paste(c(\"A\", \"B\"), collapse = \"-\") מחזיר \"A-B\"."
+          }
+        },
+        {
+          "id": "exam_51033_q03",
+          "topicId": "t_r_dataframes",
+          "points": 5,
+          "type": "single_choice",
+          "difficultyTag": "חיתוך דו-ממדי df[rows, cols] ורגישות לאותיות ב-$",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם קטע קוד המופעל על טבלת ביקורים באגפי מוזיאון (gallery_df). מה יחזירו שתי השורות האחרונות (mean(sub_vals) ו-ncol(gallery_df))?",
+          "codeBlock": "gallery_df <- data.frame(\n  wing = c(\"East\", \"West\", \"North\", \"South\", \"East\"),\n  tickets = c(55, 35, 80, 40, 60),\n  avg_min = c(42, 30, 50, 38, 46)\n)\nsub_vals <- gallery_df[gallery_df$tickets >= 40 & gallery_df$wing != \"North\", \"avg_min\"]\ngallery_df$Avg_min <- gallery_df$avg_min + 10\nmean(sub_vals)\nncol(gallery_df)",
+          "options": [
+            {
+              "id": "a",
+              "label": "mean(sub_vals) יחזיר 42, ו-ncol(gallery_df) יחזיר 4 (כי Avg_min עם A גדולה יצרה עמודה חדשה בנוסף ל-avg_min)."
+            },
+            {
+              "id": "b",
+              "label": "mean(sub_vals) יחזיר 42, ו-ncol(gallery_df) יחזיר 3 (כי Avg_min עדכנה ודרסה את העמודה הקיימת avg_min)."
+            },
+            {
+              "id": "c",
+              "label": "mean(sub_vals) יחזיר 44, ו-ncol(gallery_df) יחזיר 4 (כי שורה 4 עם tickets = 40 נפסלה בתנאי tickets >= 40)."
+            },
+            {
+              "id": "d",
+              "label": "הפקודה gallery_df$Avg_min <- ... תזרוק שגיאה כי אין עמודה בשם Avg_min בטבלה."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! השורות המקיימות tickets >= 40 (כולל 40!) וגם wing != \"North\" הן שורות 1, 4 ו-5, שערכי avg_min שלהן הם 42, 38 ו-46 — וממוצעם (42 + 38 + 46) / 3 = 42. בנוסף, בגלל רגישות לאותיות ב-R, השמה ל-gallery_df$Avg_min אינה זורקת שגיאה ואינה דורסת את avg_min, אלא יוצרת עמודה רביעית חדשה!",
+          "wrongFeedback": "בדקו שני דברים: (1) אילו שורות מקיימות גם tickets >= 40 (שימו לב ל-שווה!) וגם wing != \"North\"? (2) כיצד מגיב אופרטור $ לשם עמודה חדש בהשמה (Avg_min עם A גדולה לעומת avg_min)?",
+          "remediation": {
+            "explanation": "ב-R שמות עמודות רגישים לאותיות גדולות/קטנות (Case Sensitive). השמה לשם שלא קיים דרך df$NewName מוסיפה עמודה חדשה לטבלה (מגדילה את ncol ב-1) בלי שום התרעה.",
+            "example": "אם בטבלה יש 3 עמודות (id, score, group), כתיבת df$Score <- df$score * 2 תשאיר את score המקורית ותגדיל את ncol(df) ל-4."
+          }
+        },
+        {
+          "id": "exam_51033_q04",
+          "topicId": "t_r_dataframes",
+          "points": 5,
+          "type": "fill_blank",
+          "difficultyTag": "ייבוא readr, היפוך סולם ב-$ וייצוא נקי",
+          "difficultyLevel": "exam_level",
+          "prompt": "השלימו את קטע הקוד שמייבא קובץ CSV בעזרת חבילת readr, מחשב עמודת נוחות הפוכה comfort_rev עבור פריט הפוך בסולם 1–6 (מתוך comfort_raw), ומייצא את הטבלה ל-CSV ללא עמודת מספרי שורות מיותרת:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "library(readr)\nacoustics_df <- "
+            },
+            {
+              "type": "select",
+              "id": "b1",
+              "options": [
+                "בחרו פונקציית ייבוא…",
+                "read_csv",
+                "write_csv",
+                "data.frame"
+              ],
+              "expected": "read_csv",
+              "ariaLabel": "פונקציית ייבוא CSV מחבילת readr"
+            },
+            {
+              "type": "text",
+              "value": "(\"hall_survey.csv\")\nacoustics_df$comfort_rev <- "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "מספר",
+              "numeric": true,
+              "expected": 7,
+              "tolerance": 0,
+              "ariaLabel": "הקבוע שממנו מחסירים בסולם 1 עד 6"
+            },
+            {
+              "type": "text",
+              "value": " - acoustics_df$comfort_raw\nwrite.csv(acoustics_df, \"hall_clean.csv\", "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו ארגומנט ייצוא…",
+                "row.names = FALSE",
+                "col.names = FALSE",
+                "na.rm = TRUE"
+              ],
+              "expected": "row.names = FALSE",
+              "ariaLabel": "ארגומנט למניעת ייצוא מספרי שורות"
+            },
+            {
+              "type": "text",
+              "value": ")"
+            }
+          ],
+          "correctFeedback": "מושלם! read_csv() מייבאת קובץ CSV כ-tibble מחבילת readr; בסולם 1–6 מחסירים מ-(6 + 1) = 7 כך ש-6 הופך ל-1 ו-1 הופך ל-6; ו-row.names = FALSE ב-write.csv() מונע הוספת עמודת מספרי שורות מיותרת בקובץ המיוצא.",
+          "wrongFeedback": "בדקו כל השלמה: (1) איזו פונקציה ב-readr מייבאת CSV (קו תחתון)? (2) בסולם 1–6, מהו (max + min) כדי ש-6 יהפוך ל-1 ו-1 יהפוך ל-6? (3) איזה ארגומנט ב-write.csv() משמיט את עמודת מספרי השורות?",
+          "remediation": {
+            "explanation": "שלושה הרגלים הכרחיים בעבודה עם טבלאות: שימוש ב-read_csv() מ-readr (ושמירתו בסקריפט), בדיקת קצות הסולם בהיפוך פריטים (min + max - raw), והוספת row.names = FALSE בכל קריאה ל-write.csv().",
+            "example": "עבור סולם 1–5 ההיפוך הוא 6 - raw; ועבור write.csv(df, \"clean.csv\", row.names = FALSE) נשמרות בדיוק העמודות של df ללא עמודת אינדקס."
+          }
+        },
+        {
+          "id": "exam_51033_q05",
+          "topicId": "t_r_dplyr_tidyr",
+          "points": 5,
+          "type": "spot_error",
+          "difficultyTag": "איתור באג קיבוץ מתמשך בצינור dplyr + tidyr",
+          "difficultyLevel": "exam_level",
+          "prompt": "סטודנט תיאר ב-4 שלבים צינור dplyr + tidyr לניתוח נתוני עיכובי משלוחי רחפנים (deliveries_df, בעל עמודות city, shift, raw_delay). קראו כל משפט בקפידה וקבעו האם התיאור כולו תקין או שיש בו טעות מהותית:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "שלב 1: כדי לסנן רק משלוחים ממודיעין ומאשדוד בלי להסתכן במיחזור שגוי, מפעילים filter(city %in% c(\"Modiin\", \"Ashdod\"))."
+            },
+            {
+              "id": "s2",
+              "text": "שלב 2: כדי לשנות את שם העמודה הקיימת raw_delay לשם החדש delay_min, כותבים rename(delay_min = raw_delay)."
+            },
+            {
+              "id": "s3",
+              "text": "שלב 3: מריצים group_by(city, shift) %>% summarise(avg_delay = mean(delay_min, na.rm = TRUE)) %>% mutate(share_total = avg_delay / sum(avg_delay)); מאחר ש-summarise() מבטלת אוטומטית את כל רמות הקיבוץ, sum(avg_delay) סוכם את כל שורות טבלת הסיכום הכוללת."
+            },
+            {
+              "id": "s4",
+              "text": "שלב 4: כדי להשוות בין משמרת \"day\" ל-\"night\" בכל עיר, מפעילים pivot_wider(names_from = shift, values_from = avg_delay) ומחשבים mutate(night_extra = night - day)."
+            }
+          ],
+          "hasError": true,
+          "errorSegmentId": "s3",
+          "correctFixId": "f1",
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "לאחר group_by(city, shift) %>% summarise(), הפונקציה מורידה רק את הקיבוץ האחרון (shift) ומשאירה את הטבלה מקובצת לפי city — לכן sum(avg_delay) מחושב בתוך כל עיר בנפרד, וחובה להוסיף ungroup() (או .groups = \"drop\") לפני mutate()."
+            },
+            {
+              "id": "f2",
+              "label": "ב-rename() השם הקיים צריך להופיע משמאל והשם החדש מימין: rename(raw_delay = delay_min)."
+            },
+            {
+              "id": "f3",
+              "label": "ב-pivot_wider() חובה לעטוף את names_from ו-values_from במירכאות, אחרת shift ו-avg_delay לא מזוהות."
+            }
+          ],
+          "correctFeedback": "אבחנה חדה! זו אחת המלכודות השקטות המפורסמות ב-dplyr: כאשר מקבצים לפי שתי עמודות (city, shift) ומריצים summarise(), רמת הקיבוץ האחרונה (shift) יורדת אך הקיבוץ לפי city נשאר פעיל! לכן mutate(share_total = avg_delay / sum(avg_delay)) תסכום בתוך כל עיר במקום על כל הטבלה אלא אם מוסיפים ungroup() או .groups = \"drop\".",
+          "wrongFeedback": "בדקו היטב מה קורה למצב הקיבוץ (Groups) מיד אחרי group_by(city, shift) %>% summarise(...): האם כל רמות הקיבוץ מתבטלות או שנשארת רמת קיבוץ פעילה המשפיעה על sum() ב-mutate()?",
+          "remediation": {
+            "explanation": "כברירת מחדל (.groups = \"drop_last\"), הפקודה summarise() מסירה רק את המשתנה האחרון שהועבר ל-group_by(). לכן אחרי קיבוץ כפול או משולש, הטבלה עדיין מקובצת וכל mutate() בהמשך יפעל ברמת הקבוצה עד שתקראו ל-ungroup().",
+            "example": "אם יש 2 ערים x 2 משמרות (4 שורות סיכום), בלי ungroup() סכום share_total יהיה 1.00 בכל עיר (סה״כ 2.00 בטבלה), ורק עם ungroup() הסכום על כל 4 השורות יהיה 1.00."
+          }
+        },
+        {
+          "id": "exam_51033_q06",
+          "topicId": "t_r_dplyr_tidyr",
+          "points": 5,
+          "type": "matching",
+          "difficultyTag": "התאמת פעולות dplyr/tidyr לפלט ולסוג האובייקט",
+          "difficultyLevel": "exam_level",
+          "prompt": "התאימו כל קטע קוד ב-dplyr/tidyr (הפועל על טבלת רכיבות אופניים חשמליים ebike_tbl וטבלת עגינות docks_tbl) לתיאור המדויק של הפלט שהוא יוצר:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "ebike_tbl %>% select(battery_pct)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "ebike_tbl %>% pull(battery_pct)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "left_join(valid_rides, docks_tbl, by = \"dock_id\")",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "ebike_wide %>% pivot_longer(cols = -rider_id, names_to = \"phase\", values_to = \"watt\")",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "מחזיר טבלה (tibble/data.frame) בת עמודה אחת — לא וקטור אטומי"
+            },
+            {
+              "id": "t2",
+              "label": "שולף את העמודה כוקטור חד-ממדי המתאים לשימוש ישיר ב-mean() או ב-%in%"
+            },
+            {
+              "id": "t3",
+              "label": "משמר את כל שורות valid_rides בלבד ומצמיד פרטי עגינה תואמים (או NA אם חסר מפתח ב-docks_tbl)"
+            },
+            {
+              "id": "t4",
+              "label": "ממיר עמודות מדידה מרובות לפורמט ארוך עם העמודות phase ו-watt תוך שימור rider_id כמזהה"
+            }
+          ],
+          "correctFeedback": "מצוין! הבחנתם במדויק בין select() (מחזיר טבלה) ל-pull() (מחזיר וקטור), בין שמירת שורות השמאל ב-left_join(), לבין המעבר מפורמט רחב לארוך עם pivot_longer(cols = -rider_id, ...).",
+          "wrongFeedback": "הבחינו בין סוג האובייקט שחוזר מ-select() לעומת pull(), זכרו אילו שורות נשמרות ב-left_join(), ובדקו מה עושה cols = -rider_id ב-pivot_longer().",
+          "remediation": {
+            "explanation": "ארבע הפונקציות הללו הן עמוד השדרה של ניקוי נתונים ב-tidyverse: select() ו-pull() נבדלות בטיפוס הפלט (טבלה מול וקטור); left_join() שומרת על אוכלוסיית הטבלה השמאלית בלי להחזיר שורות שסוננו; pivot_longer() דורשת להוציא את עמודת המזהה (-rider_id) ולציין שמות עמודות חדשים במירכאות.",
+            "example": "אם מנסים להריץ mean(ebike_tbl %>% select(battery_pct)) מקבלים אזהרה ו-NA כי mean() מצפה לוקטור — עם pull(battery_pct) החישוב מצליח מיד."
+          }
+        },
+        {
+          "id": "exam_51033_q07",
+          "topicId": "t_r_ggplot2",
+          "points": 5,
+          "type": "single_choice",
+          "difficultyTag": "מיפוי aes() מול קבועים, factor() ו-geom_smooth",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת קרקע מדדה לחות (moisture) מול עומק (depth_cm) בשלוש חלקות ממוספרות בעמודה המספרית plot_num (ערכים 1, 2, 3), והריצה את הקוד הבא:\nggplot(soil_df, aes(x = depth_cm, y = moisture, col = plot_num)) +\n  geom_point(aes(col = \"darkgreen\"), size = 3) +\n  geom_smooth(method = \"lm\", se = FALSE)\nאיזו אבחנה ותיקון מתארים במדויק מה קורה ואיך להפיק 3 קווי מגמה צבעוניים נפרדים (אחד לכל חלקה) עם נקודות בגודל קבוע 3 ופלטת הצבעים Set2?",
+          "options": [
+            {
+              "id": "a",
+              "label": "בגרף המקורי geom_point(aes(col = \"darkgreen\")) דורסת את מיפוי הצבע של הנקודות לקטגוריה מדומה בשם \"darkgreen\" (ולא לירוק!), ו-plot_num כמספר יוצרת קו מגמה יחיד וגרדיאנט רציף. התיקון: aes(x = depth_cm, y = moisture, col = factor(plot_num)) + geom_point(size = 3) + geom_smooth(method = \"lm\", se = FALSE) + scale_colour_brewer(palette = \"Set2\")."
+            },
+            {
+              "id": "b",
+              "label": "בגרף המקורי plot_num המספרית יוצרת אוטומטית 3 קווי מגמה, והבעיה היחידה היא שיש להעביר את size = 3 לתוך aes(size = 3) ולהוסיף scale_fill_brewer(palette = \"Set2\")."
+            },
+            {
+              "id": "c",
+              "label": "הקוד המקורי אינו רץ כלל כי אסור לשלב geom_point() ו-geom_smooth() באותו ggplot(), והתיקון הוא לחבר ביניהם בעזרת %>% במקום +."
+            },
+            {
+              "id": "d",
+              "label": "בגרף המקורי col = \"darkgreen\" בתוך aes() צובע את כל הנקודות בירוק כהה, וכדי להפריד לקווי מגמה יש להחליף את col ב-fill בתוך geom_smooth()."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "בול! הקוד המקורי מכיל שתי מלכודות ggplot2 קלאסיות: (1) הצבת מחרוזת קבועה בתוך aes(col = \"darkgreen\") יוצרת קטגוריה מילולית חדשה וצובעת אותה בצבע ברירת מחדל (אדום-ורוד), (2) עמודה מספרית plot_num אינה מפצלת את geom_smooth() לקבוצות אלא מציירת קו יחיד ומקרא רציף. המרה ל-factor(plot_num), השארת size = 3 מחוץ ל-aes() והתאמת scale_colour_brewer() ל-col פותרות הכול!",
+          "wrongFeedback": "זכרו שלושה כללים ב-ggplot2: (1) ערך קבוע בתוך aes() יוצר קטגוריה מדומה; (2) עמודת קודים מספריים (1, 2, 3) דורשת factor() כדי ליצור קבוצות וקווי מגמה נפרדים; (3) למיפוי col מתאימים scale_colour_*, לא scale_fill_*.",
+          "remediation": {
+            "explanation": "ב-ggplot2, כל אסתטיקה התלויה בנתונים נכתבת בתוך aes(), וכל עיצוב קבוע (כמו size = 3) נכתב מחוץ ל-aes(). כשהקבוצה מקודדת כמספר (1, 2, 3), חובה להפוך אותה ל-factor() כדי לקבל צבעים בדידים וקווי מגמה נפרדים.",
+            "example": "ggplot(df, aes(x = x, y = y, col = factor(grp))) + geom_point(size = 2) + geom_smooth(method = \"lm\") + scale_colour_brewer(palette = \"Dark2\")."
+          }
+        },
+        {
+          "id": "exam_51033_q08",
+          "topicId": "t_r_ggplot2",
+          "points": 5,
+          "type": "multi_choice",
+          "difficultyTag": "שכבות ggplot2, geom_col/histogram/errorbar ו-scales",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם 5 טענות על בניית גרפים של תנורי קרמיקה (kiln_df הגולמית ו-kiln_sum המסוכמת) ב-ggplot2. סמנו את כל הטענות הנכונות:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "ב-geom_errorbar(aes(ymin = mean_t - se_t, ymax = mean_t + se_t), width = 0.2), הפרמטרים ymin ו-ymax חייבים להיות בתוך aes() ואילו width הקבוע נשאר מחוץ ל-aes().",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "כדי לצייר היסטוגרמה של טמפרטורות מתוך kiln_df מעבירים רק x (ללא y) ל-geom_histogram(), ואילו כדי לצייר עמודות של ממוצעים מתוך kiln_sum מעבירים גם x וגם y ל-geom_col().",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "כדי למלא את פנים העמודות בצבע לפי סוג הזיגוג (glaze) ולבחור פלטה מתאימה, ממפים aes(fill = glaze) ומוסיפים scale_fill_brewer() (ולא scale_colour_brewer()).",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "בפיצול פקודת ggplot על פני כמה שורות, יש לכתוב את הסימן + בתחילת כל שורה חדשה (ולא בסוף השורה הקודמת).",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "הוספת xlim(900, 1100) מבצעת זום חזותי בלבד ואינה מסירה תצפיות מחוץ לטווח לפני חישוב קו מגמה ב-geom_smooth().",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מדויק לחלוטין! שלוש הטענות הראשונות מדויקות; לעומת זאת, + חייב להישאר בסוף השורה (אחרת R מסיימת את הפקודה מוקדם וזורקת שגיאה), ו-xlim()/ylim() כן מסירות נקודות מחוץ לטווח לפני חישוב הסטטיסטיקה (לזום ללא מחיקה משתמשים ב-coord_cartesian()).",
+          "wrongFeedback": "בדקו שני פרטים חשובים: היכן מותר למקם את האופרטור + בשבירת שורות, ומה עושה xlim() לנתונים שמחוץ לגבולות לפני ש-geom_smooth() או geom_boxplot() מחושבות?",
+          "remediation": {
+            "explanation": "ב-ggplot2: (1) + תמיד בסוף השורה; (2) geom_histogram() מחשבת שכיחויות ממשתנה x אחד בעוד geom_col() מציירת ערכי y קיימים; (3) scale_fill_* תואם ל-fill ו-scale_colour_* תואם ל-col; (4) xlim() מוחקת נתונים מחוץ לטווח, לעומת coord_cartesian() שרק מתמקדת.",
+            "example": "בגרף קופסה עם חריגים בגובה 2000, ylim(0, 1000) תסיר את החריגים ותשנה את החציון והרבעונים, בעוד coord_cartesian(ylim = c(0, 1000)) תשמור על החציון האמיתי."
+          }
+        },
+        {
+          "id": "exam_51033_q09",
+          "topicId": "t_r_workflow",
+          "points": 5,
+          "type": "ordering",
+          "difficultyTag": "זרימת עבודה מלאה לניסוי קוגניטיבי (Lesson08)",
+          "difficultyLevel": "exam_level",
+          "prompt": "סדרו את 5 שלבי הצינור לניתוח ניסוי הבחנת צלילים תזמורתי (pitch_raw: עמודות subj, cond עם ערכי \"match\"/\"clash\", rt_ms, acc) בסדר הכרונולוגי הנכון שמונע הטיית בקרת איכות והחזרת נבדקים פסולים:",
+          "items": [
+            {
+              "id": "step_qc",
+              "label": "חישוב טבלת בקרת איכות ראשונית (qc_tbl) מתוך pitch_raw: ספירת סבבים ואחוז דיוק (mean(acc)) לכל נבדק, ושליפת וקטור פסולים bad_subjs בעזרת pull(subj)."
+            },
+            {
+              "id": "step_filter",
+              "label": "סינון רב-שלבי: השארת זמני תגובה תקינים (200 <= rt_ms <= 2500), השארת תגובות נכונות בלבד (acc == 1), והסרת נבדקים פסולים באמצעות !(subj %in% bad_subjs)."
+            },
+            {
+              "id": "step_agg",
+              "label": "קיבוץ הנתונים הנקיים לפי subj ו-cond וחישוב ממוצע זמן תגובה לכל תנאי ונבדק (group_by(subj, cond) %>% summarise(mean_rt = mean(rt_ms), .groups = \"drop\"))."
+            },
+            {
+              "id": "step_wide",
+              "label": "מעבר לפורמט רחב עם pivot_wider(names_from = cond, values_from = mean_rt) וחישוב אפקט ההפרעה התוך-נבדקי mutate(clash_effect = clash - match)."
+            },
+            {
+              "id": "step_join",
+              "label": "צירוף עמודת הדיוק המקורית מתוך qc_tbl לטבלת האפקטים בעזרת left_join(effect_tbl, qc_tbl, by = \"subj\") לבדיקת הקשר בין דיוק לאפקט בלי להחזיר נבדקים פסולים."
+            }
+          ],
+          "correctOrder": [
+            "step_qc",
+            "step_filter",
+            "step_agg",
+            "step_wide",
+            "step_join"
+          ],
+          "correctFeedback": "רצף מדעי ותכנותי מושלם! חישוב qc_tbl חייב לבוא לפני סינון השגיאות (אחרת הדיוק של כולם יהיה 100%), לאחר הסינון ממצעים לפי נבדק ותנאי, מרחיבים ב-pivot_wider() לחישוב ההפרש התוך-נבדקי, ולבסוף מצליבים עם left_join() שמשמר רק את הנבדקים שעברו סינון.",
+          "wrongFeedback": "חשבו על יחסי התלות בין השלבים: מתי חייבים לחשב את הדיוק הראשוני (לפני או אחרי filter(acc == 1))? ומתי אפשר לחשב clash - match (לפני או אחרי pivot_wider)?",
+          "remediation": {
+            "explanation": "סדר זרימת העבודה בניסוי התנהגותי הוא קשיח: (1) QC ראשוני לפני מחיקת שגיאות; (2) סינון סבבים ונבדקים עם pull() ו-!(subj %in% bad); (3) סיכום תנאים לכל נבדק; (4) pivot_wider() להפרש תוך-נבדקי; (5) left_join() להצמדת מדדי רקע/דיוק בלי full_join() שמחזיר פסולים.",
+            "example": "אם מבצעים step_filter לפני step_qc, כולם מקבלים acc = 1.0 ואף נבדק שניחש באקראי אינו מזוהה."
+          }
+        },
+        {
+          "id": "exam_51033_q10",
+          "topicId": "t_r_workflow",
+          "points": 5,
+          "type": "self_explain",
+          "difficultyTag": "כתיבת צינור dplyr + tidyr משולב (שאלה פתוחה עם מחוון)",
+          "difficultyLevel": "exam_level",
+          "prompt": "לפניכם טבלת נתוני צלילות בביולוגיה ימית dives_raw בעלת 4 עמודות:\n- site_code: קוד מחובר של שונית ומספר צוללן, למשל \"CORAL_12\" או \"WALL_07\"\n- tide: מצב גאות (\"low\" או \"high\")\n- visibility_m: טווח ראות במטרים (עלול להכיל NA וערכי תקלה שליליים או מעל 60)\n- sensor_ok: ערך לוגי (TRUE/FALSE) המעיד האם החיישן עבד תקין.\n\nכתבו בקוד R תמציתי (באמצעות dplyr ו-tidyr) והסבירו בקצרה את 4 השלבים הבאים: (1) פיצול site_code ל-reef ו-diver תוך זהירות בסדר השמות; (2) חישוב טבלת תקינות חיישן לכל שונית (pct_ok) לפני הסרת תקלות, ופסילת שוניות עם pct_ok < 0.75 בעזרת pull() ו-%in%; (3) סינון תצפיות תקינות (sensor_ok == TRUE ו-visibility_m בטווח (0, 60]), חישוב ממוצע ראות לכל reef ו-tide תוך ביטול קיבוץ (ungroup / .groups = \"drop\"); (4) מעבר ל-pivot_wider() לחישוב הפרש tide_gap = high - low וצירוף pct_ok בטוח שלא יחזיר שוניות פסולות.",
+          "placeholder": "כתבו את שלבי הקוד (separate, group_by/summarise, pull + !(reef %in% bad_reefs), filter, ungroup, pivot_wider, mutate, left_join) והסבירו בקצרה מדוע בחרתם בכל פונקציה…",
+          "rubric": [
+            {
+              "id": "r1",
+              "label": "(1.25 נק׳) פיצול site_code עם separate() בסדר הנכון into = c(\"reef\", \"diver\") והסבר סיכון היפוך הסדר",
+              "hintKeywords": [
+                "separate",
+                "into",
+                "reef",
+                "diver",
+                "sep"
+              ],
+              "modelPoint": "dives_sep <- dives_raw %>% separate(site_code, into = c(\"reef\", \"diver\"), sep = \"_\"). יש לוודא ש-\"reef\" ראשונה ו-\"diver\" שנייה כי היפוך הסדר ב-into רץ בלי שגיאה ומחליף את תוכן העמודות."
+            },
+            {
+              "id": "r2",
+              "label": "(1.25 נק׳) חישוב qc_reef לפני סינון תקלות, ושליפת bad_reefs כוקטור עם pull(reef) ולא select(reef)",
+              "hintKeywords": [
+                "mean(sensor_ok",
+                "pull",
+                "%in%",
+                "0.75",
+                "select"
+              ],
+              "modelPoint": "qc_reef <- dives_sep %>% group_by(reef) %>% summarise(pct_ok = mean(sensor_ok, na.rm = TRUE), .groups = \"drop\"). לאחר מכן bad_reefs <- qc_reef %>% filter(pct_ok < 0.75) %>% pull(reef). חובה לחשב qc_reef לפני filter(sensor_ok == TRUE) (אחרת לכולם 100%) וחובה pull() ולא select() כדי ש-!(reef %in% bad_reefs) יעבוד על וקטור."
+            },
+            {
+              "id": "r3",
+              "label": "(1.25 נק׳) סינון תקלות וטווח ראות + group_by(reef, tide) %>% summarise() עם ungroup() או .groups = \"drop\"",
+              "hintKeywords": [
+                "filter",
+                "group_by",
+                "summarise",
+                "ungroup",
+                ".groups"
+              ],
+              "modelPoint": "reef_means <- dives_sep %>% filter(sensor_ok == TRUE, !is.na(visibility_m), visibility_m > 0, visibility_m <= 60, !(reef %in% bad_reefs)) %>% group_by(reef, tide) %>% summarise(mean_vis = mean(visibility_m), .groups = \"drop\") (או %>% ungroup() למניעת קיבוץ מתמשך לפי reef)."
+            },
+            {
+              "id": "r4",
+              "label": "(1.25 נק׳) pivot_wider() + חישוב tide_gap = high - low + left_join() (ולא full_join()) לצירוף pct_ok",
+              "hintKeywords": [
+                "pivot_wider",
+                "names_from",
+                "values_from",
+                "left_join",
+                "full_join"
+              ],
+              "modelPoint": "final_tbl <- reef_means %>% pivot_wider(names_from = tide, values_from = mean_vis) %>% mutate(tide_gap = high - low) %>% left_join(qc_reef, by = \"reef\"). משתמשים ב-left_join() ולא ב-full_join() כדי שהשוניות שנפסלו ב-bad_reefs לא יחזרו לטבלה עם NA."
+            }
+          ],
+          "correctFeedback": "פתרון מקצועי, קריא ושחזורי! שילבתם נכון פירוק מחרוזות (separate), בקרת איכות לפני סינון, פסילה מבוססת pull() ו-%in%, ביטול קיבוץ, הרחבה ב-pivot_wider(), ואיחוד בטוח ב-left_join().",
+          "wrongFeedback": "השוו את הצינור שכתבתם מול ארבעת סעיפי המחוון: ודאו שפיצלתם ב-separate() בסדר הנכון, שחישבתם pct_ok לפני סינון sensor_ok == TRUE, שהשתמשתם ב-pull() וב-ungroup(), ושחיברתם בסוף ב-left_join() ולא ב-full_join().",
+          "remediation": {
+            "explanation": "בבניית צינור tidyverse מקצה לקצה, ארבעת צווארי הבקבוק שבהם נופלים במבחנים הם: (1) סדר עמודות ב-separate(); (2) חישוב מדד איכות לפני מחיקת תקלות; (3) pull() מול select() ו-ungroup() אחרי summarise(); (4) left_join() מול full_join() כדי לא להחזיר יחידות פסולות.",
+            "example": "בדיקת שפיות מומלצת בסוף הצינור: nrow(final_tbl) חייב להיות שווה למספר השוניות שעברו את הסף (nrow(qc_reef) - length(bad_reefs))."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec_2",
+      "title": "חלק ב׳ — לולאות, פונקציות, סימולציות, רגרסיה, מבחני t, א-פרמטרי ובייס (Lessons 09–14)",
+      "instructions": "10 שאלות יישומיות (5 נקודות כל אחת, סה״כ 50 נקודות): לולאות for ופונקציות מותאמות, סימולציות והתפלגויות דגימה, קורלציה ורגרסיה (cor, lm), מבחני t, בוטסטראפ ופרמוטציות, וגורם בייס (BayesFactor).",
+      "pointsPerQuestion": 5,
+      "questions": [
+        {
+          "id": "exam_51033_q11",
+          "topicId": "t_r_loops_funcs",
+          "points": 5,
+          "type": "calculation",
+          "difficultyTag": "מעקב אחר function() ולולאת for עם צובר",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת אנרגיה סולארית כתבה פונקציה לקטימת ערכי תפוקה קיצוניים ולולאת for לחישוב סכום מצטבר (run_sum). עקבו אחר הקוד וענו על שלוש השאלות המספריות:",
+          "codeBlock": "cap_vals <- function(x, limit = 50) {\n  x[x > limit] <- limit\n  return(x)\n}\nraw_w <- c(15, 35, 65, 85)\ncapped <- cap_vals(raw_w, limit = 50)\nrun_sum <- numeric(length(capped))\nacc <- 0\nfor (i in 1:length(capped)) {\n  acc <- acc + capped[i]\n  run_sum[i] <- acc\n}",
+          "fields": [
+            {
+              "id": "mean_capped",
+              "label": "מהו הערך של mean(capped)?",
+              "unit": "וואט",
+              "expected": 37.5,
+              "tolerance": 0.05,
+              "trapChecks": [
+                {
+                  "value": 50,
+                  "tolerance": 0.05,
+                  "message": "50 הוא הממוצע של raw_w המקורי לפני הקטימה! לאחר cap_vals() מתקבל c(15, 35, 50, 50) שממוצעו 150 / 4 = 37.5."
+                }
+              ]
+            },
+            {
+              "id": "run_sum_3",
+              "label": "מהו הערך של run_sum[3] בסיום הלולאה?",
+              "unit": "וואט",
+              "expected": 100,
+              "tolerance": 0.01,
+              "trapChecks": [
+                {
+                  "value": 115,
+                  "tolerance": 0.05,
+                  "message": "115 הוא הסכום של 15 + 35 + 65 מ-raw_w לפני הקטימה; הלולאה רצה על capped ולכן 15 + 35 + 50 = 100."
+                },
+                {
+                  "value": 50,
+                  "tolerance": 0.01,
+                  "message": "50 הוא capped[3] בלבד — run_sum[3] שומר את הסכום המצטבר עד אינדקס 3 (15 + 35 + 50 = 100)."
+                }
+              ]
+            },
+            {
+              "id": "bug_reset_inside",
+              "label": "אילו סטודנט העביר בטעות את השורה acc <- 0 אל תוך גוף הלולאה (שורה ראשונה בתוך for), מה היה הערך של run_sum[4]?",
+              "unit": "וואט",
+              "expected": 50,
+              "tolerance": 0.01,
+              "trapChecks": [
+                {
+                  "value": 150,
+                  "tolerance": 0.05,
+                  "message": "150 הוא הערך התקין כש-acc <- 0 נמצאת לפני הלולאה. אם מאפסים acc <- 0 בתוך הלולאה, בכל איטרציה הסכום מתאפס ו-run_sum[4] מקבל רק 0 + 50 = 50."
+                },
+                {
+                  "value": 0,
+                  "tolerance": 0.01,
+                  "message": "acc מתאפס בתחילת האיטרציה ואז מוסיפים לו capped[4] = 50 לפני ההשמה ל-run_sum[4], ולכן מתקבל 50 (לא 0)."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "מעקב חד ומדויק! cap_vals() קוטמת את 65 ו-85 ל-50 ומחזירה capped = c(15, 35, 50, 50) (ממוצע 150/4 = 37.5). הלולאה בונה run_sum = c(15, 50, 100, 150), כך ש-run_sum[3] = 100. ואם acc <- 0 נכתבת בתוך הלולאה, הצובר מתאפס בכל צעד ולכן run_sum[4] = 0 + 50 = 50!",
+          "wrongFeedback": "עקבו איטרציה אחר איטרציה: ראשית capped = c(15, 35, 50, 50); שנית run_sum צוברת 15, 50, 100, 150; שלישית, אם acc <- 0 מוכנסת לתחילת גוף הלולאה, הצובר מתאפס בכל סיבוב.",
+          "remediation": {
+            "explanation": "אתחול משתנה צובר (כמו acc <- 0 או out <- numeric(n)) חייב להיעשות מחוץ ללולאה; אחרת האיפוס בכל איטרציה מבטל את הצבירה ומשאיר רק את תוצאת הסיבוב הנוכחי.",
+            "example": "אם v = c(2, 4, 6) וכותבים s <- 0 בתוך הלולאה ואחריו s <- s + v[i], בסוף הלולאה s יהיה 6 במקום 12."
+          }
+        },
+        {
+          "id": "exam_51033_q12",
+          "topicId": "t_r_loops_funcs",
+          "points": 5,
+          "type": "single_choice",
+          "difficultyTag": "באג return(), Scope מקומי ואתחול בלולאה מקוננת",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקר טורניר שחמט כתב פונקציה לניקוי זמני תגובה חריגים (> 2.5 סטיות תקן מהממוצע), והריץ אותה על וקטור בן 20 ערכים rt_chess:\nclean_rt <- function(vec) {\n  m <- mean(vec, na.rm = TRUE)\n  s <- sd(vec, na.rm = TRUE)\n  is_out <- abs(vec - m) > 2.5 * s\n  vec[is_out] <- NA\n}\nres <- clean_rt(rt_chess)\nמה יישמר במשתנה res ומה יקרה למשתנה המקומי m ב-Global Environment?",
+          "options": [
+            {
+              "id": "a",
+              "label": "ב-res יישמר הערך NA הבודד (באורך 1) כי בהיעדר return(vec) הפונקציה מחזירה את ערך הצד הימני של ההשמה האחרונה; בנוסף המשתנה m אינו קיים ב-Global Environment (טווח מקומי בלבד)."
+            },
+            {
+              "id": "b",
+              "label": "ב-res יישמר הוקטור המנוקה באורך 20 עם NA במיקומים החריגים, והמשתנה m יופיע אוטומטית ב-Global Environment."
+            },
+            {
+              "id": "c",
+              "label": "ב-res יישמר הוקטור המנוקה באורך 20, כי ב-R פונקציה משנה ישירות את הארגומנט המקורי rt_chess בזיכרון ללא צורך ב-return()."
+            },
+            {
+              "id": "d",
+              "label": "הרצת הפונקציה תיכשל עם Error כי ב-R אסור להגדיר פונקציה ללא פקודת return() מפורשת."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מדויק! שתי תכונות קריטיות של פונקציות ב-R: (1) ללא return(vec), הפונקציה מחזירה את ערך הביטוי האחרון — ובמקרה של vec[is_out] <- NA ערך ההשמה הוא הצד הימני NA (באורך 1!), ולא הוקטור vec; (2) כל המשתנים הנוצרים בתוך function() הם מקומיים (Local Scope) ונעלמים עם סיום הקריאה.",
+          "wrongFeedback": "זכרו מה מחזירה פונקציה ב-R כשאין בה return(): היא מחזירה את התוצאה של השורה האחרונה! מהי התוצאה של ביטוי ההשמה vec[is_out] <- NA? והאם משתנים שנוצרו בתוך function() דולפים ל-Global Environment?",
+          "remediation": {
+            "explanation": "ב-R הערך המוחזר מביטוי השמה x[idx] <- val הוא val עצמו (באופן סמוי). לכן כשכותבים פונקציית ניקוי חריגים שמסתיימת ב-vec[is_out] <- NA, חובה להוסיף return(vec) (או vec בשורה נפרדת בסוף).",
+            "example": "אם מריצים f <- function(x) { x[1] <- 0 }; f(c(5, 6, 7)) התוצאה היא 0 בלבד — רק עם return(x) מקבלים c(0, 6, 7)."
+          }
+        },
+        {
+          "id": "exam_51033_q13",
+          "topicId": "t_r_simulations",
+          "points": 5,
+          "type": "fill_blank",
+          "difficultyTag": "סימולציה בינומית, זנב בדיד וטעות תקן ב-pnorm()",
+          "difficultyLevel": "exam_level",
+          "prompt": "השלימו את שלושת ביטויי הסימולציה וההתפלגויות ב-R: (א) הדמיית 10,000 אצוות ייצור שכל אחת מכילה 80 שבבים בהסתברות פגם 0.10; (ב) חישוב אנליטי מדויק של P(X >= 12) באצווה בודדת (80 שבבים, p = 0.10); (ג) חישוב הסתברות זנב עליון P(X_bar >= 54) לממוצע מדגם של n = 25 סוללות מאוכלוסייה עם mu = 50 ו-sigma = 10:",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "# (א) 10,000 אצוות של 80 שבבים:\nsim_defects <- rbinom(n = "
+            },
+            {
+              "type": "input",
+              "id": "b1",
+              "placeholder": "מספר",
+              "numeric": true,
+              "expected": 10000,
+              "tolerance": 0,
+              "ariaLabel": "ארגומנט n ב-rbinom"
+            },
+            {
+              "type": "text",
+              "value": ", size = 80, prob = 0.10)\n# (ב) P(X >= 12) בהתפלגות בינומית בדידה:\np_at_least_12 <- 1 - pbinom(q = "
+            },
+            {
+              "type": "input",
+              "id": "b2",
+              "placeholder": "מספר",
+              "numeric": true,
+              "expected": 11,
+              "tolerance": 0,
+              "ariaLabel": "ערך q ב-pbinom לחישוב P(X >= 12)"
+            },
+            {
+              "type": "text",
+              "value": ", size = 80, prob = 0.10)\n# (ג) זנב עליון לממוצע של n = 25 (mu = 50, sigma = 10):\np_mean_upper <- 1 - pnorm(54, mean = 50, sd = "
+            },
+            {
+              "type": "select",
+              "id": "b3",
+              "options": [
+                "בחרו סטיית תקן מתאימה…",
+                "10 / sqrt(25)",
+                "10",
+                "10 / 25"
+              ],
+              "expected": "10 / sqrt(25)",
+              "ariaLabel": "טעות התקן ב-pnorm לממוצע מדגם"
+            },
+            {
+              "type": "text",
+              "value": ")"
+            }
+          ],
+          "correctFeedback": "מדויק בכל שלוש המלכודות! (א) n = 10000 הוא מספר הסימולציות ו-size = 80 מספר השבבים באצווה; (ב) בבינומית בדידה P(X >= 12) = 1 - P(X <= 11) = 1 - pbinom(11, ...); (ג) התפלגות הדגימה של ממוצע מדגם n = 25 בעלת טעות תקן SE = sigma / sqrt(n) = 10 / sqrt(25) = 2.",
+          "wrongFeedback": "בדקו כל אחת משלוש המלכודות של Lesson10: (א) מה ההבדל בין n ל-size ב-rbinom()? (ב) מדוע 1 - pbinom(12, ...) מחמיץ את P(X = 12)? (ג) מהי סטיית התקן של ממוצע מדגם בגודל n = 25?",
+          "remediation": {
+            "explanation": "שלושת כללי הזהב של סימולציות והתפלגויות ב-R: ב-rbinom(n, size, prob) הפרמטר n הוא כמות הניסויים המדומים; בבינומית בדידה P(X >= k) = 1 - pbinom(k - 1, ...); וב-pnorm()/qnorm() עבור ממוצע מדגם חובה להזין sd = sigma / sqrt(n).",
+            "example": "עבור ממוצע של n = 25 מ-N(50, 10), טעות התקן היא 10 / 5 = 2, ולכן 54 נמצא 2 טעויות תקן מעל 50 (p ≈ 0.0228) — אילו הוזן sd = 10 היה מתקבל p ≈ 0.345!"
+          }
+        },
+        {
+          "id": "exam_51033_q14",
+          "topicId": "t_r_simulations",
+          "points": 5,
+          "type": "single_choice",
+          "difficultyTag": "סימולציית עוצמת מבחן (Power Analysis) ב-R",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת טיפוגרפיה מתכננת ניסוי (n = 36) לבדוק האם גופן חדש מעלה את מהירות הקריאה מעל הנורמה mu0 = 240 מילים לדקה (השערה חד-זנבית ימנית: mu1 = 255, sigma = 30, alpha = 0.05). איזה מקטעי הקוד הבאים מחשב נכון בסימולציה את עוצמת המבחן (Power)?",
+          "options": [
+            {
+              "id": "a",
+              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)) (מול H0 בזנב העליון), ולבסוף power <- mean(p_vals < 0.05)."
+            },
+            {
+              "id": "b",
+              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 240, sd = 30) (מתוך H0), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 255, sd = 30 / sqrt(36)) (מול H1), ולבסוף power <- mean(p_vals < 0.05)."
+            },
+            {
+              "id": "c",
+              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)) (זנב שמאלי), ולבסוף power <- mean(p_vals < 0.05)."
+            },
+            {
+              "id": "d",
+              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30) (עם sd = 30 ללא sqrt(36)), ולבסוף power <- mean(p_vals < 0.05)."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מצוין! עוצמה היא ההסתברות לדחות את H0 כאשר H1 נכונה: לכן דוגמים נתונים מהעולם האמיתי של H1 (mean = 255, sd = 30), בודקים כל ממוצע מדגם מול התפלגות הדגימה של H0 (mean = 240, sd = 30 / sqrt(36) = 5) בזנב העליון (1 - pnorm), ומחשבים באיזה שיעור מהחזרות מתקבל p < 0.05.",
+          "wrongFeedback": "זכרו את שלושת רכיבי Power בסימולציה: (1) דוגמים מתוך H1 (mean = 255); (2) בודקים p-value מול H0 (mean = 240) עם טעות התקן sigma / sqrt(n); (3) עבור השערה שמהירות הקריאה עולה (255 > 240), הזנב העליון הוא 1 - pnorm(...).",
+          "remediation": {
+            "explanation": "שלושת המסיחים משקפים בדיוק את שלוש השגיאות הנפוצות בסימולציות עוצמה: דגימה מ-H0 (נותנת alpha במקום Power), חישוב זנב הפוך pnorm() במקום 1 - pnorm() (יתן עוצמה קרובה ל-0!), והשמטת sqrt(n) במכנה של טעות התקן.",
+            "example": "כאן ההפרש הוא 15 מילים וטעות התקן היא 30 / 6 = 5, כלומר אפקט של 3 טעויות תקן מעל 240 — ולכן העוצמה בסימולציה הנכונה תצא גבוהה מאוד (מעל 90%)."
+          }
+        },
+        {
+          "id": "exam_51033_q15",
+          "topicId": "t_r_cor_lm",
+          "points": 5,
+          "type": "spot_error",
+          "difficultyTag": "בדיקת ניתוח cor(), cor.test(), lm() ו-loess",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת מוזיקה סיכמה ב-4 משפטים את תוצאות הניתוח שלה ב-R על הקשר בין שעות אימון בפסנתר (hrs_week) לשיעור טעויות קריאה מהדף (err_score). קבעו האם הפסקה כולה מדויקת ללא שגיאה, או שיש בה טעות:",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "מכיוון שחלק מהפסנתרנים חסרו מדידה, חישוב המתאם בוצע עם cor(piano_df$hrs_week, piano_df$err_score, use = \"complete.obs\") כי cor() אינה מקבלת את הארגומנט na.rm = TRUE."
+            },
+            {
+              "id": "s2",
+              "text": "בתת-קבוצת המתחילים התקבלו ב-cor.test() הערכים r = -0.19 ו-p-value = 0.38 (רווח סמך 95%: [-0.55, 0.23]); מכיוון ש-p >= 0.05 ורווח הסמך כולל 0, לא ניתן להסיק על קשר שלילי מובהק אף שהסימן של r שלילי."
+            },
+            {
+              "id": "s3",
+              "text": "בהתאמת מודל לינארי lm(err_score ~ hrs_week, data = piano_df), העובדה ששורת (Intercept) בפלט summary() מסומנת ב-*** מעידה רק שהחותך ב-hrs_week = 0 שונה במובהק מ-0, ואינה מעידה שהשיפוע של hrs_week מובהק."
+            },
+            {
+              "id": "s4",
+              "text": "כדי לבדוק האם קיים קשר לא-לינארי (כגון ירידה בטעויות שמתייצבת אחרי 15 שעות) ש-lm() עלולה להחמיץ, מומלץ להציג גרף פיזור עם עקומת החלקה geom_smooth(method = \"loess\")."
+            }
+          ],
+          "hasError": false,
+          "fixOptions": [
+            {
+              "id": "f1",
+              "label": "ב-cor() כן משתמשים ב-na.rm = TRUE, והארגומנט use = \"complete.obs\" שייך רק לפונקציה mean()."
+            },
+            {
+              "id": "f2",
+              "label": "מכיוון ש-r = -0.19 שלילי, המסקנה הנכונה היא שקיים מתאם שלילי מובהק גם כאשר p-value = 0.38."
+            },
+            {
+              "id": "f3",
+              "label": "במודל lm(err_score ~ hrs_week), המשתנה המנובא (Y) הוא hrs_week והמנבא (X) הוא err_score."
+            }
+          ],
+          "correctFeedback": "מצוין — זיהיתם שכל ארבעת המשפטים נכונים ומדויקים לחלוטין! (1) cor() אכן דורשת use = \"complete.obs\" ולא na.rm; (2) r שלילי עם p = 0.38 אינו מובהק; (3) מובהקות ה-(Intercept) אינה מעידה על מובהקות השיפוע; (4) loess מאתרת מגמות לא-לינאריות.",
+          "wrongFeedback": "קראו שוב כל משפט בנפרד — הפסקה הזו נקייה משגיאות! כל אחת מארבע הקביעות תואמת במדויק לכללי cor(), cor.test(), lm() ו-loess של Lesson11.",
+          "remediation": {
+            "explanation": "חשוב לתרגל גם זיהוי של ניתוחים תקינים לחלוטין ולא 'להמציא' שגיאה בכוח. כל ארבעת המשפטים כאן נמנעים בדיוק מארבע המלכודות הקלאסיות של קורלציה ורגרסיה ב-R.",
+            "example": "ב-lm(y ~ x): המשתנה התלוי y תמיד משמאל ל-~, החותך בודק y(0) != 0, והמבחן על הקשר נמצא תמיד בשורת המנבא x."
+          }
+        },
+        {
+          "id": "exam_51033_q16",
+          "topicId": "t_r_cor_lm",
+          "points": 5,
+          "type": "calculation",
+          "difficultyTag": "פענוח פלט summary(lm()) וחילוץ r ו-n",
+          "difficultyLevel": "exam_level",
+          "prompt": "במחקר חקלאי על מטעי זיתים הותאם מודל רגרסיה לינארית פשוטה בין אחוז ההצללה (shade_pct) לבין יבול הזיתים בק״ג (yield_kg) ללא ערכים חסרים. עיינו בפלט summary(lm(yield_kg ~ shade_pct, data = orchard_df)) שלהלן וחשבו את שלושת המדדים:",
+          "codeBlock": "Coefficients:\n            Estimate Std. Error t value Pr(>|t|)\n(Intercept)  84.0000     4.2000   20.00  < 2e-16 ***\nshade_pct    -0.4000     0.1000   -4.00 0.000218 ***\n---\nResidual standard error: 7.5 on 48 degrees of freedom\nMultiple R-squared:  0.2500,\tAdjusted R-squared:  0.2344\nF-statistic: 16.00 on 1 and 48 DF,  p-value: 0.000218",
+          "fields": [
+            {
+              "id": "y_hat_60",
+              "label": "היבול המנובא (yield_kg) עבור מטע עם shade_pct = 60",
+              "unit": "ק״ג",
+              "expected": 60,
+              "tolerance": 0.1,
+              "trapChecks": [
+                {
+                  "value": 108,
+                  "tolerance": 0.2,
+                  "message": "חיברתם +0.40 * 60 במקום להחסיר! השיפוע הוא שלילי (-0.40), ולכן 84 - 0.40 * 60 = 60."
+                },
+                {
+                  "value": 84,
+                  "tolerance": 0.1,
+                  "message": "84 הוא החותך (היבול המנובא עבור shade_pct = 0), לא עבור shade_pct = 60."
+                }
+              ]
+            },
+            {
+              "id": "sample_n",
+              "label": "מספר המטעים (n) שנכללו במודל (לפי דרגות החופש בפלט)",
+              "unit": "מטעים",
+              "expected": 50,
+              "tolerance": 0.01,
+              "trapChecks": [
+                {
+                  "value": 48,
+                  "tolerance": 0.01,
+                  "message": "48 הוא מספר דרגות החופש (df = n - 2)! ברגרסיה פשוטה עם 2 פרמטרים (חותך ושיפוע), n = df + 2 = 50."
+                },
+                {
+                  "value": 49,
+                  "tolerance": 0.01,
+                  "message": "הוספתם 1 במקום 2 (כמו במבחן t למדגם בודד). ב-lm(y ~ x) ו-cor.test() דרגות החופש הן n - 2, ולכן n = 48 + 2 = 50."
+                }
+              ]
+            },
+            {
+              "id": "pearson_r",
+              "label": "מתאם פירסון r (כולל סימן!) מ-cor(orchard_df$shade_pct, orchard_df$yield_kg)",
+              "unit": "מתאם",
+              "expected": -0.5,
+              "tolerance": 0.02,
+              "trapChecks": [
+                {
+                  "value": 0.5,
+                  "tolerance": 0.02,
+                  "message": "שכחתם את סימן המינוס! השיפוע b_1 = -0.40 שלילי, ולכן גם המתאם r חייב להיות שלילי: r = -sqrt(0.25) = -0.50."
+                },
+                {
+                  "value": 0.25,
+                  "tolerance": 0.02,
+                  "message": "0.25 הוא R^2 (Multiple R-squared), לא r! כדי למצוא את r מוציאים שורש ושומרים על סימן השיפוע (-0.50)."
+                },
+                {
+                  "value": -0.4,
+                  "tolerance": 0.02,
+                  "message": "-0.40 הוא שיפוע הרגרסיה (b_1, ביחידות ק״ג לאחוז הצללה), ולא מתאם פירסון (r = -sqrt(R^2) = -0.50)."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "פענוח מושלם של פלט summary(lm())! (1) משוואת הקו היא yield_hat = 84 - 0.40 * shade_pct, ולכן עבור 60 מתקבל 84 - 24 = 60 ק״ג; (2) ברגרסיה פשוטה df = n - 2 = 48 => n = 50 מטעים; (3) ברגרסיה עם מנבא יחיד Multiple R-squared = r^2 = 0.25, ומאחר שהשיפוע שלילי (-0.40), מתאם פירסון הוא r = -sqrt(0.25) = -0.50!",
+          "wrongFeedback": "היעזרו בשלושת הקשרים של רגרסיה לינארית פשוטה: (1) y_hat = Intercept + Slope * x (שימו לב לסימן המינוס בשיפוע!); (2) df = n - 2; (3) |r| = sqrt(Multiple R-squared) עם הסימן של השיפוע.",
+          "remediation": {
+            "explanation": "בפלט summary(lm(y ~ x)) עבור מנבא אחד: משוואת הניבוי נקראת מעמודת Estimate; דרגות החופש הן n - 2 (זהה ל-cor.test); ו-r = sign(b_1) * sqrt(Multiple R-squared).",
+            "example": "אם השיפוע הוא -1.2 ו-Multiple R-squared = 0.36, אז r = -0.60 (ולא +0.60 ולא -1.2!)."
+          }
+        },
+        {
+          "id": "exam_51033_q17",
+          "topicId": "t_r_ttests",
+          "points": 5,
+          "type": "multi_choice",
+          "difficultyTag": "מבחני t ב-R: כתיב מדעי, כיווניות, Welch ומזווג",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת טעימת אספרסו מריצה מבחני t.test() ב-R להשוואת ציוני מרירות בין שתי טמפרטורות חליטה (low_t מול high_t). סמנו את כל ההיגדים הנכונים:",
+          "options": [
+            {
+              "id": "o1",
+              "label": "אם פלט t.test() מציג p-value = 3.6e-05, פירושו p = 0.000036 — כלומר התוצאה מובהקת ביותר ברמת alpha = 0.05.",
+              "correct": true
+            },
+            {
+              "id": "o2",
+              "label": "כאשר אותם 24 טועמים דירגו את שתי הטמפרטורות, הקריאה t.test(low_t, high_t, paired = TRUE) שקולה מתמטית ל-t.test(low_t - high_t, mu = 0) (עם df = 23 אם אין NA).",
+              "correct": true
+            },
+            {
+              "id": "o3",
+              "label": "אם ההשערה המדעית היא ש-mean(low_t) < mean(high_t), כתיבת t.test(low_t, high_t, alternative = \"greater\") תבדוק את הכיוון ההפוך ותניב לרוב p-value קרוב ל-1.",
+              "correct": true
+            },
+            {
+              "id": "o4",
+              "label": "במבחן t לשני מדגמים בלתי תלויים ללא ציון var.equal, ברירת המחדל של R היא var.equal = TRUE (מבחן Student בעל דרגות חופש שלמות תמיד).",
+              "correct": false
+            },
+            {
+              "id": "o5",
+              "label": "במבחן t מזווג (paired = TRUE), החלפת תצפית חריגה אחת ב-NA בוקטור low_t משמיטה רק את אותו ערך ומשאירה את המדידה התואמת שלו ב-high_t בתוך החישוב.",
+              "correct": false
+            }
+          ],
+          "correctFeedback": "מצוין! שלושת ההיגדים הראשונים מדויקים לחלוטין. שימו לב לשני המסיחים: (1) ברירת המחדל של t.test() ב-R היא var.equal = FALSE (מבחן Welch שדרגות החופש שלו לרוב שבריות); (2) במבחן מזווג המחשב הפרשים low_t - high_t, ערך NA באחד הווקטורים משמיט את כל הזוג של אותו נבדק!",
+          "wrongFeedback": "בדקו שני פרטי מפתח ב-t.test() של R: מהי ברירת המחדל של var.equal (TRUE או FALSE?), ומה קורה לזוג תצפיות במבחן paired = TRUE כשאחת משתי המדידות הופכת ל-NA?",
+          "remediation": {
+            "explanation": "ב-R: (1) כתיב מדעי 3.6e-05 הוא 0.000036 << 0.05; (2) ברירת המחדל למדגמים בלתי תלויים היא Welch (var.equal = FALSE); (3) alternative תמיד בודק (ראשון פחות שני); (4) במזווג, NA באחד התנאים פוסל את ההפרש ולכן את הזוג כולו.",
+            "example": "אם ב-paired = TRUE יש 24 זוגות והוחלפה תצפית אחת ב-NA, נותרים 23 זוגות שלמים ולכן df יורד ל-22."
+          }
+        },
+        {
+          "id": "exam_51033_q18",
+          "topicId": "t_r_bootstrap_perm",
+          "points": 5,
+          "type": "matching",
+          "difficultyTag": "התאמת מנגנון sample() בבוטסטראפ ופרמוטציות",
+          "difficultyLevel": "exam_level",
+          "prompt": "מהנדסת רובוטיקה מבצעת ארבעה ניתוחים א-פרמטריים שונים על נתוני כיול חיישנים ב-R. התאימו כל מטרת ניתוח לשורת הדגימה/ערבוב המדויקת המיישמת אותה בתוך לולאת הסימולציה:",
+          "leftItems": [
+            {
+              "id": "l1",
+              "label": "בניית רווח סמך 95% בבוטסטראפ לחציון שגיאת החיישן (מדגם err_vec)",
+              "correctTargetId": "t1"
+            },
+            {
+              "id": "l2",
+              "label": "מבחן פרמוטציות להפרש אחוזון 90 בין שני דגמי חיישנים בלתי תלויים (all_err בגדלים n1 ו-n2)",
+              "correctTargetId": "t2"
+            },
+            {
+              "id": "l3",
+              "label": "מבחן פרמוטציות למדגמים מזווגים (הפרשים diffs = after - before לאותם n חיישנים)",
+              "correctTargetId": "t3"
+            },
+            {
+              "id": "l4",
+              "label": "מבחן פרמוטציות לבדיקת מובהקות הקורלציה בין טמפרטורה (temp) לסחיפת חיישן (drift)",
+              "correctTargetId": "t4"
+            }
+          ],
+          "rightTargets": [
+            {
+              "id": "t1",
+              "label": "median(sample(err_vec, size = length(err_vec), replace = TRUE))"
+            },
+            {
+              "id": "t2",
+              "label": "shuf <- sample(all_err, replace = FALSE); quantile(shuf[1:n1], 0.9) - quantile(shuf[(n1+1):(n1+n2)], 0.9)"
+            },
+            {
+              "id": "t3",
+              "label": "mean(diffs * sample(c(-1, 1), size = length(diffs), replace = TRUE))"
+            },
+            {
+              "id": "t4",
+              "label": "cor(temp, sample(drift, replace = FALSE))"
+            }
+          ],
+          "correctFeedback": "מדויק במאה אחוז! שליטה מלאה בהבדלים בין ארבעת מנגנוני הדגימה החוזרת: בוטסטראפ דורש replace = TRUE ליצירת שונות; פרמוטציה בלתי תלויה דורשת replace = FALSE לערבוב תוויות; פרמוטציה מזווגת משמרת זוגות והופכת סימן בעזרת sample(c(-1, 1), n, replace = TRUE); ופרמוטציית קורלציה מנתקת זוגות דרך ערבוב עמודה אחת בלבד!",
+          "wrongFeedback": "הבחינו בין מנגנון השונות בכל שיטה: מתי חייבים replace = TRUE (בוטסטראפ והגרלת סימנים +/-1), מתי חייבים replace = FALSE (ערבוב תצפיות בלתי תלויות או ערבוב Y בקורלציה), ומתי משמרים זוגות לעומת מנתקים זוגות?",
+          "remediation": {
+            "explanation": "ההבחנה האהובה במבחנים: בוטסטראפ (replace = TRUE) אומד אי-ודאות של סטטיסטי ממדגם יחיד; פרמוטציה בלתי תלויה (replace = FALSE) מחלקת מחדש את אותם ערכים; מזווגים משמרים זוגות (היפוך סימן); קורלציה מנתקת זוגות (ערבוב Y בלבד).",
+            "example": "אם שוכחים replace = TRUE בבוטסטראפ, כל איטרציה מחזירה בדיוק את אותו חציון והרווח סמך מתכווץ לרוחב 0!"
+          }
+        },
+        {
+          "id": "exam_51033_q19",
+          "topicId": "t_r_bayes_factor",
+          "points": 5,
+          "type": "calculation",
+          "difficultyTag": "חישוב BF01, עדכון רציף והסתברות פוסטריורית",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקרת שמע בדקה באמצעות ttestBF() האם אלגוריתם דחיסה חדש משנה את איכות ההאזנה לפודקאסטים:\n- במדגם א׳ התקבל BF10 = 0.20 (ראיה ל-H1 לעומת H0).\n- במדגם ב׳ (רפליקציה בלתי תלויה של אותה השערה) התקבל BF10 = 0.40.\n- בניסוי נפרד (מדגם ג׳), בהינתן הסתברויות פריור שוות P(H1) = P(H0) = 0.50, התקבל BF10 = 3.0.\nחשבו את שלושת המדדים הבאים:",
+          "fields": [
+            {
+              "id": "bf01_s1",
+              "label": "פי כמה תומכים נתוני מדגם א׳ ב-H0 לעומת H1 (כלומר BF01 = 1 / BF10)?",
+              "unit": "פי (יחס)",
+              "expected": 5,
+              "tolerance": 0.05,
+              "trapChecks": [
+                {
+                  "value": 0.8,
+                  "tolerance": 0.05,
+                  "message": "חישבתם 1 - 0.20 = 0.80 במקום ההופכי 1 / 0.20 = 5! גורם בייס הוא יחס סבירויות (היפוך בחלוקה, לא בחיסור)."
+                },
+                {
+                  "value": 0.2,
+                  "tolerance": 0.02,
+                  "message": "0.20 הוא BF10 (בעד H1). השאלה ביקשה BF01 = 1 / 0.20 = 5 (בעד H0)."
+                }
+              ]
+            },
+            {
+              "id": "bf01_combined",
+              "label": "לאחר עדכון רציף על פני מדגם א׳ ומדגם ב׳ יחד, מהו הערך הכולל של BF01_total (בעד H0)?",
+              "unit": "פי (יחס)",
+              "expected": 12.5,
+              "tolerance": 0.1,
+              "trapChecks": [
+                {
+                  "value": 7.5,
+                  "tolerance": 0.1,
+                  "message": "חיברתם 5 + 2.5 = 7.5 במקום להכפיל! בעדכון רציף של מדגמים בלתי תלויים מכפילים את גורמי בייס: BF01_total = 5 * 2.5 = 12.5."
+                },
+                {
+                  "value": 0.08,
+                  "tolerance": 0.01,
+                  "message": "0.08 הוא BF10_total (= 0.20 * 0.40). כדי לקבל BF01_total הופכים: 1 / 0.08 = 12.5."
+                }
+              ]
+            },
+            {
+              "id": "post_prob_pct",
+              "label": "במדגם ג׳ (פריור 50%/50% ו-BF10 = 3.0), מהי ההסתברות הפוסטריורית P(H1 | data) באחוזים?",
+              "unit": "%",
+              "expected": 75,
+              "tolerance": 0.2,
+              "trapChecks": [
+                {
+                  "value": 0.75,
+                  "tolerance": 0.02,
+                  "message": "התשובה העשרונית 0.75 נכונה, אך השדה מבקש אחוזים — הזינו 75 (עבור 75%)."
+                },
+                {
+                  "value": 33.3,
+                  "tolerance": 0.5,
+                  "message": "חישבתם 1 / 3 במקום 3 / (1 + 3) = 0.75 = 75%."
+                }
+              ]
+            }
+          ],
+          "correctFeedback": "חישוב בייסיאני נקי ומדויק! (1) במדגם א׳: BF01 = 1 / 0.20 = 5 (עדות ממשית בעד H0 מעל רף פי 3); (2) בעדכון רציף מכפילים: BF10_total = 0.20 * 0.40 = 0.08 => BF01_total = 1 / 0.08 = 12.5 (שקול ל-5 * 2.5); (3) במדגם ג׳: Prior_Odds = 0.5/0.5 = 1, Post_Odds = 1 * 3 = 3, ולכן P(H1 | data) = 3 / (1 + 3) = 0.75 = 75%.",
+          "wrongFeedback": "היעזרו בשלוש הנוסחאות של Lesson14: (1) BF01 = 1 / BF10; (2) בעדכון רציף מכפילים: BF_total = BF_1 * BF_2; (3) Post_Odds = Prior_Odds * BF10, ו-P(H1 | data) = Post_Odds / (1 + Post_Odds) * 100%.",
+          "remediation": {
+            "explanation": "בגישה הבייסיאנית, BF הוא מכפיל יחסי סיכויים (ולא הסתברות בפני עצמה): הפיכה מ-H1 ל-H0 נעשית ב-1 / BF, צבירת ראיות על מדגמים בלתי תלויים נעשית בכפל, והמרת יחס סיכויים O להסתברות היא O / (1 + O).",
+            "example": "אם Prior_Odds = 1 ו-BF10 = 9, אז Post_Odds = 9 וההסתברות הפוסטריורית היא 9 / (1 + 9) = 0.90 (90%)."
+          }
+        },
+        {
+          "id": "exam_51033_q20",
+          "topicId": "t_r_bayes_factor",
+          "points": 5,
+          "type": "single_choice",
+          "difficultyTag": "nullInterval, סקאלת rscale ומלכודת correlationBF()",
+          "difficultyLevel": "exam_level",
+          "prompt": "חוקר אווירודינמיקה ברכיבת אופניים מבצע שני ניתוחים בחבילת BayesFactor: (א) לבדוק באמצעות ttestBF() האם התנגדות הרוח הממוצעת (drag_vec) קטנה מהתקן mu = 280 וואט; (ב) לפרש את פלט correlationBF(cadence, drag) שהציג:\n[1] Alt., r=0.333 : 6.42 ±0%\nולבצע בו מבחן חד-זנבי להשערה של מתאם שלילי (rho < 0). איזו תשובה מדויקת לשני הסעיפים?",
+          "options": [
+            {
+              "id": "a",
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(-Inf, 0)) (כי nullInterval בסולם Cohen's d סביב 0, לא 280); ב-(ב) הערך r=0.333 הוא סקאלת הפריור (1/3) ולא מתאם פירסון, ולמתאם שלילי כותבים nullInterval = c(-1, 0) (לא -Inf)."
+            },
+            {
+              "id": "b",
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(-Inf, 280)); ב-(ב) מתאם פירסון של הנתונים הוא 0.333 ולמתאם שלילי כותבים nullInterval = c(-Inf, 0)."
+            },
+            {
+              "id": "c",
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, alternative = \"less\"); ב-(ב) המספר 6.42 הוא ה-p-value המותאם והערך r=0.333 הוא שונות המתאם."
+            },
+            {
+              "id": "d",
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(0, 280)); ב-(ב) הערך 6.42 מעיד ש-H0 סבירה פי 6.42 מ-H1."
+            }
+          ],
+          "correctOptionId": "a",
+          "correctFeedback": "מושלם! פיצחתם את שלוש המלכודות הכי מפורסמות ב-BayesFactor: (1) ב-ttestBF() הפרמטר nullInterval מוגדר בסולם גודל האפקט המתוקנן d סביב 0 — לכן c(-Inf, 0) ולא c(-Inf, 280); (2) ב-correlationBF() הערך r=0.333 בפלט הוא סקאלת הפריור (ברירת מחדל 1/3) ולא מקדם פירסון; (3) תחום המתאם חסום ב-[-1, 1], לכן למתאם שלילי כותבים nullInterval = c(-1, 0) ולא c(-Inf, 0)!",
+          "wrongFeedback": "זכרו שלושה כללים ב-BayesFactor: (1) אין ארגומנט alternative ב-ttestBF() — משתמשים ב-nullInterval סביב 0 (Cohen's d), לא סביב mu; (2) ב-correlationBF() תחום המתאם הוא [-1, 1] ולא אינסוף; (3) r=0.333 בשורת הפלט הוא סקאלת הפריור, לא המתאם בנתונים.",
+          "remediation": {
+            "explanation": "השוואה מהירה: ב-ttestBF() הפריור הוא Cauchy על d בתחום (-Inf, Inf) (ברירת מחדל rscale = 0.707) ולכן גבולות חד-זנביים הם c(-Inf, 0) או c(0, Inf); ב-correlationBF() הפריור תחום ב-[-1, 1] (ברירת מחדל rscale = 1/3 ≈ 0.333) ולכן גבולות חד-זנביים הם c(-1, 0) או c(0, 1).",
+            "example": "כדי לראות גם את מתאם פירסון עצמו של הנתונים, מריצים cor(cadence, drag) בנפרד — הפלט של correlationBF() מדפיס רק את BF10 (כאן 6.42 בעד H1) ואת סקאלת הפריור r=0.333."
+          }
+        }
+      ]
+    }
+  ]
+}

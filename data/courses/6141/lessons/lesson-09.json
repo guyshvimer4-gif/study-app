@@ -128,7 +128,8 @@
           "remediation": {
             "explanation": "בשורה def power_sum(a, b): השמות a ו-b הם פרמטרים והשורה היא הפרוטוטיפ. בזימון power_sum(3, 5 + 1), הערכים 3 ו-6 הם הארגומנטים.",
             "example": "אם מגדירים def area(r): ומזמנים area(10), אז r הוא הפרמטר ו-10 הוא הארגומנט."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l9_q2",
@@ -160,7 +161,8 @@
           "remediation": {
             "explanation": "בכל זימון של repeat_twice, הפרמטר val מקבל ערך חדש ללא תלות בזימונים קודמים. עבור 7 מתקבל 7*2=14, ועבור 'ab' מתקבל 'ab'*2='abab'.",
             "example": "אילו זימנו repeat_twice([1, 2]), היינו מקבלים [1, 2, 1, 2]!"
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u1_add_c1",
@@ -192,7 +194,8 @@
             "explanation": "כדי להפעיל פונקציה בפייתון חובה להוסיף סוגריים עגולים בזימון: greet().",
             "example": "greet מצביעה על הפונקציה עצמה; greet() מריצה את גופה ומדפיסה Hi."
           },
-          "codeBlock": "def greet():\n    print('Hi')\n\ngreet"
+          "codeBlock": "def greet():\n    print('Hi')\n\ngreet",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u1_add_c2",
@@ -246,7 +249,8 @@
             "explanation": "כל זימון של הפונקציה עצמאי לחלוטין ומתאים את האופרטור לטיפוס הארגומנטים שנמסרו לו.",
             "example": "באותו אופן repeat_twice(val) עובדת גם על 7 (14) וגם על 'ab' ('abab')."
           },
-          "codeBlock": "def add_items(a, b):\n    return a + b\n\nprint(add_items(3, 5), add_items('py', '3'), len(add_items([1], [2, 3])))"
+          "codeBlock": "def add_items(a, b):\n    return a + b\n\nprint(add_items(3, 5), add_items('py', '3'), len(add_items([1], [2, 3])))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u1_add_c3",
@@ -277,7 +281,8 @@
           "remediation": {
             "explanation": "הודעת השגיאה בפייתון תהיה TypeError: area() takes 2 positional arguments but 3 were given.",
             "example": "area(3, 4) תקין ומחזיר 12."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u1_add_c4",
@@ -313,7 +318,8 @@
           "remediation": {
             "explanation": "יצירת רשימה באורך times של word ואיחודה עם sep.join() מבטיחה שהמפריד מופיע רק בין המילים.",
             "example": "'-'.join(['a'] * 3) מחזיר 'a-a-a'."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -386,7 +392,8 @@
           "remediation": {
             "explanation": "שורות קוד המופיעות מיד אחרי return באותו בלוק הן קוד בלתי-נגיש (dead code). לכן עבור 4 מוחזר 40 בלבד, ועבור 0 מדלגים על ה-if ומחזירים -1.",
             "example": "גם בתוך לולאה בתוך פונקציה, return עוצר את הלולאה ואת הפונקציה כולה בבת אחת."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l9_q4",
@@ -418,7 +425,8 @@
           "remediation": {
             "explanation": "כל פונקציה בפייתון מחזירה ערך כלשהו. אם לא נכתבה בה הוראת return מפורשת, ברירת המחדל היא None.",
             "example": "אילו החלפנו את print(x * 2) ב-return x * 2, אז res היה 10 והקוד היה מדפיס רק שורה אחת: 10."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l9_q5",
@@ -469,7 +477,8 @@
           "remediation": {
             "explanation": "חשבו על len('abc'): היא מחזירה 3 (return) ולא מדפיסה 3, ולכן אפשר לכתוב len('abc') * 2 או לשמור במשתנה. אילו הייתה רק מדפיסה, לא יכולנו להשתמש ב-3 בשום חישוב!",
             "example": "def double(x): return x * 2 מאפשר לכתוב total = double(4) + double(6), בעוד פונקציה שמדפיסה אינה מאפשרת זאת."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l9_u2_spot1",
@@ -514,7 +523,8 @@
           "remediation": {
             "explanation": "הבחנה ברורה בין אפקט צדדי (print) לבין ערך מוחזר (return) ובין scope מקומי לגלובלי היא הבסיס למעקב קריאות פונקציה.",
             "example": "def f(x): print(x)  ->  y = f(5) מדפיס 5 ושומר None ב-y."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l09_u2_add_c1",
@@ -546,7 +556,8 @@
             "explanation": "פונקציה ללא return מחזירה תמיד None. לכן אי אפשר להשתמש בתוצאתה בתוך ביטוי אריתמטי כמו f(4) + 2.",
             "example": "התיקון הוא להחליף print(x + 1) ב-return x + 1, ואז y יהיה 7."
           },
-          "codeBlock": "def f(x):\n    print(x + 1)\n\ny = f(4) + 2"
+          "codeBlock": "def f(x):\n    print(x + 1)\n\ny = f(4) + 2",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u2_add_c2",
@@ -587,7 +598,8 @@
             "explanation": "דפוס חיפוש עם return מוקדם: מחזירים מיד את ההתאמה הראשונה, וכותבים return של ברירת מחדל (-1 או None) מחוץ ללולאה.",
             "example": "עבור first_gt([3, 8, 12, 2], 10) התוצאה תהיה 12."
           },
-          "codeBlock": "def first_gt(nums, t):\n    for x in nums:\n        if x > t:\n            return x\n    return -1\n\nprint(first_gt([3, 8, 12, 2], 7), first_gt([3, 8, 12, 2], 20))"
+          "codeBlock": "def first_gt(nums, t):\n    for x in nums:\n        if x > t:\n            return x\n    return -1\n\nprint(first_gt([3, 8, 12, 2], 7), first_gt([3, 8, 12, 2], 20))",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u2_add_c3",
@@ -618,7 +630,8 @@
           "remediation": {
             "explanation": "בפייתון return a, b מחזיר tuple (a, b) שהקורא יכול לפרק ב-lo, hi = min_max_pair(nums).",
             "example": "עבור [10, 3, 8]: מוחזר (3, 10)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u2_add_c4",
@@ -707,7 +720,8 @@
           "remediation": {
             "explanation": "הבחנה מדויקת בין print() ל-return ובין פונקציה שמחזירה None לפונקציה שמחזירה ערך חיונית לכתיבת קוד מודולרי.",
             "example": "def f(): pass -> f() מחזירה None."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -789,7 +803,8 @@
           "remediation": {
             "explanation": "קריאות פונקציה עובדות כמחסנית (LIFO): הפונקציה הפנימית ביותר שנכנסנו אליה (inner) מסתיימת ראשונה ומחזירה את השליטה ל-outer, ורק אחרי ש-outer מסתיימת השליטה חוזרת לתוכנית הראשית.",
             "example": "ב-outer(4), n+1=5 מועבר ל-inner(5) שמחזיר 10 אל val; רק אחר כך מודפס 'Leave outer' ומוחזר 10 אל res."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l9_q7",
@@ -821,7 +836,8 @@
           "remediation": {
             "explanation": "משתנים שנוצרים בתוך פונקציה קיימים רק בתחומה (local scope). כדי להדפיס את השטח יש לכתוב print(res).",
             "example": "גם הפרמטרים w ו-h אינם מוכרים אחרי שהפונקציה הסתיימה."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l09_u3_add_c1",
@@ -862,7 +878,8 @@
             "explanation": "לכל קריאת פונקציה מסגרת מקומית נפרדת על המחסנית. עדכון x = x * 2 בתוך g משפיע אך ורק על x המקומי של g.",
             "example": "g(4) -> 8 + 1 = 9; f(3) -> 9 + 3 = 12; x בחוץ נשאר 3."
           },
-          "codeBlock": "def g(x):\n    x = x * 2\n    return x + 1\n\ndef f(x):\n    y = g(x + 1)\n    return y + x\n\nx = 3\nres = f(x)\nprint(x, res)"
+          "codeBlock": "def g(x):\n    x = x * 2\n    return x + 1\n\ndef f(x):\n    y = g(x + 1)\n    return y + x\n\nx = 3\nres = f(x)\nprint(x, res)",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l09_u3_add_c2",
@@ -894,7 +911,8 @@
             "explanation": "כל הפרמטרים והמשתנים המקומיים נוצרים בעת הזימון ונמחקים ברגע שהפונקציה מסתיימת.",
             "example": "בקוד הקורא זמין רק המשתנה s (= 7), לא p ולא q."
           },
-          "codeBlock": "def add(p, q):\n    return p + q\n\ns = add(2, 5)\nprint(p)"
+          "codeBlock": "def add(p, q):\n    return p + q\n\ns = add(2, 5)\nprint(p)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u3_add_c3",
@@ -941,7 +959,8 @@
             "example": "x = 5; def f(x): x = 99 -> לאחר f(x), הערך של x בחוץ עדיין 5."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u3_add_c4",
@@ -991,6 +1010,79 @@
           "remediation": {
             "explanation": "בכל קריאה נפתחת מסגרת חדשה עם משתנים מקומיים משלה, וכשהיא מסתיימת היא נסגרת והביצוע חוזר לשורה הבאה בפונקציה שקראה לה.",
             "example": "הקוד הראשי -> outer -> inner -> חזרה ל-outer -> חזרה לקוד הראשי."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l09_u3_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב קריאות, return מוקדם ו-None",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר שלוש הקריאות לפונקציה helper(nums, limit) שבה יש שתי הוראות return מוקדמות בתוך הלולאה ופקודת print בסוף (ללא return). השלימו את ערכי a, b, c ואת המספר שמודפס למסך במהלך הריצה:",
+          "codeBlock": "def helper(nums, limit):\n    acc = 0\n    for x in nums:\n        if x < 0:\n            return acc\n        acc += x\n        if acc >= limit:\n            return acc * 2\n    print(acc)\n\na = helper([3, 4, 5], 6)\nb = helper([2, -1, 10], 10)\nc = helper([1, 2], 10)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "a = "
+            },
+            {
+              "type": "input",
+              "id": "va",
+              "placeholder": "מספר",
+              "expected": "14",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "a"
+            },
+            {
+              "type": "text",
+              "value": " , b = "
+            },
+            {
+              "type": "input",
+              "id": "vb",
+              "placeholder": "מספר",
+              "expected": "2",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "b"
+            },
+            {
+              "type": "text",
+              "value": " , c = "
+            },
+            {
+              "type": "select",
+              "id": "vc",
+              "options": [
+                "בחרו ערך…",
+                "None",
+                "3",
+                "6",
+                "0"
+              ],
+              "expected": "None",
+              "ariaLabel": "c"
+            },
+            {
+              "type": "text",
+              "value": " , והערך המודפס למסך הוא "
+            },
+            {
+              "type": "input",
+              "id": "vpr",
+              "placeholder": "מספר",
+              "expected": "3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך המודפס למסך"
+            }
+          ],
+          "correctFeedback": "מדויק! בקריאה הראשונה acc מגיע ל-3+4=7 (>= 6) והפונקציה מחזירה מיד 14 (בלי להמשיך ל-5 ובלי להדפיס). בשנייה x=-1 מחזיר מיד acc=2. בשלישית הלולאה מסתיימת עם acc=3, הפונקציה מדפיסה 3 למסך, ומאחר שאין return בסופה — היא מחזירה None למשתנה c!",
+          "wrongFeedback": "הפרידו בין print ל-return: (1) ב-a: 3+4=7 >= 6 מחזיר 7*2=14 ויוצא מיד; (2) ב-b: ב-x=-1 הפונקציה מחזירה 2 ואינה מגיעה ל-10; (3) ב-c: print(3) מדפיס 3 אך אינו מחזיר ערך — פונקציה שמסתיימת ללא return מחזירה תמיד None!",
+          "remediation": {
+            "explanation": "הוראת return יוצאת מיידית מכל הפונקציה (כולל מהלולאה). לעומת זאת, אם הפונקציה מגיעה לסוף גופה בלי להיתקל ב-return, פייתון מחזירה אוטומטית None גם אם התבצע print.",
+            "example": "def f(): print(5) -> הקריאה y = f() מדפיסה 5 ומשימה y = None."
           }
         }
       ]
@@ -1055,7 +1147,8 @@
           "remediation": {
             "explanation": "בלולאת while n > 0: עבור 5042, השארית % 10 שולפת 2 -> 4 -> 0 -> 5 (4 סיבובים, סכום 11), ו-n //= 10 הופך 5042 -> 504 -> 50 -> 5 -> 0.",
             "example": "אפשר גם לפתור דרך מחרוזת: s = str(n), count = len(s), total = sum(int(ch) for ch in s)."
-          }
+          },
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "p6141_l9_q9",
@@ -1096,7 +1189,8 @@
           "remediation": {
             "explanation": "השורה return w * h, 2 * (w + h) מחזירה tuple בן שני איברים (15, 16). ההשמה area, perim = ... מפרקת אותו לשני המשתנים.",
             "example": "אילו כתבנו res = rect_info(5, 3), אז res היה הרשומה (15, 16) כולה."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u4_add_c1",
@@ -1132,7 +1226,8 @@
           "remediation": {
             "explanation": "שילוב while n > 0 עם % 10 ו-//= 10 הוא תבנית בסיסית לניתוח ספרות של מספר שלם חיובי.",
             "example": "עבור 50473: הספרות האי-זוגיות הן 3, 7, 5 -> 3 ספרות וסכומן 15 -> (3, 15)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u4_add_c2",
@@ -1173,7 +1268,8 @@
             "explanation": "כיוון ש-rev הוא int, אפסים מובילים אינם נשמרים, ולכן היפוך של 120 נותן 21 ולא '021'.",
             "example": "עבור 5000, reverse_digits(5000) יחזיר 5."
           },
-          "codeBlock": "def reverse_digits(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n //= 10\n    return rev\n\nprint(reverse_digits(307), reverse_digits(120))"
+          "codeBlock": "def reverse_digits(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n //= 10\n    return rev\n\nprint(reverse_digits(307), reverse_digits(120))",
+          "difficultyLevel": "exam_level"
         },
         {
           "id": "c6141_l09_u4_add_c3",
@@ -1204,7 +1300,8 @@
           "remediation": {
             "explanation": "זהו מקרה קצה ידוע בעיבוד ספרות עם while n > 0; כדי להחזיר 1 ספרה עבור 0 מוסיפים טיפול נפרד if n == 0: return 1.",
             "example": "עבור כל n > 0 (כגון 5042) הלולאה כן סופרת גם ספרות 0 פנימיות כראוי."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l09_u4_add_c4",
@@ -1235,6 +1332,49 @@
           "remediation": {
             "explanation": "החזרת שתי תוצאות ב-tuple מאפשרת לקורא לקבל גם סכום וגם ממוצע בקריאה אחת: s, m = stats_pair(data).",
             "example": "עבור [10, 20, 30]: total=60, avg=20.0 -> (60, 20.0)."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l09_u4_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — ערך שני בגודלו ומקרי קצה",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה second_largest_unique(nums) המקבלת רשימת מספרים nums ומחזירה את הערך השני בגודלו מבין הערכים **הייחודיים** ברשימה. אם קיימים פחות משני ערכים שונים (רשימה ריקה, איבר יחיד או כל האיברים זהים) — החזירו None. אסור לשנות את הרשימה המקורית nums!",
+          "starterCode": "def second_largest_unique(nums):\n    # מצאו את הערך השני בגודלו מבין הערכים השונים, בלי לשנות את nums\n    pass\n",
+          "testCases": [
+            {
+              "label": "כפילות במקסימום ([5, 5, 3, 1] -> 3)",
+              "expr": "second_largest_unique([5, 5, 3, 1])",
+              "expected": "3"
+            },
+            {
+              "label": "מספרים שליליים בלבד",
+              "expr": "second_largest_unique([-10, -2, -5, -2])",
+              "expected": "-5"
+            },
+            {
+              "label": "כל האיברים זהים -> None",
+              "expr": "second_largest_unique([4, 4, 4])",
+              "expected": "None"
+            },
+            {
+              "label": "רשימה ריקה ואיבר יחיד -> None",
+              "expr": "(second_largest_unique([]), second_largest_unique([7]))",
+              "expected": "(None, None)"
+            },
+            {
+              "label": "אי-שינוי הרשימה המקורית של הקורא",
+              "expr": "(lambda x: (second_largest_unique(x), x))([9, 1, 9, 4])",
+              "expected": "(4, [9, 1, 9, 4])"
+            }
+          ],
+          "solutionHint": "הדרך הנקייה והבטוחה ביותר: uniq = sorted(set(nums)); אם len(uniq) < 2: return None; אחרת return uniq[-2]. כך nums המקורית אינה משתנה, כפילויות מוסרות, וגם מספרים שליליים מטופלים מושלם!",
+          "correctFeedback": "מצוין! טיפלתם בכפילות של המקסימום, במספרים שליליים, בפחות משני ערכים ייחודיים ובאי-שינוי הרשימה המקורית.",
+          "wrongFeedback": "בדקו ארבע מלכודות קלאסיות: (1) אתחול max1=0, max2=0 נכשל על מספרים שליליים!; (2) sorted(nums)[-2] נכשל כשיש כפילות במקסימום כמו [5, 5, 3]!; (3) nums.sort() משנה את הרשימה המקורית בניגוד למפרט; (4) פחות משני ערכים ייחודיים חייבים להחזיר None.",
+          "remediation": {
+            "explanation": "המרה ל-set(nums) מסירה כפילויות בבת אחת, ו-sorted(...) יוצרת רשימה חדשה בלי לגעת ב-nums המקורית. לאחר בדיקת len(uniq) < 2, האיבר uniq[-2] הוא בדיוק השני בגודלו.",
+            "example": "עבור [-10, -2, -5, -2]: uniq = [-10, -5, -2] -> uniq[-2] == -5."
           }
         }
       ]
@@ -1271,7 +1411,8 @@
       "remediation": {
         "explanation": "פרוטוטיפ הפונקציה קובע כמה ארגומנטים חובה למסור. רק אם היינו מגדירים def add_pair(a, b=0): ניתן היה לזמן add_pair(5).",
         "example": "גם העברת יותר מדי ארגומנטים (add_pair(1, 2, 3)) תגרום ל-TypeError."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l9_r2",
@@ -1303,7 +1444,8 @@
       "remediation": {
         "explanation": "return x, x * x שקול בדיוק ל-return (x, x * x), ולכן הטיפוס המוחזר הוא tuple.",
         "example": "type(pair(4)) מחזיר <class 'tuple'>, והערך הוא (4, 16)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l9_r3",
@@ -1345,7 +1487,8 @@
       "remediation": {
         "explanation": "כאשר bump(x) מזומנת, a מקבל את 5. השמה ל-a משנה רק את a המקומי. x בחוץ נותר 5, ו-y מקבל את תוצאת ה-return (15).",
         "example": "אפילו אם הפרמטר היה נקרא גם הוא x (def bump(x):), עדיין ה-x החיצוני היה נשאר 5!"
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l9_r4",
@@ -1374,7 +1517,8 @@
       "remediation": {
         "explanation": "הלולאה בודקת כל ספרה מימין לשמאל: 1 (אי-זוגי), 7 (אי-זוגי), 4 (זוגי -> total=4), 2 (זוגי -> total=6).",
         "example": "עבור 3682 הספרות הזוגיות הן 6, 8, 2 ולכן sum_even_digits(3682) == 16."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l09_u1_add_r1",
@@ -1388,7 +1532,8 @@
         "explanation": "הגדרה (def) וזימון (func()) הן שתי פעולות נפרדות. אפשר להגדיר פונקציה אחת ולזמן אותה 0, 1 או אלף פעמים.",
         "example": "בלי שורת hello(), הפונקציה לא תרוץ כלל."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l09_u1_add_r2",
@@ -1420,7 +1565,8 @@
         "explanation": "בעת הזימון calc(4, 2 + 3), פייתון מחשבת קודם את הביטויים 4 ו-2+3 (=5) ומוסרת אותם לפרמטרים המקומיים x ו-y.",
         "example": "ב-def sq(n): ובקריאה sq(9), n הוא פרמטר ו-9 הוא ארגומנט."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l09_u2_add_r1",
@@ -1434,7 +1580,8 @@
         "explanation": "ביצוע return בתוך לולאה מחזיר את הערך לקורא ומדלג על כל יתר הסיבובים והשורות שנותרו בפונקציה.",
         "example": "זהו דפוס נפוץ למציאת האיבר הראשון העומד בתנאי."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l09_u2_add_r2",
@@ -1479,7 +1626,8 @@
         "example": "שימושי ליציאה מוקדמת מפונקציה כאשר הקלט אינו עומד בתנאי."
       },
       "codeBlock": "def f(x):\n    if x < 0:\n        return\n    return x * 2\n\nprint(f(-3), f(6))",
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l09_u3_add_r1",
@@ -1517,7 +1665,8 @@
         "example": "מחסנית הקריאות מבטיחה ש-a() תסתיים לפני ש-b() תמשיך לשורה שאחרי a()."
       },
       "codeBlock": "def a():\n    print('A')\n\ndef b():\n    print('B1')\n    a()\n    print('B2')\n\nb()\nprint('End')",
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l09_u3_add_r2",
@@ -1531,7 +1680,8 @@
         "explanation": "שני השמות חיים במרחבי שמות שונים (מקומי מול חיצוני), ולכן השמה לפרמטר x אינה משפיעה על x בחוץ.",
         "example": "x = 10; def f(x): x += 5; f(x) -> x בחוץ עדיין 10."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l09_u4_add_r1",
@@ -1573,7 +1723,8 @@
         "example": "עבור div_info(17, 5) מתקבלים q=3 ו-r=2."
       },
       "codeBlock": "def div_info(a, b):\n    return a // b, a % b\n\nq, r = div_info(29, 6)\nprint(q, r)",
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "advanced"
     },
     {
       "id": "c6141_l09_u4_add_r2",
@@ -1605,7 +1756,8 @@
         "explanation": "החזרת כמה ערכים ב-return פשוט מחזירה tuple אחד; ניתן לשמור אותו כמקשה אחת במשתנה res או לפרק אותו ב-a, b = pair(5).",
         "example": "type(res) הוא tuple, res[0] == 5 ו-res[1] == 6."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

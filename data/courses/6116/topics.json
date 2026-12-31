@@ -1,0 +1,687 @@
+{
+  "courseId": "6116",
+  "topics": [
+    {
+      "id": "t_linear_systems",
+      "title": "מערכות משוואות לינאריות, דירוג גאוס–ז׳ורדן ופרמטר",
+      "description": "צורה מדורגת ומדורגת קנונית (RREF), משתנים חופשיים ותלויים, מערכות הומוגניות וחלוקה מלאה למקרים לפי פרמטר.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 30
+        }
+      ],
+      "questionCount": 72,
+      "formulaIds": [
+        "f_6116_01",
+        "f_6116_02",
+        "f_6116_thm_01"
+      ]
+    },
+    {
+      "id": "t_matrix_algebra",
+      "title": "אלגברה של מטריצות, שחלוף והפיכות",
+      "description": "כפל מטריצות, שחלוף, מטריצות סימטריות/אלמנטריות, אלגוריתם [A|I] ומשפט המטריצה ההופכית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 33
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 73,
+      "formulaIds": [
+        "f_6116_03",
+        "f_6116_04",
+        "f_6116_05",
+        "f_6116_thm_02",
+        "f_6116_thm_03",
+        "f_6116_thm_04",
+        "f_6116_thm_05",
+        "f_6116_thm_09"
+      ]
+    },
+    {
+      "id": "t_vector_spaces",
+      "title": "מרחבים וקטוריים ותתי-מרחבים",
+      "description": "אקסיומות מרחב וקטורי (R^n, מטריצות, פולינומים), קריטריון תת-מרחב, חיתוך וחיבור תתי-מרחבים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 31
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1"
+          ],
+          "questionCount": 9
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_6116_06"
+      ]
+    },
+    {
+      "id": "t_span_basis_dim",
+      "title": "ספאן (פרישה), אי-תלות לינארית, בסיסים וממד",
+      "description": "קבוצות פורשות, תלות ואי-תלות לינארית, בסיס, השלמה לבסיס, ממד ומשפט הממדים לסכום מרחבים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_6116_07",
+        "f_6116_thm_06",
+        "f_6116_thm_07",
+        "f_6116_thm_08",
+        "f_6116_thm_09"
+      ]
+    },
+    {
+      "id": "t_matrix_subspaces",
+      "title": "מרחבי מטריצה (Null, Col, Row), דרגה ומעבר בסיס",
+      "description": "מרחב אפסים, עמודות ושורות, דרגת מטריצה, משפט הדרגה-אפסיות, וקטור קואורדינטות ומטריצת מעבר בסיס P.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        }
+      ],
+      "questionCount": 39,
+      "formulaIds": [
+        "f_6116_08",
+        "f_6116_09",
+        "f_6116_thm_10",
+        "f_6116_thm_11",
+        "f_6116_thm_12"
+      ]
+    },
+    {
+      "id": "t_determinants",
+      "title": "דטרמיננטה ותכונותיה",
+      "description": "חישוב לפי שורה/עמודה ודירוג, השפעת פעולות שורה, כפליות det(AB)=det(A)det(B) וקשר להפיכות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 32
+        }
+      ],
+      "questionCount": 32,
+      "formulaIds": [
+        "f_6116_10"
+      ]
+    },
+    {
+      "id": "t_eigen_diag",
+      "title": "ערכים עצמיים, וקטורים עצמיים ולכסון מטריצות",
+      "description": "פולינום אופייני, מרחבים עצמיים, ריבוי אלגברי מול גאומטרי, תנאי לכסון ודמיון מטריצות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6116_11"
+      ]
+    },
+    {
+      "id": "t_inner_product",
+      "title": "מכפלה פנימית, גרם-שמידט, משלים אורתוגונלי והמשפט הספקטרלי",
+      "description": "נורמה ואורתוגונליות, תהליך גרם-שמידט, היטל אורתוגונלי, U^perp, מטריצות אורתוגונליות ולכסון אורתוגונלי של סימטריות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 31
+        }
+      ],
+      "questionCount": 31,
+      "formulaIds": [
+        "f_6116_12"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_6116_01",
+      "section": "מערכות לינאריות",
+      "label": "אפיון פתרונות בצורה קנונית (טענה 16)",
+      "formula": "(0...0 | b != 0) => אין פתרון; ללא סתירה: כל המשתנים תלויים => יחיד; יש חופשי => אינסוף",
+      "note": "לכל מערכת משוואות לינארית יש בדיוק 0, 1 או אינסוף פתרונות.",
+      "topicIds": [
+        "t_linear_systems"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_02",
+      "section": "מערכות לינאריות",
+      "label": "מבנה קבוצת הפתרונות (טענה 24, משפט 25)",
+      "formula": "S = { p + v_h : A*v_h = 0 }",
+      "note": "צירוף לינארי של פתרונות הומוגניים הוא פתרון הומוגני; w פותר Ax = b <=> w - p פותר Ax = 0.",
+      "topicIds": [
+        "t_linear_systems"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_03",
+      "section": "אלגברת מטריצות",
+      "label": "לינאריות, כפל ושחלוף (משפטים 22, 31, 33)",
+      "formula": "A(cu + dv) = cAu + dAv;  (AB)^T = B^T A^T;  A = (A + A^T)/2 + (A - A^T)/2",
+      "note": "בכפל מטריצות כללי AB != BA ואין חוק צמצום; B^T B ו-B B^T תמיד סימטריות.",
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_04",
+      "section": "מטריצות הפיכות",
+      "label": "חוקי הופכית ודירוג [A | I_n] (משפטים 38, 41)",
+      "formula": "(AB)^{-1} = B^{-1} A^{-1},  (A^T)^{-1} = (A^{-1})^T;  [A | I_n] -> [I_n | A^{-1}]",
+      "note": "כל מטריצה אלמנטרית הפיכה; A ו-B שקולות שורה <=> B = UA עבור U הפיכה.",
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_05",
+      "section": "מטריצות הפיכות",
+      "label": "משפט המטריצה ההופכית המאוחד (משפטים 42, 106; טענות 61, 89)",
+      "formula": "A הפיכה <=> A^T הפיכה <=> A ~ I_n <=> Ax=0 טריוויאלי <=> r(A)=n <=> עמודות/שורות בת״ל <=> det(A) != 0",
+      "note": "תקף למטריצה ריבועית n x n בלבד; כולל שקילות להפיכות מצד אחד (CA = I_n או AD = I_n).",
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_06",
+      "section": "מרחבים ותתי-מרחבים",
+      "label": "קריטריון תת-מרחב (הגדרה 48)",
+      "formula": "0 in H,  וגם לכל u, v in H, alpha, beta in R: alpha*u + beta*v in H",
+      "note": "המרחבים הסטנדרטיים: dim(R^n) = n, dim(M_{m x n}) = mn, dim(R_{<n}[x]) = n.",
+      "topicIds": [
+        "t_vector_spaces"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_07",
+      "section": "בסיסים וממדים",
+      "label": "שטייניץ, בסיס ותת-מרחב (למה 74, משפטים 75, 79, טענה 78)",
+      "formula": "|בת״ל| <= dim(V) <= |פורשת|;  W subset V => dim(W) <= dim(V) (שוויון <=> W = V)",
+      "note": "במרחב מממד n: קבוצה בת n איברים היא בסיס <=> בת״ל <=> פורשת.",
+      "topicIds": [
+        "t_span_basis_dim"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_08",
+      "section": "דרגה ומעבר בסיס",
+      "label": "משפט הממדים הראשון (משפטים 81, 85; טענה 88)",
+      "formula": "r(A) = dim(Col(A)) = dim(Row(A)) = r(A^T);  dim(Null(A)) + r(A) = n;  r(AB) <= min{r(A), r(B)}",
+      "note": "דירוג משמר Null(A), Row(A) ו-r(A); בסיס ל-Col(A) נלקח מעמודות המוביל של A המקורית.",
+      "topicIds": [
+        "t_matrix_subspaces"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_09",
+      "section": "דרגה ומעבר בסיס",
+      "label": "מטריצת מעבר בסיס והצגת מטריצה (הגדרות 95, 99; משפט 96)",
+      "formula": "P^B_C = ([b_1]_C | ... | [b_n]_C),  [v]_C = P^B_C [v]_B,  (P^B_C)^{-1} = P^C_B,  [A]_B = P^E_B A P^B_E",
+      "note": "מקיים [A]_B [v]_B = [Av]_B לכל v in R^n.",
+      "topicIds": [
+        "t_matrix_subspaces"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_10",
+      "section": "דטרמיננטה",
+      "label": "תכונות ופעולות שורה/עמודה (משפטים 104–106; מסקנה 107; טענה 108)",
+      "formula": "det(AB) = det(A)det(B),  det(A^T) = det(A),  det(rA) = r^n det(A),  det(A^{-1}) = 1/det(A)",
+      "note": "החלפת שורות/עמודות -> -det; כפל שורה ב-a -> a*det; הוספת כפולת שורה -> ללא שינוי.",
+      "topicIds": [
+        "t_determinants"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_11",
+      "section": "ערכים עצמיים ולכסון",
+      "label": "פולינום אופייני, לכסון וחזקות (הגדרות 110–112; משפטים 116–117; טענות 118–119)",
+      "formula": "p_A(x) = det(xI_n - A);  A לכסינה <=> sum dim(V_{lambda_i}) = n;  A^k = P^B_E [A]_B^k P^E_B",
+      "note": "V_lambda = Null(lambda*I_n - A); וקטורים עצמיים של ערכים עצמיים שונים הם בת״ל (משפט 113).",
+      "topicIds": [
+        "t_eigen_diag"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_12",
+      "section": "מכפלה פנימית וספקטרלי",
+      "label": "משפטי הממדים 2 ו-3, גרם–שמידט והמשפט הספקטרלי (משפטים 126, 136, 139, 144, 149, 153)",
+      "formula": "dim(U+W) = dim(U)+dim(W)-dim(U cap W);  dim(V) = dim(U)+dim(U^perp);  A = P D P^T (P^T P = I) <=> A = A^T",
+      "note": "(Row(A))^perp = Null(A); בבסיס אורתוגונלי [u]_B = ((u, v_i)/||v_i||^2); במטריצה סימטרית V_{lambda_1} perp V_{lambda_2}.",
+      "topicIds": [
+        "t_inner_product"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_thm_01",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 1: מבנה קבוצת הפתרונות של Ax = b",
+      "formula": "Ap = b => S = { p + v_h | A v_h = 0 }",
+      "note": "q in R^n פותר Ax = b אם ורק אם q = p + v_h כאשר v_h פותר את המערכת ההומוגנית Ax = 0.",
+      "topicIds": ["t_linear_systems"],
+      "questionRefs": [
+        { "lessonId": "lesson-02", "unitId": "u2" },
+        { "lessonId": "lesson-02", "unitId": "u3" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_02",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 2: חוקי השחלוף (Transpose)",
+      "formula": "(A^T)^T = A;  (A+B)^T = A^T + B^T;  (rA)^T = rA^T;  (AB)^T = B^T A^T",
+      "note": "לכל מטריצות A, B שעבורן הביטויים מוגדרים היטב וסקלר r in R.",
+      "topicIds": ["t_matrix_algebra"],
+      "questionRefs": [
+        { "lessonId": "lesson-03", "unitId": "u2" },
+        { "lessonId": "lesson-03", "unitId": "u3" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_03",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 3: יחידות המטריצה ההופכית",
+      "formula": "AC = CA = I_n  וגם  AD = DA = I_n  =>  C = D",
+      "note": "הוכחה בעזרת אסוציאטיביות של כפל מטריצות: C = C I_n = C(AD) = (CA)D = D.",
+      "topicIds": ["t_matrix_algebra"],
+      "questionRefs": [
+        { "lessonId": "lesson-04", "unitId": "u1" },
+        { "lessonId": "lesson-04", "unitId": "u2" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_04",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 4: פתרון יחיד ל-Ax = b עבור A הפיכה",
+      "formula": "A הפיכה (n x n) => לכל b in R^n קיים פתרון יחיד x = A^{-1} b ל-Ax = b",
+      "note": "מוכיחים קיום ע״י הצבה ויחידות ע״י כפל משמאל ב-A^{-1}.",
+      "topicIds": ["t_matrix_algebra"],
+      "questionRefs": [
+        { "lessonId": "lesson-04", "unitId": "u1" },
+        { "lessonId": "lesson-04", "unitId": "u4" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_05",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 5: הפיכות <=> שקילות שורה למטריצת היחידה",
+      "formula": "A in M_{n x n} הפיכה  <=>  A ~ I_n",
+      "note": "קשר בין דירוג קנוני, מטריצות אלמנטריות והפיכות.",
+      "topicIds": ["t_matrix_algebra"],
+      "questionRefs": [
+        { "lessonId": "lesson-04", "unitId": "u2" },
+        { "lessonId": "lesson-04", "unitId": "u3" },
+        { "lessonId": "lesson-04", "unitId": "u4" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_06",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 6: אפיון תלות לינארית באמצעות Span",
+      "formula": "B = {v_1,...,v_n} (n >= 2) ת״ל  <=>  קיים j כך ש-v_j in Span(B \\ {v_j})",
+      "note": "הוכחה דו-כיוונית ע״י בידוד וקטור בעל מקדם שונה מאפס.",
+      "topicIds": ["t_span_basis_dim"],
+      "questionRefs": [
+        { "lessonId": "lesson-06", "unitId": "u1" },
+        { "lessonId": "lesson-06", "unitId": "u2" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_07",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 7: אי-תלות לינארית <=> הצגה יחידה ב-Span",
+      "formula": "B = {v_1,...,v_n} בת״ל  <=>  לכל u in Span(B) קיימים a_1,...,a_n in R יחידים כך ש-u = sum a_i v_i",
+      "note": "הוכחה דו-כיוונית ע״י חיסור שתי הצגות של u.",
+      "topicIds": ["t_span_basis_dim"],
+      "questionRefs": [
+        { "lessonId": "lesson-06", "unitId": "u2" },
+        { "lessonId": "lesson-06", "unitId": "u3" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_08",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 8: קבוצה פורשת מינימלית היא בסיס (חלק ממשפט 75)",
+      "formula": "T = {t_1,...,t_n} פורשת ולכל i, T \\ {t_i} לא פורשת  =>  T בסיס של V",
+      "note": "הנחה בשלילה ש-T ת״ל סותרת את מינימליות הפרישה לפי משפט 6.",
+      "topicIds": ["t_span_basis_dim"],
+      "questionRefs": [
+        { "lessonId": "lesson-06", "unitId": "u3" },
+        { "lessonId": "lesson-06", "unitId": "u4" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_09",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 9: כפל במטריצה הפיכה משמר אי-תלות לינארית",
+      "formula": "A in M_{n x n} הפיכה => {t_1,...,t_k} בת״ל <=> {A t_1,...,A t_k} בת״ל",
+      "note": "נובע מלינאריות הכפל ומכך ש-A v = 0 <=> v = 0 עבור A הפיכה.",
+      "topicIds": ["t_span_basis_dim", "t_matrix_algebra"],
+      "questionRefs": [
+        { "lessonId": "lesson-06", "unitId": "u2" },
+        { "lessonId": "lesson-04", "unitId": "u4" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_10",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 10: שמירת דרגה בכפל במטריצות הפיכות",
+      "formula": "A in M_{n x n}, C in M_{m x m} הפיכות, B in M_{m x n} => r(BA) = r(B)  וגם  r(CB) = r(B)",
+      "note": "כפל מימין או משמאל במטריצה הפיכה אינו משנה את ממד מרחב העמודות/השורות.",
+      "topicIds": ["t_matrix_subspaces"],
+      "questionRefs": [
+        { "lessonId": "lesson-07", "unitId": "u1" },
+        { "lessonId": "lesson-07", "unitId": "u2" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_11",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 11: נוסחת מעבר בסיס ויחידות מטריצת המעבר P^B_C",
+      "formula": "לכל v in V: [v]_C = P^B_C [v]_B;  אם A[v]_B = [v]_C לכל v in V אז A = P^B_C",
+      "note": "מציבים v = b_j כדי להראות שעמודות A זהות לעמודות P^B_C.",
+      "topicIds": ["t_matrix_subspaces"],
+      "questionRefs": [
+        { "lessonId": "lesson-07", "unitId": "u3" },
+        { "lessonId": "lesson-07", "unitId": "u4" }
+      ]
+    },
+    {
+      "id": "f_6116_thm_12",
+      "section": "משפטים להוכחה במבחן הסופי (רשימה רשמית 20.12.2026 — חלק א׳, 20%)",
+      "label": "משפט הוכחה 12: הופכית מטריצת מעבר הבסיס",
+      "formula": "(P^B_C)^{-1} = P^C_B",
+      "note": "הרכבת שתי נוסחאות המעבר ושימוש ביחידות מטריצת המעבר נותנים P^C_B P^B_C = I_n.",
+      "topicIds": ["t_matrix_subspaces"],
+      "questionRefs": [
+        { "lessonId": "lesson-07", "unitId": "u3" },
+        { "lessonId": "lesson-07", "unitId": "u4" }
+      ]
+    }
+  ]
+}

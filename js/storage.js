@@ -227,3 +227,108 @@ export function deleteCustomCourse(courseId) {
   saveCustomBundles(bundles);
   return bundles;
 }
+
+// === Spaced Repetition Flashcards (SM-2 / Leitner Hybrid) ===
+const FLASHCARD_INTERVALS_DAYS = [0, 1, 3, 7, 14, 30];
+
+function getFlashcardKey(courseId) {
+  return `${STORAGE_PREFIX}:flashcards:${courseId}`;
+}
+
+export function loadFlashcardState(courseId) {
+  try {
+    const raw = localStorage.getItem(getFlashcardKey(courseId));
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveFlashcardState(courseId, state) {
+  try {
+    localStorage.setItem(getFlashcardKey(courseId), JSON.stringify(state));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function rateFlashcard(courseId, cardId, knew, nowMs = Date.now()) {
+  const state = loadFlashcardState(courseId);
+  const prev = state[cardId] || { box: 0, intervalDays: 0, ease: 2.3, reps: 0, lapses: 0 };
+  let next;
+  if (knew) {
+    const box = Math.min(5, (prev.box || 0) + 1);
+    const ease = Math.min(2.8, Number(((prev.ease || 2.3) + 0.1).toFixed(2)));
+    const baseDays = FLASHCARD_INTERVALS_DAYS[box] || 30;
+    const intervalDays = box >= 4 ? Math.round(baseDays * (ease / 2.3)) : baseDays;
+    next = {
+      box,
+      intervalDays,
+      ease,
+      reps: (prev.reps || 0) + 1,
+      lapses: prev.lapses || 0,
+      lastRating: 'knew',
+      dueAt: new Date(nowMs + intervalDays * 86400000).toISOString(),
+      updatedAt: new Date(nowMs).toISOString()
+    };
+  } else {
+    const ease = Math.max(1.3, Number(((prev.ease || 2.3) - 0.2).toFixed(2)));
+    next = {
+      box: 0,
+      intervalDays: 0,
+      ease,
+      reps: prev.reps || 0,
+      lapses: (prev.lapses || 0) + 1,
+      lastRating: 'didnt_know',
+      dueAt: new Date(nowMs).toISOString(),
+      updatedAt: new Date(nowMs).toISOString()
+    };
+  }
+  state[cardId] = next;
+  saveFlashcardState(courseId, state);
+  return { state, cardState: next };
+}
+
+export function resetFlashcards(courseId, cardIds = null) {
+  if (!cardIds) {
+    saveFlashcardState(courseId, {});
+    return {};
+  }
+  const state = loadFlashcardState(courseId);
+  for (const id of cardIds) delete state[id];
+  saveFlashcardState(courseId, state);
+  return state;
+}
+
+// === Exam Simulation History ===
+function getExamAttemptsKey(courseId) {
+  return `${STORAGE_PREFIX}:exam_attempts:${courseId}`;
+}
+
+export function loadExamAttempts(courseId) {
+  try {
+    const raw = localStorage.getItem(getExamAttemptsKey(courseId));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveExamAttempt(courseId, attempt) {
+  const list = loadExamAttempts(courseId);
+  list.unshift({
+    ...attempt,
+    submittedAt: attempt.submittedAt || new Date().toISOString()
+  });
+  const trimmed = list.slice(0, 20);
+  try {
+    localStorage.setItem(getExamAttemptsKey(courseId), JSON.stringify(trimmed));
+  } catch {
+    // ignore quota errors
+  }
+  return trimmed;
+}

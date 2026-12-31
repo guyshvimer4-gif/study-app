@@ -121,7 +121,8 @@
           "remediation": {
             "explanation": "בפייתון 3 פעולת החילוק הרגיל (/) תמיד מפיקה תוצאה מטיפוס float, גם אם החלוקה מדויקת ללא שארית. לעומת זאת, ערך המוקף בגרשיים הוא תמיד מחרוזת (str) גם אם כתובים בו ספרות ונקודה.",
             "example": "הביטוי 18 / 3 מחזיר 6.0 (float), בעוד 18 // 3 מחזיר 6 (int) והערך '6.0' הוא str."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "p6141_l1_q2",
@@ -173,7 +174,8 @@
           "remediation": {
             "explanation": "פייתון קובעת את טיפוס הערך לפי אופן הכתיבה שלו: גרשיים מגדירים מחרוזת (str), נקודה עשרונית מגדירה מספר ממשי (float), ומספר ללא נקודה וללא גרשיים הוא שלם (int).",
             "example": "הערכים '99', 99 ו-99.0 נראים דומים לעין אנושית, אך הם שלושה טיפוסים שונים: str, int ו-float בהתאמה."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u1_add_c1",
@@ -204,7 +206,8 @@
           "remediation": {
             "explanation": "שלד העבודה הבסיסי של תוכנית מחשב הוא קליטת נתונים (קלט), ביצוע חישובים עליהם (עיבוד), ולבסוף הצגת התוצאות (פלט).",
             "example": "בתוכנית המחשבת ממוצע: קלט = הציונים, עיבוד = סכימה וחלוקה בכמות, פלט = הדפסת הממוצע."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u1_add_c2",
@@ -235,7 +238,8 @@
           "remediation": {
             "explanation": "בסביבת IDLE, מצב Python Shell מתאים לניסויים קצרים ומהירים של ביטוי יחיד, בעוד חלון Script מתאים לכתיבת תוכניות מרובות שורות, שמירתן בסיומת .py והרצתן מחדש.",
             "example": "לבדיקת 2 ** 10 מספיק Shell; לבניית תוכנית קלט–עיבוד–פלט רב-שורתית עובדים ב-Script."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u1_add_c3",
@@ -282,7 +286,8 @@
             "example": "type('15') מחזיר <class 'str'>, ואילו type(15) מחזיר <class 'int'>."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u1_add_c4",
@@ -345,7 +350,8 @@
             "explanation": "שלושת הטיפוסים הבסיסיים נקבעים לפי הייצוג: שלמים חיוביים/שליליים/אפס הם int, מספרים עם נקודה הם float, וכל רצף תווים בגרשיים (כולל ריק) הוא str.",
             "example": "type(-100) -> int, type(-0.5) -> float, type(\"\"\"multi\nline\"\"\") -> str."
           },
-          "codeBlock": "print(type(-7), type(3.14), type(''))"
+          "codeBlock": "print(type(-7), type(3.14), type(''))",
+          "difficultyLevel": "standard"
         }
       ]
     },
@@ -433,7 +439,8 @@
           "remediation": {
             "explanation": "כאשר מחלקים כמות שלמה לקבוצות שוות, // נותן את מספר הקבוצות המלאות ו-% נותן את השארית שנותרה. תמיד מתקיים: (a // b) * b + (a % b) == a.",
             "example": "עבור 29 כדורים בארגזים של 4: 29 // 4 = 7 ארגזים מלאים, ו-29 % 4 = 1 כדור נותר (כי 7*4 + 1 = 29)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l1_q4",
@@ -487,7 +494,8 @@
           "remediation": {
             "explanation": "בפייתון סדר הקדימויות האריתמטי הוא: חזקה (**), אחר כך כפל/חילוק (*, /, //, %), ורק בסוף חיבור וחיסור (+, -).",
             "example": "בביטוי 3 ** 2 + 4 * 5, תחילה מחשבים 3**2 = 9 ו-4*5 = 20, ורק אחר כך 9 + 20 = 29 (ולא (9+4)*5)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l1_q5",
@@ -518,7 +526,8 @@
           "remediation": {
             "explanation": "על ציר המספרים, -3.5 נמצא בין -4 ל--3. כיוון ש-// מבצע עיגול כלפי מטה (floor), התוצאה היא המספר שמשמאל על ציר המספרים, כלומר -4. מכיוון שגם -7 וגם 2 הם int, התוצאה היא int ולא float.",
             "example": "באותו אופן, -10 // 3 מחזיר -4 (כי -3.333... מעוגל מטה ל--4), ואילו -10.0 // 3 מחזיר -4.0."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u2_add_c1",
@@ -554,7 +563,8 @@
           "remediation": {
             "explanation": "כאשר מחלקים סכום למטבעות של 5 ש\"ח, // נותן את כמות מטבעות ה-5 המלאים ו-% נותן את מספר השקלים הנותרים להשלמה במטבעות של 1.",
             "example": "עבור 23 ש\"ח: 23 // 5 = 4 מטבעות של 5, ו-23 % 5 = 3 מטבעות של 1, ובסך הכול 7 מטבעות."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u2_add_c2",
@@ -608,7 +618,8 @@
             "explanation": "כאשר אחד האופרנדים הוא float (או כשהופעל /), תוצאת החישוב היא float. באופרטור // על מספר שלילי העיגול הוא תמיד כלפי מטה (לכיוון מינוס אינסוף).",
             "example": "15.0 // 4 מחזיר 3.0, -5 // 2 מחזיר -3, ו-3 ** 2 - 4 / 2 מחזיר 7.0."
           },
-          "codeBlock": "x = 25.0 // 4\ny = -9 // 4\nz = (2 + 3) ** 2 - 10 / 2\nprint(x, y, z)"
+          "codeBlock": "x = 25.0 // 4\ny = -9 // 4\nz = (2 + 3) ** 2 - 10 / 2\nprint(x, y, z)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u2_add_c3",
@@ -639,7 +650,8 @@
           "remediation": {
             "explanation": "בפייתון חזקה נכתבת עם שני כוכבים (**), כגון 3 ** 4 == 81. כתיבת אופרטור ללא אופרנד מתאים (כמו 5*) מפרה את כללי התחביר וגורמת ל-SyntaxError.",
             "example": "2 ** 5 מחזיר 32, ואילו ביטוי קטוע כמו 8 + גורם ל-SyntaxError."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u2_add_c4",
@@ -728,6 +740,75 @@
           "remediation": {
             "explanation": "הבנת סדר הפעולות, טיפוס התוצאה של / (תמיד float) וכיוון העיגול של // (כלפי מטה גם במספרים שליליים) מונעת את רוב הטעויות בביטויים חשבוניים.",
             "example": "בביטוי 1 + 2 * 3 ** 2 מחשבים 3**2=9, אחר כך 2*9=18, ולבסוף 1+18=19."
+          },
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l01_u2_exam1",
+          "type": "fill_blank",
+          "difficultyTag": "מעקב אופרטורים והשמה מרובה",
+          "difficultyLevel": "exam_level",
+          "prompt": "עקבו אחר קטע הקוד הבא הכולל חילוק שלם ושארית של מספר שלילי, קדימות חזקה על מינוס אונארי, והשמה מרובה בו-זמנית. השלימו את ארבעת הערכים המבוקשים מתוך הפלט:",
+          "codeBlock": "a = -11\nb = 4\np = a // b\nq = a % b\nr = -3 ** 2\na, b = b - p, a + b\nprint(p, q, r, a, b)",
+          "templateParts": [
+            {
+              "type": "text",
+              "value": "p = "
+            },
+            {
+              "type": "input",
+              "id": "p",
+              "placeholder": "מספר שלם",
+              "expected": "-3",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של p"
+            },
+            {
+              "type": "text",
+              "value": " , q = "
+            },
+            {
+              "type": "input",
+              "id": "q",
+              "placeholder": "מספר שלם",
+              "expected": "1",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של q"
+            },
+            {
+              "type": "text",
+              "value": " , r = "
+            },
+            {
+              "type": "input",
+              "id": "r",
+              "placeholder": "מספר שלם",
+              "expected": "-9",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך של r"
+            },
+            {
+              "type": "text",
+              "value": " , והערך החדש של b הוא "
+            },
+            {
+              "type": "input",
+              "id": "b",
+              "placeholder": "מספר שלם",
+              "expected": "-7",
+              "numeric": true,
+              "tolerance": 0,
+              "ariaLabel": "הערך החדש של b"
+            }
+          ],
+          "correctFeedback": "מדויק לחלוטין! -11 // 4 מעגל כלפי מטה ל--3 (ולא -2), ולכן -11 % 4 == 1 (כי -3*4 + 1 = -11). בחזקה, ** קודם למינוס אונארי ולכן -3 ** 2 == -(3 ** 2) == -9. לבסוף, בהשמה מרובה כל צד ימין מחושב לפני העדכון: a = 4 - (-3) = 7 ו-b = -11 + 4 = -7.",
+          "wrongFeedback": "בדקו ארבע מלכודות קלאסיות: (1) // מעגל תמיד כלפי מינוס אינסוף (-11 // 4 = -3); (2) % מקיים a == (a // b)*b + (a % b) ולכן סימן השארית זהה לסימן המחלק (+4); (3) -3 ** 2 שקול ל--(3 ** 2) = -9 (לא 9); (4) בהשמה a, b = b - p, a + b המשתנה a בצד ימין עדיין שווה -11!",
+          "remediation": {
+            "explanation": "בפייתון קדימות החזקה (**) גבוהה מסימן מינוס אונארי (-), חילוק שלם (//) מבצע עיגול כלפי מטה (floor) ולא חיתוך לכיוון אפס, ובהשמה מרובה a, b = expr1, expr2 כל צד ימין מחושב במלואו לפני ש-a או b משתנים.",
+            "example": "עבור x = -7, y = 3: מתקיים x // y == -3 ו-x % y == 2 (כי -3*3 + 2 = -7). בנוסף -2 ** 4 == -16 בעוד (-2) ** 4 == 16."
           }
         }
       ]
@@ -812,7 +893,8 @@
           "remediation": {
             "explanation": "שם משתנה בפייתון חייב להתחיל באות או בקו תחתון (_), להכיל רק אותיות/ספרות/קו תחתון, ולא להיות מילה שמורה של השפה (keyword).",
             "example": "השמות user_id, _cache ו-maxTemp2 חוקיים, ואילו 9lives (מתחיל בספרה), my-var (מקף במקום קו תחתון) ו-while (מילה שמורה) אינם חוקיים."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l1_q7",
@@ -853,7 +935,8 @@
           "remediation": {
             "explanation": "הוראות השמה מתבצעות בזו אחר זו מלמעלה למטה. ברגע שמשתנה מתעדכן, כל ההוראות שאחריו רואות את ערכו החדש בלבד.",
             "example": "אם p, q = 3, 7 ואז p = p * 2 (p הופך ל-6) ואז q = q + p, אז q יהיה 7 + 6 = 13 (ולא 7 + 3)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u3_add_c1",
@@ -894,7 +977,8 @@
             "explanation": "בהשמה מרובה (multiple assignment), פייתון מעריכה את כל הביטויים מימין ל-= באמצעות הערכים הקיימים, ורק לאחר מכן מעדכנת את המשתנים משמאל.",
             "example": "עבור x, y = 2, 10 ואז x, y = y, x * 4: צד ימין נותן (10, 8), ולכן x=10 ו-y=8."
           },
-          "codeBlock": "a, b = 5, 12\na, b = b, a + 3\nprint(a, b)"
+          "codeBlock": "a, b = 5, 12\na, b = b, a + 3\nprint(a, b)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u3_add_c2",
@@ -926,7 +1010,8 @@
             "explanation": "שפת פייתון היא case-sensitive: השם total (באות קטנה) והשם Total (באות גדולה) מצביעים לשני תאי זיכרון שונים.",
             "example": "אם score = 80 ו-Score = 95, עדכון score = score + 5 ישנה את score ל-85 וישאיר את Score שווה 95."
           },
-          "codeBlock": "total = 10\nTotal = 25\ntotal = total + 5\nprint(total, Total)"
+          "codeBlock": "total = 10\nTotal = 25\ntotal = total + 5\nprint(total, Total)",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u3_add_c3",
@@ -973,7 +1058,8 @@
             "example": "a, b = 10, 20 תקין, ואילו a, b = 10, 20, 30 נכשל בשגיאה."
           },
           "errorSegmentId": "s3",
-          "correctFixId": "f1"
+          "correctFixId": "f1",
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u3_add_c4",
@@ -1023,7 +1109,8 @@
           "remediation": {
             "explanation": "משתנה הוא שם המקושר לערך בזיכרון. השמה חדשה מעבירה את השם להצביע לערך חדש. קריאת שם שלא נקשר קודם לערך גורמת תמיד ל-NameError.",
             "example": "נכתוב קודם count = 0 ורק לאחר מכן count = count + 1."
-          }
+          },
+          "difficultyLevel": "advanced"
         }
       ]
     },
@@ -1099,7 +1186,8 @@
           "remediation": {
             "explanation": "משפט פיתגורס קובע שאורך היתר הוא השורש הריבועי של a² + b². בפייתון כותבים זאת באמצעות import math ואז return math.sqrt(a ** 2 + b ** 2).",
             "example": "בדומה לכך, לחישוב שטח עיגול לפי רדיוס r נכתוב: import math; area = math.pi * (r ** 2)."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "p6141_l1_q9",
@@ -1148,7 +1236,8 @@
           "remediation": {
             "explanation": "כל קלט שנקרא דרך input() מגיע כטקסט (str). כדי לבצע עליו פעולות חשבון יש להמיר אותו מפורשות ל-int או ל-float.",
             "example": "אם נקלוט מחיר עם price = float(input('Price: ')), נוכל לחשב בבטחה total = price + 5.5."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u4_add_c1",
@@ -1184,7 +1273,8 @@
           "remediation": {
             "explanation": "נוסחת המרחק בין שתי נקודות היא יישום ישיר של משפט פיתגורס עם math.sqrt ו-**.",
             "example": "עבור (0, 0) ו-(6, 8): math.sqrt(6**2 + 8**2) = math.sqrt(100) = 10.0."
-          }
+          },
+          "difficultyLevel": "advanced"
         },
         {
           "id": "c6141_l01_u4_add_c2",
@@ -1221,7 +1311,8 @@
             "explanation": "בפקודה val = float(input('Num: ')), תחילה מתבצעת input() ומחזירה str, על תוצאתה מופעלת float() לקבלת מספר ממשי, הערך מושם ל-val ורק אז שורת math.sqrt(val) מופעלת.",
             "example": "בדומה לכך, ב-int(input('Age: ')), קודם נקראת מחרוזת מהמשתמש ורק אז מומרת ל-int."
           },
-          "codeBlock": "import math\nval = float(input('Num: '))\nroot = math.sqrt(val)"
+          "codeBlock": "import math\nval = float(input('Num: '))\nroot = math.sqrt(val)",
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u4_add_c3",
@@ -1273,7 +1364,8 @@
           "remediation": {
             "explanation": "str(), int() ו-float() ממירות בין הטיפוסים הבסיסיים, ואילו math.pow() תמיד ממירה ומחזירה float.",
             "example": "pow(2, 4) המובנית מחזירה 16 (int), בעוד math.pow(2, 4) מחזירה 16.0 (float)."
-          }
+          },
+          "difficultyLevel": "standard"
         },
         {
           "id": "c6141_l01_u4_add_c4",
@@ -1305,7 +1397,50 @@
             "explanation": "כל טקסט המופיע לאחר התו # עד סוף השורה הוא הערה לקורא האנושי ואינו מבוצע על ידי פייתון.",
             "example": "הערות מסייעות להסביר את מטרת הקוד או לנטרל זמנית שורה בזמן בדיקה."
           },
-          "codeBlock": "x = 10\n# x = x + 89\nprint(x)"
+          "codeBlock": "x = 10\n# x = x + 89\nprint(x)",
+          "difficultyLevel": "advanced"
+        },
+        {
+          "id": "c6141_l01_u4_exam1",
+          "type": "code_runner",
+          "difficultyTag": "מימוש ממפרט — שעון ומודולו",
+          "difficultyLevel": "exam_level",
+          "prompt": "ממשו את הפונקציה wrap_clock_time(hour, minute, delta_minutes) המקבלת שעה חוקית בשעון 24 שעות (0 <= hour <= 23, 0 <= minute <= 59) ומספר שלם delta_minutes (שיכול להיות חיובי, אפס, או שלילי — ואף לחצות יממות שלמות קדימה או אחורה). הפונקציה תחזיר רשומה (new_hour, new_minute) של השעה החדשה בשעון 24 שעות (00:00 עד 23:59).",
+          "starterCode": "def wrap_clock_time(hour, minute, delta_minutes):\n    # המירו לדקות מחצות, הוסיפו delta_minutes, השתמשו ב-% 1440 והחזירו (new_hour, new_minute)\n    pass\n",
+          "testCases": [
+            {
+              "label": "מעבר חצות קדימה (23:45 + 30 דק׳)",
+              "expr": "wrap_clock_time(23, 45, 30)",
+              "expected": "(0, 15)"
+            },
+            {
+              "label": "מעבר חצות אחורה (00:10 - 25 דק׳)",
+              "expr": "wrap_clock_time(0, 10, -25)",
+              "expected": "(23, 45)"
+            },
+            {
+              "label": "קפיצה של יותר מיממה אחורה (-1500 דק׳)",
+              "expr": "wrap_clock_time(14, 20, -1500)",
+              "expected": "(13, 20)"
+            },
+            {
+              "label": "קפיצה של יותר משתי יממות קדימה (+2900 דק׳)",
+              "expr": "wrap_clock_time(10, 5, 2900)",
+              "expected": "(10, 25)"
+            },
+            {
+              "label": "ללא שינוי (00:00 + 0 דק׳)",
+              "expr": "wrap_clock_time(0, 0, 0)",
+              "expected": "(0, 0)"
+            }
+          ],
+          "solutionHint": "המירו את הזמן לדקות מחצות: total = (hour * 60 + minute + delta_minutes) % (24 * 60). מאחר ש-% בפייתון מחזיר תמיד שארית אי-שלילית עבור מחלק חיובי (1440), גם delta_minutes שלילי מאוד מטופל אוטומטית! לבסוף החזירו (total // 60, total % 60).",
+          "correctFeedback": "מצוין! המרה ליחידה בסיסית (דקות מחצות) ושימוש ב-% 1440 פותרים באלגנטיות את כל מקרי הקצה — כולל מעבר חצות קדימה, אחורה ומספר יממות שלמות.",
+          "wrongFeedback": "בדקו כיצד הפונקציה מטפלת ב-delta_minutes שלילי או גדול מ-1440. חישוב נפרד של שעות ודקות עלול להסתבך בחיבור/חיסור שלילי; המרה לדקות כוללות ואז % 1440 היא הפתרון הנקי ביותר.",
+          "remediation": {
+            "explanation": "בבעיות מחזוריות (שעון, ימי שבוע, זוויות), ממירים ליחידה הקטנה ביותר, מבצעים מודולו באורך המחזור (% 1440 לדקות ביממה), ומפרקים בחזרה באמצעות // ו-%.",
+            "example": "עבור 00:10 פחות 25 דקות: total = (10 - 25) % 1440 = (-15) % 1440 = 1425. מכאן 1425 // 60 = 23 ו-1425 % 60 = 45 -> (23, 45)."
+          }
         }
       ]
     }
@@ -1323,7 +1458,8 @@
       "remediation": {
         "explanation": "כל מספר שנכתב עם נקודה עשרונית (כגון 0.0 או 5.0) מאוחסן בפייתון כ-float.",
         "example": "type(0) מחזיר <class 'int'>, בעוד type(0.0) מחזיר <class 'float'>."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l1_r2",
@@ -1364,7 +1500,8 @@
       "remediation": {
         "explanation": "כשמבצעים חיבור או חיסור בין int ל-float, התוצאה היא תמיד float. כמו כן, השארית של 15 בחלוקה ב-4 היא 3 כי 4*3 = 12 ו-15 - 12 = 3.",
         "example": "בביטוי 10 + 8 / 2, מקבלים 10 + 4.0 = 14.0 (מטיפוס float)."
-      }
+      },
+      "difficultyLevel": "advanced"
     },
     {
       "id": "p6141_l1_r3",
@@ -1397,7 +1534,8 @@
       "remediation": {
         "explanation": "כדי לקרוא ערך של משתנה, חייבת להופיע לפני כן פקודת השמה שיוצרת אותו. אחרת פייתון מודיעה NameError: name '...' is not defined.",
         "example": "אם נכתוב קודם base = 25 ורק אז total = base + bonus, הקוד ירוץ תקין וידפיס 35."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "p6141_l1_r4",
@@ -1429,7 +1567,8 @@
       "remediation": {
         "explanation": "לפייתון יש פונקציות מערכת מובנות (built-in) שזמינות מיד כמו pow, לצד פונקציות מודול שדורשות import כמו math.pow. ההבדל המעשי הוא ש-math.pow ממירה את התוצאה ל-float תמיד.",
         "example": "pow(5, 2) מחזיר 25 (int), בעוד לאחר import math הקריאה math.pow(5, 2) מחזירה 25.0 (float)."
-      }
+      },
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u1_add_r1",
@@ -1469,7 +1608,8 @@
         "explanation": "גרשיים תמיד יוצרים str ונקודה עשרונית תמיד יוצרת float. חלון Script משמש לתוכניות שמורות בסיומת .py.",
         "example": "type('0') הוא str, ו-type(0.0) הוא float."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u1_add_r2",
@@ -1501,7 +1641,8 @@
         "explanation": "בפייתון אפשר לתחום מחרוזת בגרשיים בודדים, במירכאות כפולות, או בשלישיית גרשיים כאשר רוצים לכלול בה מעברי שורה.",
         "example": "msg = '''שורה 1\nשורה 2''' היא מחרוזת תקינה מטיפוס str."
       },
-      "unitId": "u1"
+      "unitId": "u1",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u2_add_r1",
@@ -1550,7 +1691,8 @@
         "example": "עבור 40 ספרים בארגזים של 6: 40 // 6 = 6 ארגזים ו-40 % 6 = 4 ספרים נותרים."
       },
       "codeBlock": "books = 74\nfull_boxes = books // 9\nrem_books = books % 9",
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u2_add_r2",
@@ -1564,7 +1706,8 @@
         "explanation": "אף ש-// מחזיר ערך שלם מתמטית (ללא שבר), אם לפחות אחד משני האופרנדים הוא float, פייתון מחזירה אותו כטיפוס float (למשל 5.0).",
         "example": "20 // 4 מחזיר 5 (int), בעוד 20.0 // 4 ו-20 // 4.0 מחזירים 5.0 (float)."
       },
-      "unitId": "u2"
+      "unitId": "u2",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u3_add_r1",
@@ -1578,7 +1721,8 @@
         "explanation": "בגלל רגישות לרישיות (case-sensitivity), כל שינוי באות גדולה/קטנה מגדיר שם משתנה נפרד.",
         "example": "אם נגדיר price = 10 וננסה להדפיס print(Price), נקבל NameError."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u3_add_r2",
@@ -1610,7 +1754,8 @@
         "explanation": "שם משתנה חוקי מתחיל באות או בקו תחתון (_) בלבד, ואינו יכול להתחיל בספרה.",
         "example": "השמות _a1 ו-a1 חוקיים, ואילו 1a גורם ל-SyntaxError."
       },
-      "unitId": "u3"
+      "unitId": "u3",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u4_add_r1",
@@ -1624,7 +1769,8 @@
         "explanation": "לפני כל שימוש בפונקציה או קבוע ממודול חיצוני/סטנדרטי כמו math.sqrt או math.pi, חובה לכתוב import math.",
         "example": "רק לאחר import math ניתן לקרוא ל-math.sqrt(9) ולקבל 3.0."
       },
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "standard"
     },
     {
       "id": "c6141_l01_u4_add_r2",
@@ -1666,7 +1812,8 @@
         "example": "עבור s = '5': int(s) + 1 נותן 6 ו-float(6) נותן 6.0."
       },
       "codeBlock": "s = '8'\nn = int(s) + 2\n# n = 99\nprint(n, float(n))",
-      "unitId": "u4"
+      "unitId": "u4",
+      "difficultyLevel": "advanced"
     }
   ],
   "sourceVerificationStatus": "verified_exact"

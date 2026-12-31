@@ -8,13 +8,14 @@
   "courseCaveat": "הרצת קוד בתרגילי האתר פועלת אך ורק בסביבת WebAssembly מבודדת (Pyodide Web Worker) בדפדפן, ללא גישה לקבצי המחשב או לרשת. בשיעור 12 הקבצים מדומים בזיכרון (virtualFiles).",
   "varianceConventionNote": "הערה לסביבת התרגול: בהיעדר חיבור אינטרנט בטעינה הראשונה של Pyodide, התרגילים עוברים אוטומטית למצב בדיקה עצמית (אופליין) מול רמז פתרון.",
   "referenceTitle": "דף עזר, תחביר ומתודות — פייתון (6141)",
-  "referenceFootnote": "מבוסס על מצגות הקורס הרשמיות (Lecture01–Lecture11), moreOnLoops, טבלאות מעקב וסיכומי השיעורים המאושרים.",
+  "referenceFootnote": "מבוסס על מצגות הקורס הרשמיות (Lecture01–Lecture11), moreOnLoops, טבלאות מעקב, סיכום שיעור 12 המעודכן לתחביר מקוצר, תרגיל הכיתה המשולב וסיכומי השיעורים המאושרים.",
   "promptGuidance": "כתוב שאלות פייתון בסגנון חיזוי פלט, מעקב קריאות פונקציה (טבלת מעקב) ומימוש קצר ממפרט עם בדיקות יחידה — ללא גישה לקבצים חיצוניים או לרשת.",
   "sourcePolicyNotes": [
     "נקראו מצגות ההרצאה הרשמיות (Lecture01–Lecture11, moreOnLoops.pdf, טבלאות מעקב.pdf, debugging_presentation_images..pdf) וקובצי הקוד/הסיכום המאושרים.",
     "פתרונות מבחני עבר (6141 _2025_semsterA_ sol_v2.py, 6141 moed b sol.py) ומבחני העבר (MoedA, MoedB) הוחרגו במכוון.",
     "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) שולב לאחר אישור מפורש מהמשתמש ולאחר בדיקת פרטיות מלאה (אפס ת״ז/פרטים אישיים).",
-    "הערת מספור: Lecture04.pdf נושא כותרת פנימית על מחרוזות/בוליאניים/התניות ושולב בשיעור 3 לפי רצף הקורס; Lecture0376631ListRangeFor.pdf שולב בשיעור 4."
+    "הערת מספור: Lecture04.pdf נושא כותרת פנימית על מחרוזות/בוליאניים/התניות ושולב בשיעור 3 לפי רצף הקורס; Lecture0376631ListRangeFor.pdf שולב בשיעור 4.",
+    "עודכן לשבוע 12: סיכום שיעור 12 המעודכן לתחביר רשימות מקוצר (סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx) ועקרונות תרגיל הכיתה המשולב (ChocolatesEx.docx ו-chocolate empty.py — בדומיין סינתטי מקורי) שולבו ישירות בשיעור 12."
   ],
   "courseFormulas": [
     {
@@ -76,6 +77,24 @@
       "label": "תחביר מקוצר וקבצים",
       "formula": "[e for x in s if c]  |  with open(p, 'r'/'w'/'a') as f:",
       "note": "'w' דורס; 'a' מתחיל בסוף ומוסיף; במצב טקסט tell() אטום (seek(0) או ערך מ-tell()); flush() לזרם/מ״ה (לדיסק: os.fsync())"
+    },
+    {
+      "section": "תחביר מקוצר (Comprehensions)",
+      "label": "List / Set / Dict Comprehension וסינון",
+      "formula": "[expr for x in seq if cond]  |  {expr for x in seq}  |  {k: v for x in seq}",
+      "note": "סינון if מופיע בסוף; סוגריים מסולסלים עם נקודתיים יוצרים dict ובלי נקודתיים יוצרים set ללא כפילויות"
+    },
+    {
+      "section": "תחביר מקוצר (Comprehensions)",
+      "label": "ביטוי מותנה וקינון ב-Comprehension",
+      "formula": "[a if cond else b for x in seq]  |  [expr for x in A for y in B]",
+      "note": "if-else משנה ערך ונכתב לפני ה-for; בקינון שטוח ה-for הראשון חיצוני והשני פנימי; לא משתמשים לתופעות לוואי (print/append)"
+    },
+    {
+      "section": "תכנות מונחה עצמים (OOP)",
+      "label": "מחלקה, בנאי, הכלה ומתודות קסם",
+      "formula": "class C: def __init__(self, ...): ...  |  __str__(self) / __repr__(self)",
+      "note": "הימנעו מברירת מחדל mutable (items=None); אמתו קלט עם raise ValueError; רשימות אובייקטים מודפסות באמצעות __repr__"
     }
   ],
   "lessons": [
@@ -87,7 +106,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "Lecture01.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -112,7 +131,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "Lecture02.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סיכום שיעור 2 - מחרוזות.txt, מתודות נוספות של מחרוזות plit join.txt",
@@ -135,7 +154,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "Lecture04.pdf",
       "practiceFile": null,
       "auxiliaryFile": "Common Mistake_ if and.txt",
@@ -160,7 +179,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "Lecture0376631ListRangeFor.pdf",
       "practiceFile": null,
       "auxiliaryFile": "sort vs sorted.txt",
@@ -183,7 +202,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "Lecture0576631While.pdf",
       "practiceFile": null,
       "auxiliaryFile": "moreOnLoops.pdf",
@@ -206,7 +225,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 28,
       "officialFile": "Lecture0676631Tuple.pdf",
       "practiceFile": null,
       "auxiliaryFile": "moreOnLoops.pdf, nested for examples.txt",
@@ -229,7 +248,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 25,
+      "questionCount": 27,
       "officialFile": "Lecture07Sets.pdf",
       "practiceFile": null,
       "auxiliaryFile": "wordle_sets.txt",
@@ -252,7 +271,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "Lecture08Dictionaries.pdf",
       "practiceFile": null,
       "auxiliaryFile": "דוגמה ליצירת מילון שכיחויות(מונים).txt",
@@ -275,7 +294,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 28,
       "officialFile": "Lecture0910Functions.pdf",
       "practiceFile": null,
       "auxiliaryFile": null,
@@ -298,7 +317,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "Lecture0910Functions.pdf",
       "practiceFile": null,
       "auxiliaryFile": "סיכום שיעור 10 - עוד על פונקציות - מעודכן2.txt",
@@ -321,7 +340,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-11.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "סיכום שיעור 12 - תחביר רשימות מקוצר -אסף.txt",
       "practiceFile": null,
       "auxiliaryFile": "טבלאות מעקב.pdf, סיכום שיעור 13 - טבלאות מעקב - אסף.txt, debugging_presentation_images..pdf",
@@ -341,16 +360,16 @@
     {
       "id": "lesson-12",
       "number": 12,
-      "title": "עבודה עם קבצי טקסט — פתיחה, קריאה, כתיבה וסמן קובץ",
+      "title": "עבודה עם קבצי טקסט, תחביר מקוצר מעודכן ואינטגרציית OOP ואוספים",
       "status": "ready",
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6141/lessons/lesson-12.json",
-      "unitCount": 4,
-      "questionCount": 28,
-      "officialFile": "Lecture11TXTFiles.pdf",
-      "practiceFile": null,
+      "unitCount": 6,
+      "questionCount": 44,
+      "officialFile": "Lecture11TXTFiles.pdf, סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx",
+      "practiceFile": "ChocolatesEx.docx, chocolate empty.py",
       "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
-      "verificationNotice": "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות; ההסברים והשאלות עודכנו ואומתו מול תיעוד פייתון 3 (מצב 'a', שורה אחרונה ללא '\\n', tell() אטום ו-flush מול os.fsync). כל ההרצות באתר רצות על קבצים וירטואליים בזיכרון בלבד.",
+      "verificationNotice": "שולבו מקורות שבוע 12 הרשמיים: Lecture11TXTFiles.pdf, סיכום שיעור 12 המעודכן לתחביר רשימות מקוצר (סיכום שיעור 12 - תחביר רשימות מקוצר -מעודכן.docx), ותרגיל הכיתה המשולב (ChocolatesEx.docx ו-chocolate empty.py — מושגי התכנון, הפירוק והאינטגרציה תורגלו בדומיין סינתטי מקורי לחלוטין של בנק זרעים בוטני, ללא העתקת שאלות או דוגמאות). סיכום הקבצים המאושר עודכן מול תיעוד פייתון 3.",
       "excludedFiles": [
         "6141 _2025_semsterA_ sol_v2.py",
         "6141 moed b sol.py",
@@ -358,10 +377,11 @@
         "Python6141_2025_MoedB_V6.pdf"
       ],
       "gaps": [
-        "קובץ סיכום שיעור 12 (קריאה וכתיבה לקבצים) שולב לאחר אישור מפורש מהמשתמש ולאחר אימות פרטיות; כל שמות הקבצים, הדוגמאות והתרגילים כאן מקוריים לחלוטין."
+        "סיכום שיעור 12 המעודכן לתחביר מקוצר ומושגי תרגיל הכיתה של שבוע 12 שולבו ביחידות 5–6 של שיעור 12 (דומיין סינתטי מקורי — בנק זרעים בוטני, ללא העתקה).",
+        "סיכום הקבצים המאושר (אסף) אומת לפרטיות ומדויק מול תיעוד פייתון 3."
       ],
-      "sourceVerificationStatus": "approved_student_summary",
-      "reinforcementCount": 12
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 18
     }
   ]
 }

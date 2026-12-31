@@ -1,0 +1,782 @@
+{
+  "courseId": "51102",
+  "topics": [
+    {
+      "id": "t_scales_vars",
+      "title": "סולמות מדידה, סוגי משתנים וטרנספורמציות מותרות",
+      "description": "הבחנה בין סולם שמי, סדר, קוואזי-רווח ורווח/מנה, משתנים בדידים ורציפים, גבולות אמיתיים וטרנספורמציות המשמרות סולם.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_51102_01",
+        "f_51102_10"
+      ]
+    },
+    {
+      "id": "t_central_loss",
+      "title": "מדדי מרכז ופונקציות הפסד",
+      "description": "שכיח, חציון וממוצע, סימון הסכום (Σ), פונקציות הפסד (0-1, ערך מוחלט, ריבועית), רגישות לחריגים והשפעת הוספת תצפית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_51102_02",
+        "f_51102_05"
+      ]
+    },
+    {
+      "id": "t_dispersion_shape",
+      "title": "מדדי פיזור, צורת התפלגות וגרפים",
+      "description": "טווח, IQR, אחוז טעויות, MAD, שונות וסטיית תקן, היסטוגרמה וצפיפות, א-סימטריה (skewness) ו-Boxplot.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 30
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        }
+      ],
+      "questionCount": 69,
+      "formulaIds": [
+        "f_51102_03",
+        "f_51102_04",
+        "f_51102_06",
+        "f_51102_07",
+        "f_51102_09"
+      ]
+    },
+    {
+      "id": "t_zscore_normal",
+      "title": "טרנספורמציה לינארית, ציוני תקן והתפלגות נורמלית",
+      "description": "השפעת Y = aX + b על מרכז ופיזור, תקנון וציון תקן (Z), אחוזונים, כלל 68/95/99.7 ושימוש בטבלת Z.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u4"
+          ],
+          "questionCount": 10
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4",
+            "u5"
+          ],
+          "questionCount": 53
+        }
+      ],
+      "questionCount": 63,
+      "formulaIds": [
+        "f_51102_08"
+      ]
+    },
+    {
+      "id": "t_correlation",
+      "title": "מדדי קשר למשתנים כמותיים וסדורים (פירסון וספירמן)",
+      "description": "דיאגרמת פיזור, שונות משותפת (Cov), מתאם פירסון (r), מגבלות לינאריות וטווח מצומצם, ומתאם ספירמן (r_s).",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_51102_11",
+        "f_51102_12",
+        "f_51102_13"
+      ]
+    },
+    {
+      "id": "t_regression",
+      "title": "רגרסיה לינארית ופירוק השונות",
+      "description": "עקרון הריבועים הפחותים, משוואת קו הניבוי, שיפוע בציוני תקן, תופעת הרגרסיה לממוצע, R² ופירוק השונות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_51102_14",
+        "f_51102_15"
+      ]
+    },
+    {
+      "id": "t_chi_cramer",
+      "title": "קשר בסולם שמי — טבלאות שכיחות, חי בריבוע (χ²) וקרמר (V)",
+      "description": "טבלה דו-ממדית, התפלגות מותנית, שכיחויות צפויות תחת אי-תלות, חישוב χ², מדד קרמר (V) ובחירת מדד קשר מתאים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_51102_16"
+      ]
+    },
+    {
+      "id": "t_probability_cond",
+      "title": "יסודות ההסתברות, הסתברות מותנית, עצים ואי-תלות",
+      "description": "מרחב מדגם, מאורעות זרים ומשלימים, אקסיומות ההסתברות, משתנה מקרי, הסתברות מותנית, נוסחת ההסתברות השלמה ואי-תלות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 79,
+      "formulaIds": [
+        "f_51102_17",
+        "f_51102_18"
+      ]
+    },
+    {
+      "id": "t_bayes",
+      "title": "חוק בייס, הסתברות שלמה ושיעור בסיס",
+      "description": "גזירת חוק בייס ורכיביו (Prior, Likelihood, Evidence, Posterior), שכיחויות טבעיות, הזנחת שיעור הבסיס ועדות חסרת מידע, עדכון סדרתי וריבוי השערות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_51102_19",
+        "f_51102_20"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_51102_01",
+      "section": "מדדי מרכז",
+      "label": "ממוצע",
+      "formula": "x̄ = (∑ x_i) / n",
+      "note": "סולם רווח-מנה; רגיש לקיצוניים",
+      "topicIds": [
+        "t_scales_vars"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_02",
+      "section": "מדדי מרכז",
+      "label": "ממוצע משוקלל",
+      "formula": "x̄ = (∑ x_i · f(x_i)) / n",
+      "note": "או סכום מכפלות ערך במשקל יחסי",
+      "topicIds": [
+        "t_central_loss"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_03",
+      "section": "מדדי פיזור",
+      "label": "אחוז טעויות מהשכיח",
+      "formula": "%Error = (count(x ≠ Mo) / n) · 100",
+      "note": "מתאים לכל הסולמות (יחיד לשמי)",
+      "topicIds": [
+        "t_dispersion_shape"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_04",
+      "section": "מדדי פיזור",
+      "label": "טווח וטווח בין-רבעוני",
+      "formula": "R = X_max − X_min  |  IQR = Q3 − Q1",
+      "note": "IQR עמיד לערכי קיצון",
+      "topicIds": [
+        "t_dispersion_shape"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_05",
+      "section": "מדדי פיזור",
+      "label": "MAD (סביב חציון)",
+      "formula": "MAD = (∑ |x_i − Md|) / n",
+      "note": "ממוצע סטיות מוחלטות",
+      "topicIds": [
+        "t_central_loss"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_06",
+      "section": "מדדי פיזור",
+      "label": "שונות וסטיית תקן",
+      "formula": "S² = ∑(x_i − x̄)² / n  |  S = √S²",
+      "note": "חלוקה ב-n לפי מוסכמת הקורס",
+      "topicIds": [
+        "t_dispersion_shape"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_07",
+      "section": "הצגת נתונים",
+      "label": "צפיפות בהיסטוגרמה",
+      "formula": "d = f(x) / width",
+      "note": "שטח העמודה = מספר התצפיות",
+      "topicIds": [
+        "t_dispersion_shape"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_08",
+      "section": "מיקום יחסי",
+      "label": "טרנספורמציה לינארית",
+      "formula": "x' = b·x + a  |  x̄' = b·x̄ + a  |  S' = |b|·S  |  V' = b²·V",
+      "note": "הזזה a לא משנה פיזור",
+      "topicIds": [
+        "t_zscore_normal"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u4"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_09",
+      "section": "מיקום יחסי",
+      "label": "ציון תקן (Z)",
+      "formula": "Z = (x − x̄) / S  |  x = x̄ + Z · S",
+      "note": "מספר טהור ללא יחידות",
+      "topicIds": [
+        "t_dispersion_shape"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_10",
+      "section": "מיקום יחסי",
+      "label": "אחוזון",
+      "formula": "C_x = (Freq ≤ x / n) · 100",
+      "note": "מבוסס סדר בלבד",
+      "topicIds": [
+        "t_scales_vars"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_11",
+      "section": "קשר ומתאם",
+      "label": "שונות משותפת",
+      "formula": "cov(x, y) = ∑(x_i − x̄)(y_i − ȳ) / n",
+      "note": "תלויה ביחידות המדידה",
+      "topicIds": [
+        "t_correlation"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_12",
+      "section": "קשר ומתאם",
+      "label": "מתאם פירסון",
+      "formula": "r = cov(x, y) / (S_x · S_y) = (∑ Z_x · Z_y) / n",
+      "note": "קשר לינארי בלבד; −1 ≤ r ≤ 1",
+      "topicIds": [
+        "t_correlation"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_13",
+      "section": "קשר ומתאם",
+      "label": "מתאם ספירמן",
+      "formula": "r_s = cov(R_x, R_y) / (S_Rx · S_Ry)",
+      "note": "פירסון על דירוגים; מונוטוני",
+      "topicIds": [
+        "t_correlation"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_14",
+      "section": "רגרסיה",
+      "label": "משוואת קו הרגרסיה",
+      "formula": "ŷ = b₁·x + b₀  |  b₁ = r·(S_y / S_x)  |  b₀ = ȳ − b₁·x̄",
+      "note": "עובר בנקודת הממוצעים (x̄, ȳ)",
+      "topicIds": [
+        "t_regression"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_15",
+      "section": "רגרסיה",
+      "label": "בציוני תקן ופירוק שונות",
+      "formula": "ẑ_y = r·z_x  |  S_y² = S_exp² + S_res²  |  R² = r²",
+      "note": "r² = אחוז השונות המוסברת",
+      "topicIds": [
+        "t_regression"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_16",
+      "section": "סולם שמי",
+      "label": "חי בריבוע ומדד קרמר",
+      "formula": "χ² = ∑ (O − E)² / E  |  V = √(χ² / (n·(L − 1)))",
+      "note": "L = min(rows, cols); 0 ≤ V ≤ 1",
+      "topicIds": [
+        "t_chi_cramer"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_17",
+      "section": "הסתברות",
+      "label": "משלים ואיחוד",
+      "formula": "P(Aᶜ) = 1 − P(A)  |  P(A∪B) = P(A) + P(B) − P(A∩B)",
+      "note": "לזרים: P(A∩B) = 0",
+      "topicIds": [
+        "t_probability_cond"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_18",
+      "section": "הסתברות",
+      "label": "מותנית, כפל ואי-תלות",
+      "formula": "P(A|B) = P(A∩B) / P(B)  |  אי-תלות: P(A|B) = P(A)",
+      "note": "הסתברות שלמה: ∑ P(B_i)·P(A|B_i)",
+      "topicIds": [
+        "t_probability_cond"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_19",
+      "section": "הסתברות",
+      "label": "חוק בייס והסתברות שלמה",
+      "formula": "P(A|B) = (P(A) * P(B|A)) / (P(A) * P(B|A) + P(A^c) * P(B|A^c))",
+      "note": "Prior * Likelihood / Evidence; היפוך התניה",
+      "topicIds": [
+        "t_bayes"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_20",
+      "section": "הסתברות",
+      "label": "חוק בייס לריבוי השערות",
+      "formula": "P(H_i|B) = (P(H_i) * P(B|H_i)) / sum_j(P(H_j) * P(B|H_j))",
+      "note": "התפלגות פוסטריורית על חלוקה זרה ומכסה; סכום = 1",
+      "topicIds": [
+        "t_bayes"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u4"
+        }
+      ]
+    }
+  ]
+}

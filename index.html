@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>מערכת לימוד אינטראקטיבית | כל 9 קורסי הסמסטר</title>
+  <title>פסיכוקוניציה | מערכת לימוד אינטראקטיבית לכל 8 קורסי הסמסטר</title>
+  <meta name="application-name" content="פסיכוקוניציה" />
+  <meta name="description" content="פסיכוקוניציה — מערכת לימוד אינטראקטיבית בעברית (RTL) לכל 8 קורסי סמסטר א׳ במדעי הקוגניציה ופסיכולוגיה: מפת נושאים, דפי נוסחאות, כרטיסיות שינון, סימולציות מבחן ומבחני עבר." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='38' font-family='sans-serif' font-weight='700'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +21,8 @@
         <a href="#/" class="brand-link" aria-label="חזרה לבחירת קורס">
           <span class="brand-mark" aria-hidden="true">∑</span>
           <span class="brand-text">
-            <strong>סטאטוס לימוד</strong>
-            <span class="pilot-chip" id="header-status-chip">9 קורסים פעילים · סמסטר א׳ תשפ״ז</span>
+            <strong>פסיכוקוניציה</strong>
+            <span class="pilot-chip" id="header-status-chip">8 קורסים פעילים · סמסטר א׳ תשפ״ז</span>
           </span>
         </a>
         <nav id="breadcrumbs" class="breadcrumbs" aria-label="נתיב ניווט"></nav>
@@ -50,6 +52,9 @@
     </div>
   </header>
 
+  <nav id="courses-bar" class="courses-bar" aria-label="סרגל קורסים"></nav>
+  <nav id="study-subbar" class="study-subbar" aria-label="ניווט בקורס" hidden></nav>
+
   <div id="file-protocol-warning" class="protocol-warning" hidden role="alert">
     <strong>שימו לב:</strong> האתר נפתח ישירות כקובץ מקומי (<code class="ltr-inline">file://</code>), ולכן הדפדפן עלול לחסום טעינת קבצי <code class="ltr-inline">JSON</code>.
     הריצו <code class="ltr-inline">./run_local.sh</code> או <code class="ltr-inline">python3 -m http.server 8765</code> בתיקיית הפרויקט ופתחו <code class="ltr-inline">http://localhost:8765</code>.
@@ -57,14 +62,14 @@
 
   <main id="app" class="app-main" tabindex="-1" aria-live="polite">
     <div class="loading-state">
-      <p>טוען את מערכת הלימוד…</p>
+      <p>טוען את פסיכוקוניציה…</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <p>שימוש לקריאה בלבד במקורות הרשמיים של הקורסים. שאלות מקוריות נכתבו במיוחד לתרגול — ללא העתקת שאלות, תשובות או קטעים מהמקור, וללא פרטים אישיים.</p>
-      <p class="footer-meta">אפליקציית ווב סטטית ועצמאית ב־<span class="ltr-inline">RTL</span> מלא · טעינה עצלה לפי שיעור · כל 9 הקורסים פעילים · תמיכה בסריקה אינקרמנטלית ובייבוא/ייצוא <span class="ltr-inline">JSON</span>.</p>
+      <p class="footer-meta">אפליקציית ווב סטטית ועצמאית ב־<span class="ltr-inline">RTL</span> מלא · מפת נושאים, נוסחאות, כרטיסיות שינון, סימולציית מבחן ומבחני עבר · כל 8 הקורסים פעילים.</p>
       <p class="footer-meta">
         <a href="https://github.com/guyshvimer4-gif/study-app/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">⬇ הורדת קובץ האתר להרצה מקומית (ZIP)</a>
         ·
@@ -151,6 +156,15 @@
     <div class="dialog-footer">
       <button type="button" class="btn btn-primary" data-close-dialog="manage-dialog">סגירה</button>
     </div>
+  </dialog>
+
+  <!-- Dialog 7: Image Lightbox -->
+  <dialog id="lightbox-dialog" class="modal-dialog modal-wide" aria-labelledby="lightbox-caption">
+    <div class="dialog-header">
+      <h2 id="lightbox-caption">תצוגה מוגדלת</h2>
+      <button type="button" class="btn btn-icon dialog-close" data-close-dialog="lightbox-dialog" aria-label="סגירת תמונה">✕</button>
+    </div>
+    <div id="lightbox-dialog-body" class="dialog-body" style="text-align:center;"></div>
   </dialog>
 
   <script>

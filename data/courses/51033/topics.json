@@ -1,0 +1,637 @@
+{
+  "courseId": "51033",
+  "topics": [
+    {
+      "id": "t_r_vars_ops",
+      "title": "משתנים, אופרטורים ווקטורים בסיסיים",
+      "description": "השמה, אריתמטיקה ולוגיקה, יצירת וקטורים, אינדוקס, מחזוריות, NA ופקטורים.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 18
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 24
+        }
+      ],
+      "questionCount": 42,
+      "formulaIds": [
+        "f_51033_01",
+        "f_51033_02",
+        "f_51033_03"
+      ]
+    },
+    {
+      "id": "t_r_dataframes",
+      "title": "טבלאות (Dataframes) וייבוא נתונים",
+      "description": "בנייה, חיתוך שורות ועמודות, יצירת עמודות מחושבות, ייבוא CSV ובחינת טבלה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 18
+        }
+      ],
+      "questionCount": 18,
+      "formulaIds": [
+        "f_51033_04",
+        "f_51033_05"
+      ]
+    },
+    {
+      "id": "t_r_dplyr_tidyr",
+      "title": "עיבוד נתונים — dplyr + tidyr",
+      "description": "צינור %>%, בחירה, סינון, mutate, קיבוץ וסיכום, צירוף טבלאות (joins) ו-pivot_wider/longer.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 24
+        }
+      ],
+      "questionCount": 24,
+      "formulaIds": [
+        "f_51033_06",
+        "f_51033_07"
+      ]
+    },
+    {
+      "id": "t_r_ggplot2",
+      "title": "הצגה גרפית — ggplot2",
+      "description": "שכבות גרף, היסטוגרמה, עמודות, boxplot, פיזור, קווי מגמה לינאריים, 3 משתנים ועיצוב.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 24
+        }
+      ],
+      "questionCount": 24,
+      "formulaIds": [
+        "f_51033_08",
+        "f_51033_09"
+      ]
+    },
+    {
+      "id": "t_r_workflow",
+      "title": "משאבי קידוד, R Markdown וזרימת עבודה מסכמת",
+      "description": "תיעוד וניפוי שגיאות, עבודה ביקורתית עם AI, R Markdown וזרימת ניתוח מלאה לניסוי.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 18
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 19
+        }
+      ],
+      "questionCount": 37,
+      "formulaIds": [
+        "f_51033_10"
+      ]
+    },
+    {
+      "id": "t_r_loops_funcs",
+      "title": "לולאות וכתיבת פונקציות מותאמות",
+      "description": "לולאות for וקינון, שמירת תוצאות, כתיבת function() וניקוי חריגים אוטומטי.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_11"
+      ]
+    },
+    {
+      "id": "t_r_simulations",
+      "title": "סימולציות והתפלגויות דגימה",
+      "description": "בינומית, נורמלית, sample(), התפלגויות דגימה, ערכים קריטיים וחישוב עוצמה בסימולציה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_12"
+      ]
+    },
+    {
+      "id": "t_r_cor_lm",
+      "title": "קורלציה ורגרסיה לינארית (cor, lm)",
+      "description": "מטריצות קורלציה, cor.test(), מודלים לינאריים עם lm(), פענוח summary() ומגמות לא-לינאריות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_13"
+      ]
+    },
+    {
+      "id": "t_r_ttests",
+      "title": "מבחני t להשוואת קבוצות",
+      "description": "מבחן t בודד, בלתי תלוי ומזווג, כתיב מדעי, השפעת חריגים ובחירת נוסחת t.test().",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_14"
+      ]
+    },
+    {
+      "id": "t_r_bootstrap_perm",
+      "title": "בוטסטראפ ופרמוטציות (א-פרמטרי)",
+      "description": "רווח סמך בבוטסטראפ (replace=TRUE), מבחני פרמוטציות למדגמים בלתי תלויים, מזווגים ומתאם.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-13",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_15"
+      ]
+    },
+    {
+      "id": "t_r_bayes_factor",
+      "title": "גורם בייס (BayesFactor)",
+      "description": "BF10 מול BF01, תמיכה ב-H0, סקאלת Cauchy (rscale), מבחנים חד-זנביים ו-correlationBF.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-14",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 21,
+      "formulaIds": [
+        "f_51033_16"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_51033_01",
+      "section": "Lesson02: משתנים ופעולות",
+      "label": "השמה, אריתמטיקה ולוגיקה",
+      "formula": "x <- expr | + - * / ^ | == != < > <= >= | & | !",
+      "note": "השמה יוצרת עותק ערך; השוואה היא == ולא =",
+      "topicIds": [
+        "t_r_vars_ops"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_02",
+      "section": "Lesson03: וקטורים ופונקציות",
+      "label": "יצירה, חיתוך ואינדוקס",
+      "formula": "c(...) | a:b | v[idx] | v[-i] | v[cond]",
+      "note": "אינדוקס מ-1; מחזוריות (recycling) באורכים שונים",
+      "topicIds": [
+        "t_r_vars_ops"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_03",
+      "section": "Lesson03: וקטורים ופונקציות",
+      "label": "מדדים ו-NA",
+      "formula": "sum/mean/var/sd(v, na.rm = TRUE) | which.max() | factor()",
+      "note": "var/sd מחלקות ב-n-1; factor מגביל לרמות (levels)",
+      "topicIds": [
+        "t_r_vars_ops"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_04",
+      "section": "Lesson04: טבלאות (Dataframes)",
+      "label": "בנייה, חיתוך וחקירה",
+      "formula": "data.frame() | df[rows, cols] | df$col | dim/nrow/ncol/summary",
+      "note": "שורות לפני הפסיק, עמודות אחרי הפסיק",
+      "topicIds": [
+        "t_r_dataframes"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_05",
+      "section": "Lesson04: טבלאות (Dataframes)",
+      "label": "ייבוא וייצוא",
+      "formula": "read_csv(\"file.csv\") | read.csv() | write.csv(df, \"out.csv\")",
+      "note": "read_csv דורשת library(readr)",
+      "topicIds": [
+        "t_r_dataframes"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_06",
+      "section": "Lesson05: dplyr + tidyr",
+      "label": "בחירה, סינון, מיון ויצירה",
+      "formula": "%>% | select() | pull() | filter() | arrange(desc()) | mutate()",
+      "note": "select מחזירה טבלה; pull מחזירה וקטור",
+      "topicIds": [
+        "t_r_dplyr_tidyr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_07",
+      "section": "Lesson05: dplyr + tidyr",
+      "label": "קיבוץ, צירוף ושינוי צורה",
+      "formula": "group_by() %>% summarise() | left_join/inner_join | pivot_wider/longer",
+      "note": "הוסף ungroup() אחרי קיבוץ כפול; values_from/names_from",
+      "topicIds": [
+        "t_r_dplyr_tidyr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_08",
+      "section": "Lesson06: ggplot2",
+      "label": "שכבות גרף מרכזיות",
+      "formula": "ggplot(df, aes(x, y)) + geom_histogram/col/boxplot/point/smooth()",
+      "note": "מחברים שכבות ב-+ ולא ב-%>%",
+      "topicIds": [
+        "t_r_ggplot2"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_09",
+      "section": "Lesson06: ggplot2",
+      "label": "קנה מידה, צבע וכותרות",
+      "formula": "xlim() ylim() | labs(title, x, y) | scale_colour_brewer() | theme_classic()",
+      "note": "בתוך aes() = מיפוי למשתנה; מחוץ ל-aes() = ערך קבוע",
+      "topicIds": [
+        "t_r_ggplot2"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_10",
+      "section": "Lesson07–08: כלי פיתוח וזרימת עבודה",
+      "label": "תיעוד, R Markdown וניקוי ניסוי",
+      "formula": "?fn | args(fn) | filter(acc == 1) %>% group_by(id, cond) %>% summarise()",
+      "note": "בקרת איכות נבדקים, הסרת חריגים ואיחוד לתוצאה",
+      "topicIds": [
+        "t_r_workflow"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_11",
+      "section": "Lesson09: לולאות ופונקציות",
+      "label": "לולאת for והגדרת פונקציה",
+      "formula": "for (i in 1:n) { out[i] <- ... } | fn <- function(x) { return(...) }",
+      "note": "אתחל אובייקט תוצאה (vector/list) לפני הלולאה",
+      "topicIds": [
+        "t_r_loops_funcs"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_12",
+      "section": "Lesson10: סימולציות והתפלגויות",
+      "label": "התפלגויות דגימה",
+      "formula": "rbinom/dbinom/pbinom/qbinom | rnorm/pnorm/qnorm | sample()",
+      "note": "r = דגימה, d = צפיפות, p = מצטברת, q = אחוזון",
+      "topicIds": [
+        "t_r_simulations"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_13",
+      "section": "Lesson11: קורלציה ורגרסיה",
+      "label": "מתאם ומודל לינארי",
+      "formula": "cor(x, y, use=\"complete.obs\") | cor.test(x, y) | lm(y ~ x, data=df)",
+      "note": "summary(model) מציג מקדמים, R^2, t ו-p",
+      "topicIds": [
+        "t_r_cor_lm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_14",
+      "section": "Lesson12: מבחני t",
+      "label": "בודד, בלתי תלוי ומזווג",
+      "formula": "t.test(x, mu=0) | t.test(y ~ g, var.equal=TRUE) | t.test(a, b, paired=TRUE)",
+      "note": "שים לב לסימון מדעי (למשל 2.3e-05)",
+      "topicIds": [
+        "t_r_ttests"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_15",
+      "section": "Lesson13: בוטסטראפ ופרמוטציות",
+      "label": "הסקה א-פרמטרית",
+      "formula": "sample(x, replace=TRUE) | sample(g, replace=FALSE) | quantile(res, c(.025,.975))",
+      "note": "Bootstrap עם החזרה; Permutation ללא החזרה",
+      "topicIds": [
+        "t_r_bootstrap_perm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-13",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-13",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-13",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_51033_16",
+      "section": "Lesson14: גורם בייס",
+      "label": "BayesFactor ב-R",
+      "formula": "ttestBF(x, rscale=0.707) | correlationBF(x, y, rscale=1/3) | 1/bf",
+      "note": "BF10 = ראיה בעד H1; BF01 = 1/BF10 = ראיה בעד H0",
+      "topicIds": [
+        "t_r_bayes_factor"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-14",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-14",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-14",
+          "unitId": "u3"
+        }
+      ]
+    }
+  ]
+}

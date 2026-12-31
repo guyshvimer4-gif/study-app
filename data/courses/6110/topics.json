@@ -1,0 +1,866 @@
+{
+  "courseId": "6110",
+  "topics": [
+    {
+      "id": "t_logic_dualism",
+      "title": "לוגיקה פילוסופית, בעיית הגוף-נפש ודואליזם (דקארט)",
+      "description": "תקפות מול נאותות, אונטולוגיה ואפיסטמולוגיה, הספק המתודי של דקארט, טיעוני דואליזם ואתגר הסיבתיות הנפשית.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2"
+          ],
+          "questionCount": 21
+        }
+      ],
+      "questionCount": 62,
+      "formulaIds": [
+        "f_6110_01",
+        "f_6110_02",
+        "f_6110_03",
+        "f_6110_04",
+        "f_6110_05",
+        "f_6110_06",
+        "f_6110_07",
+        "f_6110_08",
+        "f_6110_09",
+        "f_6110_10",
+        "f_6110_11",
+        "f_6110_12"
+      ]
+    },
+    {
+      "id": "t_behaviorism_crit",
+      "title": "ביהביוריזם פילוסופי ופסיכולוגי וביקורותיו (רייל, בלוק, חומסקי)",
+      "description": "הרוח במכונה (רייל), סוגי הביהביוריזם, טיעון השחקן המושלם, מכונת בלוק (Blockhead) וביקורת חומסקי על סקינר.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u3",
+            "u4"
+          ],
+          "questionCount": 20
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 32
+        }
+      ],
+      "questionCount": 52,
+      "formulaIds": [
+        "f_6110_10",
+        "f_6110_11",
+        "f_6110_12"
+      ]
+    },
+    {
+      "id": "t_identity_mr",
+      "title": "תורת הזהות נפש-מוח וריבוי מימושים (פאטנם ופודור)",
+      "description": "זהות סוגים מול אירועים, רדוקציה (נגל), טיעון ריבוי המימושים, אוטונומיה של המדעים המיוחדים ותגובות נגד.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u4"
+          ],
+          "questionCount": 9
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 51,
+      "formulaIds": [
+        "f_6110_07",
+        "f_6110_08"
+      ]
+    },
+    {
+      "id": "t_functionalism_ctm",
+      "title": "פונקציונליזם, מכונות טורינג והתיאוריה החישובית (CTM / LOT)",
+      "description": "תפקידים סיבתיים, ביקורות הקוואליה והאומה הסינית, מכונת טורינג, קידוד בחמשות, UTM, תזת צ׳רצ׳-טורינג, בעיית העצירה, ELIZA, שפת המחשבה (LOT) והחדר הסיני.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 43
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 83,
+      "formulaIds": [
+        "f_6110_13",
+        "f_6110_14",
+        "f_6110_15",
+        "f_6110_16",
+        "f_6110_17",
+        "f_6110_27",
+        "f_6110_28"
+      ]
+    },
+    {
+      "id": "t_alt_architectures",
+      "title": "ארכיטקטורות מתחרות — קונקשניזם, דינמיציזם וייצוגים",
+      "description": "דיגיטלי מול אנלוגי, ההיפותזה הדינמית (ואן חלדר), קונקשניזם וביקורת פודור ופילישין, טריוויאליות ותוכן מנטלי (דרצקי/ניאנדר/דנט).",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 82,
+      "formulaIds": [
+        "f_6110_18",
+        "f_6110_19",
+        "f_6110_20",
+        "f_6110_21"
+      ]
+    },
+    {
+      "id": "t_explanation_marr",
+      "title": "רמות הסבר (מאר), סיבתיות, מכניזם והסבר פונקציונלי (קאמינס)",
+      "description": "שלוש רמות מאר, מודל DN ודוגמאות הנגד שלו, התערבות סיבתית (וודוורד), הסברים לא-סיבתיים, הסבר מכניסטי (קרייוור), אנליזה פונקציונלית (קאמינס), ספנדרלים ופער לייבניץ.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4",
+            "u5"
+          ],
+          "questionCount": 49
+        }
+      ],
+      "questionCount": 90,
+      "formulaIds": [
+        "f_6110_22",
+        "f_6110_23",
+        "f_6110_24",
+        "f_6110_29",
+        "f_6110_30"
+      ]
+    },
+    {
+      "id": "t_kinds_bayesian",
+      "title": "סוגים טבעיים (וורד) וריאליזם בייסיאני (קולומבו)",
+      "description": "סיווג מוחות בלמידת מכונה, אשכולות הומאוסטטיים מול תיאוריה מינימלית, עיבוד מנבא וריאליזם מול אינסטרומנטליזם בייסיאני.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 80,
+      "formulaIds": [
+        "f_6110_25",
+        "f_6110_26"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_6110_01",
+      "section": "לוגיקה וטיעונים (שיעור 1)",
+      "label": "תקפות (Validity)",
+      "formula": "אם כל ההנחות אמיתיות -> המסקנה בהכרח אמיתית",
+      "note": "תכונה מבנית-לוגית שאינה תלויה באמיתות ההנחות בפועל.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_02",
+      "section": "לוגיקה וטיעונים (שיעור 1)",
+      "label": "נכונות (Soundness)",
+      "formula": "תקפות + כל ההנחות אמיתיות בפועל",
+      "note": "מבטיחה שמסקנת הטיעון אמיתית.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_03",
+      "section": "לוגיקה וטיעונים (שיעור 1)",
+      "label": "מודוס פוננס / מודוס טולנס",
+      "formula": "MP: P -> Q ; P |- Q | MT: P -> Q ; not Q |- not P",
+      "note": "שתי צורות דדוקטיביות תקפות; היפוכן (אישור הסיפא) הוא כשל לא-תקף.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_04",
+      "section": "לוגיקה וטיעונים (שיעור 1)",
+      "label": "חוק לייבניץ (אי-זהות השונים)",
+      "formula": "X = Y => לכל תכונה F: F(X) <-> F(Y)",
+      "note": "הנחה סמויה מרכזית בטיעוני הבדלה בין גוף לנפש (כגון התחלקות).",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_05",
+      "section": "תיאוריות גוף-נפש (שיעורים 1–5)",
+      "label": "דואליזם (עצמים / תכונות)",
+      "formula": "עצמים: נפש לא-חומרית נפרדת | תכונות: יש רק חומר אך גם תכונות מנטליות לא-פיזיקליות",
+      "note": "מאתגר בסיבתיות נפשית, תיאום גוף-נפש וסגירות פיזיקלית.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_06",
+      "section": "תיאוריות גוף-נפש (שיעורים 1–5)",
+      "label": "שלושת סוגי הביהביוריזם",
+      "formula": "אנליטי = משמעות כנטיות | מתודולוגי = תצפית פומבית במדע | פסיכולוגי = התניות וחיזוקים",
+      "note": "מבחן טורינג הוא מתודולוגי בכל מקרה, ואנליטי רק אם נתפס כהגדרה.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_07",
+      "section": "תיאוריות גוף-נפש (שיעורים 1–5)",
+      "label": "פיזיקליזם אירועים מול סוגים וחוקי גשר",
+      "formula": "סוגים: S_i <-> P_i (1-ל-1) | אירועים: כל אירוע מנטלי הוא פיזיקלי (רבים-לאחד)",
+      "note": "ריבוי מימושים מפיל זהות סוג ומאפשר אוטונומיה של המדעים המיוחדים.",
+      "topicIds": [
+        "t_logic_dualism",
+        "t_identity_mr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_08",
+      "section": "תיאוריות גוף-נפש (שיעורים 1–5)",
+      "label": "נסמכות (Supervenience)",
+      "formula": "אין הבדל מנטלי ללא הבדל פיזיקלי",
+      "note": "נשמרת בריבוי מימושים; הפרתה מחייבת דואליזם.",
+      "topicIds": [
+        "t_logic_dualism",
+        "t_identity_mr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_09",
+      "section": "תיאוריות גוף-נפש (שיעורים 1–5)",
+      "label": "פונקציונליזם",
+      "formula": "מצב מנטלי = תפקיד סיבתי בין קלטים, מצבים פנימיים אחרים ופלטים",
+      "note": "ניטרלי לחומרה; פגיע למתח רמת ההפשטה.",
+      "topicIds": [
+        "t_logic_dualism"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_10",
+      "section": "מטריצת התנגדויות מרכזית (שיעורים 2–6)",
+      "label": "נגד מטריאליזם ודואליזם",
+      "formula": "פער הסברי (לייבניץ) + טיעון הידע (מרי) | סיבתיות נפשית וטעות קטגורית (רייל)",
+      "note": "טיעוני קוואליה תוקפים רדוקציה; סיבתיות תוקפת אינטראקציוניזם.",
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_11",
+      "section": "מטריצת התנגדויות מרכזית (שיעורים 2–6)",
+      "label": "נגד ביהביוריזם ותורת הזהות",
+      "formula": "Blockhead (בלוק) + דלות הגירוי (חומסקי) | ריבוי מימושים (פאטנאם/פודור)",
+      "note": "התנהגות לא מספיקה לאינטליגנציה; פיזיולוגיה אנושית צרה מדי.",
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_12",
+      "section": "מטריצת התנגדויות מרכזית (שיעורים 2–6)",
+      "label": "נגד פונקציונליזם ומצבי טורינג",
+      "formula": "שוביניזם <-> ליברליזם-יתר (אומת סין) | חוויה הפוכה | סימולטניות וסיסטמטיות",
+      "note": "דוחף לעבר ייצוגים בעלי מבנה מרכיבים (LOT).",
+      "topicIds": [
+        "t_logic_dualism",
+        "t_behaviorism_crit"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_13",
+      "section": "ארכיטקטורות חישוביות (שיעורים 6–7)",
+      "label": "חישוב אפקטיבי ומכונת טורינג",
+      "formula": "(מצב נוכחי, קלט) -> (מצב הבא, פלט, תזוזה)",
+      "note": "שקול לתחשיב למדא ולאוטומטים תאיים; בעיית העצירה אינה חישובית.",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_14",
+      "section": "ארכיטקטורות חישוביות (שיעורים 6–7)",
+      "label": "שפת המחשבה (LOT / Mentalese)",
+      "formula": "פרודוקטיביות + סיסטמטיות <= ייצוגים קומפוזיציונליים + פעולות רגישות למבנה",
+      "note": "מבחינים בין יכולת עקרונית (Competence) לביצוע בפועל (Performance).",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_15",
+      "section": "ארכיטקטורות חישוביות (שיעורים 6–7)",
+      "label": "דיגיטלי מול אנלוגי",
+      "formula": "דיגיטלי = בדיד, שרירותי, שכפול מושלם | אנלוגי = תלוי תכונות פיזיות מתאמות",
+      "note": "ייצוג אנלוגי מחליש את האדישות המוחלטת לחומרה.",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_16",
+      "section": "ארכיטקטורות חישוביות (שיעורים 6–7)",
+      "label": "מערכות דינמיות",
+      "formula": "dx/dt = f(x)",
+      "note": "כל מערכת פיזיקלית מתוארת דינמית; כל מערכת סופית ניתנת לקירוב חישובי.",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_17",
+      "section": "ארכיטקטורות חישוביות (שיעורים 6–7)",
+      "label": "קונקשניזם ודילמת הסיסטמטיות",
+      "formula": "למידת משקולות (Backprop) => התנהגות דמוית-כלל ללא כלל מפורש",
+      "note": "פודור ופילישין מול ייצוגים מבוזרים (סמולנסקי/צ׳למרס) ו-Transformers.",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_18",
+      "section": "ייצוגים ותוכן (שיעור 8)",
+      "label": "בעיית המיפוי (שגריר, 2001)",
+      "formula": "חומרה אחת + חלוקת תוויות שונה -> שערים לוגיים שונים (למשל OR <-> AND)",
+      "note": "ריבוי חישובים (אחד-לרבים), ההפך מריבוי מימושים (רבים-לאחד).",
+      "topicIds": [
+        "t_alt_architectures"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_19",
+      "section": "ייצוגים ותוכן (שיעור 8)",
+      "label": "מערכות מייצגות (דרטסקה, 1988)",
+      "formula": "ייצוג = (1) נשיאת מידע + (2) פונקציה תכליתית לשאת מידע זה",
+      "note": "סוג 1: שני חיצוניים | סוג 2: מידע טבעי + תכלית חיצונית | סוג 3: שניהם פנימיים.",
+      "topicIds": [
+        "t_alt_architectures"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_20",
+      "section": "ייצוגים ותוכן (שיעור 8)",
+      "label": "3 דרישות נטורליסטיות וטלאוסמנטיקה",
+      "formula": "תיחום | טעות בייצוג (Misrepresentation) | היקבעות התוכן",
+      "note": "סיבתי ומידע נכשלים בכל ה-3; טלאוסמנטיקה עוברת 1–2 אך מאותגרת באי-היקבעות ובאיש הביצה.",
+      "topicIds": [
+        "t_alt_architectures"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_21",
+      "section": "ייצוגים ותוכן (שיעור 8)",
+      "label": "העמדה האינטנציונלית וייצוג נוירונלי",
+      "formula": "דנט: ניבוי יעיל באמצעות האמנות ורציות | נוירונלי עשוי להיות תת-מנטלי",
+      "note": "קורלציה מוחית לבדה אינה מוכיחה פונקציה תכליתית.",
+      "topicIds": [
+        "t_alt_architectures"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_22",
+      "section": "מאר והסבר מדעי (שיעור 9)",
+      "label": "שלוש רמות ההסבר של מאר",
+      "formula": "חישובית (מה ומדוע) -> אלגוריתמית (ייצוג ומניפולציה) -> מימוש פיזי (חומרה)",
+      "note": "מתודולוגיית Top-Down מתחילה בבעיה בסביבה; יש להבדיל בין הקשר הגילוי להקשר הצידוק.",
+      "topicIds": [
+        "t_explanation_marr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_23",
+      "section": "מאר והסבר מדעי (שיעור 9)",
+      "label": "המודל הדדוקטיבי-נומולוגי (המפל)",
+      "formula": "Explanans (טענות אמיתיות + חוק טבע לא-מקרי) |- Explanandum",
+      "note": "צר מדי (מדעים מיוחדים והסתברות) ורחב מדי (אי-רלוונטיות).",
+      "topicIds": [
+        "t_explanation_marr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_24",
+      "section": "הסבר פונקציונלי (שיעור 10 — קאמינס)",
+      "label": "אפקטים (Laws in situ) מול ניתוח פונקציונלי",
+      "formula": "יכולת (Capacity) ==> תת-יכולות פשוטות + תוכנית (Program) + מימוש",
+      "note": "אפקטים פסיכולוגיים הם המוסבר (Explanandum), לא המסביר; אפקטים נלווים מכריעים בין מודלים.",
+      "topicIds": [
+        "t_explanation_marr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u2"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_25",
+      "section": "סוגים טבעיים ו-ML (שיעור 11 — וורד)",
+      "label": "תיאוריית אשכולות מול מסווגים מפוקחים",
+      "formula": "סוגים טבעיים = עמקי צפיפות במרחב תכונות | Supervised ML ≠ סיווג מדעי",
+      "note": "מהותנות מציבה רף גבוה מדי; מסווגים מפוקחים מציבים רף נמוך מדי (כפיית תוויות + היעדר עמידות).",
+      "topicIds": [
+        "t_kinds_bayesian"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_26",
+      "section": "ריאליזם בייסיאני (שיעור 12 — קולומבו ואח׳)",
+      "label": "בייס, 5 חלופות ובדיוניות (Fictionalism)",
+      "formula": "חלופות (DS / לא-מדויקת / אפשרות / דירוג / קוונטית) => אגנוסטיות כלפי ריאליזם בייסיאני",
+      "note": "עיבוד מנבא מוערך ככלי ארגון אסתטי-מחקרי, לא כטענה מילולית ש'המוח הוא מכונה בייסיאנית'.",
+      "topicIds": [
+        "t_kinds_bayesian"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_27",
+      "section": "מצגת אורח: טורינג וחישוב אפקטיבי (שיעור 5)",
+      "label": "חמשה של מכונת טורינג (UTM)",
+      "formula": "(מצב נוכחי, קלט, תזוזה, פלט, מצב חדש) — למשל Q0BLBQ1",
+      "note": "קידוד כל מכונה כמחרוזת מאפשר למכונה אוניברסלית (ומחשבים מודרניים) לדמות כל מכונה אחרת.",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_28",
+      "section": "מצגת אורח: טורינג וחישוב אפקטיבי (שיעור 5)",
+      "label": "בעיית העצירה וטיעון האלכסון",
+      "formula": "X(<M>) עוצרת <-> M(<M>) לא עוצרת => סתירה ב-X(<X>)",
+      "note": "פוסל את קיום H(M, w) עקרונית-לוגית; הוביל גם לפתרון השלילי של הבעיה העשירית של הילברט (1970).",
+      "topicIds": [
+        "t_functionalism_ctm"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-05",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_29",
+      "section": "הסבר סיבתי ומכניסטי (שיעור 10 — מצגת רשמית)",
+      "label": "התערבות סיבתית (Woodward & Hitchcock)",
+      "formula": "C סיבה של E <-> התערבות ממוקדת המשנה רק את C משנה במקרים מסוימים את E",
+      "note": "הסבר עונה על שאלות 'מה היה קורה אילו?' (Counterfactuals) ומזוהה בניסויים מבוקרים.",
+      "topicIds": [
+        "t_explanation_marr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "f_6110_30",
+      "section": "הסבר סיבתי ומכניסטי (שיעור 10 — מצגת רשמית)",
+      "label": "מכניזם (Craver) מול אנליזה פונקציונלית (Cummins)",
+      "formula": "מכניסטי = חלק-שלם סינכרוני + knobs & levers | פונקציונלי = ארגון אבסטרקטי של תת-יכולות",
+      "note": "שתי הגישות משלימות; במכניזם קיים מיפוי לישויות פיזיות ובפונקציונלי לא בהכרח.",
+      "topicIds": [
+        "t_explanation_marr"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u5"
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitId": "u2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "courseId": "6141",
+  "topics": [
+    {
+      "id": "t_basics_types",
+      "title": "יסודות פייתון, טיפוסים, ביטויים ואופרטורים",
+      "description": "טיפוסים בסיסיים (int, float, str, bool), חילוק שלם ושארית (//, %), משתנים, השמה וקלט/פלט.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        }
+      ],
+      "questionCount": 39,
+      "formulaIds": [
+        "f_6141_01"
+      ]
+    },
+    {
+      "id": "t_strings_slicing",
+      "title": "מחרוזות, אינדקסים, חיתוך (Slicing) ומתודות",
+      "description": "אינדוקס חיובי ושלילי, slicing עם צעד שלילי, אי-השתנות מחרוזות ומתודות split/join/strip/replace/find.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        }
+      ],
+      "questionCount": 40,
+      "formulaIds": [
+        "f_6141_02",
+        "f_6141_03"
+      ]
+    },
+    {
+      "id": "t_booleans_cond",
+      "title": "לוגיקה בוליאנית והתניות (if / elif / else)",
+      "description": "אופרטורים השוואתיים ולוגיים (and, or, not), קצר חשמלי, שרשור השוואות והסתעפויות מקוננות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-03",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        }
+      ],
+      "questionCount": 39,
+      "formulaIds": []
+    },
+    {
+      "id": "t_lists_loops",
+      "title": "רשימות, range() ולולאות (for / while / מקוננות)",
+      "description": "רשימות ומניפולציה במקום מול עותק (sort vs sorted), לולאות for ו-while, break/continue, לולאות מקוננות ומטריצות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        },
+        {
+          "lessonId": "lesson-05",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u1"
+          ],
+          "questionCount": 10
+        }
+      ],
+      "questionCount": 89,
+      "formulaIds": [
+        "f_6141_04",
+        "f_6141_05"
+      ]
+    },
+    {
+      "id": "t_tuples_sets",
+      "title": "רשומות (Tuples), קבוצות (Sets) והמודול string",
+      "description": "רשומות בלתי משתנות ופירוק (unpacking), קבוצות ופעולות איחוד/חיתוך/הפרש, הכלה והמודול string.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitIds": [
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 30
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 39
+        }
+      ],
+      "questionCount": 69,
+      "formulaIds": [
+        "f_6141_06",
+        "f_6141_07"
+      ]
+    },
+    {
+      "id": "t_dicts_hashing",
+      "title": "מילונים (Dictionaries), מוני שכיחויות ו-Hashability",
+      "description": "מפתחות וערכים, get/items/keys/values, בניית מילוני שכיחויות ואיסור מפתחות mutable.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 41
+        }
+      ],
+      "questionCount": 41,
+      "formulaIds": [
+        "f_6141_08"
+      ]
+    },
+    {
+      "id": "t_functions_scope",
+      "title": "פונקציות, return, Scope, aliasing ואיטרטורים",
+      "description": "הגדרת פונקציות, return מול print, ברירות מחדל, נראות משתנים (LEGB), שינוי אובייקט mutable בפרמטר, enumerate ו-zip.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 40
+        },
+        {
+          "lessonId": "lesson-10",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 82,
+      "formulaIds": [
+        "f_6141_09"
+      ]
+    },
+    {
+      "id": "t_comp_trace_debug",
+      "title": "Comprehensions, טבלאות מעקב וניפוי שגיאות",
+      "description": "List/Dict/Set comprehension (כולל סינון if, ביטוי מותנה if-else, קינון, שחלוף מטריצות ומעבר על רצפים), טבלאות מעקב וניפוי באגי קצה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitIds": [
+            "u5"
+          ],
+          "questionCount": 10
+        }
+      ],
+      "questionCount": 52,
+      "formulaIds": [
+        "f_6141_11",
+        "f_6141_12"
+      ]
+    },
+    {
+      "id": "t_files_io",
+      "title": "קריאה וכתיבה לקבצי טקסט",
+      "description": "פתיחת קבצים עם with open, מצבי r/w/a, read/readline/readlines, סמן קובץ (seek/tell) ועיבוד קבצים שורה-אחר-שורה.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3",
+            "u4"
+          ],
+          "questionCount": 42
+        }
+      ],
+      "questionCount": 42,
+      "formulaIds": [
+        "f_6141_10"
+      ]
+    },
+    {
+      "id": "t_oop_integration",
+      "title": "תכנות מונחה עצמים (OOP), מחלקות, הכלה ואינטגרציה",
+      "description": "הגדרת מחלקות (__init__, self), אימות קלט (ValueError), הכלה (Composition) של אוספי אובייקטים, קומפרהנשן מעל אובייקטים, מתודות קסם (__str__/__repr__), הורשה (super()), פולימורפיזם ופירוק מחרוזות מובנות.",
+      "sourceRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitIds": [
+            "u6"
+          ],
+          "questionCount": 10
+        }
+      ],
+      "questionCount": 10,
+      "formulaIds": [
+        "f_6141_13"
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f_6141_01",
+      "section": "טיפוסים ואופרטורים",
+      "label": "חילוק שלם ושארית",
+      "formula": "// (חילוק שלם),  % (מודולו/שארית),  ** (חזקה)",
+      "note": "/ תמיד מחזיר float",
+      "topicIds": [
+        "t_basics_types"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-01",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_02",
+      "section": "מחרוזות (immutable)",
+      "label": "חיתוך (Slicing)",
+      "formula": "s[start:stop:step]  (stop לא נכלל)",
+      "note": "s[::-1] הופך; s[:] יוצר עותק",
+      "topicIds": [
+        "t_strings_slicing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_03",
+      "section": "מחרוזות",
+      "label": "split / join / strip",
+      "formula": "s.split(sep),  sep.join(lst),  s.strip()",
+      "note": "מתודות מחרוזת מחזירות מחרוזת חדשה",
+      "topicIds": [
+        "t_strings_slicing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_04",
+      "section": "רשימות (mutable)",
+      "label": "מיון במקום מול חדש",
+      "formula": "lst.sort() -> None  |  new = sorted(lst)",
+      "note": "append/pop/reverse משנות במקום",
+      "topicIds": [
+        "t_lists_loops"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_05",
+      "section": "לולאות",
+      "label": "range ובקרה",
+      "formula": "range(start, stop, step)  |  break / continue",
+      "note": "break עוצר לולאה; continue מדלג לאיטרציה הבאה",
+      "topicIds": [
+        "t_lists_loops"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_06",
+      "section": "רשומות (tuple)",
+      "label": "איבר יחיד ו-unpacking",
+      "formula": "t = (5,)  |  a, b = pair",
+      "note": "immutable; רשימה בתוך tuple עדיין mutable",
+      "topicIds": [
+        "t_tuples_sets"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_07",
+      "section": "קבוצות (set)",
+      "label": "פעולות מתמטיות",
+      "formula": "A | B (איחוד), A & B (חיתוך), A - B (הפרש), A ^ B (סימטרי)",
+      "note": "remove זורק KeyError; discard שקטה",
+      "topicIds": [
+        "t_tuples_sets"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_08",
+      "section": "מילונים (dict)",
+      "label": "גישה בטוחה ומונים",
+      "formula": "d.get(k, 0)  |  d.keys(), d.values(), d.items()",
+      "note": "מפתחות חייבים להיות ייחודיים ו-hashable",
+      "topicIds": [
+        "t_dicts_hashing"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-08",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_09",
+      "section": "פונקציות",
+      "label": "החזרה ו-scope",
+      "formula": "def f(a, b=0): return val  (בלי return -> None)",
+      "note": "aliasing: b = a לעומת עותק רדוד b = a[:]",
+      "topicIds": [
+        "t_functions_scope"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-09",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_10",
+      "section": "קומפרהנשן וקבצים",
+      "label": "תחביר מקוצר וקבצים",
+      "formula": "[e for x in s if c]  |  with open(p, 'r'/'w'/'a') as f:",
+      "note": "'w' דורס; 'a' מתחיל בסוף ומוסיף; במצב טקסט tell() אטום (seek(0) או ערך מ-tell()); flush() לזרם/מ״ה (לדיסק: os.fsync())",
+      "topicIds": [
+        "t_files_io"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_11",
+      "section": "תחביר מקוצר (Comprehensions)",
+      "label": "List / Set / Dict Comprehension וסינון",
+      "formula": "[expr for x in seq if cond]  |  {expr for x in seq}  |  {k: v for x in seq}",
+      "note": "סינון if מופיע בסוף; סוגריים מסולסלים עם נקודתיים יוצרים dict ובלי נקודתיים יוצרים set ללא כפילויות",
+      "topicIds": [
+        "t_comp_trace_debug"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_12",
+      "section": "תחביר מקוצר (Comprehensions)",
+      "label": "ביטוי מותנה וקינון ב-Comprehension",
+      "formula": "[a if cond else b for x in seq]  |  [expr for x in A for y in B]",
+      "note": "if-else משנה ערך ונכתב לפני ה-for; בקינון שטוח ה-for הראשון חיצוני והשני פנימי; לא משתמשים לתופעות לוואי (print/append)",
+      "topicIds": [
+        "t_comp_trace_debug"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u5"
+        }
+      ]
+    },
+    {
+      "id": "f_6141_13",
+      "section": "תכנות מונחה עצמים (OOP)",
+      "label": "מחלקה, בנאי, הכלה ומתודות קסם",
+      "formula": "class C: def __init__(self, ...): ...  |  __str__(self) / __repr__(self)",
+      "note": "הימנעו מברירת מחדל mutable (items=None); אמתו קלט עם raise ValueError; רשימות אובייקטים מודפסות באמצעות __repr__",
+      "topicIds": [
+        "t_oop_integration"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-12",
+          "unitId": "u6"
+        }
+      ]
+    }
+  ]
+}

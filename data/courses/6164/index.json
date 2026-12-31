@@ -4,15 +4,15 @@
   "name": "ממולקולה לתא עצב",
   "semester": "סמסטר א׳ תשפ״ז",
   "folderItemCount": 20,
-  "readingKeyNote": "הפניה מהשקופיות (שיעור 10 שקופית 2): Liqun Luo, Principles of Neurobiology (מהדורה 1, 2015), פרק 3 'Signaling across Synapses', עמ׳ 69–120 (לגישה חוקית בלבד — ללא שימוש בסריקת ספר מלאה).",
+  "readingKeyNote": "הפניות ביבליוגרפיות מהשקופיות לגישה חוקית בלבד (ללא שימוש בסריקת ספר מלאה): Liqun Luo, Principles of Neurobiology (מהדורה 1, 2015), פרק 3 'Signaling across Synapses' (עמ׳ 69–120, שיעור 10 שקופית 2) ופרקים 10.1–10.13 (פלסטיות סינפטית, שיעור 11 שקופית 25).",
   "courseCaveat": null,
   "varianceConventionNote": "במוסכמת חישובי האלקטרופיזיולוגיה של הקורס נעשה שימוש ב-RT/F ≈ 25 mV עם לוגריתם טבעי (ln) במשוואות נרנסט ו-GHK (לדיוק פיזיקלי: ≈25.7 mV ב-25°C ו-≈26.7 mV ב-37°C). בנוסחת הכבל מבוצעת המרה לעקביות יחידות (d ב-cm, Rₘ ב-Ω·cm², Rᵢ ב-Ω·cm ⇒ λ ב-cm).",
   "referenceTitle": "דף עזר ומושגי יסוד — ממולקולה לתא עצב (6164)",
-  "referenceFootnote": "נוסחאות, קבועים ויחסים מסוכמים ממצגות ותרגולי הקורס (שיעורים 1–10). מיועד ללמידה בלבד — ללא תוכן מסריקות ספרים מלאות.",
-  "promptGuidance": "קשרו בין רמת הביולוגיה המולקולרית (DNA → RNA → חלבון) לבין התכונות החשמליות של תא העצב (נרנסט, GHK, מעגל R-C, תיאוריית הכבל, הודג׳קין-האקסלי, מיאלין) ולמנגנוני ההעברה הסינפטית (סידן, SNARE, קולטנים יונוטרופיים ומטבוטרופיים וסכימה).",
+  "referenceFootnote": "נוסחאות, קבועים ויחסים מסוכמים ממצגות ותרגולי הקורס (שיעורים 1–11, כולל TA 11). מיועד ללמידה בלבד — ללא תוכן מסריקות ספרים מלאות.",
+  "promptGuidance": "קשרו בין רמת הביולוגיה המולקולרית (DNA → RNA → חלבון) לבין התכונות החשמליות של תא העצב (נרנסט, GHK, מעגל R-C, תיאוריית הכבל, הודג׳קין-האקסלי, מיאלין), מנגנוני ההעברה הסינפטית (סידן, SNARE, קולטנים יונוטרופיים ומטבוטרופיים, סכימה וסינפסות חשמליות) ומנגנוני הפלסטיות הסינפטית (כלל הב, NMDA כגלאי צירוף מקרים, LTP, LTD, CaMKII, NO וביטוי גנים).",
   "sourcePolicyNotes": [
-    "בתיקיית הדרייב של הקורס נמצאו 20 פריטים פיזיים (כולל הסרטונים 02.6_Electical-Properties-Neurons.mov, 02.7_Action-Potentials.mov ו-Patch Clamp.mp4). מצגות ההרצאה של שיעורים 1, 2, 9 ו-10 משולבות כחלופות מקומיות עד להשוואה ישירה למקור Moodle (כולל מצגת שיעור 1 שאושרה מפורשות לשימוש).",
-    "הווידאו הרשמי על תכונות חשמליות (02.6_Electical-Properties-Neurons.mov) וכן 02.7_Action-Potentials.mov ו-Patch Clamp.mp4 כבר קיימים בתיקיית הדרייב, אך הם מתועדים כמדיה אור-קולית משלימה ואינם מהווים תחליף לשקפים שלא נמצאו.",
+    "מצגות ההרצאה הרשמיות מגוגל דרייב עבור שיעורים 2, 9, 10 ו-11 וכן תרגול TA 11 (Synaptic Plasticity) שולבו ואומתו במלואם (verified_exact), כש-TA 11 משולב ישירות בתוך שיעור 11. מצגת שיעור 1 נותרה מסומנת כחלופה מקומית שאושרה לשימוש עד להשוואה ישירה למקור Moodle.",
+    "הווידאו הרשמי על תכונות חשמליות (02.6_Electical-Properties-Neurons.mov) וכן 02.7_Action-Potentials.mov ו-Patch Clamp.mp4 קיימים בתיקיית הדרייב ומתועדים כמדיה אור-קולית משלימה.",
     "סריקות הספרים המלאות (Principles-of-Neurobiology, Molecular Cell Biology) הוחרגו לחלוטין בהתאם לכללי זכויות היוצרים.",
     "6 קבצי PDF הגדולים מ-50MB חולצו לטקסט באופן מקומי באמצעות PDFKit.",
     "שיעורים 3, 4, 6 ו-8 הותאמו לפי שיעור וגודל קובץ. שני זוגות קבצי תרגול כפולים בגודלם (תרגול 6 ו-TA 6; תרגול 7 ו-TA7_6164.pdf) אוחדו כדי לא לספור כפילויות פעמיים.",
@@ -144,6 +144,24 @@
       "label": "עקומת I-V של קולטן יונוטרופי",
       "formula": "I = g · (Vₘ − Eᵣₑᵥ)",
       "note": "nAChR ו-AMPA: Eᵣₑᵥ ≈ 0 mV"
+    },
+    {
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "זרם ומקדם צימוד בסינפסה חשמלית",
+      "formula": "I_gap = g_gap · (V₁ − V₂) ;  k = ΔV_post / ΔV_pre",
+      "note": "תעלות Gap junction (קוטר ~1.5 nm, קונקסינים/קונקסונים) מעבירות אותות תת-ספיים, דפולריזציה והיפרפולריזציה"
+    },
+    {
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "המעגל התלת-סינפטי בהיפוקמפוס",
+      "formula": "EC —(Perforant path)→ DG —(Mossy fibers)→ CA3 —(Schaffer collaterals)→ CA1",
+      "note": "המודל הקלאסי לחקר LTP ו-LTD במוח יונקים"
+    },
+    {
+      "section": "סינפסות חשמליות ופלסטיות סינפטית",
+      "label": "פרוטוקולי Early LTP, Late LTP ו-LTD",
+      "formula": "1×1 s @ 100 Hz → Early LTP (<3 h) | 4×1 s @ 100 Hz → Late LTP (>8 h) | LFS → LTD",
+      "note": "Late LTP דורש שעתוק גנים, סינתזת חלבונים ויצירת קוצים דנדריטיים חדשים"
     }
   ],
   "lessons": [
@@ -155,7 +173,7 @@
       "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
       "dataPath": "data/courses/6164/lessons/lesson-01.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "מצגת שיעור ראשון 12.10.26.pdf",
       "practiceFile": "תרגול 1 – מבנה התא והדוגמא המרכזית.pdf",
       "auxiliaryFile": null,
@@ -175,22 +193,21 @@
       "number": 2,
       "title": "מבנה ה-DNA, אריזת כרומטין, שכפול, מוטציות ושיטות גנומיות",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-02.json",
       "unitCount": 4,
-      "questionCount": 26,
-      "officialFile": "מצגת שיעור שני .pdf",
+      "questionCount": 29,
+      "officialFile": "Lesson 2 - 6164 - Genomics & DNA (lesson02_official.pdf)",
       "practiceFile": "תרגול 2- תורשה ודנא (1).pdf",
       "auxiliaryFile": null,
-      "verificationNotice": "סטטוס מקור: גרסת ההרצאה של שיעור 2 מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
+      "verificationNotice": null,
       "excludedFiles": [
         "סרטוני YouTube וקישורים חיצוניים בשקופיות 15–16, 47, 54, 65"
       ],
       "gaps": [
-        "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "עמ׳ 13 בתרגול 2 הוא איור ללא טקסט חולץ"
       ],
-      "sourceVerificationStatus": "local_alternative",
+      "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     },
     {
@@ -201,7 +218,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-03.json",
       "unitCount": 4,
-      "questionCount": 28,
+      "questionCount": 31,
       "officialFile": "Lesson 3 - 6164 - RNA.pdf",
       "practiceFile": "תרגול 3 - ממולקולה לתא עצב.pdf",
       "auxiliaryFile": null,
@@ -223,7 +240,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-04.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "Lesson 4 - 6164 - PROTEINS.pdf",
       "practiceFile": "תרגול 4 – חלבונים והעברת סיגנלים_7176666fb12ce983c84fb4bd73e2f7ba.pdf",
       "auxiliaryFile": null,
@@ -245,7 +262,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-05.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "06164_Lesson 5 - Neurons_2026.pdf",
       "practiceFile": "TA 5_ Nervous System (2026-27) (2).pdf",
       "auxiliaryFile": null,
@@ -267,7 +284,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-06.json",
       "unitCount": 4,
-      "questionCount": 26,
+      "questionCount": 29,
       "officialFile": "שיעור 6.pdf",
       "practiceFile": "TA 6_ Neuronal Cell Biology (2026-27).pdf",
       "auxiliaryFile": "תרגול שיעור 6.pdf (עותק תואם מקומית)",
@@ -290,7 +307,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-07.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "שיעור 7.pdf",
       "practiceFile": "תרגול 7.pdf",
       "auxiliaryFile": "TA7_6164.pdf (עותק תואם)",
@@ -314,7 +331,7 @@
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-08.json",
       "unitCount": 4,
-      "questionCount": 27,
+      "questionCount": 30,
       "officialFile": "מצגת שיעור 8.pdf",
       "practiceFile": "תרגול שבוע 8 – פוטנציאל פעולה.pdf",
       "auxiliaryFile": "lesson_08.txt (חילוץ PDFKit)",
@@ -335,22 +352,21 @@
       "number": 9,
       "title": "העברה סינפטית (1) — שחרור מוליכים עצביים והסינפסה הכימית",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-09.json",
       "unitCount": 4,
-      "questionCount": 26,
-      "officialFile": "מצגת 9 .pdf",
-      "practiceFile": "תרגול 9 .pdf",
+      "questionCount": 29,
+      "officialFile": "Lesson 9 - 6164 - Synaptic Transmission 1 (lesson09_official.pdf)",
+      "practiceFile": "TA 9_ Synaptic Transmission (1) (2026-27).pdf",
       "auxiliaryFile": null,
-      "verificationNotice": "סטטוס מקור: גרסת ההרצאה של שיעור 9 מסומנת כחלופה מקומית עד להשוואה למקור Moodle. במצגת 9 .pdf שקופיות 1–18 משלימות את שיעור 8, ושיעור 9 מתחיל בשקופית 19. הציטוט 'Tau et al.' בשקופית 43 מתוקן בתרגול ל-'Tao, CL. et al., Science 390 (2025)'.",
+      "verificationNotice": "במצגת הרשמית (55 שקופיות) שקופיות 1–18 משלימות את שיעור 8, ושקופיות 19–55 מכסות את גוף שיעור 9. הציטוט 'Tau et al.' בשקופית 43 מותאם לכתיב הרשמי בתרגול: 'Tao, CL. et al., Science 390 (2025)'.",
       "excludedFiles": [
         "סריקות ספרים מלאות (Luo, פרקים 3.1–3.11)"
       ],
       "gaps": [
-        "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
         "שמות וכתובות דוא״ל מהשקופיות הושמטו מטעמי פרטיות"
       ],
-      "sourceVerificationStatus": "local_alternative",
+      "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     },
     {
@@ -358,23 +374,44 @@
       "number": 10,
       "title": "העברה סינפטית (2) — קולטנים, שליחים שניוניים וסכימה סינפטית",
       "status": "ready",
-      "statusLabel": "מוכן ללמידה (חלופה מקומית עד להשוואה למקור Moodle)",
+      "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/6164/lessons/lesson-10.json",
       "unitCount": 4,
-      "questionCount": 27,
-      "officialFile": "מצגת שיעור 10.pdf",
+      "questionCount": 30,
+      "officialFile": "Lesson 10 - 6164 - Synaptic Transmission 2 (lesson10_official.pdf)",
       "practiceFile": "TA 10_ Synaptic Transmission (2) (2026-27).pdf",
       "auxiliaryFile": null,
-      "verificationNotice": "סטטוס מקור: גרסת ההרצאה של שיעור 10 מסומנת כחלופה מקומית עד להשוואה למקור Moodle. כולל הפניה ביבליוגרפית לגישה חוקית בלבד (Luo, מהדורה 1, 2015, פרק 3 עמ׳ 69–120).",
+      "verificationNotice": "הנושא 'סינפסות חשמליות' (המופיע בראשי הפרקים) נלמד בפתיחת המצגת הרשמית של שיעור 11 (שקופיות 1–19) ומכוסה במלואו ביחידה 1 של שיעור 11. כולל הפניה ביבליוגרפית לגישה חוקית בלבד (Luo, מהדורה 1, 2015, פרק 3 עמ׳ 69–120).",
       "excludedFiles": [
         "Principles-of-Neurobiology (סריקת ספר מלאה)"
       ],
       "gaps": [
-        "גרסת ההרצאה מסומנת כחלופה מקומית עד להשוואה למקור Moodle.",
-        "נושא 'סינפסות חשמליות' מופיע בראשי הפרקים (שקופיות 4–5) אך ללא שקופיות ייעודיות בסוף המצגת",
-        "שקופית 11 תמונה בלבד ללא טקסט חולץ"
+        "שקופית 11 תמונה בלבד ללא טקסט חולץ; כתובת דוא״ל מהשקופית הפותחת הושמטה מטעמי פרטיות"
       ],
-      "sourceVerificationStatus": "local_alternative",
+      "sourceVerificationStatus": "verified_exact",
+      "reinforcementCount": 12
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "title": "סינפסות חשמליות ופלסטיות סינפטית (LTP, LTD ושינויים תלויי-פעילות)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6164/lessons/lesson-11.json",
+      "unitCount": 4,
+      "questionCount": 28,
+      "officialFile": "Lesson 11 - 6164 - Synaptic Plasticity (lesson11_plasticity.pdf)",
+      "practiceFile": "TA 11: Synaptic Plasticity (ta11_plasticity.pdf)",
+      "auxiliaryFile": null,
+      "verificationNotice": "מצגת הרצאה 11 (56 שקופיות) ומצגת התרגול TA 11 משולבות יחד בארבע יחידות הלימוד של שיעור זה (שקופיות 1–19 משלימות את נושאי האינטגרציה הדנדריטית והסינפסות החשמליות, ושקופיות 20–56 מכסות פלסטיות סינפטית, LTP ו-LTD).",
+      "excludedFiles": [
+        "Principles-of-Neurobiology (סריקת ספר מלאה; הפניה לפרקים 10.1–10.13 לגישה חוקית בלבד)"
+      ],
+      "gaps": [
+        "שקופיות התרגול TA 11 חזותיות בעיקרן וכותרותיהן אומתו מול שקופיות ההרצאה",
+        "כתובת דוא״ל אישית מהשקופית הפותחת הושמטה מטעמי פרטיות"
+      ],
+      "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
     }
   ]

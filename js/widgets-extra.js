@@ -1,4 +1,4 @@
-// Additional interactive widgets for courses 6116, 6141, 6112, 51101, 51033, 6164, 6110, 51184.
+// Additional interactive widgets for courses 6116, 6141, 6112, 51101, 51033, 6164, 6110.
 import { escapeHtml, formatRtlSafeHtml } from './bidi.js';
 
 export function renderExtraWidget(box, widgetConfig) {
@@ -32,9 +32,6 @@ export function renderExtraWidget(box, widgetConfig) {
       return true;
     case 'argument_map_explorer':
       mountArgumentMapExplorer(box);
-      return true;
-    case 'dual_process_scenario_lab':
-      mountDualProcessScenarioLab(box);
       return true;
     default:
       return false;
@@ -943,53 +940,4 @@ function mountArgumentMapExplorer(box) {
     `;
   }
   render();
-}
-
-/* 11. 51184 — Dual-Process & Predictive Perception Lab */
-function mountDualProcessScenarioLab(box) {
-  let priorWeight = 70; // % weight on top-down prediction vs bottom-up sensory signal
-
-  const ctrl = document.createElement('div');
-  ctrl.className = 'sim-controls';
-  ctrl.innerHTML = `
-    <div class="slider-field">
-      <label for="dp-prior">
-        <span>משקל הציפייה המוקדמת (Top-Down Prior) מול הקלט החושי (Bottom-Up)</span>
-        <span id="dp-prior-v" class="formula-pill">ציפייה 70% / קלט 30%</span>
-      </label>
-      <input id="dp-prior" type="range" min="10" max="90" step="10" value="70" />
-    </div>
-  `;
-  box.appendChild(ctrl);
-  const out = document.createElement('div');
-  box.appendChild(out);
-
-  function update() {
-    const sens = 100 - priorWeight;
-    ctrl.querySelector('#dp-prior-v').textContent = `ציפייה ${priorWeight}% / קלט ${sens}%`;
-    let desc = '';
-    let sysNote = '';
-    if (priorWeight >= 70) {
-      desc = 'המוח נשען חזק על ציפיות מוקדמות (תפיסה מנבאת / Controlled Hallucination): קל יותר "לראות" מה שציפינו לראות גם כשהקלט עמום — סיכון מוגבר להטיות תפיסתיות וחברתיות.';
-      sysNote = 'חשיבה מהירה (מערכת 1) שולטת — זולה אנרגטית ומהירה, אך חשופה להטיות.';
-    } else if (priorWeight <= 30) {
-      desc = 'שגיאת חיזוי חזקה (Prediction Error) מעדכנת את התפיסה לפי הקלט החושי החדש מהעולם.';
-      sysNote = 'נדרש מאמץ ובקרה של חשיבה מושכלת (מערכת 2) כדי לבלום תגובה אינטואיטיבית ראשונית.';
-    } else {
-      desc = 'איזון בין ידע מוקדם לראיות חושיות חדשות — עדכון תפיסתי מבוקר.';
-      sysNote = 'מערכת 1 מציעה אינטואיציה ראשונית, ומערכת 2 מנטרת ומתקנת בעת הצורך.';
-    }
-
-    out.innerHTML = `
-      <div class="sim-metrics">
-        <div class="metric-card"><div class="metric-label">ציפייה מוקדמת (Top-Down)</div><div class="metric-val ltr-inline">${priorWeight}%</div></div>
-        <div class="metric-card"><div class="metric-label">קלט חושי (Bottom-Up)</div><div class="metric-val ltr-inline">${sens}%</div></div>
-        <div class="metric-card" style="text-align:start;"><div class="metric-label">השפעה קוגניטיבית-חברתית</div><div style="font-size:0.86rem;">${formatRtlSafeHtml(sysNote)}</div></div>
-      </div>
-      <p style="margin:0.55rem 0 0;font-size:0.88rem;color:var(--ink-secondary);">${formatRtlSafeHtml(desc)}</p>
-    `;
-  }
-
-  ctrl.querySelector('#dp-prior').addEventListener('input', (e) => { priorWeight = parseInt(e.target.value, 10); update(); });
-  update();
 }
