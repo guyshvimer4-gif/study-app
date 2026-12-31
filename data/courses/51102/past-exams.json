@@ -1,7 +1,7 @@
 {
   "courseId": "51102",
   "hasPastExams": true,
-  "summaryNote": "אינדקס של 22 מבחני עבר מהדרייב (22 מעובדים וממופים לנושאי הקורס). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
+  "summaryNote": "אינדקס של 19 מבחני עבר ייחודיים מהדרייב (19 מעובדים וממופים לנושאי הקורס; דף הנוסחאות אינו נספר כמבחן וכפילויות תשפ״ד עם/ללא תשובות אוחדו). המבחנים משמשים להבנת מבנה, מיפוי נושאים וזיהוי נושאים חוזרים בלבד — ללא העתקת שאלות וללא חשיפת פתרונות.",
   "recurringTopics": [
     {
       "topicId": "t_central_loss",
@@ -15,44 +15,9 @@
         "2022",
         "2023",
         "2024",
-        "2025",
-        "2026"
+        "2025"
       ],
-      "examCount": 22
-    },
-    {
-      "topicId": "t_dispersion_shape",
-      "topicTitle": "מדדי פיזור, צורת התפלגות וגרפים",
-      "years": [
-        "2017",
-        "2018",
-        "2019",
-        "2020",
-        "2021",
-        "2022",
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "examCount": 21
-    },
-    {
-      "topicId": "t_zscore_normal",
-      "topicTitle": "טרנספורמציה לינארית, ציוני תקן והתפלגות נורמלית",
-      "years": [
-        "2017",
-        "2018",
-        "2019",
-        "2020",
-        "2021",
-        "2022",
-        "2023",
-        "2024",
-        "2025",
-        "2026"
-      ],
-      "examCount": 21
+      "examCount": 19
     },
     {
       "topicId": "t_correlation",
@@ -66,10 +31,41 @@
         "2022",
         "2023",
         "2024",
-        "2025",
-        "2026"
+        "2025"
       ],
-      "examCount": 21
+      "examCount": 18
+    },
+    {
+      "topicId": "t_dispersion_shape",
+      "topicTitle": "מדדי פיזור, צורת התפלגות וגרפים",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "examCount": 18
+    },
+    {
+      "topicId": "t_zscore_normal",
+      "topicTitle": "טרנספורמציה לינארית, ציוני תקן והתפלגות נורמלית",
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "examCount": 18
     },
     {
       "topicId": "t_scales_vars",
@@ -85,7 +81,7 @@
         "2024",
         "2025"
       ],
-      "examCount": 19
+      "examCount": 17
     },
     {
       "topicId": "t_chi_cramer",
@@ -100,7 +96,7 @@
         "2024",
         "2025"
       ],
-      "examCount": 18
+      "examCount": 16
     },
     {
       "topicId": "t_regression",
@@ -112,7 +108,7 @@
         "2024",
         "2025"
       ],
-      "examCount": 7
+      "examCount": 6
     },
     {
       "topicId": "t_probability_cond",
@@ -121,31 +117,12 @@
         "2017",
         "2019",
         "2020",
-        "2021",
-        "2026"
+        "2021"
       ],
-      "examCount": 6
+      "examCount": 5
     }
   ],
   "exams": [
-    {
-      "id": "ex_51102_20",
-      "fileName": "נוסחאון_תשפו.doc.pdf",
-      "year": "2026",
-      "moed": "לא צוין",
-      "examType": "מבחן סמסטר א׳",
-      "status": "processed",
-      "unprocessedReason": null,
-      "containsSolutionsNote": false,
-      "topicIds": [
-        "t_central_loss",
-        "t_dispersion_shape",
-        "t_zscore_normal",
-        "t_correlation",
-        "t_probability_cond"
-      ],
-      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
-    },
     {
       "id": "ex_51102_18",
       "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפה סמסטר א מועד ב בלי תשובות.docx",
@@ -186,32 +163,13 @@
     },
     {
       "id": "ex_51102_16",
-      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד ב.pdf",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד ב (אוחד: גרסה עם וללא תשובות)",
       "year": "2024",
       "moed": "מועד ב׳",
       "examType": "מבחן סמסטר א׳",
       "status": "processed",
       "unprocessedReason": null,
-      "containsSolutionsNote": false,
-      "topicIds": [
-        "t_scales_vars",
-        "t_central_loss",
-        "t_dispersion_shape",
-        "t_zscore_normal",
-        "t_correlation",
-        "t_chi_cramer"
-      ],
-      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
-    },
-    {
-      "id": "ex_51102_15",
-      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד ב - ללא תשובות.pdf",
-      "year": "2024",
-      "moed": "מועד ב׳",
-      "examType": "מבחן סמסטר א׳",
-      "status": "processed",
-      "unprocessedReason": null,
-      "containsSolutionsNote": false,
+      "containsSolutionsNote": true,
       "topicIds": [
         "t_scales_vars",
         "t_central_loss",
@@ -224,33 +182,13 @@
     },
     {
       "id": "ex_51102_14",
-      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד א.docx",
+      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד א (אוחד: גרסה עם וללא תשובות)",
       "year": "2024",
       "moed": "מועד א׳",
       "examType": "מבחן סמסטר א׳",
       "status": "processed",
       "unprocessedReason": null,
-      "containsSolutionsNote": false,
-      "topicIds": [
-        "t_scales_vars",
-        "t_central_loss",
-        "t_dispersion_shape",
-        "t_zscore_normal",
-        "t_correlation",
-        "t_regression",
-        "t_chi_cramer"
-      ],
-      "structureNote": "משך 3 שעות · שאלות בחירה מרובה, נכון/לא נכון/אי אפשר לדעת, גרפים וחישובים (סמסטר א׳)."
-    },
-    {
-      "id": "ex_51102_13",
-      "fileName": "חשיבה סטטיסטית בפסיכולוגיה תשפד סמסטר א מועד א - ללא תשובות.pdf",
-      "year": "2024",
-      "moed": "מועד א׳",
-      "examType": "מבחן סמסטר א׳",
-      "status": "processed",
-      "unprocessedReason": null,
-      "containsSolutionsNote": false,
+      "containsSolutionsNote": true,
       "topicIds": [
         "t_scales_vars",
         "t_central_loss",

@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-12",
   "lessonNumber": 12,
   "displayLabel": "Lesson12",
@@ -67,7 +67,7 @@
       "englishTitle": "The t-Distribution, One-Sample t-Test & Scientific Notation",
       "summary": "זנבות כבדים והתכנסות לנורמלית עם df, ערכים קריטיים ב-qt() ו-p-value ב-pt(), הרצת t.test(x, mu), שליפת שדות הפלט ופירוש כתיב מדעי (e-05).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson12",
         "officialFile": "Rcourse_tutorials/Lesson12/Lesson12.Rmd",
         "slides": "סעיפים: מבוא להתפלגות t (dt, qt, pt); מבוא למבחן t; t למבחן בודד; פלט המבחן ומספרים מקוצרים",
@@ -369,7 +369,7 @@
       "englishTitle": "Independent Two-Sample t-Test, Directionality & Variance",
       "summary": "השוואת שתי קבוצות נפרדות עם paired = FALSE, כלל הכיווניות של alternative (ראשון מול שני), var.equal = FALSE (Welch) מול TRUE, והשפעת השונות הפנימית על רוחב רווח הסמך.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson12",
         "officialFile": "Rcourse_tutorials/Lesson12/Lesson12.Rmd",
         "slides": "סעיף: t למדגמים בלתי תלויים (alternative, var.equal, paired = FALSE, השפעת סטיית התקן ואיור הפרש הממוצעים)",
@@ -663,7 +663,7 @@
       "englishTitle": "Paired t-Test, Difference Equivalence & Outliers",
       "summary": "זיהוי תלות בין מדידות חוזרות, הרצת paired = TRUE ושקילות למבחן מדגם בודד על ההפרשים, מבחן על הפרש-של-הפרשים, ואיתור וניקוי חריגים באמצעות geom_boxplot() ו-NA.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson12",
         "officialFile": "Rcourse_tutorials/Lesson12/Lesson12.Rmd",
         "slides": "סעיפים: t למדגמים מזווגים (שקילות למדגם בודד על ההפרשים); תצפיות קיצוניות (Outliers, boxplot, ylim, החלפה ב-NA); תרגיל השוואת הפרשי הפרשים",

@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-02",
   "lessonNumber": 2,
   "displayLabel": "Lesson02",
@@ -66,7 +66,7 @@
       "englishTitle": "Arithmetic Operators, Precedence & Reverse-Scored Items",
       "summary": "שימוש ב-R כמחשבון מחקרי, קדימות אופרטורים וסוגריים, היפוך פריטים בשאלוני דירוג וחישוב הפרשים בין מועדי מדידה.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson02",
         "officialFile": "Rcourse_tutorials/Lesson02/Lesson2.Rmd",
         "slides": "סעיפי הלומדה: היכרות עם הלומדה, פעולות בסיסיות - מבוא, פעולות אריתמטיות"
@@ -319,7 +319,7 @@
       "englishTitle": "Relational & Complex Logical Operators",
       "summary": "השוואות המחזירות TRUE/FALSE, ההבדל הקריטי בין == לבין =, אופרטורי קצה (>= לעומת >), שילוב תנאים עם &, | ו-! ובקרת איכות על תצפיות.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson02",
         "officialFile": "Rcourse_tutorials/Lesson02/Lesson2.Rmd",
         "slides": "סעיפי הלומדה: פעולות יחסיות, פעולות לוגיות"
@@ -545,7 +545,7 @@
       "englishTitle": "Variables, Assignment & Basic Data Types",
       "summary": "שמירה בזיכרון לעומת הדפסה, כללי שמות למשתנים, רגישות לאותיות (Case Sensitivity), והבחנה בין Numeric (Integer/Float), Character/String ו-Logical.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson02",
         "officialFile": "Rcourse_tutorials/Lesson02/Lesson2.Rmd",
         "slides": "סעיפי הלומדה: משתנים (פעולות השמה, משתנים מספריים, משתנים מסוג טקסט, משתנים לוגיים), תרגיל מסכם"

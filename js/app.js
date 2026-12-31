@@ -13,10 +13,10 @@ import { renderWidget } from './widgets.js';
 import { renderQuestionCard } from './questions.js';
 import { renderMasteryView } from './mastery.js';
 import { buildExportPrompt } from './prompt-export.js';
-import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, setRenderCourseContext, isolateLtrPlain } from './bidi.js';
+import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml, formatMathFormulaHtml, formatFormulaDisplayHtml, setRenderCourseContext, isolateLtrPlain } from './bidi.js';
 import { renderSyncDialogBody, renderManageDialogBody } from './sync-ui.js';
 import { evaluateLessonReadiness } from './readiness-check.js';
-import { renderTopicMapView, renderFormulaSheetView, renderTopicPracticeView } from './topics-view.js';
+import { renderTopicMapView, renderFormulaSheetView, renderTopicPracticeView, markScrollableFormulas } from './topics-view.js';
 import { renderFlashcardsView } from './flashcards.js';
 import { renderExamSimView } from './exam-sim.js';
 import { renderPastExamsView } from './past-exams.js';
@@ -461,7 +461,7 @@ async function openReferenceDialog(overrideCourseId) {
     <tr>
       <td style="text-align:start;font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(f.section || '')}</td>
       <td style="text-align:start;font-weight:700;">${formatRtlSafeHtml(f.label, { courseId: courseMeta.id })}</td>
-      <td><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId: courseMeta.id })}</span></td>
+      <td class="ref-formula-cell">${formatFormulaDisplayHtml(f.formula, { courseId: courseMeta.id })}</td>
       <td style="text-align:start;font-size:0.82rem;color:var(--ink-secondary);">${formatRtlSafeHtml(f.note || '', { courseId: courseMeta.id })}</td>
       <td><a href="#/course/${encodeURIComponent(courseMeta.id)}/topic-practice?formula=${encodeURIComponent(f.id)}" class="btn btn-primary btn-sm ref-practice-link">תרגל</a></td>
     </tr>
@@ -519,6 +519,7 @@ async function openReferenceDialog(overrideCourseId) {
   });
 
   if (!dlg.open) dlg.showModal();
+  markScrollableFormulas(body);
 }
 
 function openExportPromptDialog(unitIds) {

@@ -209,7 +209,7 @@
     {
       "id": "t_bayes",
       "title": "חוק בייס, הסתברות שלמה ושיעור בסיס",
-      "description": "גזירת חוק בייס ורכיביו (Prior, Likelihood, Evidence, Posterior), שכיחויות טבעיות, הזנחת שיעור הבסיס ועדות חסרת מידע, עדכון סדרתי וריבוי השערות.",
+      "description": "גזירת חוק בייס ורכיביו (Prior, Likelihood, Evidence, Posterior), שכיחויות טבעיות, הזנחת שיעור הבסיס ופרדוקס שיעור הבסיס הגבוה, עצי הסתברות דו-שלביים ותלת-שלביים, עדכון סדרתי וריבוי השערות.",
       "sourceRefs": [
         {
           "lessonId": "lesson-11",
@@ -217,15 +217,17 @@
             "u1",
             "u2",
             "u3",
-            "u4"
+            "u4",
+            "u5"
           ],
-          "questionCount": 40
+          "questionCount": 50
         }
       ],
-      "questionCount": 40,
+      "questionCount": 50,
       "formulaIds": [
         "f_51102_19",
-        "f_51102_20"
+        "f_51102_20",
+        "f_51102_21"
       ]
     }
   ],
@@ -775,6 +777,22 @@
         {
           "lessonId": "lesson-11",
           "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_51102_21",
+      "section": "הסתברות",
+      "label": "בייס בעץ תלת-שלבי (איחוד מסלולים)",
+      "formula": "P(A | C^c) = (P(A)*P(B^c|A)*P(C^c|A cap B^c) + P(A)*P(B|A)*P(C^c|A cap B)) / P(C^c)",
+      "note": "כופלים לאורך כל מסלול וסוכמים את כל המסלולים הזרים המובילים למאורע המבוקש במונה ובמכנה",
+      "topicIds": [
+        "t_bayes"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u5"
         }
       ]
     }

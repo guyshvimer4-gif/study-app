@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-08",
   "lessonNumber": 8,
   "displayLabel": "Lesson08",
@@ -61,7 +61,7 @@
       "englishTitle": "Trial-Level Coding & Initial Subject QC",
       "summary": "היגיון פרדיגמת הפרעה קוגניטיבית (כגון סטרופ ומטלת חצים), יצירת עמודות דיוק ותאימות ב-mutate(), והפקת טבלת בקרת איכות ראשונית (ספירת סבבים, שיעור תנאים, אחוז דיוק ובדיקת NA).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson08",
         "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
         "slides": "סעיפי הלומדה: מבוא, תיאור הנתונים (מטלת סטרופ), יבוא, סיכום ראשוני"
@@ -376,7 +376,7 @@
       "englishTitle": "Multi-Stage Experimental Filtering",
       "summary": "בדיקת התפלגות זמני תגובה גולמיים בהיסטוגרמה + xlim(), סינון זמני תגובה קיצוניים, סינון סבבים שגויים, פסילת נבדקים מתחת לסף דיוק עם pull() ו-!(id %in% bad_ids), ומעקב אחר ספירת תצפיות שסוננו.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson08",
         "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
         "slides": "סעיפי הלומדה: סינון נתונים (ערכים קיצוניים והיסטוגרמה עם xlim, סינון סבבים עם תגובות שגויות), סינון נבדקים בעייתיים"
@@ -648,7 +648,7 @@
       "englishTitle": "Within-Subject Effects, Safe Joins & Accuracy-Effect Link",
       "summary": "חישוב ממוצעי תנאים לכל נבדק, מעבר לפורמט רחב (pivot_wider) להפקת אפקט ההפרעה (incongruent - congruent), בחינת התפלגות האפקטים, הצלבה בטוחה עם טבלת הדיוק (left_join ללא החזרת נבדקים פסולים) וניתוח הקשר בין דיוק לאפקט.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson08",
         "officialFile": "Rcourse_tutorials/Lesson08/Lesson8.Rmd",
         "slides": "סעיפי הלומדה: חישוב ממוצעי זמני התגובה, קשר בין דיוק להפרש הממוצעים"

@@ -1,4 +1,4 @@
-import { escapeHtml, formatRtlSafeHtml, formatMathFormulaHtml } from './bidi.js';
+import { escapeHtml, formatRtlSafeHtml, formatMathFormulaHtml, formatFormulaDisplayHtml } from './bidi.js';
 import { loadLessonState, recordQuestionAttempt } from './storage.js';
 import { renderQuestionCard } from './questions.js';
 
@@ -200,6 +200,39 @@ export function renderTopicMapView(container, courseIndex, topicsData, helpers) 
   refreshToolbar();
 }
 
+let formulaResizeCleanup = null;
+
+export function markScrollableFormulas(root) {
+  if (!root || typeof window === 'undefined') return;
+  const check = () => {
+    const wraps = root.querySelectorAll('.formula-box-wrap');
+    wraps.forEach((wrap) => {
+      const candidates = wrap.querySelectorAll('.formula-pill-box, .formula-clause, .math-inline, .math-expr');
+      let overflows = false;
+      candidates.forEach((el) => {
+        if (el.scrollWidth > el.clientWidth + 2) {
+          overflows = true;
+        }
+      });
+      wrap.dataset.scrollable = overflows ? 'true' : 'false';
+      const hint = wrap.querySelector('.formula-scroll-hint');
+      if (hint) hint.hidden = !overflows;
+    });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(check));
+  if (formulaResizeCleanup) formulaResizeCleanup();
+  let timer = null;
+  const onResize = () => {
+    clearTimeout(timer);
+    timer = setTimeout(check, 120);
+  };
+  window.addEventListener('resize', onResize, { passive: true });
+  formulaResizeCleanup = () => {
+    clearTimeout(timer);
+    window.removeEventListener('resize', onResize);
+  };
+}
+
 export function renderFormulaSheetView(container, courseIndex, topicsData) {
   const courseId = courseIndex.courseId || courseIndex.code;
   const formulas = (topicsData && Array.isArray(topicsData.formulas) && topicsData.formulas.length > 0)
@@ -219,7 +252,7 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
   container.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.referenceTitle || `דף נוסחאות וכלים — ${courseIndex.name}`)}</h1>
-      <p class="hero-lead">מכל נוסחה ניתן לעבור בלחיצה אחת ישירות לתרגול שאלות המיישמות אותה. כל הנוסחאות מבודדות ב־<span class="ltr-inline">LTR</span> ואינן נשברות באמצע שורה במובייל.</p>
+      <p class="hero-lead">מכל נוסחה ניתן לעבור בלחיצה אחת ישירות לתרגול שאלות המיישמות אותה. נוסחאות עבריות ורב-חלקיות נשברות בצורה קריאה במובייל, ונוסחאות ארוכות נגללות אופקית במלואן בלי להיחתך.</p>
       ${courseIndex.varianceConventionNote ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId })}</div>` : ''}
     </section>
     <div id="formula-sections-wrap"></div>
@@ -246,7 +279,7 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
       row.innerHTML = `
         <div class="formula-item-main">
           <div class="formula-item-title">${formatRtlSafeHtml(f.label, { courseId })}</div>
-          <div><span class="formula-pill">${formatMathFormulaHtml(f.formula, { courseId })}</span></div>
+          ${formatFormulaDisplayHtml(f.formula, { courseId })}
           ${f.note ? `<p class="formula-item-note">${formatRtlSafeHtml(f.note, { courseId })}</p>` : ''}
           ${linkedTopics.length > 0 ? `
             <div class="style-chips">
@@ -254,7 +287,7 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
             </div>
           ` : ''}
         </div>
-        <div>
+        <div class="formula-item-action">
           <a href="#/course/${encodeURIComponent(courseId)}/topic-practice?formula=${encodeURIComponent(f.id)}" class="btn btn-primary btn-sm">🎯 תרגול על נוסחה זו</a>
         </div>
       `;
@@ -263,6 +296,8 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
     sec.appendChild(list);
     wrap.appendChild(sec);
   }
+
+  markScrollableFormulas(wrap);
 
   if (zTable.length > 0) {
     const zRows = zTable.map((r) => `

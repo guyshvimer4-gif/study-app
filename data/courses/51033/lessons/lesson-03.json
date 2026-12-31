@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-03",
   "lessonNumber": 3,
   "displayLabel": "Lesson03",
@@ -66,7 +66,7 @@
       "englishTitle": "Vectors, Type Coercion & Vectorized Operations",
       "summary": "איסוף ערכים מרובים באמצעות c(), אחידות הטיפוס בוקטור וכללי ההמרה האוטומטית, עצמאות הוקטור משינויים מאוחרים במשתנים ופעולות איבר-איבר כולל תקנון ומיחזור.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson03",
         "officialFile": "Rcourse_tutorials/Lesson03/Lesson3.Rmd",
         "slides": "סעיפי הלומדה: וקטורים (הגדרה, המרת טיפוסים, משתנים בתוך וקטור, השוואת וקטורים, פעולות פשוטות על וקטורים)"
@@ -296,7 +296,7 @@
       "englishTitle": "1-Based Indexing, Logical Subsetting & Modifying Vectors",
       "summary": "גישה לאיברים לפי מיקום (מ-1!), חיתוך טווחים ווקטורי אינדקס, הצלבת וקטורים מקבילים באמצעות תנאים לוגיים, ועדכון ערכים מותנה בתוך וקטור.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson03",
         "officialFile": "Rcourse_tutorials/Lesson03/Lesson3.Rmd",
         "slides": "סעיפי הלומדה: אינדקסים, עריכת וקטורים"
@@ -521,7 +521,7 @@
       "englishTitle": "Basic Functions, Arguments, Missing Values & Numeric Functions",
       "summary": "מבנה קריאה לפונקציה, קריאת עזרה (?fn), ארגומנטים לפי מיקום/שם וברירות מחדל, טיפול ב-NA/NaN עם na.rm = TRUE, ופונקציות סיכום ומיקום (which.max/which.min).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson03",
         "officialFile": "Rcourse_tutorials/Lesson03/Lesson3.Rmd",
         "slides": "סעיפי הלומדה: פונקציות בסיסיות, מידע על פונקציות, ארגומנטים, ערכים חסרים, פונקציות מספריות שכדאי להכיר"
@@ -805,7 +805,7 @@
       "englishTitle": "String Functions, Factors & Type Conversion",
       "summary": "עיבוד מחרוזות (nchar, substr, tolower, paste/paste0, grep, gsub), הגדרת פקטורים ועדכון רמות בטוח (as.factor, levels), והמרת וקטורים בין טיפוסים (as.numeric, as.character, class).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson03",
         "officialFile": "Rcourse_tutorials/Lesson03/Lesson3.Rmd",
         "slides": "סעיפי הלומדה: פונקציות טקסט שכדאי להכיר, סוגי משתנים למתקדמים (factor, levels, as.numeric, as.character, class)"

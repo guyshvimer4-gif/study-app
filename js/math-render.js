@@ -696,6 +696,83 @@ export function renderFormulaHtml(rawFormula, opts = {}) {
   return formatLine(str, { ...opts, setNotation: SET_REAL_COURSES.has(opts.courseId) });
 }
 
+// Split a formula into safe top-level clauses (only outside (), [], {}) on " | " or ";  " or ",  "
+function splitFormulaClauses(str) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  const n = str.length;
+  for (let i = 0; i < n; i++) {
+    const ch = str[i];
+    if (ch === '(' || ch === '[' || ch === '{') { depth++; continue; }
+    if (ch === ')' || ch === ']' || ch === '}') { depth = Math.max(0, depth - 1); continue; }
+    if (depth !== 0) continue;
+
+    // Match " | " separator (at least 1 space on each side, not "||")
+    if (ch === '|' && str[i - 1] !== '|' && str[i + 1] !== '|' && i > start && /\s/.test(str[i - 1]) && /\s/.test(str[i + 1] || '')) {
+      const seg = str.slice(start, i).trim();
+      if (seg) parts.push(seg);
+      start = i + 1;
+      continue;
+    }
+    // Match "; " separator
+    if (ch === ';' && /\s/.test(str[i + 1] || '')) {
+      const seg = str.slice(start, i).trim();
+      if (seg) parts.push(seg);
+      start = i + 1;
+      continue;
+    }
+    // Match double-space comma ",  " separator (used in multi-formula linear algebra rows)
+    if (ch === ',' && str[i + 1] === ' ' && str[i + 2] === ' ') {
+      const seg = str.slice(start, i).trim();
+      if (seg) parts.push(seg);
+      start = i + 1;
+      continue;
+    }
+  }
+  const tail = str.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts.length > 0 ? parts : [str];
+}
+
+// Public API 2b: Responsive formula-sheet box formatter (wraps RTL prose & multi-clause formulas, scrolls wide atomic equations cleanly on 390px mobile)
+export function renderFormulaDisplayHtml(rawFormula, opts = {}) {
+  const str = String(rawFormula ?? '').trim();
+  if (!str) return '';
+  const mode = getCourseMode(opts.courseId, opts.mode);
+  const setNotation = SET_REAL_COURSES.has(opts.courseId);
+
+  if (hasHebrew(str)) {
+    const clauses = splitFormulaClauses(str);
+    const bodyHtml = clauses.length > 1
+      ? clauses.map((c) => `<span class="formula-rtl-clause">${formatLine(c, { ...opts, setNotation })}</span>`).join('<span class="formula-clause-sep" aria-hidden="true">|</span>')
+      : formatLine(str, { ...opts, setNotation });
+    return `
+      <div class="formula-box-wrap">
+        <div class="formula-pill-box is-rtl" dir="rtl">${bodyHtml}</div>
+        <div class="formula-scroll-hint" hidden>↔ גללו אופקית לצפייה בכל הנוסחה</div>
+      </div>
+    `;
+  }
+
+  const clauses = splitFormulaClauses(str);
+  const clausesHtml = clauses.map((c) => {
+    const inner = mode === 'code'
+      ? `<code class="formula-code-expr">${escapeHtml(c)}</code>`
+      : `<span class="math-expr" dir="ltr">${typesetMathCore(c, { ...opts, setNotation })}</span>`;
+    return `<span class="formula-clause${mode === 'code' ? ' is-code' : ''}" dir="ltr">${inner}</span>`;
+  }).join('<span class="formula-clause-sep" aria-hidden="true">·</span>');
+
+  return `
+    <div class="formula-box-wrap">
+      <div class="formula-pill-box is-ltr${clauses.length > 1 ? ' is-multi' : ''}" dir="ltr">
+        <div class="formula-clauses">${clausesHtml}</div>
+      </div>
+      <div class="formula-scroll-hint" hidden>↔ גללו אופקית לצפייה בכל הנוסחה</div>
+    </div>
+  `;
+}
+
 // Public API 3: Plain-text Unicode math formatter for HTML <option> elements (no HTML tags allowed)
 export function renderPlainMathText(rawText, opts = {}) {
   const str = String(rawText ?? '');

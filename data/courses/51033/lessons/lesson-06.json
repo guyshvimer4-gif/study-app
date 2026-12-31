@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-06",
   "lessonNumber": 6,
   "displayLabel": "Lesson06",
@@ -56,7 +56,7 @@
       "englishTitle": "Intro to Visualization, Base plot() & ggplot2 Layers",
       "summary": "חשיבות הוויזואליזציה בזיהוי הטיות ודפוסים, מוסכמת הצירים X ו-Y, מעבר מ-plot() הבסיסית למודל השכבות Grammar of Graphics ב-ggplot2 (+), ושמירת גרפים במשתנים מודולריים.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson06",
         "officialFile": "Rcourse_tutorials/Lesson06/Lesson6.Rmd",
         "slides": "סעיפי הלומדה: הצגה גרפית - מבוא, מאפייני הגרף, ggplot2 (שכבה ראשונה - הגדרת הצירים, שכבה שניה - הגדרת סוג האיור)"
@@ -279,7 +279,7 @@
       "englishTitle": "Histograms, Bar Plots with Error Bars & Boxplots",
       "summary": "דיאגרמת שכיחויות (geom_histogram, bins מול binwidth ופענוח האזהרות), גרף עמודות לנתונים מסוכמים (geom_col + geom_errorbar), וגרף קופסה (geom_boxplot: רבעונים, חציון וחריגים).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson06",
         "officialFile": "Rcourse_tutorials/Lesson06/Lesson6.Rmd",
         "slides": "סעיפי הלומדה: היסטורגרמה (bins/binwidth), גרף עמודות (geom_col + geom_errorbar), גרף קופסא (geom_boxplot)"
@@ -524,7 +524,7 @@
       "englishTitle": "Scatter Plots, Outliers, Linear Trends & 3+ Variables",
       "summary": "זיהוי ערכים קיצוניים בלתי אפשריים ב-geom_point(), הוספת קו מגמה עם geom_smooth(method = 'lm', se = FALSE/TRUE), והצגת 3–4 משתנים בעזרת col/shape/size תוך הבחנה קריטית בין משתנה רציף לפקטור.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson06",
         "officialFile": "Rcourse_tutorials/Lesson06/Lesson6.Rmd",
         "slides": "סעיפי הלומדה: גרף פיזור, ערכים קיצוניים, מגמות לינאריות (geom_smooth), גרפים של שלושה משתנים (col, shape, size, פקטור מול רציף)"
@@ -780,7 +780,7 @@
       "englishTitle": "Axis Limits, Colors & Scales, Labels & Themes",
       "summary": "התאמת טווח תצוגה (xlim/ylim), ההבדל בין אסתטיקה קבועה מחוץ ל-aes() למיפוי עמודה בתוך aes(), הבחנה בין col ל-fill, פלטות (scale_colour_brewer, scale_fill_manual), כותרות (labs) ו-themes.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson06",
         "officialFile": "Rcourse_tutorials/Lesson06/Lesson6.Rmd",
         "slides": "סעיפי הלומדה: התאמות ותצוגה (גבולות הגרף xlim/ylim, צבע וגודל, קוד HEX, פלטות scale_colour_brewer, scale_fill_manual, כותרות labs/ggtitle/xlab/ylab, עיצוב theme_*)"

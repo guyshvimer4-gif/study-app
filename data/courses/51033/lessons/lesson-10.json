@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-10",
   "lessonNumber": 10,
   "displayLabel": "Lesson10",
@@ -67,7 +67,7 @@
       "englishTitle": "Simulation Logic & Binomial Distribution",
       "summary": "ארבעת שלבי ההדמיה לבחינת השערות, הפונקציה rbinom() וההבדל בין n ל-size, אחוזונים ב-quantile(), והפתרון האנליטי המדויק עם dbinom/pbinom/qbinom.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson10",
         "officialFile": "Rcourse_tutorials/Lesson10/Lesson10.Rmd",
         "slides": "סעיפים: מבוא; התפלגות בינומית — דגימה, התפלגות דגימה, בירור ערכים קריטיים (quantile), פתרון אנליטי (pbinom)",
@@ -331,7 +331,7 @@
       "englishTitle": "Normal Distribution, Sampling Distribution & Standard Error",
       "summary": "דגימה רציפה עם rnorm(), חישוב הסתברויות וערכים קריטיים ב-pnorm() ו-qnorm(), בניית התפלגות דגימה בלולאה, ויישום טעות התקן SE = sigma / sqrt(n) במבחן Z.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson10",
         "officialFile": "Rcourse_tutorials/Lesson10/Lesson10.Rmd",
         "slides": "סעיפים: התפלגות נורמלית — rnorm, פתרון אנליטי (pnorm, qnorm), התפלגות דגימה בלולאה ופתרון אנליטי עם SE = sigma / sqrt(n)",
@@ -665,7 +665,7 @@
       "englishTitle": "Non-Normal Distributions, Vector Sampling & Power Analysis",
       "summary": "דגימה מהתפלגות אחידה (runif) ומעריכית (rexp), דגימה מווקטור בדיד (sample עם replace ו-prob), וסימולציית עוצמת מבחן על ידי דגימה מ-H1 ובחינה מול H0.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson10",
         "officialFile": "Rcourse_tutorials/Lesson10/Lesson10.Rmd",
         "slides": "סעיפים: התפלגויות נוספות (runif, rexp, sample); מבחני עוצמה — עריכת מבחן בודד, דגימה מתוך ההשערה האלטרנטיבית",

@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-05",
   "lessonNumber": 5,
   "displayLabel": "Lesson05",
@@ -66,7 +66,7 @@
       "englishTitle": "Piping, Column Selection, Row Filtering & NA Handling",
       "summary": "שרשור פונקציות עם %>%, בחירת והשמטת עמודות (select, contains, pull), סינון שורות (slice, filter, %in%), שלוש האסטרטגיות לטיפול ב-NA (drop_na, replace_na) והסרת כפילויות (distinct).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson05",
         "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
         "slides": "סעיפי הלומדה: מבוא ופקד ההעברה, בחירת עמודות (select, contains, pull), סינון שורות (slice, filter, %in%, ערכים חסרים, drop_na, replace_na, distinct)"
@@ -300,7 +300,7 @@
       "englishTitle": "Renaming, Arranging & Mutating Columns",
       "summary": "שינוי כותרות עמודות (rename(new = old)), סידור טבלה בסדר עולה/יורד לפי עמודה אחת או יותר (arrange, desc), ויצירה/עריכה מרוכזת של עמודות (mutate, המרות טיפוסים ו-ifelse).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson05",
         "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
         "slides": "סעיפי הלומדה: שינוי שמות וסידור לפי ערכים (rename, arrange, desc), עריכת נתונים (mutate, המרות טיפוסים, ifelse)"
@@ -604,7 +604,7 @@
       "englishTitle": "Grouping & Summarizing Data",
       "summary": "כיווץ טבלאות למדדי סיכום קבוצתיים (summarise, n(), sum(is.na())), קיבוץ לפי משתנה אחד או יותר (group_by), טיפול ב-NA כקבוצה, חישוב אחוזים מול פרופורציות וביטול קיבוץ עם ungroup().",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson05",
         "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
         "slides": "סעיפי הלומדה: סיכום נתונים (summarise, n(), sum(is.na())), סיכום לפי קבוצות (group_by, מספר עמודות, השפעת group_by על mutate ו-ungroup)"
@@ -865,7 +865,7 @@
       "englishTitle": "Combining Tables & Reshaping Wide/Long",
       "summary": "הדבקה ישירה (bind_rows, bind_cols), הצלבה חכמה לפי מפתח אחד או יותר (left_join, right_join, inner_join, full_join) ודרישת התאמת טיפוסים, והמרה בין ארוך לרחב (pivot_wider, pivot_longer).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson05",
         "officialFile": "Rcourse_tutorials/Lesson05/Lesson5.Rmd",
         "slides": "סעיפי הלומדה: צירוף נתונים (bind_rows, bind_cols, הצלבת תצפיות *_join, צירוף על סמך מספר עמודות), שינויי צורה (pivot_wider, pivot_longer), תרגיל מסכם"

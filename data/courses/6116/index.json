@@ -161,6 +161,18 @@
       "label": "משפט הוכחה 12: הופכית מטריצת מעבר הבסיס",
       "formula": "(P^B_C)^{-1} = P^C_B",
       "note": "לכל v in V מתקיים (P^C_B P^B_C)[v]_B = [v]_B = I_n [v]_B, ומיחידות מטריצת המעבר P^C_B P^B_C = I_n."
+    },
+    {
+      "section": "דטרמיננטות והוכחות (תרגול 11)",
+      "label": "תבניות הוכחה בדטרמיננטה (כפליות וסדר אי-זוגי)",
+      "formula": "det(A+B) != det(A)+det(B)  |  A^k = 0 => det(A) = 0  |  n אי-זוגי: A^T = -A => det(A) = 0;  לא קיימת A^2 = -I_n",
+      "note": "תרגול 11 (חלק א׳): נובע מ-det(AB) = det(A)det(B), det(A^T) = det(A) ו-det(-A) = (-1)^n det(A). בסדר n זוגי (-1)^n = +1 וההוכחה לא תקפה."
+    },
+    {
+      "section": "מעבר בסיס וערכים עצמיים (תרגול 11)",
+      "label": "הגשר בין [A]_B לערכים עצמיים ומרחב עצמי S_lambda",
+      "formula": "[A]_B [v]_B = [Av]_B  |  det(A - lambda I) = 0  <=>  S_lambda = Null(A - lambda I) != {0}",
+      "note": "תרגול 11 (חלקים ב׳–ג׳): הווקטורים העצמיים הם כל איברי המרחב העצמי פרט לווקטור האפס; בבסיס של וקטורים עצמיים [A]_B אלכסונית עם הערכים העצמיים על האלכסון."
     }
   ],
   "lessons": [
@@ -370,6 +382,23 @@
       ],
       "sourceVerificationStatus": "verified_exact",
       "reinforcementCount": 12
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "title": "תרגול 11: דטרמיננטות, הצגת מטריצה לפי בסיס וערכים עצמיים",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/6116/lessons/lesson-11.json",
+      "unitCount": 3,
+      "questionCount": 18,
+      "reinforcementCount": 8,
+      "officialFile": "תרגול 11.pdf",
+      "auxiliaryFile": "ספר קורס 11.12.26.pdf",
+      "excludedFiles": [],
+      "gaps": [],
+      "verificationNotice": "יחידת תרגול שבוע 11 מבוססת ישירות על קובץ התרגול הרשמי (תרגול 11.pdf, 30.12.2026, 8 עמודים) ומשלימה את החיבור שבין דטרמיננטות, הצגה לפי בסיס וערכים עצמיים באמצעות תרגילים ונתונים מקוריים לחלוטין.",
+      "sourceVerificationStatus": "verified_exact"
     }
   ],
   "lastUpdated": "2026-12-31"

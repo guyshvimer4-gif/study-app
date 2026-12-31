@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-09",
   "lessonNumber": 9,
   "displayLabel": "Lesson09",
@@ -72,7 +72,7 @@
       "englishTitle": "For-Loops, Indexing & Collecting Outputs",
       "summary": "עקרון הימנעות משכפול קוד, אנטומיה של לולאת for, חיבור מחרוזות עם paste/paste0, השמה לפי אינדקס מול c(), וצבירת טבלאות באמצעות bind_rows().",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson09",
         "officialFile": "Rcourse_tutorials/Lesson09/Lesson9.Rmd",
         "slides": "סעיפים: מבוא; לולאות — הגדרת לולאה, עריכת אובייקטים באמצעות לולאות, שמירת תוצרי הלולאה",
@@ -313,7 +313,7 @@
       "englishTitle": "Nested Loops & Intro Simulations with sample()",
       "summary": "בניית לולאה בתוך לולאה להשוואת כל צמדי התנאים או הנבדקים, מתי group_by() אינו מספיק, ושימוש בלולאה עם sample() להערכת הסתברויות אמפיריות.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson09",
         "officialFile": "Rcourse_tutorials/Lesson09/Lesson9.Rmd",
         "slides": "סעיפים: לולאות בתוך לולאות; שימוש בלולאות לטובת סימולציות",
@@ -614,7 +614,7 @@
       "englishTitle": "Custom Functions, Outlier Cleaning & Code Organization",
       "summary": "אריזת קוד בפונקציות עם function() ו-return(), הבנת טווח משתנים מקומי, סינון חריגים (2.5 סטיות תקן) בתוך mutate(), מעבר ל-pivot_longer() וארגון פרויקט ב-R Markdown.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson09",
         "officialFile": "Rcourse_tutorials/Lesson09/Lesson9.Rmd",
         "slides": "סעיפים: פונקציות (הגדרה, דוגמאות, return); תרגיל סינון חריגים, pivot_longer והיסטוגרמות; ניהול קבצי קוד (R Markdown)",

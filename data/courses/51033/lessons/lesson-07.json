@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-07",
   "lessonNumber": 7,
   "displayLabel": "Lesson07",
@@ -61,7 +61,7 @@
       "englishTitle": "Official Documentation, Blogs & Cheat Sheets",
       "summary": "שימוש בפקד ? ובאתר Rdocumentation.org לפענוח ארגומנטים של פונקציות חדשות (כגון substr ו-separate), וניווט ב-Cheat Sheets ובבלוגים מקצועיים (The R Graph Gallery).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson07",
         "officialFile": "Rcourse_tutorials/Lesson07/Lesson7.Rmd",
         "slides": "סעיפי הלומדה: מבוא, תיעוד נלווה (? ו-Rdocumentation), בלוגים ופורומים אינטרנטיים"
@@ -263,7 +263,7 @@
       "englishTitle": "Critical Use of AI Tools & GitHub Copilot",
       "summary": "שלושה שימושים ב-AI (בירור פונקציות, ניפוי תקלות עם הקשר מלא, יצירת קוד), שלוש הסכנות של התבססות-יתר (טעויות, קצרים בתקשורת ותלות), ושימוש ב-GitHub Copilot ב-RStudio.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson07",
         "officialFile": "Rcourse_tutorials/Lesson07/Lesson7.Rmd",
         "slides": "סעיפי הלומדה: שימוש בבינה מלאכותית (מבוא, בירור לגבי פונקציות, פתרון תקלות, יצירת קטעי קוד, קופיילוט)"
@@ -486,7 +486,7 @@
       "englishTitle": "Script Management, Reproducibility, Exporting & R Markdown",
       "summary": "כתיבה כרונולוגית ובדיקת שחזוריות עם rm(list = ls()), הערות, כותרות פרקים (####) וקיפולי קוד ({}), ייצוא גרפים עם ggsave() ויצירת דוחות משוחזרים ב-R Markdown.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson07",
         "officialFile": "Rcourse_tutorials/Lesson07/Lesson7.Rmd",
         "slides": "סעיפי הלומדה: המלצות לניהול קוד (רצף כרונולוגי, rm(list = ls()), הערות וקיפולי קוד), העשרה: ייצוא תוצאות (ggsave, Rmarkdown)"

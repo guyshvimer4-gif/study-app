@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-14",
   "lessonNumber": 14,
   "displayLabel": "Lesson14",
@@ -67,7 +67,7 @@
       "englishTitle": "BayesFactor Intro, Supporting H0 & Posterior Updating",
       "summary": "התקנת החבילה, קריאת פלט ttestBF(), יתרון אישוש H0 באמצעות 1/bf, כלל ההכרעה של פי 3, וחישוב הסתברות פוסטריורית (כולל עדכון רציף על פני שני מדגמים).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson14",
         "officialFile": "Rcourse_tutorials/Lesson14/Lesson14.Rmd",
         "slides": "סעיפים: מבוא (התקנה וטעינה); Bayes factor (קריאת פלט, רף פי 3, נוסחת עדכון הסתברויות); קבלת השערת האפס (1/bf)",
@@ -351,7 +351,7 @@
       "englishTitle": "Cauchy Prior, Scale Parameter & One-Sided/Two-Sample/Paired ttestBF",
       "summary": "הגדרת H1 דרך התפלגות קושי על Cohen's d, משמעות rscale / r (ברירת מחדל 0.707), השוואת מודלים ב-c(), מבחנים חד-זנביים עם nullInterval, מדגמים בלתי תלויים ומזווגים.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson14",
         "officialFile": "Rcourse_tutorials/Lesson14/Lesson14.Rmd",
         "slides": "סעיפים: ההשערה האלטרנטיבית (קושי ו-r=0.707); חשיבות ערך הסקאלה (c(bf1, bf2, bf3)); מבחנים אחרים להפרשי תוחלות (חד-זנבי עם nullInterval, בלתי תלויים עם x,y ופורמולה, מזווגים עם paired = TRUE)",
@@ -680,7 +680,7 @@
       "englishTitle": "Bayesian Correlations (correlationBF) & Methodological Synthesis",
       "summary": "הבדלי הפריור במתאמים (תחום [-1, 1] וסקאלת ברירת מחדל 1/3), הימנעות מבלבול בין r בפלט ל-r_pearson, מבחן חד-זנבי עם nullInterval בגבולות -1 ו-1, ובחירה מושכלת בין NHST, פרמוטציות ו-BayesFactor.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson14",
         "officialFile": "Rcourse_tutorials/Lesson14/Lesson14.Rmd",
         "slides": "סעיפים: מתאמים (התפלגות בטא, סקאלה 1/3); בדיקת מובהקות מתאמים (correlationBF, האבחנה בין r ל-r_pearson, nullInterval בגבולות 1 ו--1); תרגיל אישוש היעדר מתאם חד-זנבי",

@@ -2918,6 +2918,8 @@ code {
   border-radius: var(--radius-md);
   padding: 1.1rem 1.25rem;
   margin-block-end: 1.1rem;
+  max-inline-size: 100%;
+  box-sizing: border-box;
 }
 
 .formula-section-card h2 {
@@ -2931,6 +2933,8 @@ code {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .formula-item-row {
@@ -2943,25 +2947,185 @@ code {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
 }
 
 .formula-item-main {
-  flex: 1 1 280px;
+  flex: 1 1 260px;
   min-inline-size: 0;
+  max-inline-size: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .formula-item-title {
   font-weight: 700;
   font-size: 0.95rem;
+  overflow-wrap: break-word;
 }
 
 .formula-item-note {
   margin: 0;
   font-size: 0.84rem;
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
+}
+
+.formula-item-action {
+  flex-shrink: 0;
+}
+
+/* Responsive Formula Display Box (prevents 390px mobile clipping across all 8 courses) */
+.formula-box-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.formula-pill-box {
+  display: block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.formula-pill-box.is-rtl {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.formula-pill-box.is-rtl .math-inline,
+.formula-pill-box.is-rtl .math-expr {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: baseline;
+  scrollbar-width: thin;
+}
+
+.formula-rtl-clause {
+  display: inline;
+}
+
+.formula-pill-box.is-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--font-math);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.formula-clauses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  direction: ltr;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.formula-clause {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.formula-clause .math-expr {
+  display: inline;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.formula-code-expr {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.formula-clause-sep {
+  display: inline-block;
+  margin-inline: 0.3rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+  opacity: 0.65;
+  user-select: none;
+}
+
+.formula-box-wrap[data-scrollable="true"] .formula-pill-box {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border-strong));
+}
+
+.formula-scroll-hint {
+  direction: rtl;
+  text-align: right;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+.ref-formula-cell {
+  min-inline-size: 200px;
+  max-inline-size: 380px;
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .formula-section-card {
+    padding: 0.85rem 0.8rem;
+  }
+
+  .formula-item-row {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.7rem 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .formula-item-main {
+    flex: 1 1 auto;
+    inline-size: 100%;
+  }
+
+  .formula-item-action {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .formula-pill-box {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.91rem;
+  }
+
+  .formula-clauses {
+    gap: 0.3rem 0.45rem;
+  }
 }
 
 /* Spaced Repetition Flashcards */

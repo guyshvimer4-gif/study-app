@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-04",
   "lessonNumber": 4,
   "displayLabel": "Lesson04",
@@ -61,7 +61,7 @@
       "englishTitle": "Dataframe Structure, Creation & 2D Slicing",
       "summary": "חיבור וקטורים לטבלה באמצעות data.frame(), כללי אורכי עמודות ומיחזור, ושליפה או עריכה דו-ממדית בעזרת df[rows, cols], אינדקס ריק ושמות עמודות.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson04",
         "officialFile": "Rcourse_tutorials/Lesson04/Lesson4.Rmd",
         "slides": "סעיפי הלומדה: טבלאות - היכרות, יצירת טבלאות, חיתוך טבלאות (משבצות בודדות, וקטורים ותת-טבלאות)"
@@ -356,7 +356,7 @@
       "englishTitle": "Column Extraction, Editing & Derived Columns with $",
       "summary": "שליפת עמודה כוקטור בעזרת df$col, דריסת עמודה קיימת מול הוספת עמודה חדשה, וחישוב מדדים נגזרים (היפוך פריטים, סכום עמודות, עמודות לוגיות ומרכוז סביב ממוצע).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson04",
         "officialFile": "Rcourse_tutorials/Lesson04/Lesson4.Rmd",
         "slides": "סעיפי הלומדה: חיתוך ויצירת עמודות (פקד $), תרגיל מסכם (היפוך פריטים וסיכום עמודות)"
@@ -648,7 +648,7 @@
       "englishTitle": "Importing/Exporting CSV, Working Directory & Data Inspection",
       "summary": "ייבוא קבצי נתונים דרך Import Dataset (readr), שמירת קוד הייבוא בסקריפט, ייצוא עם write.csv() ותיקיית עבודה (getwd/setwd), וחקירה ראשונית (dim, nrow, ncol, head, tail, summary, names).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson04",
         "officialFile": "Rcourse_tutorials/Lesson04/Lesson4.Rmd",
         "slides": "סעיפי הלומדה: טעינת טבלאות, ייצוא טבלאות, בחינה ראשונית של טבלה (מימדי הטבלה, head/tail/summary/names)"

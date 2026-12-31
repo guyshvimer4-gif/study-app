@@ -136,15 +136,23 @@
             "u4"
           ],
           "questionCount": 39
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u2"
+          ],
+          "questionCount": 8
         }
       ],
-      "questionCount": 39,
+      "questionCount": 47,
       "formulaIds": [
         "f_6116_08",
         "f_6116_09",
         "f_6116_thm_10",
         "f_6116_thm_11",
-        "f_6116_thm_12"
+        "f_6116_thm_12",
+        "f_6116_ta11_rep_eig"
       ]
     },
     {
@@ -160,11 +168,19 @@
             "u3"
           ],
           "questionCount": 32
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u1"
+          ],
+          "questionCount": 9
         }
       ],
-      "questionCount": 32,
+      "questionCount": 41,
       "formulaIds": [
-        "f_6116_10"
+        "f_6116_10",
+        "f_6116_ta11_det_proofs"
       ]
     },
     {
@@ -181,11 +197,19 @@
             "u4"
           ],
           "questionCount": 41
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitIds": [
+            "u3"
+          ],
+          "questionCount": 9
         }
       ],
-      "questionCount": 41,
+      "questionCount": 50,
       "formulaIds": [
-        "f_6116_11"
+        "f_6116_11",
+        "f_6116_ta11_rep_eig"
       ]
     },
     {
@@ -544,10 +568,18 @@
       "label": "משפט הוכחה 1: מבנה קבוצת הפתרונות של Ax = b",
       "formula": "Ap = b => S = { p + v_h | A v_h = 0 }",
       "note": "q in R^n פותר Ax = b אם ורק אם q = p + v_h כאשר v_h פותר את המערכת ההומוגנית Ax = 0.",
-      "topicIds": ["t_linear_systems"],
+      "topicIds": [
+        "t_linear_systems"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-02", "unitId": "u2" },
-        { "lessonId": "lesson-02", "unitId": "u3" }
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-02",
+          "unitId": "u3"
+        }
       ]
     },
     {
@@ -556,10 +588,18 @@
       "label": "משפט הוכחה 2: חוקי השחלוף (Transpose)",
       "formula": "(A^T)^T = A;  (A+B)^T = A^T + B^T;  (rA)^T = rA^T;  (AB)^T = B^T A^T",
       "note": "לכל מטריצות A, B שעבורן הביטויים מוגדרים היטב וסקלר r in R.",
-      "topicIds": ["t_matrix_algebra"],
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-03", "unitId": "u2" },
-        { "lessonId": "lesson-03", "unitId": "u3" }
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-03",
+          "unitId": "u3"
+        }
       ]
     },
     {
@@ -568,10 +608,18 @@
       "label": "משפט הוכחה 3: יחידות המטריצה ההופכית",
       "formula": "AC = CA = I_n  וגם  AD = DA = I_n  =>  C = D",
       "note": "הוכחה בעזרת אסוציאטיביות של כפל מטריצות: C = C I_n = C(AD) = (CA)D = D.",
-      "topicIds": ["t_matrix_algebra"],
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-04", "unitId": "u1" },
-        { "lessonId": "lesson-04", "unitId": "u2" }
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        }
       ]
     },
     {
@@ -580,10 +628,18 @@
       "label": "משפט הוכחה 4: פתרון יחיד ל-Ax = b עבור A הפיכה",
       "formula": "A הפיכה (n x n) => לכל b in R^n קיים פתרון יחיד x = A^{-1} b ל-Ax = b",
       "note": "מוכיחים קיום ע״י הצבה ויחידות ע״י כפל משמאל ב-A^{-1}.",
-      "topicIds": ["t_matrix_algebra"],
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-04", "unitId": "u1" },
-        { "lessonId": "lesson-04", "unitId": "u4" }
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
       ]
     },
     {
@@ -592,11 +648,22 @@
       "label": "משפט הוכחה 5: הפיכות <=> שקילות שורה למטריצת היחידה",
       "formula": "A in M_{n x n} הפיכה  <=>  A ~ I_n",
       "note": "קשר בין דירוג קנוני, מטריצות אלמנטריות והפיכות.",
-      "topicIds": ["t_matrix_algebra"],
+      "topicIds": [
+        "t_matrix_algebra"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-04", "unitId": "u2" },
-        { "lessonId": "lesson-04", "unitId": "u3" },
-        { "lessonId": "lesson-04", "unitId": "u4" }
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
       ]
     },
     {
@@ -605,10 +672,18 @@
       "label": "משפט הוכחה 6: אפיון תלות לינארית באמצעות Span",
       "formula": "B = {v_1,...,v_n} (n >= 2) ת״ל  <=>  קיים j כך ש-v_j in Span(B \\ {v_j})",
       "note": "הוכחה דו-כיוונית ע״י בידוד וקטור בעל מקדם שונה מאפס.",
-      "topicIds": ["t_span_basis_dim"],
+      "topicIds": [
+        "t_span_basis_dim"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-06", "unitId": "u1" },
-        { "lessonId": "lesson-06", "unitId": "u2" }
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        }
       ]
     },
     {
@@ -617,10 +692,18 @@
       "label": "משפט הוכחה 7: אי-תלות לינארית <=> הצגה יחידה ב-Span",
       "formula": "B = {v_1,...,v_n} בת״ל  <=>  לכל u in Span(B) קיימים a_1,...,a_n in R יחידים כך ש-u = sum a_i v_i",
       "note": "הוכחה דו-כיוונית ע״י חיסור שתי הצגות של u.",
-      "topicIds": ["t_span_basis_dim"],
+      "topicIds": [
+        "t_span_basis_dim"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-06", "unitId": "u2" },
-        { "lessonId": "lesson-06", "unitId": "u3" }
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        }
       ]
     },
     {
@@ -629,10 +712,18 @@
       "label": "משפט הוכחה 8: קבוצה פורשת מינימלית היא בסיס (חלק ממשפט 75)",
       "formula": "T = {t_1,...,t_n} פורשת ולכל i, T \\ {t_i} לא פורשת  =>  T בסיס של V",
       "note": "הנחה בשלילה ש-T ת״ל סותרת את מינימליות הפרישה לפי משפט 6.",
-      "topicIds": ["t_span_basis_dim"],
+      "topicIds": [
+        "t_span_basis_dim"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-06", "unitId": "u3" },
-        { "lessonId": "lesson-06", "unitId": "u4" }
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u4"
+        }
       ]
     },
     {
@@ -641,10 +732,19 @@
       "label": "משפט הוכחה 9: כפל במטריצה הפיכה משמר אי-תלות לינארית",
       "formula": "A in M_{n x n} הפיכה => {t_1,...,t_k} בת״ל <=> {A t_1,...,A t_k} בת״ל",
       "note": "נובע מלינאריות הכפל ומכך ש-A v = 0 <=> v = 0 עבור A הפיכה.",
-      "topicIds": ["t_span_basis_dim", "t_matrix_algebra"],
+      "topicIds": [
+        "t_span_basis_dim",
+        "t_matrix_algebra"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-06", "unitId": "u2" },
-        { "lessonId": "lesson-04", "unitId": "u4" }
+        {
+          "lessonId": "lesson-06",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-04",
+          "unitId": "u4"
+        }
       ]
     },
     {
@@ -653,10 +753,18 @@
       "label": "משפט הוכחה 10: שמירת דרגה בכפל במטריצות הפיכות",
       "formula": "A in M_{n x n}, C in M_{m x m} הפיכות, B in M_{m x n} => r(BA) = r(B)  וגם  r(CB) = r(B)",
       "note": "כפל מימין או משמאל במטריצה הפיכה אינו משנה את ממד מרחב העמודות/השורות.",
-      "topicIds": ["t_matrix_subspaces"],
+      "topicIds": [
+        "t_matrix_subspaces"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-07", "unitId": "u1" },
-        { "lessonId": "lesson-07", "unitId": "u2" }
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u1"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u2"
+        }
       ]
     },
     {
@@ -665,10 +773,18 @@
       "label": "משפט הוכחה 11: נוסחת מעבר בסיס ויחידות מטריצת המעבר P^B_C",
       "formula": "לכל v in V: [v]_C = P^B_C [v]_B;  אם A[v]_B = [v]_C לכל v in V אז A = P^B_C",
       "note": "מציבים v = b_j כדי להראות שעמודות A זהות לעמודות P^B_C.",
-      "topicIds": ["t_matrix_subspaces"],
+      "topicIds": [
+        "t_matrix_subspaces"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-07", "unitId": "u3" },
-        { "lessonId": "lesson-07", "unitId": "u4" }
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
       ]
     },
     {
@@ -677,10 +793,55 @@
       "label": "משפט הוכחה 12: הופכית מטריצת מעבר הבסיס",
       "formula": "(P^B_C)^{-1} = P^C_B",
       "note": "הרכבת שתי נוסחאות המעבר ושימוש ביחידות מטריצת המעבר נותנים P^C_B P^B_C = I_n.",
-      "topicIds": ["t_matrix_subspaces"],
+      "topicIds": [
+        "t_matrix_subspaces"
+      ],
       "questionRefs": [
-        { "lessonId": "lesson-07", "unitId": "u3" },
-        { "lessonId": "lesson-07", "unitId": "u4" }
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u3"
+        },
+        {
+          "lessonId": "lesson-07",
+          "unitId": "u4"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_ta11_det_proofs",
+      "section": "דטרמיננטות והוכחות (תרגול 11)",
+      "label": "תבניות הוכחה בדטרמיננטה (כפליות וסדר אי-זוגי)",
+      "formula": "det(A+B) != det(A)+det(B)  |  A^k = 0 => det(A) = 0  |  n אי-זוגי: A^T = -A => det(A) = 0;  לא קיימת A^2 = -I_n",
+      "note": "תרגול 11 (חלק א׳): נובע מ-det(AB) = det(A)det(B), det(A^T) = det(A) ו-det(-A) = (-1)^n det(A). בסדר זוגי (-1)^n = +1 וההוכחה לא תקפה.",
+      "topicIds": [
+        "t_determinants"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u1"
+        }
+      ]
+    },
+    {
+      "id": "f_6116_ta11_rep_eig",
+      "section": "מעבר בסיס וערכים עצמיים (תרגול 11)",
+      "label": "הגשר בין [A]_B לערכים עצמיים ומרחב עצמי S_lambda",
+      "formula": "[A]_B [v]_B = [Av]_B  |  det(A - lambda I) = 0  <=>  S_lambda = Null(A - lambda I) != {0}",
+      "note": "תרגול 11 (חלקים ב׳–ג׳): הווקטורים העצמיים הם כל איברי המרחב העצמי פרט לווקטור האפס; בבסיס של וקטורים עצמיים [A]_B אלכסונית עם הערכים העצמיים על האלכסון.",
+      "topicIds": [
+        "t_matrix_subspaces",
+        "t_eigen_diag"
+      ],
+      "questionRefs": [
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u2"
+        },
+        {
+          "lessonId": "lesson-11",
+          "unitId": "u3"
+        }
       ]
     }
   ]

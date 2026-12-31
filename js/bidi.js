@@ -6,6 +6,7 @@ import {
   escapeHtml as _escapeHtml,
   renderMathTextHtml,
   renderFormulaHtml,
+  renderFormulaDisplayHtml,
   renderPlainMathText
 } from './math-render.js';
 
@@ -31,6 +32,11 @@ export function formatRtlSafeHtml(rawText, opts = {}) {
 export function formatMathFormulaHtml(rawFormula, opts = {}) {
   const courseId = opts.courseId !== undefined ? opts.courseId : activeCourseId;
   return renderFormulaHtml(rawFormula, { ...opts, courseId });
+}
+
+export function formatFormulaDisplayHtml(rawFormula, opts = {}) {
+  const courseId = opts.courseId !== undefined ? opts.courseId : activeCourseId;
+  return renderFormulaDisplayHtml(rawFormula, { ...opts, courseId });
 }
 
 // Wrap a filename (optionally followed by a Hebrew parenthetical note) for clean display

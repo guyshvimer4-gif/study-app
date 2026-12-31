@@ -135,6 +135,12 @@
       "label": "חוק בייס לריבוי השערות",
       "formula": "P(H_i|B) = (P(H_i) * P(B|H_i)) / sum_j(P(H_j) * P(B|H_j))",
       "note": "התפלגות פוסטריורית על חלוקה זרה ומכסה; סכום = 1"
+    },
+    {
+      "section": "הסתברות",
+      "label": "בייס בעץ תלת-שלבי (איחוד מסלולים)",
+      "formula": "P(A | C^c) = (P(A)*P(B^c|A)*P(C^c|A cap B^c) + P(A)*P(B|A)*P(C^c|A cap B)) / P(C^c)",
+      "note": "בשאלות עץ תלת-שלבי סוכמים במונה ובמכנה את כל המסלולים הזרים המובילים לתוצאה המבוקשת"
     }
   ],
   "zTable": [
@@ -419,17 +425,17 @@
       "status": "ready",
       "statusLabel": "מוכן ללמידה",
       "dataPath": "data/courses/51102/lessons/lesson-11.json",
-      "unitCount": 4,
-      "questionCount": 28,
+      "unitCount": 5,
+      "questionCount": 35,
       "officialFile": "lecture_11_Bayes.pdf",
-      "auxiliaryFile": "נוסחאון_תשפו.doc.pdf",
+      "auxiliaryFile": "תרגול 11 - בייס.pptx; נוסחאון_תשפו.doc.pdf",
       "excludedFiles": [],
       "gaps": [
         "עזר הנוסחאות הוא נוסחאון תשפ״ו (נוסחאון_תשפו.doc.pdf); נוסחאון תשפ״ז טרם אומת."
       ],
-      "verificationNotice": "מצגת ההרצאה (lecture_11_Bayes.pdf, 43 שקופיות, סמסטר א׳ תשפ״ז) אומתה במלואה וכל התוכן והשאלות מקוריים לחלוטין.",
+      "verificationNotice": "מצגת ההרצאה (lecture_11_Bayes.pdf, 43 שקופיות) ומצגת התרגול (תרגול 11 - בייס.pptx, 11 שקופיות) אומתו במלואן וכל התוכן והשאלות מקוריים לחלוטין.",
       "sourceVerificationStatus": "verified_exact",
-      "reinforcementCount": 12
+      "reinforcementCount": 15
     }
   ],
   "lastUpdated": "2026-12-31"

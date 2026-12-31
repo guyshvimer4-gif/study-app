@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-11",
   "lessonNumber": 11,
   "displayLabel": "Lesson11",
@@ -67,7 +67,7 @@
       "englishTitle": "Correlation, Missing Values & Correlation Matrices",
       "summary": "חישוב מקדם המתאם בין שני וקטורים, השוואת pearson ו-spearman, התמודדות עם NA דרך use, הפקת מטריצת קורלציות ותיקוף שאלונים, ומגבלת הקשר מול סיבתיות.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson11",
         "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
         "slides": "סעיפים: מבוא; קורלציה (cor, method, use); טבלת קורלציה ו-ggcorrplot",
@@ -339,7 +339,7 @@
       "englishTitle": "Correlation Significance Testing with cor.test()",
       "summary": "התמודדות עם רעש דגימה, הרצת cor.test(), פענוח סטטיסטי t, דרגות חופש (n - 2), p-value, רווח סמך 95% ומקדם המתאם, וגישה תכנותית לשדות הפלט.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson11",
         "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
         "slides": "סעיף: בדיקת מובהקות (cor.test, df = n - 2, רווח סמך, p.value < sig_level)",
@@ -556,7 +556,7 @@
       "englishTitle": "Linear Regression (lm), summary() Output & Non-Linear Trends",
       "summary": "התאמת מודל לינארי ב-lm(y ~ x), שימוש ב-subset וב-na.action, פירוש מלא של summary() (Residuals, Coefficients, R-squared), הבדלים מ-cor.test(), וזיהוי לא-לינאריות בעזרת loess.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson11",
         "officialFile": "Rcourse_tutorials/Lesson11/Lesson11.Rmd",
         "slides": "סעיפים: רגרסיה לינארית (lm, formula, subset, na.action); פלט הרגרסיה (summary); מגמות שאינן לינאריות (loess ומודלים מפוצלים)",

@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-13",
   "lessonNumber": 13,
   "displayLabel": "Lesson13",
@@ -72,7 +72,7 @@
       "englishTitle": "Non-Parametric Inference, set.seed() & Bootstrap CI",
       "summary": "מתי הנחות פרמטריות מופרות, קיבוע אקראיות עם set.seed(), מנגנון הדגימה עם החזרה בבוטסטראפ, יעילות לולאה (numeric ואי-הדפסה), ובניית רווח סמך אחוזוני ב-quantile().",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson13",
         "officialFile": "Rcourse_tutorials/Lesson13/Lesson13.Rmd",
         "slides": "סעיפים: מבחנים א-פרמטריים — מבוא ו-set.seed(); Bootstrap — sample עם החזרה, לולאת הבוטסטראפ, יעילות ריצה, רווח סמך, בדיקת עבודה מול התפלגות דו-שכיחית",
@@ -321,7 +321,7 @@
       "englishTitle": "Two-Sample Independent Permutation Test",
       "summary": "בניית התפלגות האפס (H0_dist) ישירות מהנתונים באמצעות ערבוב ללא החזרה (replace = FALSE), פיצול לפי גדלי הקבוצות המקוריים, גמישות לסטטיסטיים שונים (חציון/עשירון) וחישוב p-value.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson13",
         "officialFile": "Rcourse_tutorials/Lesson13/Lesson13.Rmd",
         "slides": "סעיפים: Permutation test — מבוא; מבחן פרמוטציות לשני מדגמים בלתי תלויים (הפרש חציונים, הפרש אחוזון 10, עדכון group_size ו-p-value)",
@@ -588,7 +588,7 @@
       "englishTitle": "Paired, One-Sample Reference & Correlation Permutations",
       "summary": "שימור זיווג תוך-נבדקי באמצעות היפוך בתוך הזוג או כפל ב-c(-1, 1), התאמה לערך ייחוס mu0 על ידי חיסור mu0, ניתוק הצימוד בפרמוטציית קורלציה וחשיבות מספר החזרות n_iter.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "Lesson13",
         "officialFile": "Rcourse_tutorials/Lesson13/Lesson13.Rmd",
         "slides": "סעיפים: מבחן לשני מדגמים מזווגים (היפוך זוגות ושיטת היפוך סימנים); מבחן פרמוטציות עם ערך ייחוס; חשיבות כמות הפרמוטציות; מבחן פרמוטציות לקשר לינארי (קורלציה)",

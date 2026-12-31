@@ -1,6 +1,6 @@
 {
   "courseId": "51033",
-  "courseName": "יישום ותכנות ב-R",
+  "courseName": "תכנות ויישום R במחקר בפסיכולוגיה",
   "lessonId": "lesson-01",
   "lessonNumber": 1,
   "title": "שיעור 1: סביבת RStudio, משתנים, השמה ופעולות בסיסיות",
@@ -81,7 +81,7 @@
       "englishTitle": "R vs. RStudio, Four Panes & Packages",
       "summary": "הבנת תפקיד ארבעת אזורי העבודה ב-RStudio, ההבדל בין כתיבה להרצה, ושימוש נכון בחבילות הרחבה.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "שיעור 1",
         "officialFile": "R 14.10.26 תרגול .pdf",
         "slides": "עמ׳ 1–7",
@@ -489,7 +489,7 @@
       "englishTitle": "Variables, Assignment & Arithmetic Operators",
       "summary": "שמירה ועדכון של ערכים במשתנים באמצעות <- ו-=, הדפסה עם print() וחישובים לפי סדר פעולות חשבון.",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "שיעור 1",
         "officialFile": "רשימת פונקציות לפי יחידה.pdf",
         "slides": "יחידה 2, עמ׳ 1",
@@ -814,7 +814,7 @@
       "englishTitle": "Relational & Logical Operators",
       "summary": "בדיקת תנאים עם ==, !=, <, <=, >, >= ושילובם באמצעות & (וגם), | (או) ו-! (שלילה).",
       "provenance": {
-        "course": "יישום ותכנות ב-R (51033)",
+        "course": "תכנות ויישום R במחקר בפסיכולוגיה (51033)",
         "lesson": "שיעור 1",
         "officialFile": "רשימת פונקציות לפי יחידה.pdf",
         "slides": "יחידה 2, עמ׳ 1",
