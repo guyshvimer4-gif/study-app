@@ -20,8 +20,11 @@ import { renderTopicMapView, renderFormulaSheetView, renderTopicPracticeView } f
 import { renderFlashcardsView } from './flashcards.js';
 import { renderExamSimView } from './exam-sim.js';
 import { renderPastExamsView } from './past-exams.js';
+import { renderCommandGuideView } from './command-guide.js';
 
 const APP_INFO_ICON_SVG = '<svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>';
+
+const COMMAND_GUIDE_COURSES = new Set(['51033', '6141']);
 
 const cache = {
   catalog: null,
@@ -30,7 +33,8 @@ const cache = {
   topics: {},
   flashcards: {},
   examSim: {},
-  pastExams: {}
+  pastExams: {},
+  commandGuide: {}
 };
 
 let pendingConfirmAction = null;
@@ -164,6 +168,13 @@ async function getPastExamsData(courseId) {
   return cache.pastExams[courseId];
 }
 
+async function getCommandGuideData(courseId) {
+  if (!cache.commandGuide[courseId]) {
+    cache.commandGuide[courseId] = await fetchOptionalJson(`data/courses/${courseId}/command-guide.json`, { courseId, modes: {} });
+  }
+  return cache.commandGuide[courseId];
+}
+
 // Persistent Top Bars: Courses Bar + Study Sub-Bar (NO sidebar anywhere!)
 async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig = null) {
   const catalog = await getCatalog();
@@ -197,6 +208,7 @@ async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig
   const tabs = [
     { id: 'topics', href: `#/course/${cidEnc}`, label: '🗺 מפת נושאים' },
     { id: 'formulas', href: `#/course/${cidEnc}/formulas`, label: '📐 דף נוסחאות' },
+    ...(COMMAND_GUIDE_COURSES.has(activeCourseId) ? [{ id: 'command-guide', href: `#/course/${cidEnc}/command-guide`, label: '📖 מדריך פקודות' }] : []),
     { id: 'flashcards', href: `#/course/${cidEnc}/flashcards`, label: '🃏 כרטיסיות שינון' },
     { id: 'exam-sim', href: `#/course/${cidEnc}/exam-sim`, label: '📝 סימולציית מבחן' },
     { id: 'past-exams', href: `#/course/${cidEnc}/past-exams`, label: '📂 מבחני עבר' },
@@ -726,6 +738,23 @@ async function renderCoursePastExamsPage(courseId) {
   renderPastExamsView(document.getElementById('app'), courseIndex, topicsData, pastExamsData);
 }
 
+async function renderCourseCommandGuidePage(courseId, queryParams) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'command-guide');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'מדריך פקודות' }
+  ]);
+  const guideData = await getCommandGuideData(courseId);
+  renderCommandGuideView(document.getElementById('app'), courseIndex, guideData, queryParams);
+}
+
 async function renderCourseLessonsView(courseId) {
   currentCourseId = courseId;
   currentLessonContext = null;
@@ -1253,6 +1282,8 @@ async function router() {
       await renderCourseExamSimPage(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'past-exams') {
       await renderCoursePastExamsPage(parts[1]);
+    } else if (parts[0] === 'course' && parts[2] === 'command-guide') {
+      await renderCourseCommandGuidePage(parts[1], queryParams);
     } else if (parts[0] === 'course' && parts[2] === 'lessons') {
       await renderCourseLessonsView(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'lesson' && parts.length === 4) {

@@ -29,6 +29,12 @@ JSC = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpe
 
 BANNED_FILES = {"data/sync-state.json", "sync_scan.py", "scan_updates.sh", ".DS_Store"}
 BANNED_EXTS = {".pdf", ".docx", ".pptx", ".xlsx", ".xls", ".mov", ".mp4", ".csv", ".zip", ".rmd"}
+ALLOWED_DOWNLOAD_DOCX = {
+    "data/courses/51033/downloads/r-commands-by-lessons.docx",
+    "data/courses/51033/downloads/r-commands-by-topics.docx",
+    "data/courses/6141/downloads/python-commands-by-lessons.docx",
+    "data/courses/6141/downloads/python-commands-by-topics.docx",
+}
 BINARY_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}
 ORDER_DEP_RE = re.compile(r"כל התשובות נכונות|אף תשובה לא נכונה|אף אחת מהתשובות|כל הנ\"ל|כל הנ״ל|אף אחת מן התשובות|(?:^|[\s(])א׳\s*ו-?\s*ב׳|תשובות א׳ ו-ב׳")
 VALID_Q_TYPES = {"single_choice", "multi_choice", "true_false", "tf_unknown", "fill_blank", "cloze_paragraph", "spot_error", "matching", "ordering", "calculation", "self_explain", "code_runner"}
@@ -215,6 +221,8 @@ def test_math_bidi_regressions():
         if not cid_dir.is_dir(): continue
         cid = cid_dir.name
         for jf in sorted(cid_dir.rglob("*.json")):
+            if jf.name == "command-guide.json":
+                continue
             d = json.loads(jf.read_text(encoding="utf-8"))
             def walk(o, pk=""):
                 if isinstance(o, dict):
@@ -575,6 +583,19 @@ def test_privacy_static_and_js_syntax():
     lmap6110 = {l["id"]: l for l in idx6110["lessons"]}
     assert lmap6110["lesson-10"]["sourceVerificationStatus"] == "verified_exact", "6110 lesson-10 must be verified_exact"
 
+    # Command Guides validation (51033 R & 6141 Python)
+    for cg_cid, expected_cmds in (("51033", 292), ("6141", 169)):
+        cg_path = ROOT / f"data/courses/{cg_cid}/command-guide.json"
+        assert cg_path.is_file(), f"Missing command-guide.json for {cg_cid}"
+        cg = json.loads(cg_path.read_text(encoding="utf-8"))
+        for mk in ("by_lessons", "by_topics"):
+            mobj = cg["modes"][mk]
+            assert mobj["commandCount"] == expected_cmds, f"{cg_cid}/{mk}: commandCount {mobj['commandCount']} != {expected_cmds}"
+            assert len(mobj["sections"]) >= 10, f"{cg_cid}/{mk}: too few sections"
+            dl_rel = mobj["downloadPath"]
+            assert dl_rel in ALLOWED_DOWNLOAD_DOCX, f"{cg_cid}/{mk}: unexpected downloadPath {dl_rel}"
+            assert (ROOT / dl_rel).is_file(), f"Missing downloadable docx: {dl_rel}"
+
     # Brand, privacy & UI checks
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     readme_md = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -593,6 +614,17 @@ def test_privacy_static_and_js_syntax():
         if local_dev and (rel in BANNED_FILES or fp.name == "גיא אפליקצית למידה.zip"):
             continue
         assert rel not in BANNED_FILES, f"Banned file present: {rel}"
+        if rel in ALLOWED_DOWNLOAD_DOCX:
+            with zipfile.ZipFile(fp, "r") as dzf:
+                xml_blob = dzf.read("word/document.xml").decode("utf-8", errors="replace")
+                if "docProps/core.xml" in dzf.namelist():
+                    xml_blob += "\n" + dzf.read("docProps/core.xml").decode("utf-8", errors="replace")
+            for label, rx in FORBIDDEN_REGEXES:
+                m = rx.search(xml_blob)
+                assert not m, f"Forbidden pattern '{label}' in {rel}"
+            assert not ID_9_RE.search(xml_blob), f"9-digit number in {rel}"
+            scanned += 1
+            continue
         assert fp.suffix.lower() not in BANNED_EXTS, f"Banned extension present: {rel}"
         if fp.suffix.lower() in BINARY_IMAGE_EXTS:
             continue
