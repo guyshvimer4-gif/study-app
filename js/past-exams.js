@@ -1,10 +1,5 @@
 import { escapeHtml, formatRtlSafeHtml, formatFilenameHtml } from './bidi.js';
 
-function buildDriveFileUrl(driveFileId) {
-  if (!driveFileId) return '';
-  return `https://drive.google.com/file/d/${encodeURIComponent(driveFileId)}/view`;
-}
-
 export function renderPastExamsView(container, courseIndex, topicsData, pastExamsData) {
   const courseId = courseIndex.courseId || courseIndex.code;
   const topics = (topicsData && topicsData.topics) || [];
@@ -49,7 +44,7 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
     container.innerHTML = `
       <section class="hero-banner">
         <h1>📂 אינדקס מבחני עבר ומיפוי נושאים — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">${formatRtlSafeHtml(pastExamsData.summaryNote || 'מיפוי נושאים, שנים ומועדים מקובצי מבחני העבר בדרייב. אין הצגת שאלות מועתקות ואין חשיפת פתרונות רשמיים.', { courseId })}</p>
+        <p class="hero-lead">${formatRtlSafeHtml(pastExamsData.summaryNote || 'אינדקס מבחני עבר ומיפוי נושאים לפי שנה, מועד וסוג. אין הצגת שאלות מועתקות ואין חשיפת פתרונות רשמיים.', { courseId })}</p>
         <div class="inventory-stats">
           <span class="stat-pill"><strong>${exams.length}</strong> קובצי בחינות באינדקס</span>
           <span class="stat-pill"><strong>${processedCount}</strong> מעובדים וממופים</span>
@@ -112,7 +107,6 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
       <section id="past-exams-list" aria-label="רשימת מבחני עבר">
         ${filtered.length === 0 ? `<section class="policy-card"><p>לא נמצאו מבחנים התואמים לסינון שנבחר.</p></section>` : filtered.map((ex) => {
           const isUnp = ex.status !== 'processed';
-          const url = buildDriveFileUrl(ex.driveFileId);
           return `
             <article class="exam-index-card ${isUnp ? 'is-unprocessed' : ''}">
               <div class="exam-index-main">
@@ -124,6 +118,7 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
                 <h3 style="margin:0.2rem 0 0.35rem;font-size:1rem;">${formatFilenameHtml(ex.fileName)}</h3>
                 ${isUnp ? `<p class="lesson-warning"><strong>לא מעובד — סיבה:</strong> ${escapeHtml(ex.unprocessedReason || 'לא ניתן לחלץ טקסט מהקובץ.')}</p>` : ''}
                 ${ex.structureNote ? `<p style="margin:0.3rem 0;font-size:0.86rem;color:var(--ink-secondary);">${formatRtlSafeHtml(ex.structureNote, { courseId })}</p>` : ''}
+                ${ex.containsSolutionsNote ? `<p style="margin:0.25rem 0 0;font-size:0.78rem;color:var(--ink-muted);">הקובץ המקורי כולל גם פתרון (אינו מוצג באתר).</p>` : ''}
                 ${(ex.topicIds && ex.topicIds.length > 0) ? `
                   <div class="style-chips" style="margin-block-start:0.45rem;">
                     ${ex.topicIds.map((tid) => {
@@ -134,10 +129,6 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
                     }).join('')}
                   </div>
                 ` : ''}
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.4rem;align-items:flex-end;">
-                ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🔗 פתיחת הקובץ בדרייב</a>` : ''}
-                ${ex.containsSolutionsNote ? `<span style="font-size:0.76rem;color:var(--ink-muted);">הקובץ בדרייב כולל גם פתרון (לא מוצג באתר)</span>` : ''}
               </div>
             </article>
           `;

@@ -3,7 +3,7 @@
   "code": "51033",
   "name": "יישום ותכנות ב-R",
   "semester": "סמסטר א׳ תשפ״ז",
-  "folderItemCount": 13,
+  "folderItemCount": 14,
   "readingKeyNote": "השנתון מציין שאין חומר חובה לקריאה בקורס זה. כל 13 יחידות הלימוד נבנו ישירות מתוך קובצי ה-Rmd הרשמיים בתיקיית Rcourse_tutorials (Lesson02 עד Lesson14) יחד עם התמונות והגרפים המקוריים.",
   "courseCaveat": "כל השאלות, הנתונים ודוגמאות הקוד לתרגול באתר הן סינתטיות ומקוריות לחלוטין (ללא העתקת תרגילים או מערכי נתונים מתוך לומדות Rcourse).",
   "varianceConventionNote": "מוסכמות R: (1) אינדוקס מתחיל ב-1. (2) var() ו-sd() מחשבות שונות וסטיית תקן מדגמית (חלוקה ב-n-1). (3) ערכים חסרים NA מחייבים na.rm = TRUE. (4) dplyr משתמש ב-%>%, ו-ggplot2 משתמש ב-+.",
@@ -113,6 +113,28 @@
     }
   ],
   "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "title": "סביבת RStudio, משתנים, השמה ופעולות בסיסיות (יחידות 1–2)",
+      "status": "ready",
+      "statusLabel": "מוכן ללמידה",
+      "dataPath": "data/courses/51033/lessons/lesson-01.json",
+      "unitCount": 3,
+      "questionCount": 22,
+      "officialFile": "רשימת פונקציות לפי יחידה.pdf",
+      "practiceFile": "R 14.10.26 תרגול .pdf",
+      "auxiliaryFile": "סיכום R 13.10.26 .txt",
+      "verificationNotice": null,
+      "excludedFiles": [
+        "לומדות Rcourse (מופעלות מתוך RStudio בלבד)"
+      ],
+      "gaps": [
+        "סרטוני ההדרכה והלומדה של יחידות 1–2 אינם שמורים בדרייב; התוכן נבנה מתמלול תרגול הפתיחה ורשימת הפונקציות הרשמית."
+      ],
+      "sourceVerificationStatus": "local_or_synthetic",
+      "reinforcementCount": 9
+    },
     {
       "id": "lesson-02",
       "number": 2,

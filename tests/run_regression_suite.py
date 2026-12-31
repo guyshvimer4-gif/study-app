@@ -281,7 +281,10 @@ assert(qHead.includes('<sub>y</sub>') && qHead.includes('<sub>x</sub>') && !qHea
 const plainPoly = renderPlainMathText('מרחב הפולינומים R_{<3}[x] מכיל', { courseId: '6116' });
 assert(plainPoly.includes('ℝ(<3)[x]') && !plainPoly.includes('_{') && !plainPoly.includes('}'), 'plain dropdown poly failed: ' + plainPoly);
 
-// 2. Full-corpus scan across ALL strings in all 9 courses
+const leadComma = renderMathTextHtml('סימולציית מבחן במבנה האמיתי (180 דק׳, 20×5 = 100 נק׳)', { courseId: '51102' });
+assert(leadComma.includes('180 דק׳, <bdi dir="ltr" class="math-inline">20×5 = 100</bdi>') && !leadComma.includes('<bdi dir="ltr" class="math-inline">,'), 'leading comma pulled into LTR math: ' + leadComma);
+
+// 2. Full-corpus scan across ALL strings in all 8 courses
 let leaked = 0, unbalanced = 0, turnErr = 0, heMinErr = 0, tagSplit = 0;
 const tagRe = /<(\\/?)(span|bdi|sub|sup|var|br)\\b[^>]*>/g;
 for (const [cid, kind, txt] of allStrings) {
@@ -532,13 +535,36 @@ def test_privacy_static_and_js_syntax():
     idx6116 = json.loads((ROOT / "data/courses/6116/index.json").read_text(encoding="utf-8"))
     tp6116 = json.loads((ROOT / "data/courses/6116/topics.json").read_text(encoding="utf-8"))
     assert sum(1 for f in tp6116["formulas"] if f["id"].startswith("f_6116_thm_")) == 12, "6116 must have all 12 official final-exam theorems"
-    assert len(idx6116.get("referenceMaterials", [])) >= 5, "6116 must have referenceMaterials Drive links"
+    assert "referenceMaterials" not in idx6116, "6116 referenceMaterials with Drive links must be removed"
 
     idx6112 = json.loads((ROOT / "data/courses/6112/index.json").read_text(encoding="utf-8"))
     assert any(l["id"] == "tutorial-10" and l.get("displayLabel") == "תרגול 10" for l in idx6112["lessons"]), "6112 must have separate tutorial-10"
+    assert any(l["id"] == "lesson-11" and l.get("sourceVerificationStatus") == "verified_exact" for l in idx6112["lessons"]), "6112 must include lesson-11 (שפה ומחשבה)"
 
     idx51033 = json.loads((ROOT / "data/courses/51033/index.json").read_text(encoding="utf-8"))
-    assert [l["id"] for l in idx51033["lessons"]] == [f"lesson-{i:02d}" for i in range(2, 15)], "51033 must be lesson-02..lesson-14"
+    assert [l["id"] for l in idx51033["lessons"]] == [f"lesson-{i:02d}" for i in range(1, 15)], "51033 must be lesson-01..lesson-14"
+    assert not (ROOT / "data/courses/51033/assets/lesson-04/images/import_df.png").exists(), "import_df.png must be deleted"
+    # Verify zero EXIF/XMP/comment metadata in ALL 51033 images
+    import struct
+    for img_p in sorted((ROOT / "data/courses/51033/assets").rglob("*")):
+        if not img_p.is_file(): continue
+        raw_img = img_p.read_bytes()
+        if raw_img[:8] == b"\x89PNG\r\n\x1a\n":
+            pos = 8
+            while pos + 8 <= len(raw_img):
+                ln, ct = struct.unpack(">I4s", raw_img[pos:pos+8])
+                assert ct not in {b"eXIf", b"tEXt", b"zTXt", b"iTXt", b"tIME", b"pHYs", b"iCCP"}, f"PNG metadata {ct} in {img_p}"
+                pos += 12 + ln
+        elif raw_img[:2] == b"\xff\xd8":
+            pos = 2
+            while pos + 4 <= len(raw_img):
+                if raw_img[pos] != 0xff: break
+                m = raw_img[pos+1]
+                if m == 0xda: break
+                if m in (0xd8, 0xd9) or (0xd0 <= m <= 0xd7): pos += 2; continue
+                ln = struct.unpack(">H", raw_img[pos+2:pos+4])[0]
+                assert not ((0xe1 <= m <= 0xef) or m == 0xfe), f"JPEG metadata 0xFF{m:02X} in {img_p}"
+                pos += 2 + ln
 
     idx6164 = json.loads((ROOT / "data/courses/6164/index.json").read_text(encoding="utf-8"))
     lmap6164 = {l["id"]: l for l in idx6164["lessons"]}
@@ -572,15 +598,9 @@ def test_privacy_static_and_js_syntax():
             continue
         txt = fp.read_text(encoding="utf-8")
         if rel not in ("tests/run_regression_suite.py",):
-            for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184"):
+            for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184", "driveFileId", "import_df.png"):
                 assert bad_tok not in txt, f"Forbidden leftover string '{bad_tok}' in {rel}"
-        is_allowed_drive_link_file = rel.endswith("/past-exams.json") or (rel.startswith("data/courses/") and rel.endswith("/index.json"))
         for label, rx in FORBIDDEN_REGEXES:
-            if label == "google_drive_url" and is_allowed_drive_link_file:
-                continue
-            if label == "google_drive_url" and rel in ("js/past-exams.js", "js/topics-view.js"):
-                if not re.search(r"drive\.google\.com/(?!file/d/\$\{encodeURIComponent)", txt):
-                    continue
             m = rx.search(txt)
             assert not m, f"Forbidden pattern '{label}' ({m.group(0)[:50]}) in {rel}"
         if rel != "data/catalog.json":

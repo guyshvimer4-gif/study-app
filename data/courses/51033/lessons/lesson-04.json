@@ -658,7 +658,8 @@
           "heading": "ייבוא קבצי CSV באמצעות RStudio (From Text — readr)",
           "body": "בעבודת מחקר רוב הטבלאות מגיעות מקבצים חיצוניים (בעיקר CSV או XLSX). ב-RStudio ניתן לייבא בקלות דרך File -> Import Dataset -> From Text (readr)... (נוח יותר מ-base), לבחור קובץ ב-Browse..., להגדיר שם אובייקט (Name), לציין האם השורה הראשונה היא כותרות עמודות או לדלג על שורות פתיחה (skip), ואף לבדוק תצוגה מקדימה של סוגי העמודות.",
           "bullets": [
-            "שחזוריות בסקריפט: במקום ללחוץ Import מחדש בכל פתיחה של RStudio, מעתיקים את שורות הקוד מתוך חלונית Code Preview שבתחתית חלון הייבוא ומדביקים בראש הסקריפט!",
+            "שלבי העבודה בחלון Import Text Data (readr): (1) לוחצים על Browse... ובוחרים את קובץ הנתונים במחשב; (2) בתצוגה המקדימה (Data Preview) מוודאים שכל עמודה זוהתה בסוג המתאים (מספרי, מחרוזת או תאריך — וניתן לשנות סוג עמודה בלחיצה על החץ לצד כותרתה); (3) באזור Import Options מגדירים את שם האובייקט ב-R בשדה Name, בודקים שמסומן First Row as Names (כאשר השורה הראשונה היא שמות עמודות), ובמידת הצורך מגדירים Skip כדי לדלג על שורות פתיחה מיותרות או משנים את התו המפריד (Delimiter).",
+            "שחזוריות בסקריפט: במקום ללחוץ Import מחדש בכל פתיחה של RStudio, מעתיקים את שורות הקוד מתוך חלונית Code Preview שבפינה התחתונה של חלון הייבוא ומדביקים בראש הסקריפט — ואז לוחצים Import (או מריצים ישירות מהסקריפט).",
             "שלוש השורות שנוצרות בחלונית הקוד הן: (1) library(readr), (2) df <- read_csv(\"...\"), ו-(3) View(df). בעת ההדבקה לסקריפט מומלץ להשמיט את השורה השלישית View() כדי שלא תיפתח לשונית צפייה בכל הרצה אוטומטית."
           ],
           "codeBlock": "# קוד ייבוא תקני המועתק מחלון Import Dataset (ללא View)\nlibrary(readr)\nclinic_data <- read_csv(\"clinic_survey.csv\")",
@@ -667,11 +668,6 @@
               "src": "data/courses/51033/assets/lesson-04/images/import.JPG",
               "alt": "תפריט File -> Import Dataset ב-RStudio לבחירת From Text (readr)",
               "caption": "גישה לכלי ייבוא הנתונים ב-RStudio: File -> Import Dataset -> From Text (readr)..."
-            },
-            {
-              "src": "data/courses/51033/assets/lesson-04/images/import_df.png",
-              "alt": "חלון תצוגה מקדימה של Import Text Data ב-RStudio עם אפשרויות Name, Skip ו-Code Preview",
-              "caption": "חלון הייבוא (readr): בחירת קובץ (Browse), התאמת Name/Skip/כותרות והעתקת שורות הקוד מחלונית Code Preview לסקריפט."
             }
           ]
         },

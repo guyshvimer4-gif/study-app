@@ -3,9 +3,18 @@
   "topics": [
     {
       "id": "t_r_vars_ops",
-      "title": "משתנים, אופרטורים ווקטורים בסיסיים",
-      "description": "השמה, אריתמטיקה ולוגיקה, יצירת וקטורים, אינדוקס, מחזוריות, NA ופקטורים.",
+      "title": "מבוא ל-RStudio, משתנים, השמה, וקטורים ופעולות בסיסיות",
+      "description": "היכרות עם סביבת RStudio וחבילות, משתנים, השמה (<-), אופרטורים אריתמטיים/לוגיים, וקטורים, מחרוזות וטיפוסים.",
       "sourceRefs": [
+        {
+          "lessonId": "lesson-01",
+          "unitIds": [
+            "u1",
+            "u2",
+            "u3"
+          ],
+          "questionCount": 31
+        },
         {
           "lessonId": "lesson-02",
           "unitIds": [
@@ -26,7 +35,7 @@
           "questionCount": 24
         }
       ],
-      "questionCount": 42,
+      "questionCount": 73,
       "formulaIds": [
         "f_51033_01",
         "f_51033_02",

@@ -21,6 +21,8 @@ import { renderFlashcardsView } from './flashcards.js';
 import { renderExamSimView } from './exam-sim.js';
 import { renderPastExamsView } from './past-exams.js';
 
+const APP_INFO_ICON_SVG = '<svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>';
+
 const cache = {
   catalog: null,
   courseIndex: {},
@@ -757,8 +759,8 @@ async function renderCourseLessonsView(courseId) {
   app.innerHTML = `
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות learnr מלאות (Lesson02–Lesson14) מתוך קובצי ה-Rmd המקוריים' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}.</p>
-      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">ℹ ${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
+      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות (שיעור מבוא ל-RStudio + יחידות learnr מ-Lesson02 עד Lesson14)' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}.</p>
+      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${APP_INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:1rem;">
         <div class="progress-label-row">
           <span>התקדמות כוללת בקורס: <strong>${totalCourseDone}/${totalCourseQ}</strong> שאלות ליבה הושלמו נכונה</span>
@@ -775,7 +777,7 @@ async function renderCourseLessonsView(courseId) {
     </section>
 
     <div class="section-heading">
-      <h2>${courseId === '51033' ? 'יחידות learnr (Lesson02 עד Lesson14)' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
+      <h2>${courseId === '51033' ? 'שיעור מבוא ל-RStudio ויחידות learnr (Lesson02 עד Lesson14)' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
       <span>כל יחידה נטענת בנפרד (טעינה עצלה) רק בעת פתיחתה</span>
     </div>
     <section class="lesson-list" id="lesson-list"></section>
@@ -801,7 +803,7 @@ async function renderCourseLessonsView(courseId) {
       ? `<p class="lesson-warning">⚠ ${formatRtlSafeHtml(l.verificationNotice)}</p>`
       : '';
     const gapsHtml = l.gaps && l.gaps.length > 0 && l.status === 'ready' && !isVerify
-      ? `<p class="lesson-warning">ℹ פערים שסומנו: ${formatRtlSafeHtml(l.gaps.join(' '))}</p>`
+      ? `<p class="lesson-warning">${APP_INFO_ICON_SVG}פערים שסומנו: ${formatRtlSafeHtml(l.gaps.join(' '))}</p>`
       : '';
     const practiceHtml = l.practiceFile
       ? ` · תרגול: ${formatFilenameHtml(l.practiceFile)}`
@@ -903,7 +905,7 @@ async function renderLessonView(courseId, lessonId) {
     const cb = document.createElement('div');
     cb.className = 'course-caveat-banner';
     cb.setAttribute('role', 'note');
-    cb.innerHTML = `ℹ ${formatRtlSafeHtml(caveatText)}`;
+    cb.innerHTML = `${APP_INFO_ICON_SVG}${formatRtlSafeHtml(caveatText)}`;
     app.appendChild(cb);
   }
 

@@ -514,7 +514,7 @@ function formatLine(line, opts) {
       raw = raw.slice(1);
       if (!raw) continue;
     }
-    const leadM = raw.match(/^([\s"״׳'«»]+)/);
+    const leadM = raw.match(/^([\s,;:—–·•"״׳'«»]+)/);
     const trailM = raw.match(/([\s.,;:!?…—–"״׳'«»]+)$/);
     let lead = leadM ? leadM[1] : '';
     let trail = trailM ? trailM[1] : '';

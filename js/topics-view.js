@@ -2,6 +2,8 @@ import { escapeHtml, formatRtlSafeHtml, formatMathFormulaHtml } from './bidi.js'
 import { loadLessonState, recordQuestionAttempt } from './storage.js';
 import { renderQuestionCard } from './questions.js';
 
+const INFO_ICON_SVG = '<svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>';
+
 function computeTopicProgress(courseId, topic, lessonMetaMap) {
   let total = 0;
   let done = 0;
@@ -59,7 +61,7 @@ export function renderTopicMapView(container, courseIndex, topicsData, helpers) 
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
       <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · מפת נושאים מלאה (${topics.length} נושאים) — לחצו על נושא לתרגול מיידי, או סמנו כמה נושאים יחד לתרגול משולב.</p>
-      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">ℹ ${formatRtlSafeHtml(courseIndex.courseCaveat, { courseId })}</div>` : ''}
+      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat, { courseId })}</div>` : ''}
       <div class="progress-bar-wrap" style="margin-block-end:0.6rem;">
         <div class="progress-label-row">
           <span>התקדמות כוללת בקורס: <strong>${totalCourseDone}/${totalCourseQ}</strong> שאלות ליבה הושלמו נכונה</span>
@@ -92,24 +94,6 @@ export function renderTopicMapView(container, courseIndex, topicsData, helpers) 
         ${courseIndex.readingKeyNote ? `<li>${formatRtlSafeHtml(courseIndex.readingKeyNote, { courseId })}</li>` : ''}
       </ul>
     </section>
-
-    ${Array.isArray(courseIndex.referenceMaterials) && courseIndex.referenceMaterials.length > 0 ? `
-      <section class="policy-card" aria-label="חומרי עיון נוספים בקורס">
-        <h3>📎 חומרי עיון נוספים בקורס (קישורים לקריאה בדרייב)</h3>
-        <p style="margin:0 0 0.65rem;font-size:0.86rem;color:var(--ink-secondary);">חומרי עיון רשמיים לעיון עצמי ישירות בדרייב. פתרונות רשמיים אינם נחשפים או מועתקים אל תוך שאלות התרגול והסימולציה באתר.</p>
-        <div class="formula-items-list">
-          ${courseIndex.referenceMaterials.map((rm) => `
-            <div class="formula-item-row">
-              <div class="formula-item-main">
-                <div class="formula-item-title">${formatRtlSafeHtml(rm.title, { courseId })}</div>
-                ${rm.description ? `<p class="formula-item-note">${formatRtlSafeHtml(rm.description, { courseId })}</p>` : ''}
-              </div>
-              ${rm.driveFileId ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(rm.driveFileId)}/view" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🔗 פתיחה בדרייב</a>` : ''}
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    ` : ''}
   `;
 
   const grid = container.querySelector('#topics-grid');
@@ -230,7 +214,7 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
     <section class="hero-banner">
       <h1>${escapeHtml(courseIndex.referenceTitle || `דף נוסחאות וכלים — ${courseIndex.name}`)}</h1>
       <p class="hero-lead">מכל נוסחה ניתן לעבור בלחיצה אחת ישירות לתרגול שאלות המיישמות אותה. כל הנוסחאות מבודדות ב־<span class="ltr-inline">LTR</span> ואינן נשברות באמצע שורה במובייל.</p>
-      ${courseIndex.varianceConventionNote ? `<div class="course-caveat-banner" role="note">ℹ ${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId })}</div>` : ''}
+      ${courseIndex.varianceConventionNote ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId })}</div>` : ''}
     </section>
     <div id="formula-sections-wrap"></div>
   `;
@@ -300,27 +284,6 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
       </div>
     `;
     wrap.appendChild(zSec);
-  }
-
-  if (Array.isArray(courseIndex.referenceMaterials) && courseIndex.referenceMaterials.length > 0) {
-    const rSec = document.createElement('section');
-    rSec.className = 'formula-section-card';
-    rSec.innerHTML = `
-      <h2>📎 חומרי עיון נוספים בקורס (קישורים בדרייב)</h2>
-      <p style="margin:0 0 0.7rem;font-size:0.86rem;color:var(--ink-secondary);">פתרונות רשמיים מוצגים כקישור עיון חיצוני בלבד ואינם נחשפים בשאלות התרגול באתר.</p>
-      <div class="formula-items-list">
-        ${courseIndex.referenceMaterials.map((rm) => `
-          <div class="formula-item-row">
-            <div class="formula-item-main">
-              <div class="formula-item-title">${formatRtlSafeHtml(rm.title, { courseId })}</div>
-              ${rm.description ? `<p class="formula-item-note">${formatRtlSafeHtml(rm.description, { courseId })}</p>` : ''}
-            </div>
-            ${rm.driveFileId ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(rm.driveFileId)}/view" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">🔗 פתיחה בדרייב</a>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    `;
-    wrap.appendChild(rSec);
   }
 }
 
