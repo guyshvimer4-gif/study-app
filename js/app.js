@@ -21,6 +21,7 @@ import { renderFlashcardsView } from './flashcards.js';
 import { renderExamSimView } from './exam-sim.js';
 import { renderPastExamsView } from './past-exams.js';
 import { renderCommandGuideView } from './command-guide.js';
+import { renderGlossaryView } from './glossary.js';
 
 const APP_INFO_ICON_SVG = '<svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>';
 
@@ -34,7 +35,8 @@ const cache = {
   flashcards: {},
   examSim: {},
   pastExams: {},
-  commandGuide: {}
+  commandGuide: {},
+  glossary: {}
 };
 
 let pendingConfirmAction = null;
@@ -181,6 +183,13 @@ async function getCommandGuideData(courseId) {
   return cache.commandGuide[courseId];
 }
 
+async function getGlossaryData(courseId) {
+  if (!cache.glossary[courseId]) {
+    cache.glossary[courseId] = await fetchOptionalJson(`data/courses/${courseId}/glossary.json`, null);
+  }
+  return cache.glossary[courseId];
+}
+
 // Persistent Top Bars: Courses Bar + Study Sub-Bar (NO sidebar anywhere!)
 async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig = null) {
   const catalog = await getCatalog();
@@ -215,6 +224,7 @@ async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig
     { id: 'topics', href: `#/course/${cidEnc}`, label: '🗺 מפת נושאים' },
     { id: 'formulas', href: `#/course/${cidEnc}/formulas`, label: '📐 דף נוסחאות' },
     ...(COMMAND_GUIDE_COURSES.has(activeCourseId) ? [{ id: 'command-guide', href: `#/course/${cidEnc}/command-guide`, label: '📖 מדריך פקודות' }] : []),
+    { id: 'glossary', href: `#/course/${cidEnc}/glossary`, label: '📕 מילון מושגים' },
     { id: 'flashcards', href: `#/course/${cidEnc}/flashcards`, label: '🃏 כרטיסיות שינון' },
     { id: 'exam-sim', href: `#/course/${cidEnc}/exam-sim`, label: '📝 סימולציית מבחן' },
     { id: 'past-exams', href: `#/course/${cidEnc}/past-exams`, label: '📂 מבחני עבר' },
@@ -702,11 +712,12 @@ async function renderCourseFlashcardsPage(courseId, queryParams) {
     { label: courseIndex.name, href: `#/course/${courseId}` },
     { label: 'כרטיסיות שינון' }
   ]);
-  const [topicsData, flashcardsData] = await Promise.all([
+  const [topicsData, flashcardsData, glossaryData] = await Promise.all([
     getTopicsData(courseId),
-    getFlashcardsData(courseId)
+    getFlashcardsData(courseId),
+    getGlossaryData(courseId)
   ]);
-  renderFlashcardsView(document.getElementById('app'), courseIndex, topicsData, flashcardsData, queryParams, { askConfirm });
+  renderFlashcardsView(document.getElementById('app'), courseIndex, topicsData, flashcardsData, queryParams, { askConfirm }, glossaryData);
 }
 
 async function renderCourseExamSimPage(courseId) {
@@ -764,6 +775,23 @@ async function renderCourseCommandGuidePage(courseId, queryParams) {
   ]);
   const guideData = await getCommandGuideData(courseId);
   renderCommandGuideView(document.getElementById('app'), courseIndex, guideData, queryParams);
+}
+
+async function renderCourseGlossaryPage(courseId) {
+  currentCourseId = courseId;
+  currentLessonContext = null;
+  setRenderCourseContext(courseId);
+  const resolved = await resolveCourse(courseId);
+  if (!resolved) return;
+  const { courseIndex } = resolved;
+  await renderTopBars(courseId, 'glossary');
+  setBreadcrumbs([
+    { label: 'בחירת קורס', href: '#/' },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
+    { label: 'מילון מושגים' }
+  ]);
+  const glossaryData = await getGlossaryData(courseId);
+  renderGlossaryView(document.getElementById('app'), courseIndex, glossaryData);
 }
 
 async function renderCourseLessonsView(courseId) {
@@ -1295,6 +1323,8 @@ async function router() {
       await renderCoursePastExamsPage(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'command-guide') {
       await renderCourseCommandGuidePage(parts[1], queryParams);
+    } else if (parts[0] === 'course' && parts[2] === 'glossary') {
+      await renderCourseGlossaryPage(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'lessons') {
       await renderCourseLessonsView(parts[1]);
     } else if (parts[0] === 'course' && parts[2] === 'lesson' && parts.length === 4) {

@@ -3857,3 +3857,192 @@ code {
     margin-block-end: 0.2rem;
   }
 }
+
+/* ==========================================================================
+   Glossary Tab (מילון מושגים — RTL tables with contained mobile scrolling)
+   ========================================================================== */
+.glossary-sections-wrap {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.glossary-section-card {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.glossary-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.glossary-scroll-hint {
+  display: none;
+  margin: 0.35rem 0 0.2rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+  direction: rtl;
+  text-align: right;
+}
+
+.glossary-table-wrap {
+  direction: rtl;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  margin-block: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  box-sizing: border-box;
+}
+
+.glossary-table {
+  inline-size: 100%;
+  min-inline-size: 520px;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  direction: rtl;
+  text-align: right;
+}
+
+.glossary-table-3col {
+  min-inline-size: 640px;
+}
+
+.glossary-table thead th {
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: right;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1.5px solid var(--border-strong);
+  border-inline-end: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.glossary-table thead th:last-child {
+  border-inline-end: none;
+}
+
+.glossary-table tbody td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+
+.glossary-table tbody td:last-child {
+  border-inline-end: none;
+}
+
+.glossary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.glossary-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--bg-subtle) 42%, transparent);
+}
+
+.glossary-table-2col .gl-cell-term {
+  inline-size: 30%;
+  min-inline-size: 165px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.glossary-table-3col .gl-cell-term {
+  inline-size: 20%;
+  min-inline-size: 135px;
+  font-weight: 700;
+}
+
+.glossary-table-3col .gl-cell-subterm {
+  inline-size: 22%;
+  min-inline-size: 145px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.gl-cell-explain {
+  color: var(--ink);
+}
+
+.gl-row-note td.gl-cell-banner {
+  background: var(--bg-accent-soft);
+  font-weight: 700;
+  color: var(--primary);
+  text-align: right;
+}
+
+.glossary-hl {
+  background: #fef08a;
+  color: #1e293b;
+  padding: 0.04rem 0.2rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .glossary-hl {
+  background: #ca8a04;
+  color: #0f172a;
+}
+
+.glossary-image-wrap {
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+.glossary-image-wrap img {
+  max-inline-size: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.glossary-empty-note {
+  margin: 0.35rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.fc-source-switch {
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .glossary-scroll-hint {
+    display: block;
+  }
+
+  .glossary-section-card {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .glossary-table {
+    font-size: 0.86rem;
+  }
+
+  .glossary-table thead th,
+  .glossary-table tbody td {
+    padding: 0.5rem 0.6rem;
+  }
+}

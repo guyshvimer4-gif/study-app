@@ -1,0 +1,1749 @@
+{
+  "courseId": "51033",
+  "title": "מילון מושגים – תכנות ויישום R במחקר בפסיכולוגיה (51033)",
+  "subtitle": "מושגי הקורס לפי סדר השיעורים, מעודכן עד שיעור 14 (גורם בייס)",
+  "introNotes": [
+    "המילון נבנה מתרגולי הקורס (learnr) וממדריך הפקודות. הוא מסביר מושגים ופונקציות מרכזיות; רשימת הפונקציות המלאה לפי יחידה נמצאת במדריך הפקודות."
+  ],
+  "downloadPath": "data/courses/51033/downloads/glossary-51033.docx",
+  "downloadFilename": "מילון מושגים - תכנות ויישום R במחקר בפסיכולוגיה (51033).docx",
+  "chapterCount": 11,
+  "tableCount": 11,
+  "termCount": 89,
+  "rowCount": 89,
+  "chapters": [
+    {
+      "id": "ch_01",
+      "title": "1. משתנים וסביבת העבודה (שיעור 2)",
+      "termCount": 12,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_001",
+              "cells": [
+                {
+                  "text": "R (R)",
+                  "colspan": 1
+                },
+                {
+                  "text": "שפת תכנות לניתוח נתונים וסטטיסטיקה. כל העבודה בקורס נעשית בה, דרך תרגילים אינטראקטיביים (learnr).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "R (R)",
+              "subTerm": "",
+              "explanation": "שפת תכנות לניתוח נתונים וסטטיסטיקה. כל העבודה בקורס נעשית בה, דרך תרגילים אינטראקטיביים (learnr)."
+            },
+            {
+              "id": "gl_51033_002",
+              "cells": [
+                {
+                  "text": "סקריפט (Script)",
+                  "colspan": 1
+                },
+                {
+                  "text": "קובץ של פקודות R שנשמר וניתן להריץ שוב. העבודה בקורס מתבצעת בסקריפטים ובמחברת R.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "סקריפט (Script)",
+              "subTerm": "",
+              "explanation": "קובץ של פקודות R שנשמר וניתן להריץ שוב. העבודה בקורס מתבצעת בסקריפטים ובמחברת R."
+            },
+            {
+              "id": "gl_51033_003",
+              "cells": [
+                {
+                  "text": "השמה (Assignment, <-)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ב-R משתמשים בחץ ‎<- כדי לתת שם לערך, למשל x <- 5. הסימן = עובד גם הוא אבל פחות מקובל.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "השמה (Assignment, <-)",
+              "subTerm": "",
+              "explanation": "ב-R משתמשים בחץ ‎<- כדי לתת שם לערך, למשל x <- 5. הסימן = עובד גם הוא אבל פחות מקובל."
+            },
+            {
+              "id": "gl_51033_004",
+              "cells": [
+                {
+                  "text": "משתנה (Variable)",
+                  "colspan": 1
+                },
+                {
+                  "text": "שם שמאחסן ערך או אוסף ערכים. ב-R אין צורך להצהיר על טיפוס מראש.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "משתנה (Variable)",
+              "subTerm": "",
+              "explanation": "שם שמאחסן ערך או אוסף ערכים. ב-R אין צורך להצהיר על טיפוס מראש."
+            },
+            {
+              "id": "gl_51033_005",
+              "cells": [
+                {
+                  "text": "וקטור (Vector)",
+                  "colspan": 1
+                },
+                {
+                  "text": "המבנה הבסיסי ב-R: סדרה של ערכים מאותו טיפוס. כמעט כל עמודה במסגרת נתונים היא וקטור.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "וקטור (Vector)",
+              "subTerm": "",
+              "explanation": "המבנה הבסיסי ב-R: סדרה של ערכים מאותו טיפוס. כמעט כל עמודה במסגרת נתונים היא וקטור."
+            },
+            {
+              "id": "gl_51033_006",
+              "cells": [
+                {
+                  "text": "c() (Combine)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הפונקציה שמאגדת ערכים לוקטור, למשל c(1,2,3) או c('a','b').",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "c() (Combine)",
+              "subTerm": "",
+              "explanation": "הפונקציה שמאגדת ערכים לוקטור, למשל c(1,2,3) או c('a','b')."
+            },
+            {
+              "id": "gl_51033_007",
+              "cells": [
+                {
+                  "text": "טיפוסים (Types)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הטיפוסים המרכזיים: numeric (מספר), character (טקסט) ו-logical (TRUE/FALSE). ערבוב טיפוסים בוקטור יאלץ המרה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "טיפוסים (Types)",
+              "subTerm": "",
+              "explanation": "הטיפוסים המרכזיים: numeric (מספר), character (טקסט) ו-logical (TRUE/FALSE). ערבוב טיפוסים בוקטור יאלץ המרה."
+            },
+            {
+              "id": "gl_51033_008",
+              "cells": [
+                {
+                  "text": "NA (Missing value)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הסימון לערך חסר. כל חישוב שמערב NA יחזיר NA אלא אם מציינים na.rm=TRUE או מסננים את החסרים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "NA (Missing value)",
+              "subTerm": "",
+              "explanation": "הסימון לערך חסר. כל חישוב שמערב NA יחזיר NA אלא אם מציינים na.rm=TRUE או מסננים את החסרים."
+            },
+            {
+              "id": "gl_51033_009",
+              "cells": [
+                {
+                  "text": "NULL (NULL)",
+                  "colspan": 1
+                },
+                {
+                  "text": "אובייקט ריק, שונה מ-NA. NA הוא ערך חסר בתוך וקטור, ו-NULL הוא היעדר אובייקט.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "NULL (NULL)",
+              "subTerm": "",
+              "explanation": "אובייקט ריק, שונה מ-NA. NA הוא ערך חסר בתוך וקטור, ו-NULL הוא היעדר אובייקט."
+            },
+            {
+              "id": "gl_51033_010",
+              "cells": [
+                {
+                  "text": "פונקציה (Function)",
+                  "colspan": 1
+                },
+                {
+                  "text": "קוד שמופעל בשם ומקבל ארגומנטים בסוגריים, למשל mean(x) או sd(x).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "פונקציה (Function)",
+              "subTerm": "",
+              "explanation": "קוד שמופעל בשם ומקבל ארגומנטים בסוגריים, למשל mean(x) או sd(x)."
+            },
+            {
+              "id": "gl_51033_011",
+              "cells": [
+                {
+                  "text": "ארגומנט (Argument)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הערך שמועבר לפונקציה. אפשר להעביר לפי מקום או לפי שם, למשל mean(x, na.rm=TRUE).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ארגומנט (Argument)",
+              "subTerm": "",
+              "explanation": "הערך שמועבר לפונקציה. אפשר להעביר לפי מקום או לפי שם, למשל mean(x, na.rm=TRUE)."
+            },
+            {
+              "id": "gl_51033_012",
+              "cells": [
+                {
+                  "text": "length() (Length)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחזירה את מספר האיברים בוקטור או במסגרת נתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "length() (Length)",
+              "subTerm": "",
+              "explanation": "מחזירה את מספר האיברים בוקטור או במסגרת נתונים."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_02",
+      "title": "2. וקטורים ופונקציות בסיסיות (שיעור 3)",
+      "termCount": 9,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_013",
+              "cells": [
+                {
+                  "text": "seq() (Sequence)",
+                  "colspan": 1
+                },
+                {
+                  "text": "יוצרת סדרה סדירה של מספרים, למשל seq(1,10) או seq(0,1,by=0.1).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "seq() (Sequence)",
+              "subTerm": "",
+              "explanation": "יוצרת סדרה סדירה של מספרים, למשל seq(1,10) או seq(0,1,by=0.1)."
+            },
+            {
+              "id": "gl_51033_014",
+              "cells": [
+                {
+                  "text": "rep() (Repeat)",
+                  "colspan": 1
+                },
+                {
+                  "text": "חוזרת על ערך מספר פעמים, למשל rep(0,5) נותן חמישה אפסים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "rep() (Repeat)",
+              "subTerm": "",
+              "explanation": "חוזרת על ערך מספר פעמים, למשל rep(0,5) נותן חמישה אפסים."
+            },
+            {
+              "id": "gl_51033_015",
+              "cells": [
+                {
+                  "text": "אינדוקס (Indexing, [ ])",
+                  "colspan": 1
+                },
+                {
+                  "text": "גישה לאיברים לפי מקום: x[1] הוא הראשון, x[c(1,3)] הראשון והשלישי, ו-x[-1] כל האיברים חוץ מהראשון.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "אינדוקס (Indexing, [ ])",
+              "subTerm": "",
+              "explanation": "גישה לאיברים לפי מקום: x[1] הוא הראשון, x[c(1,3)] הראשון והשלישי, ו-x[-1] כל האיברים חוץ מהראשון."
+            },
+            {
+              "id": "gl_51033_016",
+              "cells": [
+                {
+                  "text": "סינון לוגי (Logical subsetting)",
+                  "colspan": 1
+                },
+                {
+                  "text": "בחירת איברים לפי תנאי, למשל x[x>10]. התנאי מחזיר וקטור של TRUE/FALSE שמסמן אילו איברים נבחרים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "סינון לוגי (Logical subsetting)",
+              "subTerm": "",
+              "explanation": "בחירת איברים לפי תנאי, למשל x[x>10]. התנאי מחזיר וקטור של TRUE/FALSE שמסמן אילו איברים נבחרים."
+            },
+            {
+              "id": "gl_51033_017",
+              "cells": [
+                {
+                  "text": "פונקציות סיכום (Summary functions)",
+                  "colspan": 1
+                },
+                {
+                  "text": "mean, median, sum, min, max ו-sd מחשבות מדד על וקטור שלם בפקודה אחת.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "פונקציות סיכום (Summary functions)",
+              "subTerm": "",
+              "explanation": "mean, median, sum, min, max ו-sd מחשבות מדד על וקטור שלם בפקודה אחת."
+            },
+            {
+              "id": "gl_51033_018",
+              "cells": [
+                {
+                  "text": "וקטוריזציה (Vectorization)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ב-R פעולה על וקטור מופעלת על כל איבריו בבת אחת, בלי לכתוב לולאה. זה מה שהופך את הקוד לקצר ומהיר.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "וקטוריזציה (Vectorization)",
+              "subTerm": "",
+              "explanation": "ב-R פעולה על וקטור מופעלת על כל איבריו בבת אחת, בלי לכתוב לולאה. זה מה שהופך את הקוד לקצר ומהיר."
+            },
+            {
+              "id": "gl_51033_019",
+              "cells": [
+                {
+                  "text": "paste0() (Concatenate strings)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחברת מחרוזות ומספרים לטקסט אחד, שימושית לבניית שמות ותוויות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "paste0() (Concatenate strings)",
+              "subTerm": "",
+              "explanation": "מחברת מחרוזות ומספרים לטקסט אחד, שימושית לבניית שמות ותוויות."
+            },
+            {
+              "id": "gl_51033_020",
+              "cells": [
+                {
+                  "text": "גורם (Factor)",
+                  "colspan": 1
+                },
+                {
+                  "text": "טיפוס למשתנה קטגוריאלי. הוא שומר את הקטגוריות ב-levels, ולכן חשוב לסדר שלהן כשמציגים גרף או מריצים מודל.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "גורם (Factor)",
+              "subTerm": "",
+              "explanation": "טיפוס למשתנה קטגוריאלי. הוא שומר את הקטגוריות ב-levels, ולכן חשוב לסדר שלהן כשמציגים גרף או מריצים מודל."
+            },
+            {
+              "id": "gl_51033_021",
+              "cells": [
+                {
+                  "text": "levels (Levels)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הקטגוריות של משתנה גורם. הסדר שלהן קובע את סדר ההשוואה במודלים ובגרפים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "levels (Levels)",
+              "subTerm": "",
+              "explanation": "הקטגוריות של משתנה גורם. הסדר שלהן קובע את סדר ההשוואה במודלים ובגרפים."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_03",
+      "title": "3. מסגרות נתונים (שיעור 4)",
+      "termCount": 11,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_022",
+              "cells": [
+                {
+                  "text": "מסגרת נתונים (Data frame)",
+                  "colspan": 1
+                },
+                {
+                  "text": "המבנה המרכזי לנתונים: טבלה שבה כל עמודה היא וקטור וכל שורה היא תצפית.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "מסגרת נתונים (Data frame)",
+              "subTerm": "",
+              "explanation": "המבנה המרכזי לנתונים: טבלה שבה כל עמודה היא וקטור וכל שורה היא תצפית."
+            },
+            {
+              "id": "gl_51033_023",
+              "cells": [
+                {
+                  "text": "עמודה ושורה (Column, row)",
+                  "colspan": 1
+                },
+                {
+                  "text": "עמודה היא משתנה, שורה היא תצפית אחת. בדיוק כמו בגיליון אלקטרוני.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "עמודה ושורה (Column, row)",
+              "subTerm": "",
+              "explanation": "עמודה היא משתנה, שורה היא תצפית אחת. בדיוק כמו בגיליון אלקטרוני."
+            },
+            {
+              "id": "gl_51033_024",
+              "cells": [
+                {
+                  "text": "$ (Dollar sign)",
+                  "colspan": 1
+                },
+                {
+                  "text": "גישה לעמודה במסגרת נתונים: df$score מחזיר את העמודה score כווקטור.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "$ (Dollar sign)",
+              "subTerm": "",
+              "explanation": "גישה לעמודה במסגרת נתונים: df$score מחזיר את העמודה score כווקטור."
+            },
+            {
+              "id": "gl_51033_025",
+              "cells": [
+                {
+                  "text": "data.frame() (Create a data frame)",
+                  "colspan": 1
+                },
+                {
+                  "text": "בונה מסגרת נתונים מעמודות קיימות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "data.frame() (Create a data frame)",
+              "subTerm": "",
+              "explanation": "בונה מסגרת נתונים מעמודות קיימות."
+            },
+            {
+              "id": "gl_51033_026",
+              "cells": [
+                {
+                  "text": "read.csv() (Read a file)",
+                  "colspan": 1
+                },
+                {
+                  "text": "קוראת קובץ CSV לתוך מסגרת נתונים. זו הדרך שבה מכניסים נתונים אמיתיים לניתוח.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "read.csv() (Read a file)",
+              "subTerm": "",
+              "explanation": "קוראת קובץ CSV לתוך מסגרת נתונים. זו הדרך שבה מכניסים נתונים אמיתיים לניתוח."
+            },
+            {
+              "id": "gl_51033_027",
+              "cells": [
+                {
+                  "text": "nrow() ו-ncol() (Dimensions)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מספר השורות ומספר העמודות במסגרת הנתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "nrow() ו-ncol() (Dimensions)",
+              "subTerm": "",
+              "explanation": "מספר השורות ומספר העמודות במסגרת הנתונים."
+            },
+            {
+              "id": "gl_51033_028",
+              "cells": [
+                {
+                  "text": "head() (Head)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מציגה את השורות הראשונות של מסגרת הנתונים, לבדיקה מהירה שהנתונים נטענו נכון.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "head() (Head)",
+              "subTerm": "",
+              "explanation": "מציגה את השורות הראשונות של מסגרת הנתונים, לבדיקה מהירה שהנתונים נטענו נכון."
+            },
+            {
+              "id": "gl_51033_029",
+              "cells": [
+                {
+                  "text": "names() (Names)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחזירה את שמות העמודות. שינוי שמות מתבצע ב-rename.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "names() (Names)",
+              "subTerm": "",
+              "explanation": "מחזירה את שמות העמודות. שינוי שמות מתבצע ב-rename."
+            },
+            {
+              "id": "gl_51033_030",
+              "cells": [
+                {
+                  "text": "summary() (Summary)",
+                  "colspan": 1
+                },
+                {
+                  "text": "נותנת תקציר של כל עמודה: מינימום, רבעונים, חציון, ממוצע ומקסימום.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "summary() (Summary)",
+              "subTerm": "",
+              "explanation": "נותנת תקציר של כל עמודה: מינימום, רבעונים, חציון, ממוצע ומקסימום."
+            },
+            {
+              "id": "gl_51033_031",
+              "cells": [
+                {
+                  "text": "str() (Structure)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מציגה את מבנה האובייקט: הטיפוס שלו, מספר התצפיות והעמודות ומה כל עמודה מכילה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "str() (Structure)",
+              "subTerm": "",
+              "explanation": "מציגה את מבנה האובייקט: הטיפוס שלו, מספר התצפיות והעמודות ומה כל עמודה מכילה."
+            },
+            {
+              "id": "gl_51033_032",
+              "cells": [
+                {
+                  "text": "ifelse() (Conditional values)",
+                  "colspan": 1
+                },
+                {
+                  "text": "יוצרת עמודה חדשה לפי תנאי: ifelse(condition, value_if_true, value_if_false).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ifelse() (Conditional values)",
+              "subTerm": "",
+              "explanation": "יוצרת עמודה חדשה לפי תנאי: ifelse(condition, value_if_true, value_if_false)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_04",
+      "title": "4. עיבוד נתונים עם dplyr ו-tidyr (שיעור 5)",
+      "termCount": 15,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_033",
+              "cells": [
+                {
+                  "text": "dplyr (dplyr)",
+                  "colspan": 1
+                },
+                {
+                  "text": "חבילה לעיבוד נתונים בפעולות פשוטות ואחת אחרי השנייה: סינון, בחירת עמודות, יצירת עמודות, קיבוץ וסיכום.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "dplyr (dplyr)",
+              "subTerm": "",
+              "explanation": "חבילה לעיבוד נתונים בפעולות פשוטות ואחת אחרי השנייה: סינון, בחירת עמודות, יצירת עמודות, קיבוץ וסיכום."
+            },
+            {
+              "id": "gl_51033_034",
+              "cells": [
+                {
+                  "text": "filter() (Filter rows)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מסננת שורות לפי תנאי, למשל filter(df, age > 30).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "filter() (Filter rows)",
+              "subTerm": "",
+              "explanation": "מסננת שורות לפי תנאי, למשל filter(df, age > 30)."
+            },
+            {
+              "id": "gl_51033_035",
+              "cells": [
+                {
+                  "text": "select() (Select columns)",
+                  "colspan": 1
+                },
+                {
+                  "text": "בוחרת עמודות לפי שם, ויש לה עזרים כמו starts_with או ends_with.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "select() (Select columns)",
+              "subTerm": "",
+              "explanation": "בוחרת עמודות לפי שם, ויש לה עזרים כמו starts_with או ends_with."
+            },
+            {
+              "id": "gl_51033_036",
+              "cells": [
+                {
+                  "text": "mutate() (Create columns)",
+                  "colspan": 1
+                },
+                {
+                  "text": "יוצרת עמודה חדשה או משנה קיימת, למשל mutate(df, bmi = weight/height^2).",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "mutate() (Create columns)",
+              "subTerm": "",
+              "explanation": "יוצרת עמודה חדשה או משנה קיימת, למשל mutate(df, bmi = weight/height^2)."
+            },
+            {
+              "id": "gl_51033_037",
+              "cells": [
+                {
+                  "text": "arrange() (Sort rows)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ממיינת שורות לפי עמודה, ו-desc() הופך את הסדר.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "arrange() (Sort rows)",
+              "subTerm": "",
+              "explanation": "ממיינת שורות לפי עמודה, ו-desc() הופך את הסדר."
+            },
+            {
+              "id": "gl_51033_038",
+              "cells": [
+                {
+                  "text": "group_by() (Group)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחלקת את הנתונים לקבוצות לפי משתנה, וכל פעולה אחריה תתבצע בנפרד בכל קבוצה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "group_by() (Group)",
+              "subTerm": "",
+              "explanation": "מחלקת את הנתונים לקבוצות לפי משתנה, וכל פעולה אחריה תתבצע בנפרד בכל קבוצה."
+            },
+            {
+              "id": "gl_51033_039",
+              "cells": [
+                {
+                  "text": "summarise() (Summarise)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחשבת מדד סיכום לכל קבוצה, למשל ממוצע וסטיית תקן.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "summarise() (Summarise)",
+              "subTerm": "",
+              "explanation": "מחשבת מדד סיכום לכל קבוצה, למשל ממוצע וסטיית תקן."
+            },
+            {
+              "id": "gl_51033_040",
+              "cells": [
+                {
+                  "text": "צינור (Pipe, %>%)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מעביר את התוצאה של פקודה אחת לקלט של הפקודה הבאה. כך קוראים רצף עיבוד מלמעלה למטה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "צינור (Pipe, %>%)",
+              "subTerm": "",
+              "explanation": "מעביר את התוצאה של פקודה אחת לקלט של הפקודה הבאה. כך קוראים רצף עיבוד מלמעלה למטה."
+            },
+            {
+              "id": "gl_51033_041",
+              "cells": [
+                {
+                  "text": "tidyr (tidyr)",
+                  "colspan": 1
+                },
+                {
+                  "text": "חבילה לסידור מבנה הנתונים: הפיכת נתונים רחבים לארוכים ולהפך.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "tidyr (tidyr)",
+              "subTerm": "",
+              "explanation": "חבילה לסידור מבנה הנתונים: הפיכת נתונים רחבים לארוכים ולהפך."
+            },
+            {
+              "id": "gl_51033_042",
+              "cells": [
+                {
+                  "text": "pivot_longer() (Wide to long)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הופכת עמודות רבות לשורות, למשל כשכל עמודה היא מדידה בזמן אחר.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "pivot_longer() (Wide to long)",
+              "subTerm": "",
+              "explanation": "הופכת עמודות רבות לשורות, למשל כשכל עמודה היא מדידה בזמן אחר."
+            },
+            {
+              "id": "gl_51033_043",
+              "cells": [
+                {
+                  "text": "pivot_wider() (Long to wide)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הפעולה ההפוכה: מפזרת שורות לעמודות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "pivot_wider() (Long to wide)",
+              "subTerm": "",
+              "explanation": "הפעולה ההפוכה: מפזרת שורות לעמודות."
+            },
+            {
+              "id": "gl_51033_044",
+              "cells": [
+                {
+                  "text": "rename() (Rename)",
+                  "colspan": 1
+                },
+                {
+                  "text": "משנה שמות עמודות בלי לגעת בנתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "rename() (Rename)",
+              "subTerm": "",
+              "explanation": "משנה שמות עמודות בלי לגעת בנתונים."
+            },
+            {
+              "id": "gl_51033_045",
+              "cells": [
+                {
+                  "text": "is.na() (Is missing)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מזהה ערכים חסרים, ולכן משמשת לסינון או לספירה שלהם.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "is.na() (Is missing)",
+              "subTerm": "",
+              "explanation": "מזהה ערכים חסרים, ולכן משמשת לסינון או לספירה שלהם."
+            },
+            {
+              "id": "gl_51033_046",
+              "cells": [
+                {
+                  "text": "unique() (Unique values)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחזירה את הערכים השונים בוקטור, בלי כפילויות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "unique() (Unique values)",
+              "subTerm": "",
+              "explanation": "מחזירה את הערכים השונים בוקטור, בלי כפילויות."
+            },
+            {
+              "id": "gl_51033_047",
+              "cells": [
+                {
+                  "text": "across() (Across columns)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחילה פעולה על כמה עמודות בבת אחת, למשל חישוב ממוצע לכל עמודות המדידה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "across() (Across columns)",
+              "subTerm": "",
+              "explanation": "מחילה פעולה על כמה עמודות בבת אחת, למשל חישוב ממוצע לכל עמודות המדידה."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_05",
+      "title": "5. גרפים עם ggplot2 (שיעור 6)",
+      "termCount": 10,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_048",
+              "cells": [
+                {
+                  "text": "ggplot2 (ggplot2)",
+                  "colspan": 1
+                },
+                {
+                  "text": "חבילת גרפים שבנויה בשכבות: נתונים, מיפוי אסתטי וסוג גרף. כל שכבה מתווספת עם +.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ggplot2 (ggplot2)",
+              "subTerm": "",
+              "explanation": "חבילת גרפים שבנויה בשכבות: נתונים, מיפוי אסתטי וסוג גרף. כל שכבה מתווספת עם +."
+            },
+            {
+              "id": "gl_51033_049",
+              "cells": [
+                {
+                  "text": "ggplot() (ggplot)",
+                  "colspan": 1
+                },
+                {
+                  "text": "פותחת גרף ומגדירה את הנתונים. שאר השכבות מתווספות אליה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ggplot() (ggplot)",
+              "subTerm": "",
+              "explanation": "פותחת גרף ומגדירה את הנתונים. שאר השכבות מתווספות אליה."
+            },
+            {
+              "id": "gl_51033_050",
+              "cells": [
+                {
+                  "text": "aes() (Aesthetic mapping)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ממפה משתנים לערוצים חזותיים: ציר x, ציר y, צבע, גודל וצורה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "aes() (Aesthetic mapping)",
+              "subTerm": "",
+              "explanation": "ממפה משתנים לערוצים חזותיים: ציר x, ציר y, צבע, גודל וצורה."
+            },
+            {
+              "id": "gl_51033_051",
+              "cells": [
+                {
+                  "text": "geom_point() (Scatter plot)",
+                  "colspan": 1
+                },
+                {
+                  "text": "גרף פיזור של שתי מדידות זו מול זו.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "geom_point() (Scatter plot)",
+              "subTerm": "",
+              "explanation": "גרף פיזור של שתי מדידות זו מול זו."
+            },
+            {
+              "id": "gl_51033_052",
+              "cells": [
+                {
+                  "text": "geom_histogram() (Histogram)",
+                  "colspan": 1
+                },
+                {
+                  "text": "היסטוגרמה של משתנה רציף אחד, עם bins שקובע את מספר המחלקות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "geom_histogram() (Histogram)",
+              "subTerm": "",
+              "explanation": "היסטוגרמה של משתנה רציף אחד, עם bins שקובע את מספר המחלקות."
+            },
+            {
+              "id": "gl_51033_053",
+              "cells": [
+                {
+                  "text": "geom_boxplot() (Box plot)",
+                  "colspan": 1
+                },
+                {
+                  "text": "תרשים קופסה שמשווה התפלגות בין קבוצות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "geom_boxplot() (Box plot)",
+              "subTerm": "",
+              "explanation": "תרשים קופסה שמשווה התפלגות בין קבוצות."
+            },
+            {
+              "id": "gl_51033_054",
+              "cells": [
+                {
+                  "text": "geom_bar() (Bar chart)",
+                  "colspan": 1
+                },
+                {
+                  "text": "גרף עמודות לספירת קטגוריות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "geom_bar() (Bar chart)",
+              "subTerm": "",
+              "explanation": "גרף עמודות לספירת קטגוריות."
+            },
+            {
+              "id": "gl_51033_055",
+              "cells": [
+                {
+                  "text": "facet_wrap() (Facets)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מפצל גרף אחד לתת-גרפים לפי קטגוריה, כדי להשוות קבוצות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "facet_wrap() (Facets)",
+              "subTerm": "",
+              "explanation": "מפצל גרף אחד לתת-גרפים לפי קטגוריה, כדי להשוות קבוצות."
+            },
+            {
+              "id": "gl_51033_056",
+              "cells": [
+                {
+                  "text": "labs() ו-theme() (Labels, theme)",
+                  "colspan": 1
+                },
+                {
+                  "text": "labs קובעת כותרות ותוויות צירים, ו-theme משנה את המראה. גרף טוב הוא גרף קריא.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "labs() ו-theme() (Labels, theme)",
+              "subTerm": "",
+              "explanation": "labs קובעת כותרות ותוויות צירים, ו-theme משנה את המראה. גרף טוב הוא גרף קריא."
+            },
+            {
+              "id": "gl_51033_057",
+              "cells": [
+                {
+                  "text": "apply ו-sapply (Apply family)",
+                  "colspan": 1
+                },
+                {
+                  "text": "החלת פונקציה על איברי אוסף: sapply מחזירה וקטור, apply פועלת על שורות או עמודות של מטריצה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "apply ו-sapply (Apply family)",
+              "subTerm": "",
+              "explanation": "החלת פונקציה על איברי אוסף: sapply מחזירה וקטור, apply פועלת על שורות או עמודות של מטריצה."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_06",
+      "title": "6. לולאות וקוד יעיל (שיעורים 7–9)",
+      "termCount": 7,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_058",
+              "cells": [
+                {
+                  "text": "לולאת for (For loop)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מריצה בלוק קוד מספר ידוע של פעמים, למשל על פני איברי וקטור או טווח.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "לולאת for (For loop)",
+              "subTerm": "",
+              "explanation": "מריצה בלוק קוד מספר ידוע של פעמים, למשל על פני איברי וקטור או טווח."
+            },
+            {
+              "id": "gl_51033_059",
+              "cells": [
+                {
+                  "text": "לולאת while (While loop)",
+                  "colspan": 1
+                },
+                {
+                  "text": "רצה כל עוד תנאי מתקיים. מסוכנת יותר מ-for כי קל לשכוח לעדכן את התנאי.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "לולאת while (While loop)",
+              "subTerm": "",
+              "explanation": "רצה כל עוד תנאי מתקיים. מסוכנת יותר מ-for כי קל לשכוח לעדכן את התנאי."
+            },
+            {
+              "id": "gl_51033_060",
+              "cells": [
+                {
+                  "text": "if (Condition)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ביצוע קוד רק אם תנאי מתקיים. ב-R אפשר גם else if ו-else.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "if (Condition)",
+              "subTerm": "",
+              "explanation": "ביצוע קוד רק אם תנאי מתקיים. ב-R אפשר גם else if ו-else."
+            },
+            {
+              "id": "gl_51033_061",
+              "cells": [
+                {
+                  "text": "וקטוריזציה מול לולאה (Vectorization vs loops)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ברוב המקרים עדיף לכתוב פעולה וקטורית או להשתמש ב-apply, כי היא קצרה, קריאה ומהירה יותר מלולאה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "וקטוריזציה מול לולאה (Vectorization vs loops)",
+              "subTerm": "",
+              "explanation": "ברוב המקרים עדיף לכתוב פעולה וקטורית או להשתמש ב-apply, כי היא קצרה, קריאה ומהירה יותר מלולאה."
+            },
+            {
+              "id": "gl_51033_062",
+              "cells": [
+                {
+                  "text": "set.seed() (Seed)",
+                  "colspan": 1
+                },
+                {
+                  "text": "קובעת את נקודת ההתחלה של המחולל האקראי, כך שאותה סימולציה תיתן בדיוק אותה תוצאה בכל הרצה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "set.seed() (Seed)",
+              "subTerm": "",
+              "explanation": "קובעת את נקודת ההתחלה של המחולל האקראי, כך שאותה סימולציה תיתן בדיוק אותה תוצאה בכל הרצה."
+            },
+            {
+              "id": "gl_51033_063",
+              "cells": [
+                {
+                  "text": "sample() (Sample)",
+                  "colspan": 1
+                },
+                {
+                  "text": "דוגמת ערכים מתוך וקטור, עם או בלי החזרה. שימושית לדגימה אקראית, לפרמוטציות ולבוטסטרפ.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "sample() (Sample)",
+              "subTerm": "",
+              "explanation": "דוגמת ערכים מתוך וקטור, עם או בלי החזרה. שימושית לדגימה אקראית, לפרמוטציות ולבוטסטרפ."
+            },
+            {
+              "id": "gl_51033_064",
+              "cells": [
+                {
+                  "text": "מדריך הפקודות (Command guide)",
+                  "colspan": 1
+                },
+                {
+                  "text": "קובץ הפקודות של הקורס, שמרכז לפי נושאים את כל הפונקציות שנלמדו. נועד לפתיחה בזמן בחינה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "מדריך הפקודות (Command guide)",
+              "subTerm": "",
+              "explanation": "קובץ הפקודות של הקורס, שמרכז לפי נושאים את כל הפונקציות שנלמדו. נועד לפתיחה בזמן בחינה."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_07",
+      "title": "7. סימולציות (שיעור 10)",
+      "termCount": 5,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_065",
+              "cells": [
+                {
+                  "text": "סימולציה (Simulation)",
+                  "colspan": 1
+                },
+                {
+                  "text": "יצירת נתונים באופן מלאכותי לפי מודל, כדי לבדוק מה קורה כשיודעים את האמת. הכלי המרכזי להבנת התפלגויות דגימה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "סימולציה (Simulation)",
+              "subTerm": "",
+              "explanation": "יצירת נתונים באופן מלאכותי לפי מודל, כדי לבדוק מה קורה כשיודעים את האמת. הכלי המרכזי להבנת התפלגויות דגימה."
+            },
+            {
+              "id": "gl_51033_066",
+              "cells": [
+                {
+                  "text": "rnorm() (Random normal)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מגרילה ערכים מהתפלגות נורמלית עם ממוצע וסטיית תקן נתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "rnorm() (Random normal)",
+              "subTerm": "",
+              "explanation": "מגרילה ערכים מהתפלגות נורמלית עם ממוצע וסטיית תקן נתונים."
+            },
+            {
+              "id": "gl_51033_067",
+              "cells": [
+                {
+                  "text": "runif() (Random uniform)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מגרילה ערכים מהתפלגות אחידה בטווח נתון.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "runif() (Random uniform)",
+              "subTerm": "",
+              "explanation": "מגרילה ערכים מהתפלגות אחידה בטווח נתון."
+            },
+            {
+              "id": "gl_51033_068",
+              "cells": [
+                {
+                  "text": "התפלגות דגימה (Sampling distribution)",
+                  "colspan": 1
+                },
+                {
+                  "text": "התפלגות של מדד (למשל ממוצע) על פני דגימות חוזרות. הסימולציה מראה שהיא מצטמצמת סביב הערך האמיתי ככל שהמדגם גדול.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "התפלגות דגימה (Sampling distribution)",
+              "subTerm": "",
+              "explanation": "התפלגות של מדד (למשל ממוצע) על פני דגימות חוזרות. הסימולציה מראה שהיא מצטמצמת סביב הערך האמיתי ככל שהמדגם גדול."
+            },
+            {
+              "id": "gl_51033_069",
+              "cells": [
+                {
+                  "text": "חזרה על ניסוי (Replication)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הרצה חוזרת של אותו ניסוי סימולציוני פעמים רבות, כדי לראות את ההתפלגות ולא רק מקרה אחד.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "חזרה על ניסוי (Replication)",
+              "subTerm": "",
+              "explanation": "הרצה חוזרת של אותו ניסוי סימולציוני פעמים רבות, כדי לראות את ההתפלגות ולא רק מקרה אחד."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_08",
+      "title": "8. מתאם ומודלים לינאריים (שיעור 11)",
+      "termCount": 8,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_070",
+              "cells": [
+                {
+                  "text": "cor() (Correlation)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מחשבת מקדם מתאם בין שני משתנים, לרוב פירסון.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "cor() (Correlation)",
+              "subTerm": "",
+              "explanation": "מחשבת מקדם מתאם בין שני משתנים, לרוב פירסון."
+            },
+            {
+              "id": "gl_51033_071",
+              "cells": [
+                {
+                  "text": "lm() (Linear model)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מתאימה מודל לינארי, למשל lm(y ~ x, data=df). זה הכלי לניתוח קשר ורגרסיה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "lm() (Linear model)",
+              "subTerm": "",
+              "explanation": "מתאימה מודל לינארי, למשל lm(y ~ x, data=df). זה הכלי לניתוח קשר ורגרסיה."
+            },
+            {
+              "id": "gl_51033_072",
+              "cells": [
+                {
+                  "text": "נוסחת מודל (Formula)",
+                  "colspan": 1
+                },
+                {
+                  "text": "הצורה y ~ x, שמשמעותה לנבא את y מתוך x. אפשר להוסיף משתנים עם + ולאינטראקציה עם :.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "נוסחת מודל (Formula)",
+              "subTerm": "",
+              "explanation": "הצורה y ~ x, שמשמעותה לנבא את y מתוך x. אפשר להוסיף משתנים עם + ולאינטראקציה עם :."
+            },
+            {
+              "id": "gl_51033_073",
+              "cells": [
+                {
+                  "text": "summary של מודל (Model summary)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מציגה את המקדמים, שגיאות התקן, ערכי p, מקדם הקביעה ורמת ההתאמה של המודל.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "summary של מודל (Model summary)",
+              "subTerm": "",
+              "explanation": "מציגה את המקדמים, שגיאות התקן, ערכי p, מקדם הקביעה ורמת ההתאמה של המודל."
+            },
+            {
+              "id": "gl_51033_074",
+              "cells": [
+                {
+                  "text": "שיפוע וחותך (Coefficient, intercept)",
+                  "colspan": 1
+                },
+                {
+                  "text": "המקדם של x הוא השינוי הצפוי ב-y כשמשתנה x עולה ביחידה, והחותך הוא הערך הצפוי כש-x שווה 0.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "שיפוע וחותך (Coefficient, intercept)",
+              "subTerm": "",
+              "explanation": "המקדם של x הוא השינוי הצפוי ב-y כשמשתנה x עולה ביחידה, והחותך הוא הערך הצפוי כש-x שווה 0."
+            },
+            {
+              "id": "gl_51033_075",
+              "cells": [
+                {
+                  "text": "R בריבוע (R-squared)",
+                  "colspan": 1
+                },
+                {
+                  "text": "אחוז השונות ב-y שמוסבר על ידי המודל.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "R בריבוע (R-squared)",
+              "subTerm": "",
+              "explanation": "אחוז השונות ב-y שמוסבר על ידי המודל."
+            },
+            {
+              "id": "gl_51033_076",
+              "cells": [
+                {
+                  "text": "שאריות (Residuals)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ההפרש בין הערך שנצפה לערך שהמודל ניבא. בדיקת השאריות מראה אם המודל מתאים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "שאריות (Residuals)",
+              "subTerm": "",
+              "explanation": "ההפרש בין הערך שנצפה לערך שהמודל ניבא. בדיקת השאריות מראה אם המודל מתאים."
+            },
+            {
+              "id": "gl_51033_077",
+              "cells": [
+                {
+                  "text": "ערך p (p-value)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ההסתברות לקבל תוצאה קיצונית כמו זו שנצפתה אם השערת האפס נכונה. הוא אינו מידת החשיבות של הממצא.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ערך p (p-value)",
+              "subTerm": "",
+              "explanation": "ההסתברות לקבל תוצאה קיצונית כמו זו שנצפתה אם השערת האפס נכונה. הוא אינו מידת החשיבות של הממצא."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_09",
+      "title": "9. מבחני t (שיעור 12)",
+      "termCount": 5,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_078",
+              "cells": [
+                {
+                  "text": "t.test() (t-test)",
+                  "colspan": 1
+                },
+                {
+                  "text": "משווה ממוצעים בין שתי קבוצות או בין שני מצבים של אותו משתתף, ומחזיר ערך t, ערכי p ורווח סמין.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "t.test() (t-test)",
+              "subTerm": "",
+              "explanation": "משווה ממוצעים בין שתי קבוצות או בין שני מצבים של אותו משתתף, ומחזיר ערך t, ערכי p ורווח סמין."
+            },
+            {
+              "id": "gl_51033_079",
+              "cells": [
+                {
+                  "text": "מבחן t לשני מדגמים (Independent t-test)",
+                  "colspan": 1
+                },
+                {
+                  "text": "השוואה בין שתי קבוצות נפרדות, למשל קבוצת ניסוי וקבוצת ביקורת.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "מבחן t לשני מדגמים (Independent t-test)",
+              "subTerm": "",
+              "explanation": "השוואה בין שתי קבוצות נפרדות, למשל קבוצת ניסוי וקבוצת ביקורת."
+            },
+            {
+              "id": "gl_51033_080",
+              "cells": [
+                {
+                  "text": "מבחן t מזווג (Paired t-test)",
+                  "colspan": 1
+                },
+                {
+                  "text": "השוואה בין שני מדידות של אותם משתתפים, למשל לפני ואחרי.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "מבחן t מזווג (Paired t-test)",
+              "subTerm": "",
+              "explanation": "השוואה בין שני מדידות של אותם משתתפים, למשל לפני ואחרי."
+            },
+            {
+              "id": "gl_51033_081",
+              "cells": [
+                {
+                  "text": "רווח סמין (Confidence interval)",
+                  "colspan": 1
+                },
+                {
+                  "text": "טווח שבו סביר שהערך האמיתי נמצא, ברמת ביטחון נתונה. הוא מלמד על גודל האפקט ועל אי-הוודאות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "רווח סמין (Confidence interval)",
+              "subTerm": "",
+              "explanation": "טווח שבו סביר שהערך האמיתי נמצא, ברמת ביטחון נתונה. הוא מלמד על גודל האפקט ועל אי-הוודאות."
+            },
+            {
+              "id": "gl_51033_082",
+              "cells": [
+                {
+                  "text": "השערת אפס (Null hypothesis)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ההנחה שאין הבדל או אין קשר בין הקבוצות, ושהיא זו שנבחנת מול הנתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "השערת אפס (Null hypothesis)",
+              "subTerm": "",
+              "explanation": "ההנחה שאין הבדל או אין קשר בין הקבוצות, ושהיא זו שנבחנת מול הנתונים."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_10",
+      "title": "10. בוטסטרפ ופרמוטציות (שיעור 13)",
+      "termCount": 4,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_083",
+              "cells": [
+                {
+                  "text": "בוטסטרפ (Bootstrap)",
+                  "colspan": 1
+                },
+                {
+                  "text": "שיטה לדגימה חוזרת מתוך המדגם עצמו, עם החזרה, כדי לבנות התפלגות דגימה של מדד בלי להניח הנחות על צורת ההתפלגות.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "בוטסטרפ (Bootstrap)",
+              "subTerm": "",
+              "explanation": "שיטה לדגימה חוזרת מתוך המדגם עצמו, עם החזרה, כדי לבנות התפלגות דגימה של מדד בלי להניח הנחות על צורת ההתפלגות."
+            },
+            {
+              "id": "gl_51033_084",
+              "cells": [
+                {
+                  "text": "פרמוטציה (Permutation test)",
+                  "colspan": 1
+                },
+                {
+                  "text": "ערבוב אקראי של שיוך התצפיות לקבוצות, כדי לראות איזה הבדל היה מתקבל במקריות. זה הבסיס לערך p אמפירי.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "פרמוטציה (Permutation test)",
+              "subTerm": "",
+              "explanation": "ערבוב אקראי של שיוך התצפיות לקבוצות, כדי לראות איזה הבדל היה מתקבל במקריות. זה הבסיס לערך p אמפירי."
+            },
+            {
+              "id": "gl_51033_085",
+              "cells": [
+                {
+                  "text": "דגימה עם החזרה (Sampling with replacement)",
+                  "colspan": 1
+                },
+                {
+                  "text": "בכל הגרלה מחזירים את האיבר למאגר, ולכן הוא יכול להיבחר שוב. זה ההבדל בין בוטסטרפ לפרמוטציה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "דגימה עם החזרה (Sampling with replacement)",
+              "subTerm": "",
+              "explanation": "בכל הגרלה מחזירים את האיבר למאגר, ולכן הוא יכול להיבחר שוב. זה ההבדל בין בוטסטרפ לפרמוטציה."
+            },
+            {
+              "id": "gl_51033_086",
+              "cells": [
+                {
+                  "text": "ערך p אמפירי (Empirical p-value)",
+                  "colspan": 1
+                },
+                {
+                  "text": "שיעור הפעמים שבהן הסימולציה נתנה אפקט קיצוני כמו זה שנצפה. הוא לא מגיע מנוסחה אלא מהתפלגות שנבנתה מהנתונים.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "ערך p אמפירי (Empirical p-value)",
+              "subTerm": "",
+              "explanation": "שיעור הפעמים שבהן הסימולציה נתנה אפקט קיצוני כמו זה שנצפה. הוא לא מגיע מנוסחה אלא מהתפלגות שנבנתה מהנתונים."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_11",
+      "title": "11. גורם בייס (שיעור 14)",
+      "termCount": 3,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "מושג (עברית / English)",
+            "הסבר"
+          ],
+          "columnCount": 2,
+          "termColIndex": 0,
+          "subTermColIndex": -1,
+          "explainColIndex": 1,
+          "rows": [
+            {
+              "id": "gl_51033_087",
+              "cells": [
+                {
+                  "text": "גורם בייס (Bayes factor)",
+                  "colspan": 1
+                },
+                {
+                  "text": "יחס בין ההסתברות שהנתונים התקבלו תחת השערה אחת לבין ההסתברות תחת השערה אחרת. הוא מבטא כמה הנתונים תומכים בהשערה, ולא רק אם היא נדחתה.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "גורם בייס (Bayes factor)",
+              "subTerm": "",
+              "explanation": "יחס בין ההסתברות שהנתונים התקבלו תחת השערה אחת לבין ההסתברות תחת השערה אחרת. הוא מבטא כמה הנתונים תומכים בהשערה, ולא רק אם היא נדחתה."
+            },
+            {
+              "id": "gl_51033_088",
+              "cells": [
+                {
+                  "text": "עדות (Evidence)",
+                  "colspan": 1
+                },
+                {
+                  "text": "מידת התמיכה של הנתונים בהשערה. גורם בייס גדול מ-1 תומך בהשערה הנגדית, וקטן מ-1 תומך בהשערת האפס.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "עדות (Evidence)",
+              "subTerm": "",
+              "explanation": "מידת התמיכה של הנתונים בהשערה. גורם בייס גדול מ-1 תומך בהשערה הנגדית, וקטן מ-1 תומך בהשערת האפס."
+            },
+            {
+              "id": "gl_51033_089",
+              "cells": [
+                {
+                  "text": "בייסיאני מול תדירי (Bayesian vs frequentist)",
+                  "colspan": 1
+                },
+                {
+                  "text": "בגישה התדירית שואלים מה הסיכוי לתוצאה אם השערת האפס נכונה; בגישה הבייסיאנית שואלים מה הנתונים אומרים על ההשערות עצמן.",
+                  "colspan": 1
+                }
+              ],
+              "isTerm": true,
+              "term": "בייסיאני מול תדירי (Bayesian vs frequentist)",
+              "subTerm": "",
+              "explanation": "בגישה התדירית שואלים מה הסיכוי לתוצאה אם השערת האפס נכונה; בגישה הבייסיאנית שואלים מה הנתונים אומרים על ההשערות עצמן."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

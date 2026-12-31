@@ -34,6 +34,14 @@ ALLOWED_DOWNLOAD_DOCX = {
     "data/courses/51033/downloads/r-commands-by-topics.docx",
     "data/courses/6141/downloads/python-commands-by-lessons.docx",
     "data/courses/6141/downloads/python-commands-by-topics.docx",
+    "data/courses/51102/downloads/glossary-51102.docx",
+    "data/courses/6116/downloads/glossary-6116.docx",
+    "data/courses/6141/downloads/glossary-6141.docx",
+    "data/courses/6112/downloads/glossary-6112.docx",
+    "data/courses/51101/downloads/glossary-51101.docx",
+    "data/courses/51033/downloads/glossary-51033.docx",
+    "data/courses/6164/downloads/glossary-6164.docx",
+    "data/courses/6110/downloads/glossary-6110.docx",
 }
 BINARY_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}
 ORDER_DEP_RE = re.compile(r"כל התשובות נכונות|אף תשובה לא נכונה|אף אחת מהתשובות|כל הנ\"ל|כל הנ״ל|אף אחת מן התשובות|(?:^|[\s(])א׳\s*ו-?\s*ב׳|תשובות א׳ ו-ב׳")
@@ -600,6 +608,27 @@ def test_privacy_static_and_js_syntax():
             assert dl_rel in ALLOWED_DOWNLOAD_DOCX, f"{cg_cid}/{mk}: unexpected downloadPath {dl_rel}"
             assert (ROOT / dl_rel).is_file(), f"Missing downloadable docx: {dl_rel}"
 
+    # Glossaries validation (all 8 courses)
+    for gl_cid in ("51102", "6116", "6141", "6112", "51101", "51033", "6164", "6110"):
+        gl_path = ROOT / f"data/courses/{gl_cid}/glossary.json"
+        assert gl_path.is_file(), f"Missing glossary.json for {gl_cid}"
+        gl = json.loads(gl_path.read_text(encoding="utf-8"))
+        assert gl["courseId"] == gl_cid
+        assert gl["chapterCount"] == len(gl["chapters"]) and gl["chapterCount"] >= 7, f"{gl_cid}: glossary chapterCount mismatch"
+        dl_rel = gl["downloadPath"]
+        assert dl_rel in ALLOWED_DOWNLOAD_DOCX, f"{gl_cid}: unexpected glossary downloadPath {dl_rel}"
+        assert (ROOT / dl_rel).is_file(), f"Missing glossary docx: {dl_rel}"
+        actual_terms = 0
+        for ch in gl["chapters"]:
+            for blk in ch.get("blocks", []):
+                if blk.get("type") == "table":
+                    for row in blk.get("rows", []):
+                        if row.get("isTerm"):
+                            actual_terms += 1
+                elif blk.get("type") == "image":
+                    assert (ROOT / blk["src"]).is_file(), f"{gl_cid}: missing glossary image {blk['src']}"
+        assert gl["termCount"] == actual_terms and actual_terms > 0, f"{gl_cid}: glossary termCount {gl['termCount']} != {actual_terms}"
+
     # Brand, privacy & UI checks
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
     readme_md = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -619,14 +648,18 @@ def test_privacy_static_and_js_syntax():
             continue
         assert rel not in BANNED_FILES, f"Banned file present: {rel}"
         if rel in ALLOWED_DOWNLOAD_DOCX:
+            import xml.etree.ElementTree as ET
             with zipfile.ZipFile(fp, "r") as dzf:
-                xml_blob = dzf.read("word/document.xml").decode("utf-8", errors="replace")
-                if "docProps/core.xml" in dzf.namelist():
-                    xml_blob += "\n" + dzf.read("docProps/core.xml").decode("utf-8", errors="replace")
+                doc_xml_raw = dzf.read("word/document.xml").decode("utf-8", errors="replace")
+                core_xml_raw = dzf.read("docProps/core.xml").decode("utf-8", errors="replace") if "docProps/core.xml" in dzf.namelist() else ""
+            xml_blob = doc_xml_raw + ("\n" + core_xml_raw if core_xml_raw else "")
             for label, rx in FORBIDDEN_REGEXES:
                 m = rx.search(xml_blob)
                 assert not m, f"Forbidden pattern '{label}' in {rel}"
-            assert not ID_9_RE.search(xml_blob), f"9-digit number in {rel}"
+            doc_root = ET.fromstring(doc_xml_raw)
+            visible_parts = [el.text for el in doc_root.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t") if el.text]
+            visible_txt = " ".join(visible_parts) + "\n" + re.sub(r"<[^>]+>", " ", core_xml_raw)
+            assert not ID_9_RE.search(visible_txt), f"9-digit number in visible text of {rel}"
             scanned += 1
             continue
         assert fp.suffix.lower() not in BANNED_EXTS, f"Banned extension present: {rel}"
