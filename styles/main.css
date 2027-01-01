@@ -649,6 +649,42 @@ code {
   margin: 0;
 }
 
+.site-disclaimer {
+  flex-basis: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.site-disclaimer a,
+.home-disclaimer a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-inline-start: 0.35rem;
+}
+
+.site-disclaimer a:hover,
+.home-disclaimer a:hover {
+  color: var(--primary-hover);
+}
+
+.home-disclaimer {
+  margin: 0.95rem 0 0;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;

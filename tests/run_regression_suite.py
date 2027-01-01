@@ -634,6 +634,10 @@ def test_privacy_static_and_js_syntax():
     readme_md = (ROOT / "README.md").read_text(encoding="utf-8")
     app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
     assert "פסיכוקוניציה" in index_html and "פסיכוקוניציה" in readme_md and "פסיכוקוניציה" in app_js
+    for target_name, target_src in (("index.html", index_html), ("js/app.js", app_js)):
+        assert "אתר לימוד לא רשמי, לא מטעם האוניברסיטה. ייתכנו טעויות." in target_src, f"Missing unofficial disclaimer in {target_name}"
+        assert "דיווח על טעות או בקשת הסרה" in target_src, f"Missing contact link label in {target_name}"
+        assert "mailto:guyshvimer4@gmail.com" in target_src, f"Missing mailto contact link in {target_name}"
     assert "unit-sidebar" not in app_js and "unit-sidebar" not in index_html
     assert 'href="#/course/51102"' not in app_js.split("async function renderHome()")[1].split("async function resolveCourse")[0], "Home 51102 shortcut must be removed!"
 
@@ -672,7 +676,10 @@ def test_privacy_static_and_js_syntax():
             for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184", "driveFileId", "import_df.png", "יואב קרן", "yoav", "guy shvimer", "C:/Users/guy"):
                 assert bad_tok.lower() not in txt.lower(), f"Forbidden leftover string '{bad_tok}' in {rel}"
         for label, rx in FORBIDDEN_REGEXES:
-            m = rx.search(txt)
+            scan_txt = txt
+            if label == "personal_email" and rel in ("index.html", "js/app.js", "tests/run_regression_suite.py"):
+                scan_txt = scan_txt.replace("mailto:guyshvimer4@gmail.com", "")
+            m = rx.search(scan_txt)
             assert not m, f"Forbidden pattern '{label}' ({m.group(0)[:50]}) in {rel}"
         if rel != "data/catalog.json":
             assert not ID_9_RE.search(txt), f"9-digit number in {rel}"

@@ -677,6 +677,10 @@ async function renderHome() {
         <span class="stat-pill">מפת נושאים + כרטיסיות שינון + סימולציות מבחן</span>
         <span class="stat-pill">עדכון אחרון מוצג לכל קורס בנפרד · ללא פרטים אישיים</span>
       </div>
+      <p class="home-disclaimer" role="note">
+        אתר לימוד לא רשמי, לא מטעם האוניברסיטה. ייתכנו טעויות.
+        <a href="mailto:guyshvimer4@gmail.com">דיווח על טעות או בקשת הסרה</a>
+      </p>
     </section>
 
     <div class="section-heading">
