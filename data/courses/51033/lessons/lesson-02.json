@@ -499,7 +499,7 @@
           "options": [
             {
               "id": "a",
-              "label": "TRUE — כי הביטוי הפנימי הוא FALSE (הנבדק ענה גבוה גם ברגיל וגם בהפוך), והשלילה מסמנת שיש חריגה מהדפוס הצפוי."
+              "label": "TRUE — הביטוי הפנימי הוא FALSE, והשלילה מסמנת חריגת עקביות."
             },
             {
               "id": "b",
@@ -643,15 +643,15 @@
             },
             {
               "id": "b",
-              "label": "city 1 <- \"Haifa\"; city 2 <- \"Eilat\"; city 1 == city 2"
+              "label": "city 1 <- \"Beer Sheva\"; city 2 <- \"Eilat\"; is_same <- city 1 == city 2; is_same"
             },
             {
               "id": "c",
-              "label": "city_1 <- \"Haifa\"; city_2 <- \"Eilat\"; is_same <- city_1 == city_2"
+              "label": "city_1 <- \"Beer Sheva\"; city_2 <- \"Eilat\"; is_same <- city_1 == city_2"
             },
             {
               "id": "d",
-              "label": "city_1 <- Haifa; city_2 <- Eilat; city_1 == city_2"
+              "label": "city_1 <- Haifa; city_2 <- Eilat; is_same <- city_1 == city_2; is_same"
             }
           ],
           "correctOptionId": "a",
@@ -941,7 +941,7 @@
       "options": [
         {
           "id": "a",
-          "label": "תתקבל שגיאה, כי \"10\" נשמר כמחרוזת טקסט (Character) ולא כמספר ולא ניתן לבצע עליו חיבור אריתמטי."
+          "label": "תתקבל שגיאה, כי \"10\" הוא טקסט ולא ניתן לחבר אליו מספר."
         },
         {
           "id": "b",
@@ -949,11 +949,11 @@
         },
         {
           "id": "c",
-          "label": "R תדפיס \"105\" (שרשור מחרוזות)."
+          "label": "R תבצע שרשור מחרוזות ותדפיס \"105\", כי + מחבר מחרוזות כמו בשפות תכנות אחרות."
         },
         {
           "id": "d",
-          "label": "R תחזיר TRUE כי 10 גדול מ-5."
+          "label": "R תמיר את 5 למחרוזת ותחזיר וקטור טקסט דו-איברי c(\"10\", \"5\")."
         }
       ],
       "correctOptionId": "a",

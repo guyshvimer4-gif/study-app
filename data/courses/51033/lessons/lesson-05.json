@@ -107,7 +107,7 @@
           "options": [
             {
               "id": "a",
-              "label": "בקטע א׳ ההרצה השנייה זורקת שגיאה כי wait_min כבר הוסרה מ-visits_df בהרצה הראשונה; בקטע ב׳ select(dept) מחזירה טבלה בת עמודה אחת ואילו pull(dept) מחזירה וקטור."
+              "label": "בקטע א׳ ההרצה השנייה נכשלת כי wait_min כבר הוסרה; בקטע ב׳ select() מחזירה טבלה ואילו pull() מחזירה וקטור."
             },
             {
               "id": "b",
@@ -115,11 +115,11 @@
             },
             {
               "id": "c",
-              "label": "בקטע א׳ אין שגיאה כי select() מתעלמת מעמודות חסרות; בקטע ב׳ pull() מוחקת את העמודה מהטבלה."
+              "label": "בקטע א׳ אין שגיאה כי select() מתעלמת מעמודות חסרות; בקטע ב׳ pull() מוחקת את העמודה מהטבלה ומחזירה רק את שמה."
             },
             {
               "id": "d",
-              "label": "בקטע א׳ ההרצה הראשונה כלל לא שינתה את visits_df כי חסר dplyr::; בקטע ב׳ unique() אינה עובדת על וקטור."
+              "label": "בקטע א׳ ההרצה הראשונה לא שינתה את visits_df כי חסרה הקידומת dplyr::; בקטע ב׳ unique() אינה עובדת כלל על וקטור."
             }
           ],
           "correctOptionId": "a",
@@ -447,7 +447,7 @@
             },
             {
               "id": "c",
-              "label": "cafe_df %>% rename(daily_sales = sales) %>% arrange(desc(branch, daily_sales))"
+              "label": "cafe_df %>% rename(daily_sales = sales) %>% arrange(desc(branch), desc(daily_sales))"
             },
             {
               "id": "d",
@@ -770,7 +770,7 @@
           "options": [
             {
               "id": "a",
-              "label": "d1 = -5 (כי ממוצע קבוצה A הוא 15), ו-d2 = -17.5 (כי הממוצע הכללי של כל 4 הערכים הוא 27.5)."
+              "label": "d1 = -5 (לפי ממוצע קבוצה A) ו-d2 = -17.5 (לפי הממוצע הכללי)."
             },
             {
               "id": "b",
@@ -1057,7 +1057,7 @@
           "options": [
             {
               "id": "a",
-              "label": "עמודת המפתח subj אינה מאותו טיפוס בשתי הטבלאות; יש להמיר את diary באמצעות mutate(subj = as.numeric(subj)) (או את trials ל-character) ואז להריץ left_join(trials, diary, by = c(\"subj\", \"day\"))."
+              "label": "טיפוסי subj אינם תואמים; יש להמיר את subj ב-diary ל-numeric ואז להריץ left_join."
             },
             {
               "id": "b",
@@ -1073,7 +1073,7 @@
             }
           ],
           "correctOptionId": "a",
-          "correctFeedback": "מצוין! זוהי שגיאה קלאסית ב-dplyr: כל עמודת מפתח ב-by חייבת להיות מאותו טיפוס בדיוק בשתי הטבלאות, ו-left_join(trials, ...) מבטיחה שהנבדקים הפסולים מ-diary לא ייכנסו.",
+          "correctFeedback": "מצוין! זוהי שגיאה קלאסית ב-dplyr: כל עמודת מפתח ב-by חייבת להיות מאותו טיפוס בדיוק בשתי הטבלאות — ממירים את diary באמצעות mutate(subj = as.numeric(subj)) (או את trials ל-character), ו-left_join(trials, diary, by = c(\"subj\", \"day\")) מבטיחה שהנבדקים הפסולים מ-diary לא ייכנסו.",
           "wrongFeedback": "השוו את הטיפוס של subj בשתי הטבלאות (numeric מול character), וודאו שהפתרון שומר על left_join כדי לא להחזיר נבדקים פסולים.",
           "remediation": {
             "explanation": "dplyr אינה ממירה אוטומטית בין numeric ל-character בעמודת המפתח ב-join כדי למנוע שגיאות שקטות; יש להשוות טיפוסים מראש ב-mutate().",
@@ -1141,11 +1141,11 @@
         },
         {
           "id": "b",
-          "label": "words %>% length() %>% unique() %>% tolower()"
+          "label": "words %>% length(words) %>% unique() %>% tolower()"
         },
         {
           "id": "c",
-          "label": "length() %>% unique() %>% tolower() %>% words"
+          "label": "length(words) %>% unique(words) %>% tolower(words)"
         },
         {
           "id": "d",
@@ -1251,7 +1251,7 @@
       "options": [
         {
           "id": "a",
-          "label": "60 שורות (שורה אחת לכל צירוף של נבדק × תנאי, ובכל שורה n_trials = 20)"
+          "label": "60 שורות (שורה לכל צירוף של נבדק × תנאי, ובכל שורה n_trials = 20)"
         },
         {
           "id": "b",
@@ -1259,11 +1259,11 @@
         },
         {
           "id": "c",
-          "label": "1,200 שורות (אותו מספר שורות כמו בטבלה המקורית)"
+          "label": "1,200 שורות (מספר השורות נשמר כמו בטבלה המקורית ללא כיווץ)"
         },
         {
           "id": "d",
-          "label": "2 שורות (שורה אחת לכל תנאי בלבד)"
+          "label": "2 שורות (שורה אחת לכל תנאי בלבד, ובכל שורה n_trials = 600)"
         }
       ],
       "correctOptionId": "a",
@@ -1328,7 +1328,7 @@
       "options": [
         {
           "id": "a",
-          "label": "תיווצר טבלה בת 3 שורות ועמודות T1, T2, ובשורה של נבדק 2 תחת העמודה T2 יופיע הערך NA."
+          "label": "תיווצר טבלה בת 3 שורות, ובתא T2 של נבדק 2 יופיע NA."
         },
         {
           "id": "b",
@@ -1336,11 +1336,11 @@
         },
         {
           "id": "c",
-          "label": "נבדק 2 יימחק אוטומטית מהטבלה הרחבה."
+          "label": "נבדק 2 יימחק אוטומטית, כי pivot_wider() שומרת רק נבדקים מלאים."
         },
         {
           "id": "d",
-          "label": "במקום T2 של נבדק 2 יופיע אוטומטית הערך 0."
+          "label": "בתא T2 של נבדק 2 יופיע אוטומטית הערך 0 כברירת מחדל של pivot_wider()."
         }
       ],
       "correctOptionId": "a",

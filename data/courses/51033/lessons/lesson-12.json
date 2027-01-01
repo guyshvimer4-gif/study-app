@@ -182,7 +182,7 @@
           "options": [
             {
               "id": "a",
-              "label": "ערך ה-p שווה ל-0.0000218 (כלומר 2.18 / 100000), הוא קטן בהרבה מ-0.05, ולכן דוחים את השערת האפס (וגם mu = 2.0 מחוץ לרווח הסמך)."
+              "label": "p = 0.0000218 (< 0.05), ולכן דוחים את H0 (גם mu = 2.0 מחוץ לרווח הסמך)."
             },
             {
               "id": "b",
@@ -190,7 +190,7 @@
             },
             {
               "id": "c",
-              "label": "ערך ה-p שווה ל-218,000, משום שהאות e מכפילה תמיד ב-100,000."
+              "label": "ערך ה-p שווה ל-218,000 (כפל ב-100,000), ולכן הוא גדול מ-0.05 ולא ניתן לדחות את H0."
             },
             {
               "id": "d",
@@ -783,19 +783,19 @@
           "options": [
             {
               "id": "a",
-              "label": "t.test(x = post_nap - pre_nap, mu = 0, alternative = \"greater\") — ותקבל t = +6.42 ובדיוק אותו p = 2.5e-07."
+              "label": "t.test(post_nap - pre_nap, mu = 0, alternative = \"greater\") — עם t = +6.42 ואותו p = 2.5e-07."
             },
             {
               "id": "b",
-              "label": "t.test(x = post_nap - pre_nap, mu = 0, alternative = \"less\") — ותקבל t = +6.42 ובדיוק אותו p = 2.5e-07."
+              "label": "t.test(post_nap - pre_nap, mu = 0, alternative = \"less\") — עם t = +6.42 ואותו p = 2.5e-07."
             },
             {
               "id": "c",
-              "label": "t.test(x = pre_nap - post_nap, mu = 0, alternative = \"greater\") — ותקבל t = -6.42 ובדיוק אותו p = 2.5e-07."
+              "label": "t.test(pre_nap - post_nap, mu = 0, alternative = \"greater\") — עם t = -6.42 וערך p זהה (2.5e-07)."
             },
             {
               "id": "d",
-              "label": "t.test(x = post_nap - pre_nap, mu = 1, alternative = \"greater\") — ותקבל p קטן בחצי."
+              "label": "t.test(post_nap - pre_nap, mu = 0, alternative = \"two.sided\") — עם t = +6.42 וערך p זהה (2.5e-07)."
             }
           ],
           "correctOptionId": "a",
@@ -994,7 +994,7 @@
       "options": [
         {
           "id": "a",
-          "label": "מבחן t דו-זנבי לשני מדגמים בלתי תלויים ללא הנחת שוויון שונויות (Welch, רמת ביטחון 95%)."
+          "label": "מבחן t דו-זנבי למדגמים בלתי תלויים ללא שוויון שונויות (Welch, 95%)."
         },
         {
           "id": "b",
@@ -1027,19 +1027,19 @@
       "options": [
         {
           "id": "a",
-          "label": "התוצאה במדגם הפוכה בדיוק לכיוון ההשערה שהוזן (B גדול בהרבה מ-A, בעוד alternative = \"greater\" בדק האם A > B)."
+          "label": "התוצאה במדגם (B > A) הפוכה לכיוון שנבדק (A > B)."
         },
         {
           "id": "b",
-          "label": "אין שום הבדל בין הקבוצות — הממוצעים כמעט זהים."
+          "label": "אין שום הבדל בין הקבוצות — הממוצעים כמעט זהים ולכן ה-p קרוב ל-1."
         },
         {
           "id": "c",
-          "label": "החוקר קיבל תוצאה מובהקת ביותר לטובת A > B כי 0.9998 קרוב ל-100%."
+          "label": "התקבלה תוצאה מובהקת ביותר לטובת A > B כי 0.9998 קרוב מאוד ל-100%."
         },
         {
           "id": "d",
-          "label": "יש צורך לשנות את var.equal ל-TRUE כדי שה-p-value יהפוך ל-0.0002."
+          "label": "יש לשנות את var.equal ל-TRUE כדי שה-p-value יהפוך למובהק (0.0002)."
         }
       ],
       "correctOptionId": "a",

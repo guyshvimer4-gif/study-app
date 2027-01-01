@@ -427,7 +427,7 @@
           "options": [
             {
               "id": "a",
-              "label": "מקדם המתאם הוא -0.1400, ה-p-value הוא 0.5141, והמסקנה היא שהקשר אינו שונה במובהק מאפס (0 אף כלול ברווח הסמך)."
+              "label": "מקדם המתאם הוא -0.1400, ה-p-value הוא 0.5141, והקשר אינו מובהק."
             },
             {
               "id": "b",
@@ -652,11 +652,11 @@
             },
             {
               "id": "b",
-              "label": "m <- lm(work_hrs ~ stress_idx, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- m$coefficients[2]"
+              "label": "m <- lm(work_hrs ~ stress_idx, data = emp_df, subset = tenure >= 3, na.action = \"na.exclude\"); b1 <- m$coefficients[2]"
             },
             {
               "id": "c",
-              "label": "m <- lm(stress_idx ~ work_hrs, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- m$coefficients[1]"
+              "label": "m <- lm(stress_idx ~ work_hrs, data = emp_df, subset = tenure >= 3, na.action = \"na.omit\"); b1 <- summary(m)$coefficients[1]"
             },
             {
               "id": "d",
@@ -861,19 +861,19 @@
       "options": [
         {
           "id": "a",
-          "label": "עייפות (r = -0.09), משום שערכו המוחלט הוא הקרוב ביותר ל-0."
+          "label": "עייפות (r = -0.09) — הערך הקרוב ביותר ל-0."
         },
         {
           "id": "b",
-          "label": "שיעמום (r = -0.68), משום שהוא המספר השלילי הקטן ביותר."
+          "label": "שיעמום (r = -0.68) — המספר השלילי הקטן ביותר במטריצה."
         },
         {
           "id": "c",
-          "label": "עניין (r = +0.72), משום שהוא קטן מ-+0.81."
+          "label": "עניין (r = +0.72) — החיובי הקטן יותר מבין החיוביים."
         },
         {
           "id": "d",
-          "label": "אופטימיות (r = +0.81), משום שהיא קרובה ל-1."
+          "label": "אופטימיות (r = +0.81) — הקרוב ביותר ל-1 במדגם."
         }
       ],
       "correctOptionId": "a",
@@ -1005,7 +1005,7 @@
       "options": [
         {
           "id": "a",
-          "label": "קיים אפקט סף/רוויה: עד 10 שעות תרגול כל שעה נוספת קשורה לשיפור מובהק של 4.2 נקודות, אך מעבר ל-10 שעות הקשר הלינארי נעלם ואינו מובהק."
+          "label": "אפקט רוויה: עד 10 שעות יש שיפור מובהק (+4.2 לשעה), אך מעבר לכך הקשר הלינארי נעלם ואינו מובהק."
         },
         {
           "id": "b",

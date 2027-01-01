@@ -131,7 +131,7 @@
           "options": [
             {
               "id": "a",
-              "label": "mean(sub_vals) יחזיר 42, ו-ncol(gallery_df) יחזיר 4 (כי Avg_min עם A גדולה יצרה עמודה חדשה בנוסף ל-avg_min)."
+              "label": "mean(sub_vals) יחזיר 42, ו-ncol(gallery_df) יחזיר 4 (כי Avg_min יצרה עמודה חדשה)."
             },
             {
               "id": "b",
@@ -336,7 +336,7 @@
           "options": [
             {
               "id": "a",
-              "label": "בגרף המקורי geom_point(aes(col = \"darkgreen\")) דורסת את מיפוי הצבע של הנקודות לקטגוריה מדומה בשם \"darkgreen\" (ולא לירוק!), ו-plot_num כמספר יוצרת קו מגמה יחיד וגרדיאנט רציף. התיקון: aes(x = depth_cm, y = moisture, col = factor(plot_num)) + geom_point(size = 3) + geom_smooth(method = \"lm\", se = FALSE) + scale_colour_brewer(palette = \"Set2\")."
+              "label": "aes(col = \"darkgreen\") יוצרת קטגוריה מדומה ו-plot_num כמספר מפיקה קו יחיד; התיקון: col = factor(plot_num) ב-ggplot(), geom_point(size = 3), ו-scale_colour_brewer(palette = \"Set2\")."
             },
             {
               "id": "b",
@@ -600,7 +600,7 @@
           "options": [
             {
               "id": "a",
-              "label": "ב-res יישמר הערך NA הבודד (באורך 1) כי בהיעדר return(vec) הפונקציה מחזירה את ערך הצד הימני של ההשמה האחרונה; בנוסף המשתנה m אינו קיים ב-Global Environment (טווח מקומי בלבד)."
+              "label": "ב-res יישמר NA בודד (באורך 1), והמשתנה m לא יופיע ב-Global Environment."
             },
             {
               "id": "b",
@@ -697,26 +697,26 @@
           "options": [
             {
               "id": "a",
-              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)) (מול H0 בזנב העליון), ולבסוף power <- mean(p_vals < 0.05)."
+              "label": "דוגמים x <- rnorm(36, mean = 255, sd = 30), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)), ולבסוף power <- mean(p_vals < 0.05)."
             },
             {
               "id": "b",
-              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 240, sd = 30) (מתוך H0), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 255, sd = 30 / sqrt(36)) (מול H1), ולבסוף power <- mean(p_vals < 0.05)."
+              "label": "דוגמים x <- rnorm(36, mean = 240, sd = 30), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)), ולבסוף power <- 1 - mean(p_vals < 0.05)."
             },
             {
               "id": "c",
-              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)) (זנב שמאלי), ולבסוף power <- mean(p_vals < 0.05)."
+              "label": "דוגמים x <- rnorm(36, mean = 255, sd = 30), מחשבים p_vals[i] <- pnorm(mean(x), mean = 240, sd = 30 / sqrt(36)), ולבסוף power <- mean(p_vals < 0.05)."
             },
             {
               "id": "d",
-              "label": "בכל איטרציה דוגמים x <- rnorm(36, mean = 255, sd = 30) (מתוך H1), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30) (עם sd = 30 ללא sqrt(36)), ולבסוף power <- mean(p_vals < 0.05)."
+              "label": "דוגמים x <- rnorm(36, mean = 255, sd = 30), מחשבים p_vals[i] <- 1 - pnorm(mean(x), mean = 240, sd = 30), ולבסוף power <- mean(p_vals < 0.05)."
             }
           ],
           "correctOptionId": "a",
           "correctFeedback": "מצוין! עוצמה היא ההסתברות לדחות את H0 כאשר H1 נכונה: לכן דוגמים נתונים מהעולם האמיתי של H1 (mean = 255, sd = 30), בודקים כל ממוצע מדגם מול התפלגות הדגימה של H0 (mean = 240, sd = 30 / sqrt(36) = 5) בזנב העליון (1 - pnorm), ומחשבים באיזה שיעור מהחזרות מתקבל p < 0.05.",
           "wrongFeedback": "זכרו את שלושת רכיבי Power בסימולציה: (1) דוגמים מתוך H1 (mean = 255); (2) בודקים p-value מול H0 (mean = 240) עם טעות התקן sigma / sqrt(n); (3) עבור השערה שמהירות הקריאה עולה (255 > 240), הזנב העליון הוא 1 - pnorm(...).",
           "remediation": {
-            "explanation": "שלושת המסיחים משקפים בדיוק את שלוש השגיאות הנפוצות בסימולציות עוצמה: דגימה מ-H0 (נותנת alpha במקום Power), חישוב זנב הפוך pnorm() במקום 1 - pnorm() (יתן עוצמה קרובה ל-0!), והשמטת sqrt(n) במכנה של טעות התקן.",
+            "explanation": "שלושת המסיחים משקפים בדיוק את שלוש השגיאות הנפוצות בסימולציות עוצמה: דגימה מ-H0 וחישוב 1 - mean(p_vals < 0.05) (נותנים 1 - alpha במקום Power), חישוב זנב הפוך pnorm() במקום 1 - pnorm() (יתן עוצמה קרובה ל-0!), והשמטת sqrt(n) במכנה של טעות התקן.",
             "example": "כאן ההפרש הוא 15 מילים וטעות התקן היא 30 / 6 = 5, כלומר אפקט של 3 טעויות תקן מעל 240 — ולכן העוצמה בסימולציה הנכונה תצא גבוהה מאוד (מעל 90%)."
           }
         },
@@ -1030,7 +1030,7 @@
           "options": [
             {
               "id": "a",
-              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(-Inf, 0)) (כי nullInterval בסולם Cohen's d סביב 0, לא 280); ב-(ב) הערך r=0.333 הוא סקאלת הפריור (1/3) ולא מתאם פירסון, ולמתאם שלילי כותבים nullInterval = c(-1, 0) (לא -Inf)."
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(-Inf, 0)); ב-(ב) r=0.333 הוא סקאלת הפריור ולמתאם שלילי nullInterval = c(-1, 0)."
             },
             {
               "id": "b",
@@ -1038,11 +1038,11 @@
             },
             {
               "id": "c",
-              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, alternative = \"less\"); ב-(ב) המספר 6.42 הוא ה-p-value המותאם והערך r=0.333 הוא שונות המתאם."
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, alternative = \"less\"); ב-(ב) המספר 6.42 הוא ה-p-value המותאם והערך r=0.333 הוא שונות המתאם במדגם."
             },
             {
               "id": "d",
-              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(0, 280)); ב-(ב) הערך 6.42 מעיד ש-H0 סבירה פי 6.42 מ-H1."
+              "label": "ב-(א) כותבים ttestBF(x = drag_vec, mu = 280, nullInterval = c(0, 280)); ב-(ב) הערך 6.42 מעיד ש-H0 סבירה פי 6.42 מ-H1 ולמתאם שלילי כותבים c(0, 1)."
             }
           ],
           "correctOptionId": "a",
