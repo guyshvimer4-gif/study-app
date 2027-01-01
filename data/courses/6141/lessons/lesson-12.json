@@ -15,7 +15,7 @@
       "coverage": "שקופיות 1–63 (קבצי טקסט, open/close, מצבים r/w/a/r+, read/readline/readlines/for/enumerate, string.punctuation, seek/tell, write/writelines)"
     },
     {
-      "file": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+      "file": "סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx",
       "role": "סיכום שיעור מאושר לשימוש (לאחר בדיקת פרטיות)",
       "coverage": "נתיבים יחסיים/מוחלטים, raw strings (r'...') ו-escape sequences, flush(), פקודת with ותרגול עיבוד שורות"
     },
@@ -37,7 +37,7 @@
   ],
   "excludedAndGaps": [
     "פתרונות ומבחני עבר הוחרגו בהתאם למדיניות הקורס.",
-    "קובץ סיכום שיעור 12 (סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות.",
+    "קובץ סיכום שיעור 12 (סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx) נשמר כמקור מאושר לשימוש לאחר בדיקת פרטיות.",
     "המושגים מתרגיל הכיתה של שבוע 12 (ChocolatesEx.docx ו-chocolate empty.py) שולבו ישירות בשיעור 12 (יחידה 6) בדומיין סינתטי מקורי לחלוטין של בנק זרעים בוטני (SeedLot ו-SeedVault), ללא העתקת דומיין, שמות מחלקות/פונקציות או שאלות.",
     "הבהרת דיוק מול תיעוד פייתון 3 (io.TextIOBase, os.fsync): במצב טקסט tell() אטום ו-flush() מרוקנת לזרם/מ״ה ולא מבטיחה סנכרון פיזי לדיסק."
   ],
@@ -101,7 +101,7 @@
         "lesson": "שיעור 12",
         "officialFile": "Lecture11TXTFiles.pdf",
         "slides": "שקופיות 4–19",
-        "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+        "auxiliaryFile": "סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx",
         "gaps": []
       },
       "explanationBlocks": [
@@ -416,7 +416,7 @@
         "lesson": "שיעור 12",
         "officialFile": "Lecture11TXTFiles.pdf",
         "slides": "שקופיות 20–54",
-        "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+        "auxiliaryFile": "סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx",
         "gaps": []
       },
       "explanationBlocks": [
@@ -835,7 +835,7 @@
         "lesson": "שיעור 12",
         "officialFile": "Lecture11TXTFiles.pdf",
         "slides": "שקופיות 34–40, 55–63",
-        "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+        "auxiliaryFile": "סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx",
         "gaps": []
       },
       "explanationBlocks": [
@@ -1271,7 +1271,7 @@
         "lesson": "שיעור 12",
         "officialFile": "Lecture11TXTFiles.pdf",
         "slides": "שקופיות 28–39",
-        "auxiliaryFile": "סיכום שיעור 12- קריאה וכתיבה לקבצים - אסף_updated.docx",
+        "auxiliaryFile": "סיכום שיעור 12 — קריאה וכתיבה לקבצים.docx",
         "gaps": []
       },
       "explanationBlocks": [

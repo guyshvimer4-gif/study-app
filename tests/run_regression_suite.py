@@ -653,6 +653,8 @@ def test_privacy_static_and_js_syntax():
                 doc_xml_raw = dzf.read("word/document.xml").decode("utf-8", errors="replace")
                 core_xml_raw = dzf.read("docProps/core.xml").decode("utf-8", errors="replace") if "docProps/core.xml" in dzf.namelist() else ""
             xml_blob = doc_xml_raw + ("\n" + core_xml_raw if core_xml_raw else "")
+            for bad_docx_tok in ("יואב קרן", "yoav", "guy shvimer", "C:/Users/guy"):
+                assert bad_docx_tok.lower() not in xml_blob.lower(), f"Forbidden token '{bad_docx_tok}' in {rel}"
             for label, rx in FORBIDDEN_REGEXES:
                 m = rx.search(xml_blob)
                 assert not m, f"Forbidden pattern '{label}' in {rel}"
@@ -667,8 +669,8 @@ def test_privacy_static_and_js_syntax():
             continue
         txt = fp.read_text(encoding="utf-8")
         if rel not in ("tests/run_regression_suite.py",):
-            for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184", "driveFileId", "import_df.png"):
-                assert bad_tok not in txt, f"Forbidden leftover string '{bad_tok}' in {rel}"
+            for bad_tok in ("054-220-8100", "סטאטוס לימוד", "גיא אפליקצית למידה", "51184", "driveFileId", "import_df.png", "יואב קרן", "yoav", "guy shvimer", "C:/Users/guy"):
+                assert bad_tok.lower() not in txt.lower(), f"Forbidden leftover string '{bad_tok}' in {rel}"
         for label, rx in FORBIDDEN_REGEXES:
             m = rx.search(txt)
             assert not m, f"Forbidden pattern '{label}' ({m.group(0)[:50]}) in {rel}"
