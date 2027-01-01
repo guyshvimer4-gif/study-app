@@ -683,7 +683,7 @@ def test_privacy_static_and_js_syntax():
     print(f"[E] PRIVACY_STATIC_JS_SYNTAX: PASS | {len(js_files)}/{len(js_files)} JS modules clean | {len(all_global_ids)} unique IDs | {scanned} public files scanned, 0 leaks")
 
 
-LENGTH_BIAS_ENFORCED_COURSES = ["51101", "6110", "6112", "6164"]
+LENGTH_BIAS_ENFORCED_COURSES = ["51101", "6110", "6112", "6164", "51102"]
 
 
 def test_single_choice_length_bias():
