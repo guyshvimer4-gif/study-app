@@ -205,9 +205,9 @@ function getCourseTabs(courseId) {
   ];
 }
 
-function scrollActiveTabIntoView(scroller) {
+function scrollActiveTabIntoView(scroller, selector = '.subbar-tab.is-active') {
   if (!scroller) return;
-  const active = scroller.querySelector('.subbar-tab.is-active');
+  const active = scroller.querySelector(selector);
   if (!active) return;
   const sRect = scroller.getBoundingClientRect();
   const aRect = active.getBoundingClientRect();
@@ -215,6 +215,73 @@ function scrollActiveTabIntoView(scroller) {
   if (Math.abs(delta) > 2) {
     scroller.scrollLeft += delta;
   }
+}
+
+let stickyResizeObserver = null;
+
+function syncStickyOffsets() {
+  const coursesBar = document.getElementById('courses-bar');
+  const subbar = document.getElementById('study-subbar');
+  const cbH = coursesBar ? Math.ceil(coursesBar.getBoundingClientRect().height) : 0;
+  const sbH = (subbar && !subbar.hidden) ? Math.ceil(subbar.getBoundingClientRect().height) : 0;
+  const root = document.documentElement.style;
+  root.setProperty('--courses-bar-h', `${cbH}px`);
+  root.setProperty('--sticky-total-h', `${cbH + sbH}px`);
+}
+
+function initStickyObserver() {
+  syncStickyOffsets();
+  window.addEventListener('resize', syncStickyOffsets, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    stickyResizeObserver = new ResizeObserver(() => syncStickyOffsets());
+    const cb = document.getElementById('courses-bar');
+    const sb = document.getElementById('study-subbar');
+    if (cb) stickyResizeObserver.observe(cb);
+    if (sb) stickyResizeObserver.observe(sb);
+  }
+}
+
+function attachBarScrollAffordance(wrapEl, scrollerEl) {
+  if (!wrapEl || !scrollerEl) return;
+  const btnStart = wrapEl.querySelector('.bar-scroll-btn.is-start');
+  const btnEnd = wrapEl.querySelector('.bar-scroll-btn.is-end');
+
+  const updateFlags = () => {
+    const items = scrollerEl.querySelectorAll('.course-tab-pill');
+    if (items.length === 0) {
+      wrapEl.classList.remove('has-overflow-start', 'has-overflow-end');
+      return;
+    }
+    const sRect = scrollerEl.getBoundingClientRect();
+    const firstRect = items[0].getBoundingClientRect();
+    const lastRect = items[items.length - 1].getBoundingClientRect();
+    const hasStart = firstRect.right > sRect.right + 2;
+    const hasEnd = lastRect.left < sRect.left - 2;
+    wrapEl.classList.toggle('has-overflow-start', hasStart);
+    wrapEl.classList.toggle('has-overflow-end', hasEnd);
+  };
+
+  scrollerEl.addEventListener('scroll', updateFlags, { passive: true });
+  if (btnStart) {
+    btnStart.addEventListener('click', () => {
+      scrollerEl.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
+  if (btnEnd) {
+    btnEnd.addEventListener('click', () => {
+      scrollerEl.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+  }
+  requestAnimationFrame(() => {
+    scrollActiveTabIntoView(scrollerEl, '.course-tab-pill.is-active');
+    updateFlags();
+  });
+}
+
+function closeAllDialogs() {
+  document.querySelectorAll('dialog[open]').forEach((dlg) => {
+    try { dlg.close(); } catch { /* ignore */ }
+  });
 }
 
 function mountCourseShell(courseId, courseIndex, activeSection) {
@@ -288,22 +355,34 @@ async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig
   if (coursesBar) {
     const activeCourses = (catalog.courses || []).filter((c) => c.status === 'active' || c.status === 'pilot_active');
     coursesBar.innerHTML = `
-      <div class="courses-bar-inner">
-        <a href="#/" class="course-tab-pill ${!activeCourseId ? 'is-active' : ''}">🏠 דף הבית</a>
-        ${activeCourses.map((c) => `
-          <a href="#/course/${encodeURIComponent(c.id)}" class="course-tab-pill ${activeCourseId === c.id ? 'is-active' : ''}">
-            <span>${escapeHtml(c.name)}</span>
-            <span class="tab-code ltr-inline">${escapeHtml(c.code)}</span>
-          </a>
-        `).join('')}
+      <div class="courses-bar-wrap" id="courses-bar-wrap">
+        <button type="button" class="bar-scroll-btn is-start" aria-label="גלילה ימינה בסרגל הקורסים" title="גלילה ימינה">›</button>
+        <div class="courses-bar-inner" id="courses-bar-inner">
+          <a href="#/" class="course-tab-pill ${!activeCourseId ? 'is-active' : ''}">🏠 דף הבית</a>
+          ${activeCourses.map((c) => `
+            <a href="#/course/${encodeURIComponent(c.id)}" class="course-tab-pill ${activeCourseId === c.id ? 'is-active' : ''}">
+              <span>${escapeHtml(c.name)}</span>
+              <span class="tab-code ltr-inline">${escapeHtml(c.code)}</span>
+            </a>
+          `).join('')}
+        </div>
+        <button type="button" class="bar-scroll-btn is-end" aria-label="גלילה שמאלה בסרגל הקורסים" title="גלילה שמאלה">‹</button>
       </div>
     `;
+    attachBarScrollAffordance(
+      coursesBar.querySelector('#courses-bar-wrap'),
+      coursesBar.querySelector('#courses-bar-inner')
+    );
   }
 
-  if (!subbar) return;
+  if (!subbar) {
+    syncStickyOffsets();
+    return;
+  }
   if (!activeCourseId || !unitStripConfig) {
     subbar.hidden = true;
     subbar.innerHTML = '';
+    syncStickyOffsets();
     return;
   }
 
@@ -346,6 +425,7 @@ async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig
     resetBtn.addEventListener('click', unitStripConfig.onResetActiveUnit);
     strip.appendChild(resetBtn);
   }
+  syncStickyOffsets();
 }
 
 // Theme
@@ -1367,6 +1447,7 @@ async function renderPracticePage(courseId, lessonId) {
 }
 
 async function router() {
+  closeAllDialogs();
   const rawHash = window.location.hash || '#/';
   const [pathPart, queryStr] = rawHash.split('?');
   const queryParams = new URLSearchParams(queryStr || '');
@@ -1416,6 +1497,7 @@ async function router() {
 }
 
 initTheme();
+initStickyObserver();
 setupDialogs();
 window.addEventListener('hashchange', router);
 router();

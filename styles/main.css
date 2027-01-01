@@ -112,7 +112,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(var(--sticky-total-h, 4.5rem) + 1rem);
   overflow-x: clip;
 }
 
@@ -458,8 +458,7 @@ code {
 
 /* Header */
 .site-header {
-  position: sticky;
-  inset-block-start: 0;
+  position: relative;
   z-index: 50;
   background: var(--bg-elevated);
   border-block-end: 1px solid var(--border);
@@ -610,13 +609,23 @@ code {
   margin-inline: auto;
   padding-inline: 1.25rem;
   padding-block: 1.75rem 3.5rem;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: calc(var(--sticky-total-h, 4.5rem) + 1rem);
 }
 
 .lesson-topbar,
 .question-card,
-.unit-card {
-  scroll-margin-top: 5.5rem;
+.unit-card,
+.hero-banner,
+.tab-intro-card,
+.formula-section-card,
+.topic-card,
+.glossary-section-card,
+.glossary-chapter,
+.app-main [id],
+.app-main h1,
+.app-main h2,
+.app-main h3 {
+  scroll-margin-top: calc(var(--sticky-total-h, 4.5rem) + 1rem);
 }
 
 .loading-state {
@@ -2749,8 +2758,82 @@ code {
   border-block-end: 1px solid var(--border);
   position: sticky;
   inset-block-start: 0;
-  z-index: 30;
+  z-index: 40;
   box-shadow: var(--shadow-sm);
+}
+
+.courses-bar-wrap {
+  position: relative;
+  max-inline-size: 1180px;
+  margin-inline: auto;
+}
+
+.courses-bar-wrap::before,
+.courses-bar-wrap::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2.8rem;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.courses-bar-wrap::before {
+  inset-inline-start: 0;
+  background: linear-gradient(to left, var(--bg-elevated) 30%, transparent);
+}
+
+.courses-bar-wrap::after {
+  inset-inline-end: 0;
+  background: linear-gradient(to right, var(--bg-elevated) 30%, transparent);
+}
+
+.courses-bar-wrap.has-overflow-start::before,
+.courses-bar-wrap.has-overflow-end::after {
+  opacity: 1;
+}
+
+.bar-scroll-btn {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.bar-scroll-btn:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.bar-scroll-btn.is-start {
+  inset-inline-start: 0.4rem;
+}
+
+.bar-scroll-btn.is-end {
+  inset-inline-end: 0.4rem;
+}
+
+.courses-bar-wrap.has-overflow-start .bar-scroll-btn.is-start,
+.courses-bar-wrap.has-overflow-end .bar-scroll-btn.is-end {
+  display: inline-flex;
 }
 
 .courses-bar-inner,
@@ -2764,7 +2847,19 @@ code {
   gap: 0.42rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  scroll-padding-inline: 2.2rem;
+}
+
+.courses-bar-inner::-webkit-scrollbar,
+.study-subbar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.courses-bar-inner::before,
+.courses-bar-inner::after {
+  content: "";
+  flex: 0 0 0.35rem;
 }
 
 .course-tab-pill {
@@ -2806,8 +2901,8 @@ code {
   background: var(--bg-subtle);
   border-block-end: 1px solid var(--border);
   position: sticky;
-  inset-block-start: 2.85rem;
-  z-index: 25;
+  inset-block-start: var(--courses-bar-h, 48px);
+  z-index: 35;
 }
 
 .subbar-tab {
@@ -3286,7 +3381,7 @@ code {
 /* Exam Simulation */
 .exam-sticky-bar {
   position: sticky;
-  inset-block-start: 3.35rem;
+  inset-block-start: calc(var(--sticky-total-h, 3.25rem) + 0.5rem);
   z-index: 20;
   background: var(--bg-elevated);
   border: 1.5px solid var(--primary);
@@ -3515,12 +3610,16 @@ code {
   }
 
   .study-subbar {
-    inset-block-start: 2.65rem;
+    inset-block-start: var(--courses-bar-h, 44px);
   }
 
   .exam-sticky-bar {
-    inset-block-start: 3.1rem;
+    inset-block-start: calc(var(--sticky-total-h, 3rem) + 0.4rem);
     padding: 0.6rem 0.75rem;
+  }
+
+  .bar-scroll-btn {
+    display: none !important;
   }
 
   .flashcard-card {
@@ -3722,7 +3821,7 @@ code {
   border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
   box-shadow: var(--shadow-sm);
-  scroll-margin-top: 9.5rem;
+  scroll-margin-top: calc(var(--sticky-total-h, 4.5rem) + 1rem);
 }
 
 .cmd-section-head {
@@ -3877,7 +3976,7 @@ code {
 @media (max-width: 720px) {
   .cmd-section-card {
     padding: 0.85rem 0.75rem;
-    scroll-margin-top: 8.5rem;
+    scroll-margin-top: calc(var(--sticky-total-h, 4.5rem) + 1rem);
   }
 
   .cmd-table-wrap {

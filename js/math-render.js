@@ -455,6 +455,25 @@ function isEnglishProseSegment(seg) {
   return false;
 }
 
+// Safely render inline Markdown emphasis (**bold** / *italic*) on Hebrew prose without touching
+// Python exponentiation (**), R significance stars (**), or linguistics ungrammaticality markers ('*word').
+const HE_BOLD_RE = /\*\*([\u0590-\u05ff][^*\n<>]{0,80}?[\u0590-\u05ff"״׳)])\*\*/g;
+const HE_EM_RE = /(?<![\w*'"׳״])\*([\u0590-\u05ff][^*\n<>'"]{0,80}?[\u0590-\u05ff"״׳)])\*(?![\w*])/g;
+
+function applyHebrewEmphasisHtml(html) {
+  if (!html || !html.includes('*')) return html;
+  return html
+    .replace(HE_BOLD_RE, '<strong>$1</strong>')
+    .replace(HE_EM_RE, '<em>$1</em>');
+}
+
+function stripHebrewEmphasisPlain(str) {
+  if (!str || !str.includes('*')) return str;
+  return str
+    .replace(HE_BOLD_RE, '$1')
+    .replace(HE_EM_RE, '$1');
+}
+
 // Format a single line of mixed Hebrew + math text
 function formatLine(line, opts) {
   const courseId = opts.courseId || '';
@@ -630,7 +649,7 @@ function formatLine(line, opts) {
     // Fallback: normal text (escape cleanly)
     out += escapeHtml(raw);
   }
-  return out;
+  return applyHebrewEmphasisHtml(out);
 }
 
 function countChar(str, ch) {
@@ -659,7 +678,8 @@ function formatCodeCourseLine(line) {
   let escaped = escapeHtml(line);
   // Render standalone prose arrow " -> " cleanly
   escaped = escaped.replace(/\s-&gt;\s/g, ' → ');
-  return escaped.replace(CODE_LTR_RE, (m) => `<bdi dir="ltr" class="ltr-math">${m}</bdi>`);
+  escaped = escaped.replace(CODE_LTR_RE, (m) => `<bdi dir="ltr" class="ltr-math">${m}</bdi>`);
+  return applyHebrewEmphasisHtml(escaped);
 }
 
 // Public API 1: Rich HTML rendering for prose, prompts, options, feedback, explanations, tables
@@ -775,7 +795,7 @@ export function renderFormulaDisplayHtml(rawFormula, opts = {}) {
 
 // Public API 3: Plain-text Unicode math formatter for HTML <option> elements (no HTML tags allowed)
 export function renderPlainMathText(rawText, opts = {}) {
-  const str = String(rawText ?? '');
+  const str = stripHebrewEmphasisPlain(String(rawText ?? ''));
   const mode = getCourseMode(opts.courseId, opts.mode);
   if (mode === 'code') {
     if (/^[\s0-9a-zA-Z+\-−·.,=()²|_/x̄'MdMoSVQ]+$/.test(str)) {

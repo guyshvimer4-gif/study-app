@@ -300,9 +300,22 @@ assert(plainPoly.includes('ℝ(<3)[x]') && !plainPoly.includes('_{') && !plainPo
 const leadComma = renderMathTextHtml('סימולציית מבחן במבנה האמיתי (180 דק׳, 20×5 = 100 נק׳)', { courseId: '51102' });
 assert(leadComma.includes('180 דק׳, <bdi dir="ltr" class="math-inline">20×5 = 100</bdi>') && !leadComma.includes('<bdi dir="ltr" class="math-inline">,'), 'leading comma pulled into LTR math: ' + leadComma);
 
+const heBold = renderMathTextHtml('הטענה נכונה **תמיד** וגם *תנאי הכרחי* במבחן.', { courseId: '6116' });
+assert(heBold.includes('<strong>תמיד</strong>') && heBold.includes('<em>תנאי הכרחי</em>') && !heBold.includes('*'), 'Hebrew markdown emphasis failed: ' + heBold);
+
+const pyPowKeep = renderMathTextHtml('חזקה נכתבת בעזרת ** (למשל 3 ** 4 שווה 81) ו-**חדש**', { courseId: '6141' });
+assert(pyPowKeep.includes('3 ** 4') && pyPowKeep.includes('<strong>חדש</strong>') && !pyPowKeep.includes('<strong> (למשל'), 'Python ** preservation failed: ' + pyPowKeep);
+
+const lingStarKeep = renderMathTextHtml("הילד אומר '*נֵרִים' ו־'*שָׂדִים'", { courseId: '6112' });
+assert(lingStarKeep.includes('*נֵרִים') && !lingStarKeep.includes('<em>'), 'Linguistics * preservation failed: ' + lingStarKeep);
+
+const plainMd = renderPlainMathText('נכון **תמיד** וגם *תנאי הכרחי*', { courseId: '6116' });
+assert(!plainMd.includes('*') && plainMd.includes('תמיד') && plainMd.includes('תנאי הכרחי'), 'Plain markdown stripping failed: ' + plainMd);
+
 // 2. Full-corpus scan across ALL strings in all 8 courses
-let leaked = 0, unbalanced = 0, turnErr = 0, heMinErr = 0, tagSplit = 0;
-const tagRe = /<(\\/?)(span|bdi|sub|sup|var|br)\\b[^>]*>/g;
+let leaked = 0, unbalanced = 0, turnErr = 0, heMinErr = 0, tagSplit = 0, rawMdErr = 0;
+const tagRe = /<(\\/?)(span|bdi|sub|sup|var|br|strong|em)\\b[^>]*>/g;
+const rawMdCheckRe = /\\*\\*[\\u0590-\\u05ff][^*\\n<>]{0,80}?[\\u0590-\\u05ff"״׳)]\\*\\*|(?<![\\w*'"׳״])\\*[\\u0590-\\u05ff][^*\\n<>'"]{0,80}?[\\u0590-\\u05ff"״׳)]\\*(?![\\w*])/;
 for (const [cid, kind, txt] of allStrings) {
   const html = kind === 'formula' ? renderFormulaHtml(txt, { courseId: cid }) : renderMathTextHtml(txt, { courseId: cid });
   if (html.includes('\\uE000') || html.includes('\\uE001')) leaked++;
@@ -317,9 +330,10 @@ for (const [cid, kind, txt] of allStrings) {
   if (cid !== '6110' && stripped.includes('⊢') && !txt.includes('⊢')) turnErr++;
   if (/[\\u0590-\\u05ff]−/.test(stripped) && !txt.includes('−')) heMinErr++;
   if (/<\\/[a-z]+>[\\u0300-\\u036f]/.test(html)) tagSplit++;
+  if (rawMdCheckRe.test(stripped)) rawMdErr++;
 }
-assert(leaked === 0 && unbalanced === 0 && turnErr === 0 && heMinErr === 0 && tagSplit === 0,
-  JSON.stringify({ leaked, unbalanced, turnErr, heMinErr, tagSplit }));
+assert(leaked === 0 && unbalanced === 0 && turnErr === 0 && heMinErr === 0 && tagSplit === 0 && rawMdErr === 0,
+  JSON.stringify({ leaked, unbalanced, turnErr, heMinErr, tagSplit, rawMdErr }));
 print('MATH_BIDI_OK: strings=' + allStrings.length);
 """)
         js_path = tf.name
@@ -639,6 +653,10 @@ def test_privacy_static_and_js_syntax():
         assert "דיווח על טעות או בקשת הסרה" in target_src, f"Missing contact link label in {target_name}"
         assert "mailto:guyshvimer4@gmail.com" in target_src, f"Missing mailto contact link in {target_name}"
     assert "unit-sidebar" not in app_js and "unit-sidebar" not in index_html
+    cat_check = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+    for cc in cat_check["courses"]:
+        sn = cc.get("sourceNote", "")
+        assert "local_alternative" not in sn and not re.search(r"lesson-\d+", sn), f"Raw internal token in catalog sourceNote for {cc['id']}: {sn}"
     assert 'href="#/course/51102"' not in app_js.split("async function renderHome()")[1].split("async function resolveCourse")[0], "Home 51102 shortcut must be removed!"
 
     # 2. Privacy & static-site scan across ALL public files in ROOT
