@@ -472,17 +472,19 @@ code {
   padding-inline: 1.25rem;
   padding-block: 0.75rem;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.25rem;
+  gap: 0.75rem 1rem;
 }
 
 .brand-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
+  gap: 0.65rem 1rem;
+  min-inline-size: 0;
+  flex: 1 1 auto;
 }
 
 .brand-link {
@@ -491,6 +493,7 @@ code {
   gap: 0.6rem;
   text-decoration: none;
   color: var(--ink);
+  flex: 0 0 auto;
 }
 
 .brand-mark {
@@ -525,11 +528,29 @@ code {
 
 .breadcrumbs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.88rem;
   color: var(--ink-muted);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.breadcrumbs > a,
+.breadcrumbs > span {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.breadcrumbs > a:nth-of-type(2),
+.breadcrumbs > span:last-child {
+  min-inline-size: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .breadcrumbs a {
@@ -544,9 +565,30 @@ code {
 
 .header-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.45rem;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .brand-group {
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 0.45rem 0.85rem;
+  }
+
+  .breadcrumbs {
+    flex-basis: 100%;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
 }
 
 /* Warning banner for file:// */
@@ -3208,7 +3250,7 @@ code {
 /* Exam Simulation */
 .exam-sticky-bar {
   position: sticky;
-  inset-block-start: 5.5rem;
+  inset-block-start: 3.35rem;
   z-index: 20;
   background: var(--bg-elevated);
   border: 1.5px solid var(--primary);
@@ -3441,7 +3483,7 @@ code {
   }
 
   .exam-sticky-bar {
-    inset-block-start: 5.2rem;
+    inset-block-start: 3.1rem;
     padding: 0.6rem 0.75rem;
   }
 
@@ -4028,7 +4070,124 @@ code {
   align-self: flex-start;
 }
 
+/* Unified Course Header Card with In-Card Tab Bar */
+.course-header-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem 1.75rem 1.2rem;
+  margin-block-end: 1.35rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.course-header-card h1,
+.course-header-card .hero-lead,
+.course-header-card .course-caveat-banner,
+.course-header-card .progress-bar-wrap,
+.course-header-card .pilot-callout {
+  margin: 0;
+}
+
+.course-tabs-bar {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.35rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.course-tabs-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.42rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-inline: 0.25rem;
+  padding-block: 0.12rem;
+  scroll-padding-inline: 0.75rem;
+}
+
+.course-tabs-track::before,
+.course-tabs-track::after {
+  content: "";
+  flex: 0 0 0.2rem;
+}
+
+.course-tabs-track .subbar-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: nearest;
+}
+
+.tab-intro-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  margin-block-end: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-intro-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.12rem, 2vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tab-intro-lead {
+  margin: 0 0 0.85rem;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.tab-intro-card .tab-intro-lead:last-child {
+  margin-block-end: 0;
+}
+
+.tab-intro-card .course-caveat-banner,
+.tab-intro-card .verification-banner,
+.tab-intro-card .pilot-callout {
+  margin-block: 0.75rem 0;
+}
+
+.tab-intro-card .inventory-stats {
+  margin-block-start: 0.8rem;
+}
+
 @media (max-width: 640px) {
+  .course-header-card {
+    padding: 1rem 0.9rem 0.85rem;
+    gap: 0.72rem;
+    margin-block-end: 1rem;
+  }
+
+  .course-tabs-bar {
+    padding: 0.3rem 0;
+  }
+
+  .course-tabs-track {
+    padding-inline: 0.55rem;
+    gap: 0.38rem;
+    scrollbar-width: none;
+  }
+
+  .course-tabs-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-intro-card {
+    padding: 0.95rem 0.95rem;
+    margin-block-end: 1rem;
+  }
+
   .glossary-scroll-hint {
     display: block;
   }

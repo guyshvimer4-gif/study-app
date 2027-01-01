@@ -27,9 +27,9 @@ export function renderGlossaryView(container, courseIndex, glossaryData) {
 
   if (!glossaryData || chaptersRaw.length === 0) {
     container.innerHTML = `
-      <section class="hero-banner">
-        <h1>📕 מילון מושגים — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">לא נמצאו נתוני מילון מושגים לקורס זה.</p>
+      <section class="tab-intro-card">
+        <h2>📕 מילון מושגים — ${escapeHtml(courseIndex.name)}</h2>
+        <p class="tab-intro-lead">לא נמצאו נתוני מילון מושגים לקורס זה.</p>
       </section>
     `;
     return;
@@ -63,11 +63,11 @@ export function renderGlossaryView(container, courseIndex, glossaryData) {
     const hasDownload = Boolean(glossaryData.downloadPath);
 
     container.innerHTML = `
-      <section class="hero-banner cmd-hero" id="glossary-top">
+      <section class="tab-intro-card cmd-hero" id="glossary-top">
         <div class="cmd-hero-top">
           <div>
-            <h1>📕 ${escapeHtml(glossaryData.title || `מילון מושגים — ${courseIndex.name}`)}</h1>
-            <p class="hero-lead">${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>) · ${glossaryData.chapterCount || chaptersRaw.length} פרקים · ${glossaryData.termCount || 0} מושגים${glossaryData.subtitle ? ` · ${escapeHtml(glossaryData.subtitle)}` : ''}</p>
+            <h2>📕 ${escapeHtml(glossaryData.title || `מילון מושגים — ${courseIndex.name}`)}</h2>
+            <p class="tab-intro-lead">${glossaryData.chapterCount || chaptersRaw.length} פרקים · ${glossaryData.termCount || 0} מושגים${glossaryData.subtitle ? ` · ${escapeHtml(glossaryData.subtitle)}` : ''}</p>
           </div>
         </div>
 

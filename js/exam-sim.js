@@ -54,9 +54,9 @@ export function renderExamSimView(container, courseIndex, topicsData, examSimDat
     const hasRealStructure = examSimData && examSimData.structureSource === 'past_exams';
 
     container.innerHTML = `
-      <section class="hero-banner">
-        <h1>📝 סימולציית מבחן — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">${formatRtlSafeHtml((examSimData && examSimData.structureSummary) || 'סימולציית מבחן מלאה עם משוב מסכם בסוף בלבד.', { courseId })}</p>
+      <section class="tab-intro-card">
+        <h2>📝 סימולציית מבחן</h2>
+        <p class="tab-intro-lead">${formatRtlSafeHtml((examSimData && examSimData.structureSummary) || 'סימולציית מבחן מלאה עם משוב מסכם בסוף בלבד.', { courseId })}</p>
         ${!hasRealStructure ? `
           <div class="course-caveat-banner" role="note">
             <svg class="info-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2h.01" stroke-linecap="round"/></svg>לקורס זה אין קובצי מבחני עבר זמינים; לכן הסימולציה בנויה כרצף שאלות רב-נושאי עם <strong>משוב מסכם בסוף בלבד</strong> (ללא משוב תוך כדי).

@@ -190,7 +190,96 @@ async function getGlossaryData(courseId) {
   return cache.glossary[courseId];
 }
 
-// Persistent Top Bars: Courses Bar + Study Sub-Bar (NO sidebar anywhere!)
+function getCourseTabs(courseId) {
+  const cidEnc = encodeURIComponent(courseId);
+  const lessonsTabLabel = courseId === '51033' ? '📚 יחידות learnr' : '📚 לפי שיעור';
+  return [
+    { id: 'topics', href: `#/course/${cidEnc}`, label: '🗺 מפת נושאים' },
+    { id: 'formulas', href: `#/course/${cidEnc}/formulas`, label: '📐 דף נוסחאות' },
+    ...(COMMAND_GUIDE_COURSES.has(courseId) ? [{ id: 'command-guide', href: `#/course/${cidEnc}/command-guide`, label: '📖 מדריך פקודות' }] : []),
+    { id: 'glossary', href: `#/course/${cidEnc}/glossary`, label: '📕 מילון מושגים' },
+    { id: 'flashcards', href: `#/course/${cidEnc}/flashcards`, label: '🃏 כרטיסיות שינון' },
+    { id: 'exam-sim', href: `#/course/${cidEnc}/exam-sim`, label: '📝 סימולציית מבחן' },
+    { id: 'past-exams', href: `#/course/${cidEnc}/past-exams`, label: '📂 מבחני עבר' },
+    { id: 'lessons', href: `#/course/${cidEnc}/lessons`, label: lessonsTabLabel }
+  ];
+}
+
+function scrollActiveTabIntoView(scroller) {
+  if (!scroller) return;
+  const active = scroller.querySelector('.subbar-tab.is-active');
+  if (!active) return;
+  const sRect = scroller.getBoundingClientRect();
+  const aRect = active.getBoundingClientRect();
+  const delta = (aRect.left + aRect.width / 2) - (sRect.left + sRect.width / 2);
+  if (Math.abs(delta) > 2) {
+    scroller.scrollLeft += delta;
+  }
+}
+
+function mountCourseShell(courseId, courseIndex, activeSection) {
+  const app = document.getElementById('app');
+  const cidEnc = encodeURIComponent(courseId);
+  const lessons = courseIndex.lessons || [];
+  const lessonCount = lessons.length;
+
+  let totalCourseQ = 0;
+  let totalCourseDone = 0;
+  for (const l of lessons) {
+    const qTotal = l.questionCount || 0;
+    totalCourseQ += qTotal;
+    const ls = loadLessonState(courseId, l.id);
+    const done = Object.values(ls.answers || {}).filter((a) => a && a.isCorrect).length;
+    totalCourseDone += Math.min(done, qTotal);
+  }
+  const coursePct = totalCourseQ > 0 ? Math.round((totalCourseDone / totalCourseQ) * 100) : 0;
+  const firstReady = lessons.find((l) => l.status === 'ready');
+  const tabs = getCourseTabs(courseId);
+
+  const leadText = `${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${lessonCount} ${courseId === '51033' ? 'יחידות (שיעור מבוא ל-RStudio + יחידות learnr מ-Lesson02 עד Lesson14)' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}${courseIndex.lastUpdated ? ` · עדכון אחרון לקורס: <span class="ltr-inline">${escapeHtml(formatCourseDate(courseIndex.lastUpdated))}</span>` : ''}.`;
+
+  const caveatHtml = courseIndex.courseCaveat
+    ? `<div class="course-caveat-banner" role="note">${APP_INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat, { courseId })}</div>`
+    : '';
+
+  const calloutHtml = lessonCount > 0
+    ? `<div class="pilot-callout">
+        <p><strong>${lessonCount} ${courseId === '51033' ? 'יחידות learnr פעילות' : 'שיעורים פעילים'}:</strong> הסברים מפורטים, תמונות והמחשות, שאלות מקוריות עם ערבוב אוטומטי, משוב מידי ומפת חוזקות.</p>
+        ${firstReady ? `<a href="#/course/${cidEnc}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה: ${escapeHtml(getLessonLabel(firstReady))}</a>` : ''}
+      </div>`
+    : '';
+
+  app.innerHTML = `
+    <section class="hero-banner course-header-card">
+      <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
+      <p class="hero-lead">${leadText}</p>
+      ${caveatHtml}
+      <div class="progress-bar-wrap">
+        <div class="progress-label-row">
+          <span>התקדמות כוללת בקורס: <strong>${totalCourseDone}/${totalCourseQ}</strong> שאלות ליבה הושלמו נכונה</span>
+          <span class="ltr-inline">${coursePct}%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="${coursePct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" style="inline-size:${coursePct}%"></div>
+        </div>
+      </div>
+      ${calloutHtml}
+      <nav class="course-tabs-bar" id="course-tabs-bar" aria-label="ניווט בקורס">
+        <div class="course-tabs-track" id="course-tabs-track">
+          ${tabs.map((t) => `<a href="${t.href}" class="subbar-tab ${activeSection === t.id ? 'is-active' : ''}"${activeSection === t.id ? ' aria-current="page"' : ''}>${t.label}</a>`).join('')}
+        </div>
+      </nav>
+    </section>
+    <div id="course-tab-content"></div>
+  `;
+
+  const trackEl = app.querySelector('#course-tabs-track');
+  requestAnimationFrame(() => scrollActiveTabIntoView(trackEl));
+
+  return app.querySelector('#course-tab-content');
+}
+
+// Persistent Top Bars: Courses Bar + Lesson Unit Sub-Bar (NO sidebar anywhere!)
 async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig = null) {
   const catalog = await getCatalog();
   const coursesBar = document.getElementById('courses-bar');
@@ -212,31 +301,20 @@ async function renderTopBars(activeCourseId, activeSection = '', unitStripConfig
   }
 
   if (!subbar) return;
-  if (!activeCourseId) {
+  if (!activeCourseId || !unitStripConfig) {
     subbar.hidden = true;
     subbar.innerHTML = '';
     return;
   }
 
-  const cidEnc = encodeURIComponent(activeCourseId);
-  const lessonsTabLabel = activeCourseId === '51033' ? '📚 יחידות learnr' : '📚 לפי שיעור';
-  const tabs = [
-    { id: 'topics', href: `#/course/${cidEnc}`, label: '🗺 מפת נושאים' },
-    { id: 'formulas', href: `#/course/${cidEnc}/formulas`, label: '📐 דף נוסחאות' },
-    ...(COMMAND_GUIDE_COURSES.has(activeCourseId) ? [{ id: 'command-guide', href: `#/course/${cidEnc}/command-guide`, label: '📖 מדריך פקודות' }] : []),
-    { id: 'glossary', href: `#/course/${cidEnc}/glossary`, label: '📕 מילון מושגים' },
-    { id: 'flashcards', href: `#/course/${cidEnc}/flashcards`, label: '🃏 כרטיסיות שינון' },
-    { id: 'exam-sim', href: `#/course/${cidEnc}/exam-sim`, label: '📝 סימולציית מבחן' },
-    { id: 'past-exams', href: `#/course/${cidEnc}/past-exams`, label: '📂 מבחני עבר' },
-    { id: 'lessons', href: `#/course/${cidEnc}/lessons`, label: lessonsTabLabel }
-  ];
+  const tabs = getCourseTabs(activeCourseId);
 
   subbar.hidden = false;
   subbar.innerHTML = `
     <div class="study-subbar-inner">
       ${tabs.map((t) => `<a href="${t.href}" class="subbar-tab ${activeSection === t.id ? 'is-active' : ''}">${t.label}</a>`).join('')}
     </div>
-    ${unitStripConfig ? '<div class="unit-strip" id="active-unit-strip"></div>' : ''}
+    <div class="unit-strip" id="active-unit-strip"></div>
   `;
 
   if (unitStripConfig) {
@@ -657,11 +735,12 @@ async function renderCourseTopicsPage(courseId) {
   await renderTopBars(courseId, 'topics');
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
-    { label: `${courseIndex.name} (${courseIndex.code})` },
+    { label: courseIndex.name, href: `#/course/${courseId}` },
     { label: 'מפת נושאים' }
   ]);
   const topicsData = await getTopicsData(courseId);
-  renderTopicMapView(document.getElementById('app'), courseIndex, topicsData, { getLessonData });
+  const content = mountCourseShell(courseId, courseIndex, 'topics');
+  renderTopicMapView(content, courseIndex, topicsData, { getLessonData });
 }
 
 async function renderCourseTopicPracticePage(courseId, queryParams) {
@@ -679,7 +758,8 @@ async function renderCourseTopicPracticePage(courseId, queryParams) {
     { label: queryParams.get('formula') ? 'תרגול לפי נוסחה' : 'תרגול לפי נושא' }
   ]);
   const topicsData = await getTopicsData(courseId);
-  await renderTopicPracticeView(document.getElementById('app'), courseIndex, topicsData, queryParams, { getLessonData });
+  const content = mountCourseShell(courseId, courseIndex, activeTab);
+  await renderTopicPracticeView(content, courseIndex, topicsData, queryParams, { getLessonData });
 }
 
 async function renderCourseFormulasPage(courseId) {
@@ -696,7 +776,8 @@ async function renderCourseFormulasPage(courseId) {
     { label: 'דף נוסחאות' }
   ]);
   const topicsData = await getTopicsData(courseId);
-  renderFormulaSheetView(document.getElementById('app'), courseIndex, topicsData);
+  const content = mountCourseShell(courseId, courseIndex, 'formulas');
+  renderFormulaSheetView(content, courseIndex, topicsData);
 }
 
 async function renderCourseFlashcardsPage(courseId, queryParams) {
@@ -717,7 +798,8 @@ async function renderCourseFlashcardsPage(courseId, queryParams) {
     getFlashcardsData(courseId),
     getGlossaryData(courseId)
   ]);
-  renderFlashcardsView(document.getElementById('app'), courseIndex, topicsData, flashcardsData, queryParams, { askConfirm }, glossaryData);
+  const content = mountCourseShell(courseId, courseIndex, 'flashcards');
+  renderFlashcardsView(content, courseIndex, topicsData, flashcardsData, queryParams, { askConfirm }, glossaryData);
 }
 
 async function renderCourseExamSimPage(courseId) {
@@ -737,7 +819,8 @@ async function renderCourseExamSimPage(courseId) {
     getTopicsData(courseId),
     getExamSimData(courseId)
   ]);
-  renderExamSimView(document.getElementById('app'), courseIndex, topicsData, examSimData, { askConfirm });
+  const content = mountCourseShell(courseId, courseIndex, 'exam-sim');
+  renderExamSimView(content, courseIndex, topicsData, examSimData, { askConfirm });
 }
 
 async function renderCoursePastExamsPage(courseId) {
@@ -757,7 +840,8 @@ async function renderCoursePastExamsPage(courseId) {
     getTopicsData(courseId),
     getPastExamsData(courseId)
   ]);
-  renderPastExamsView(document.getElementById('app'), courseIndex, topicsData, pastExamsData);
+  const content = mountCourseShell(courseId, courseIndex, 'past-exams');
+  renderPastExamsView(content, courseIndex, topicsData, pastExamsData);
 }
 
 async function renderCourseCommandGuidePage(courseId, queryParams) {
@@ -774,7 +858,8 @@ async function renderCourseCommandGuidePage(courseId, queryParams) {
     { label: 'מדריך פקודות' }
   ]);
   const guideData = await getCommandGuideData(courseId);
-  renderCommandGuideView(document.getElementById('app'), courseIndex, guideData, queryParams);
+  const content = mountCourseShell(courseId, courseIndex, 'command-guide');
+  renderCommandGuideView(content, courseIndex, guideData, queryParams);
 }
 
 async function renderCourseGlossaryPage(courseId) {
@@ -791,7 +876,8 @@ async function renderCourseGlossaryPage(courseId) {
     { label: 'מילון מושגים' }
   ]);
   const glossaryData = await getGlossaryData(courseId);
-  renderGlossaryView(document.getElementById('app'), courseIndex, glossaryData);
+  const content = mountCourseShell(courseId, courseIndex, 'glossary');
+  renderGlossaryView(content, courseIndex, glossaryData);
 }
 
 async function renderCourseLessonsView(courseId) {
@@ -802,48 +888,24 @@ async function renderCourseLessonsView(courseId) {
   if (!resolved) return;
   const { courseIndex } = resolved;
   await renderTopBars(courseId, 'lessons');
-  const app = document.getElementById('app');
 
   setBreadcrumbs([
     { label: 'בחירת קורס', href: '#/' },
     { label: courseIndex.name, href: `#/course/${courseId}` },
-    { label: courseId === '51033' ? 'יחידות learnr (Lesson02–Lesson14)' : 'לפי שיעור' }
+    { label: courseId === '51033' ? 'יחידות learnr' : 'לפי שיעור' }
   ]);
 
-  let totalCourseQ = 0;
-  let totalCourseDone = 0;
   const lessonProg = {};
   for (const l of courseIndex.lessons || []) {
     const qTotal = l.questionCount || 0;
-    totalCourseQ += qTotal;
     const ls = loadLessonState(courseId, l.id);
     const done = Object.values(ls.answers || {}).filter((a) => a && a.isCorrect).length;
-    totalCourseDone += Math.min(done, qTotal);
     lessonProg[l.id] = { done: Math.min(done, qTotal), total: qTotal };
   }
-  const coursePct = totalCourseQ > 0 ? Math.round((totalCourseDone / totalCourseQ) * 100) : 0;
-  const firstReady = (courseIndex.lessons || []).find((l) => l.status === 'ready');
 
-  app.innerHTML = `
-    <section class="hero-banner">
-      <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · ${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות (שיעור מבוא ל-RStudio + יחידות learnr מ-Lesson02 עד Lesson14)' : 'שיעורים זמינים ללמידה עצלה לפי יחידה'}${courseIndex.lastUpdated ? ` · עדכון אחרון לקורס: <span class="ltr-inline">${escapeHtml(formatCourseDate(courseIndex.lastUpdated))}</span>` : ''}.</p>
-      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${APP_INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat)}</div>` : ''}
-      <div class="progress-bar-wrap" style="margin-block-end:1rem;">
-        <div class="progress-label-row">
-          <span>התקדמות כוללת בקורס: <strong>${totalCourseDone}/${totalCourseQ}</strong> שאלות ליבה הושלמו נכונה</span>
-          <span class="ltr-inline">${coursePct}%</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuenow="${coursePct}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="inline-size:${coursePct}%"></div>
-        </div>
-      </div>
-      <div class="pilot-callout">
-        <p><strong>${(courseIndex.lessons || []).length} ${courseId === '51033' ? 'יחידות learnr פעילות' : 'שיעורים פעילים'}:</strong> הסברים מפורטים, תמונות והמחשות, שאלות מקוריות עם ערבוב אוטומטי, משוב מידי ומפת חוזקות.</p>
-        ${firstReady ? `<a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(firstReady.id)}" class="btn btn-primary">התחלה: ${escapeHtml(getLessonLabel(firstReady))}</a>` : ''}
-      </div>
-    </section>
+  const content = mountCourseShell(courseId, courseIndex, 'lessons');
 
+  content.innerHTML = `
     <div class="section-heading">
       <h2>${courseId === '51033' ? 'שיעור מבוא ל-RStudio ויחידות learnr (Lesson02 עד Lesson14)' : 'כל השיעורים בקורס והמקורות הרשמיים'}</h2>
       <span>כל יחידה נטענת בנפרד (טעינה עצלה) רק בעת פתיחתה</span>

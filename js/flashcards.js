@@ -161,11 +161,11 @@ export function renderFlashcardsView(container, courseIndex, topicsData, flashca
     const scopeNoun = isGlossary ? 'בפרק' : 'בנושא';
 
     container.innerHTML = `
-      <section class="hero-banner">
+      <section class="tab-intro-card">
         <div class="cmd-hero-top">
           <div>
-            <h1>${isGlossary ? '📕 תרגול מילון מושגים בחזרה מרווחת' : '🃏 כרטיסיות שינון בחזרה מרווחת'} — ${escapeHtml(courseIndex.name)}</h1>
-            <p class="hero-lead">${isGlossary ? 'בחרו פרק ממילון המושגים או תרגלו את כולו.' : 'סננו לפי נושא,'} הפכו את הכרטיסייה וסמנו <strong>ידעתי</strong> (המרווח גדל: 1 ← 3 ← 7 ← 14 ← 30 ימים) או <strong>לא ידעתי</strong> (חוזרת מיד לחיזוק). קיצורי מקלדת: <code class="ltr-inline">Space</code> להפוך, <code class="ltr-inline">1</code> לא ידעתי, <code class="ltr-inline">2</code> ידעתי.</p>
+            <h2>${isGlossary ? '📕 תרגול מילון מושגים בחזרה מרווחת' : '🃏 כרטיסיות שינון בחזרה מרווחת'}</h2>
+            <p class="tab-intro-lead">${isGlossary ? 'בחרו פרק ממילון המושגים או תרגלו את כולו.' : 'סננו לפי נושא,'} הפכו את הכרטיסייה וסמנו <strong>ידעתי</strong> (המרווח גדל: 1 ← 3 ← 7 ← 14 ← 30 ימים) או <strong>לא ידעתי</strong> (חוזרת מיד לחיזוק). קיצורי מקלדת: <code class="ltr-inline">Space</code> להפוך, <code class="ltr-inline">1</code> לא ידעתי, <code class="ltr-inline">2</code> ידעתי.</p>
           </div>
           ${hasGlossary ? `
             <div class="cmd-mode-switch fc-source-switch" role="tablist" aria-label="מקור כרטיסיות">

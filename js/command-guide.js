@@ -32,9 +32,9 @@ export function renderCommandGuideView(container, courseIndex, guideData, queryP
 
   if (!hasLessons && !hasTopics) {
     container.innerHTML = `
-      <section class="hero-banner">
-        <h1>📖 מדריך פקודות — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">לא נמצאו נתוני מדריך פקודות לקורס זה.</p>
+      <section class="tab-intro-card">
+        <h2>📖 מדריך פקודות — ${escapeHtml(courseIndex.name)}</h2>
+        <p class="tab-intro-lead">לא נמצאו נתוני מדריך פקודות לקורס זה.</p>
       </section>
     `;
     return;
@@ -93,11 +93,11 @@ export function renderCommandGuideView(container, courseIndex, guideData, queryP
     const quickNavTitle = activeMode === 'by_lessons' ? 'ניווט מהיר לפי שיעור:' : 'ניווט מהיר לפי נושא:';
 
     container.innerHTML = `
-      <section class="hero-banner cmd-hero" id="cmd-guide-top">
+      <section class="tab-intro-card cmd-hero" id="cmd-guide-top">
         <div class="cmd-hero-top">
           <div>
-            <h1>📖 ${escapeHtml(modeObj.title || `מדריך פקודות — ${courseIndex.name}`)}</h1>
-            <p class="hero-lead">${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>) · ${escapeHtml(modeLabel)} · ${modeObj.commandCount || 0} פקודות${modeObj.codeBlockCount ? ` · ${modeObj.codeBlockCount} תבניות קוד` : ''}</p>
+            <h2>📖 ${escapeHtml(modeObj.title || `מדריך פקודות — ${courseIndex.name}`)}</h2>
+            <p class="tab-intro-lead">${escapeHtml(modeLabel)} · ${modeObj.commandCount || 0} פקודות${modeObj.codeBlockCount ? ` · ${modeObj.codeBlockCount} תבניות קוד` : ''}</p>
           </div>
           <div class="cmd-mode-switch" role="tablist" aria-label="תצוגת מדריך פקודות">
             ${hasLessons ? `<button type="button" role="tab" aria-selected="${activeMode === 'by_lessons'}" class="cmd-mode-btn ${activeMode === 'by_lessons' ? 'is-active' : ''}" data-cmd-mode="by_lessons">📚 לפי שיעורים</button>` : ''}

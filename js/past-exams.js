@@ -7,9 +7,9 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
 
   if (!pastExamsData || !pastExamsData.hasPastExams || !(pastExamsData.exams && pastExamsData.exams.length)) {
     container.innerHTML = `
-      <section class="hero-banner">
-        <h1>📂 מבחני עבר — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">בתיקיית הדרייב של קורס זה אין כרגע קובצי מבחני עבר זמינים לעיבוד ומיפוי.</p>
+      <section class="tab-intro-card">
+        <h2>📂 מבחני עבר</h2>
+        <p class="tab-intro-lead">בתיקיית הדרייב של קורס זה אין כרגע קובצי מבחני עבר זמינים לעיבוד ומיפוי.</p>
         <div class="pilot-callout">
           <p>ניתן להמשיך לתרגל דרך מפת הנושאים, הכרטיסיות וסימולציית המבחן (ברצף שאלות רב-נושאי עם משוב מסכם בסוף בלבד).</p>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -42,9 +42,9 @@ export function renderPastExamsView(container, courseIndex, topicsData, pastExam
     const unprocessedCount = exams.length - processedCount;
 
     container.innerHTML = `
-      <section class="hero-banner">
-        <h1>📂 אינדקס מבחני עבר ומיפוי נושאים — ${escapeHtml(courseIndex.name)}</h1>
-        <p class="hero-lead">${formatRtlSafeHtml(pastExamsData.summaryNote || 'אינדקס מבחני עבר ומיפוי נושאים לפי שנה, מועד וסוג. אין הצגת שאלות מועתקות ואין חשיפת פתרונות רשמיים.', { courseId })}</p>
+      <section class="tab-intro-card">
+        <h2>📂 אינדקס מבחני עבר ומיפוי נושאים</h2>
+        <p class="tab-intro-lead">${formatRtlSafeHtml(pastExamsData.summaryNote || 'אינדקס מבחני עבר ומיפוי נושאים לפי שנה, מועד וסוג. אין הצגת שאלות מועתקות ואין חשיפת פתרונות רשמיים.', { courseId })}</p>
         <div class="inventory-stats">
           <span class="stat-pill"><strong>${exams.length}</strong> קובצי בחינות באינדקס</span>
           <span class="stat-pill"><strong>${processedCount}</strong> מעובדים וממופים</span>

@@ -50,34 +50,13 @@ export function renderTopicMapView(container, courseIndex, topicsData, helpers) 
   const formulaById = new Map(formulas.map((f) => [f.id, f]));
   const lessonMetaMap = new Map((courseIndex.lessons || []).map((l) => [l.id, l]));
 
-  let totalCourseQ = 0;
-  let totalCourseDone = 0;
-  for (const l of courseIndex.lessons || []) {
-    const qTotal = l.questionCount || 0;
-    totalCourseQ += qTotal;
-    const ls = loadLessonState(courseId, l.id);
-    const done = Object.values(ls.answers || {}).filter((a) => a && a.isCorrect).length;
-    totalCourseDone += Math.min(done, qTotal);
-  }
-  const coursePct = totalCourseQ > 0 ? Math.round((totalCourseDone / totalCourseQ) * 100) : 0;
-
   const selectedIds = new Set();
 
   container.innerHTML = `
-    <section class="hero-banner">
-      <h1>${escapeHtml(courseIndex.name)} (<span class="ltr-inline">${escapeHtml(courseIndex.code)}</span>)</h1>
-      <p class="hero-lead">${escapeHtml(courseIndex.semester || 'סמסטר א׳ תשפ״ז')} · מפת נושאים מלאה (${topics.length} נושאים)${courseIndex.lastUpdated ? ` · עדכון אחרון לקורס: <span class="ltr-inline">${escapeHtml(formatCourseDate(courseIndex.lastUpdated))}</span>` : ''} — לחצו על נושא לתרגול מיידי, או סמנו כמה נושאים יחד לתרגול משולב.</p>
-      ${courseIndex.courseCaveat ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.courseCaveat, { courseId })}</div>` : ''}
-      <div class="progress-bar-wrap" style="margin-block-end:0.6rem;">
-        <div class="progress-label-row">
-          <span>התקדמות כוללת בקורס: <strong>${totalCourseDone}/${totalCourseQ}</strong> שאלות ליבה הושלמו נכונה</span>
-          <span class="ltr-inline">${coursePct}%</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuenow="${coursePct}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="inline-size:${coursePct}%"></div>
-        </div>
-      </div>
-    </section>
+    <div class="section-heading" style="margin-block-start:0;">
+      <h2>🗺 מפת נושאים (${topics.length} נושאים)</h2>
+      <span>לחצו על נושא לתרגול מיידי, או סמנו כמה נושאים יחד לתרגול משולב</span>
+    </div>
 
     <div class="topic-toolbar" id="topic-toolbar">
       <div class="topic-toolbar-actions">
@@ -250,9 +229,9 @@ export function renderFormulaSheetView(container, courseIndex, topicsData) {
   const zTable = courseIndex.zTable || [];
 
   container.innerHTML = `
-    <section class="hero-banner">
-      <h1>${escapeHtml(courseIndex.referenceTitle || `דף נוסחאות וכלים — ${courseIndex.name}`)}</h1>
-      <p class="hero-lead">מכל נוסחה ניתן לעבור בלחיצה אחת ישירות לתרגול שאלות המיישמות אותה. נוסחאות עבריות ורב-חלקיות נשברות בצורה קריאה במובייל, ונוסחאות ארוכות נגללות אופקית במלואן בלי להיחתך.</p>
+    <section class="tab-intro-card">
+      <h2>${escapeHtml(courseIndex.referenceTitle || `📐 דף נוסחאות וכלים — ${courseIndex.name}`)}</h2>
+      <p class="tab-intro-lead">מכל נוסחה ניתן לעבור בלחיצה אחת ישירות לתרגול שאלות המיישמות אותה. נוסחאות עבריות ורב-חלקיות נשברות בצורה קריאה במובייל, ונוסחאות ארוכות נגללות אופקית במלואן בלי להיחתך.</p>
       ${courseIndex.varianceConventionNote ? `<div class="course-caveat-banner" role="note">${INFO_ICON_SVG}${formatRtlSafeHtml(courseIndex.varianceConventionNote, { courseId })}</div>` : ''}
     </section>
     <div id="formula-sections-wrap"></div>
@@ -426,7 +405,7 @@ export async function renderTopicPracticeView(container, courseIndex, topicsData
     container.innerHTML = `
       <section class="lesson-topbar">
         <div>
-          <h1>${formatRtlSafeHtml(headingTitle, { courseId })}</h1>
+          <h2>${formatRtlSafeHtml(headingTitle, { courseId })}</h2>
           ${activeFormula ? `<div style="margin-block:0.4rem;"><span class="formula-pill">${formatMathFormulaHtml(activeFormula.formula, { courseId })}</span></div>` : ''}
           <p>${selectedTopics.map((t) => formatRtlSafeHtml(t.title, { courseId })).join(' · ')} · ${solvedCount}/${items.length} שאלות הושלמו נכונה</p>
         </div>
