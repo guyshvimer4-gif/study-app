@@ -117,7 +117,7 @@
             },
             {
               "id": "c",
-              "label": "5"
+              "label": "haha ok"
             },
             {
               "id": "d",
@@ -418,15 +418,15 @@
           "options": [
             {
               "id": "a",
-              "label": "יודפס 'n'"
+              "label": "יודפס 'n' כי זו האות השישית"
             },
             {
               "id": "b",
-              "label": "יודפס תו ריק ''"
+              "label": "יודפס תו ריק '' ללא שגיאה"
             },
             {
               "id": "c",
-              "label": "תתקבל שגיאת IndexError: string index out of range"
+              "label": "שגיאת IndexError"
             },
             {
               "id": "d",
@@ -434,7 +434,7 @@
             }
           ],
           "correctOptionId": "c",
-          "correctFeedback": "נכון! ל-'Saturn' יש 6 תווים, ולכן האינדקסים החוקיים הם 0 עד 5 בלבד; פנייה לאינדקס 6 זורקת IndexError.",
+          "correctFeedback": "נכון! ל-'Saturn' יש 6 תווים, ולכן האינדקסים החוקיים הם 0 עד 5 בלבד; פנייה לאינדקס 6 זורקת IndexError: string index out of range.",
           "wrongFeedback": "האינדקס הראשון הוא 0, ולכן התו השישי ('n') נמצא באינדקס 5, לא 6!",
           "remediation": {
             "explanation": "למחרוזת באורך N יש אינדקסים חיוביים מ-0 עד N-1. גישה ישירה באמצעות סוגריים מרובעים לאינדקס N תמיד נכשלת ב-IndexError.",
@@ -515,7 +515,7 @@
             },
             {
               "id": "d",
-              "label": "s[0]"
+              "label": "s[-len(s)]"
             }
           ],
           "correctOptionId": "c",
@@ -1311,15 +1311,15 @@
             },
             {
               "id": "b",
-              "label": "שניהם מחזירים -1"
+              "label": "שתיהן מחזירות -1 כאשר התו אינו מופיע במחרוזת"
             },
             {
               "id": "c",
-              "label": "rfind('z') זורקת ValueError, ואילו rindex('z') מחזירה -1"
+              "label": "rfind('z') זורקת ValueError ו-rindex('z') מחזירה -1"
             },
             {
               "id": "d",
-              "label": "שניהם מחזירים None"
+              "label": "שתיהן מחזירות None כשאין התאמה במחרוזת"
             }
           ],
           "correctOptionId": "a",
@@ -1478,7 +1478,7 @@
         },
         {
           "id": "d",
-          "label": "1 2"
+          "label": "תתקבל שגיאת ValueError"
         }
       ],
       "correctOptionId": "b",
@@ -1544,7 +1544,7 @@
         },
         {
           "id": "b",
-          "label": "'' (מחרוזת ריקה)"
+          "label": "''"
         },
         {
           "id": "c",
@@ -1633,7 +1633,7 @@
         },
         {
           "id": "d",
-          "label": "6"
+          "label": "תתקבל שגיאת SyntaxError"
         }
       ],
       "correctOptionId": "b",
@@ -1677,7 +1677,7 @@
         },
         {
           "id": "c",
-          "label": "'b'"
+          "label": "'Lab'"
         },
         {
           "id": "d",

@@ -221,15 +221,15 @@
             },
             {
               "id": "b",
-              "label": "כשכותבים תוכנית רב-שורתית שרוצים לשמור, לערוך ולהריץ שוב ושוב"
+              "label": "בכתיבת תוכנית רב-שורתית לשמירה והרצה חוזרת"
             },
             {
               "id": "c",
-              "label": "כאשר רוצים שפייתון תתעלם משגיאות תחביר"
+              "label": "כשרוצים שפייתון תדלג אוטומטית על שגיאות תחביר בהרצה"
             },
             {
               "id": "d",
-              "label": "רק כאשר משתמשים במספרים ממשיים (float)"
+              "label": "כשמבצעים חישובים עם מספרים ממשיים (float) ולא עם שלמים"
             }
           ],
           "correctOptionId": "b",
@@ -1546,7 +1546,7 @@
       "options": [
         {
           "id": "a",
-          "label": "pow(3, 2) מחזירה 9 (int) ללא צורך ב-import, ואילו math.pow(3, 2) מחזירה 9.0 (float) ומצריכה import math"
+          "label": "pow(3, 2) מחזירה int בלי import, ו-math.pow(3, 2) דורשת import ומחזירה float"
         },
         {
           "id": "b",
@@ -1554,15 +1554,15 @@
         },
         {
           "id": "c",
-          "label": "אין שום הבדל בטיפוס המוחזר או בצורך בייבוא"
+          "label": "שתיהן פונקציות מובנות ומחזירות 9 (int) ללא צורך ב-import"
         },
         {
           "id": "d",
-          "label": "pow(3, 2) מחשבת כפל ואילו math.pow(3, 2) מחשבת חזקה"
+          "label": "pow(3, 2) מחשבת כפל (6) ואילו math.pow(3, 2) מחשבת חזקה (9)"
         }
       ],
       "correctOptionId": "a",
-      "correctFeedback": "מדויק! pow היא built-in ומחזירה int כשהארגומנטים שלמים, בעוד math.pow דורשת import math ותמיד מחזירה float.",
+      "correctFeedback": "מדויק! pow(3, 2) היא פונקציה מובנית (built-in) ומחזירה 9 (int) כשהארגומנטים שלמים, בעוד math.pow(3, 2) דורשת import math ומחזירה 9.0 (float) תמיד.",
       "wrongFeedback": "היזכרו בהרחבה בסוף שיעור 1: math.pow שייכת למודול math ותמיד מחזירה מספר ממשי (float).",
       "remediation": {
         "explanation": "לפייתון יש פונקציות מערכת מובנות (built-in) שזמינות מיד כמו pow, לצד פונקציות מודול שדורשות import כמו math.pow. ההבדל המעשי הוא ש-math.pow ממירה את התוצאה ל-float תמיד.",
@@ -1732,11 +1732,11 @@
       "options": [
         {
           "id": "a",
-          "label": "item_2 = 15"
+          "label": "item_count_2 = 15"
         },
         {
           "id": "b",
-          "label": "_total = 15"
+          "label": "_total_sum = 15"
         },
         {
           "id": "c",
@@ -1744,7 +1744,7 @@
         },
         {
           "id": "d",
-          "label": "maxScore = 15"
+          "label": "maxScoreVal = 15"
         }
       ],
       "correctOptionId": "c",
